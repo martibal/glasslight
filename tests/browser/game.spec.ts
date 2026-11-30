@@ -1,2 +1,53 @@
-import {test,expect} from '@playwright/test';
-test('WebGL startup and campaign completion',async({page})=>{const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/?test');await expect(page.locator('#shelf')).toBeVisible();await expect(page.locator('#harbourCanvas')).toBeVisible();await expect(page.locator('#harbourFallback')).toBeHidden();await page.locator('#bContinue').click();for(let i=0;i<12;i++){const next=page.locator('#cNext');if(!await next.isVisible())break;await next.click();}await expect(page.locator('#game')).toBeVisible();await page.evaluate(()=>{const t=(window as any).__t;for(const cell of t.sol())t.tap(cell);});await expect(page.locator('#wStay')).toBeVisible({timeout:10000});await page.locator('#wStay').click();await page.locator('#bBack').click();await expect(page.locator('#wsub')).toContainText('1 of 36');expect(errors).toEqual([]);});
+import { test, expect } from '@playwright/test';
+
+test('WebGL startup and campaign completion', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+
+  await page.goto('/?test');
+  await expect(page.locator('#shelf')).toBeVisible();
+  await expect(page.locator('#harbourCanvas')).toBeVisible();
+  await expect(page.locator('#harbourFallback')).toBeHidden();
+  expect(errors).toEqual([]);
+
+  await page.locator('#bContinue').click();
+  // #game contains fixed-position descendants and has no layout box itself.
+  // Verify the actual mode and controls, not the container's dimensions.
+  await expect(page.locator('#game')).not.toHaveAttribute('hidden', '');
+  await expect(page.locator('#shelf')).toBeHidden();
+  await expect(page.locator('#bBack')).toBeVisible();
+
+  for (let i = 0; i < 12; i++) {
+    const next = page.locator('#cNext');
+    if (!await next.isVisible()) break;
+    await next.click();
+  }
+  await expect(page.locator('#win')).toBeHidden();
+  await expect(page.locator('#title')).toHaveText('Ember', {ignoreCase: true});
+  expect(errors).toEqual([]);
+
+  // Check WebGL initialization and the actual game state before solving.
+  const started = await page.evaluate(() => {
+    const canvas = document.querySelector<HTMLCanvasElement>('#gl');
+    const gl = canvas?.getContext('webgl2');
+    const t = (window as any).__t;
+    return { webgl: !!gl && !gl.isContextLost(), state: t.state() };
+  });
+  expect(started.webgl).toBe(true);
+  expect(started.state.id).toBe('ember');
+  expect(started.state.solved).toBe(false);
+
+  await page.evaluate(() => {
+    const t = (window as any).__t;
+    for (const cell of t.sol()) t.tap(cell);
+  });
+  expect(await page.evaluate(() => (window as any).__t.state().solved)).toBe(true);
+  await expect(page.locator('#wStay')).toBeVisible({timeout: 15000});
+  await page.locator('#wStay').click();
+  await page.locator('#bBack').click();
+  await expect(page.locator('#wsub')).toContainText('1 of 36');
+  await page.reload();
+  await expect(page.locator('#wsub')).toContainText('1 of 36');
+  await expect(page.locator('#bContinue')).toContainText('Dawn');
+  expect(errors).toEqual([]);
+});
