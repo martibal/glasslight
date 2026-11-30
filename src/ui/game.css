@@ -106,3 +106,6 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-rad
 @media(max-height:680px){.harbour-scene{min-height:225px}.district-heading{padding-top:8px}.future-worlds{display:none}#shelf .wtop{padding-top:8px}.district-details{padding-top:6px}.district-nav{padding-top:4px;padding-bottom:4px}}
 @media(min-width:761px){#shelf{background:#0d1a25}.harbour-scene{min-height:340px}#harbourStage{border-left:1px solid #39505c;border-right:1px solid #39505c}}
 
+
+/* Visual foundation: face navigation and tactile controls */
+#faces{pointer-events:auto;gap:6px}#faces button{width:25px;height:25px;display:grid;place-items:center;border-radius:50%;border:1px solid #c8ae7540;background:#0b111bc9}#faces button::after{content:'';width:7px;height:7px;border-radius:50%;background:#77808d}#faces button.on{border-color:#f0c97c;box-shadow:0 0 14px #e9bf5a55}#faces button.on::after{background:#f0c97c;box-shadow:0 0 8px #e9bf5a}#faces button.done::after{background:#9ee4b9}#faces button:active{transform:scale(.9)}
