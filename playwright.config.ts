@@ -1,1 +1,21 @@
-import {defineConfig} from '@playwright/test';export default defineConfig({testDir:'./tests/browser',timeout:60000,use:{browserName:'chromium',viewport:{width:390,height:844},hasTouch:true,isMobile:true,launchOptions:{args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}},webServer:{command:'npm run dev -- --port 5173',url:'http://localhost:5173',reuseExistingServer:!process.env.CI,timeout:60000}});
+import { defineConfig } from '@playwright/test';
+
+const baseURL = 'http://127.0.0.1:5173';
+export default defineConfig({
+  testDir: './tests/browser',
+  timeout: 60000,
+  use: {
+    baseURL,
+    browserName: 'chromium',
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+    launchOptions: { args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] },
+  },
+  webServer: {
+    command: 'npm run dev -- --port 5173 --strictPort',
+    url: baseURL,
+    reuseExistingServer: !process.env.CI,
+    timeout: 60000,
+  },
+});
