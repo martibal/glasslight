@@ -109,3 +109,10 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-rad
 
 /* Visual foundation: face navigation and tactile controls */
 #faces{pointer-events:auto;gap:6px}#faces button{width:25px;height:25px;display:grid;place-items:center;border-radius:50%;border:1px solid #c8ae7540;background:#0b111bc9}#faces button::after{content:'';width:7px;height:7px;border-radius:50%;background:#77808d}#faces button.on{border-color:#f0c97c;box-shadow:0 0 14px #e9bf5a55}#faces button.on::after{background:#f0c97c;box-shadow:0 0 8px #e9bf5a}#faces button.done::after{background:#9ee4b9}#faces button:active{transform:scale(.9)}
+
+/* Sound and music toggles in the harbour header */
+#shelf .wtop .sub{margin-left:auto}
+.audio-toggles{display:flex;gap:5px;align-self:center;flex:none}
+.audio-toggles .tg{width:32px;height:32px;display:grid;place-items:center;padding:0;border:1px solid #7f9ba477;border-radius:5px;background:#142b37db;color:#e7e6d8}
+.audio-toggles .tg svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.audio-toggles .tg.off{opacity:.4}
