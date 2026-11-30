@@ -1,6 +1,6 @@
 {
   "name": "glasslight",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -15,7 +15,8 @@
     "test:browser": "playwright test",
     "format": "prettier --write src tests *.ts",
     "dev:lan": "vite --host 0.0.0.0",
-    "audit": "npm audit --audit-level=moderate"
+    "audit": "npm audit --audit-level=moderate",
+    "verify": "npm run audit && npm run typecheck && npm test && npm run build && npm run test:browser"
   },
   "dependencies": {
     "three": "0.170.0"
