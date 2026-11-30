@@ -1,6 +1,6 @@
 {
   "name": "glasslight",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "private": true,
   "type": "module",
   "engines": {
@@ -17,7 +17,10 @@
     "dev:lan": "vite --host 0.0.0.0",
     "audit": "npm audit --audit-level=moderate",
     "verify": "npm run audit && npm run check:syntax && npm run typecheck && npm test && npm run build && npm run test:browser",
-    "check:syntax": "node scripts/check-syntax.mjs"
+    "check:syntax": "node scripts/check-syntax.mjs",
+    "dev:master": "vite --mode master --host 127.0.0.1 --port 5174",
+    "dev:master:lan": "vite --mode master --host 0.0.0.0 --port 5174",
+    "build:master": "vite build --mode master --outDir dist-master"
   },
   "dependencies": {
     "three": "0.170.0"

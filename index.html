@@ -19,6 +19,7 @@
   <button class="ib" id="bUndo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
   <button class="ib" id="hint" aria-label="Hint: turns the lantern to the next logical step"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-4 10.5c.8.8 1 1.6 1 2.5h6c0-.9.2-1.7 1-2.5A6 6 0 0012 3z"/></svg><span class="pips"><i></i><i></i><i></i></span></button>
  </div>
+ <div id="masterTools" hidden><button id="masterBoards">All boards</button><button id="masterFresh">Fresh</button><button id="masterHelp">Rules</button><button id="masterSolve">Show solution</button></div>
  <div class="bottom"><div id="faces"></div><div id="prog"><i></i></div></div>
  <div id="intro" hidden>
   <div><svg viewBox="0 0 32 32"><path d="M6 16h20M10 12l-4 4 4 4M22 12l4 4-4 4"/></svg>Swipe to turn</div>
@@ -30,9 +31,11 @@
 <div id="shelf" hidden>
  <div class="wtop"><h1>GLASSLYS</h1><div class="sub" id="wsub"></div></div>
  <div class="wbtns"><button id="bContinue" class="wbtn main"></button><button id="bTonight" class="wbtn"></button></div>
+ <div id="masterHome" hidden><b>MASTER · Sandbox</b><button id="masterOpen">Browse all boards</button><label>World preview <select id="masterWorld"><option value="empty">Unlit</option><option value="partial">Half restored</option><option value="complete">Fully restored</option></select></label></div>
  <div id="harbour"></div>
  <button id="reset">Restart prototype</button>
 </div>
+<section id="masterLab" hidden aria-label="Master level browser"><header><div><small>DEVELOPMENT SANDBOX</small><h2>All lanterns</h2><p>Every campaign board is available. Normal saves are untouched.</p></div><button id="masterClose" aria-label="Close level browser">×</button></header><label>Mechanic <select id="masterFilter"></select></label><div id="masterLevels"></div></section>
 <div id="fogText" hidden></div>
 <div id="sheet" class="sheetwrap" hidden><div class="sheetcard"><div class="sheethead"><b id="sheetTitle"></b><button id="sheetClose" aria-label="Close">×</button></div><div id="lcards"></div></div></div>
 <div id="win" class="overlay" hidden></div>
