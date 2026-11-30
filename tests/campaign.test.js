@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'vitest';
 import assert from 'node:assert/strict';
 import {de} from '../src/levels/campaign.js';
 import {createTopology,solveExact,solveDeductively,solutionCells} from '../src/engine/index.js';

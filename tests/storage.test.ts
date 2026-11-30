@@ -1,0 +1,3 @@
+import {test,expect} from 'vitest';import {defaults,loadProgress,saveProgress,SAVE_KEY} from '../src/storage/progress';
+test('round trip preserves legacy key',()=>{let raw='';const store={getItem:(key:string)=>{expect(key).toBe(SAVE_KEY);return raw},setItem:(key:string,value:string)=>{expect(key).toBe(SAVE_KEY);raw=value}};const p=defaults();p.unlocked=7;p.saves.ember=[3,0,1];expect(saveProgress(p,store)).toBe(true);expect(loadProgress(store)).toEqual(p);});
+test('invalid JSON',()=>expect(loadProgress({getItem:()=>'{',setItem:()=>{}})).toEqual(defaults()));

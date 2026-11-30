@@ -1,0 +1,1 @@
+Export Blender models as GLB with embedded textures, Y-up and base origin, PBR materials, mobile texture sizes. Import from src using Vite URL imports; no external runtime URLs. Track provenance and licenses. No models added yet.
