@@ -1,8 +1,6 @@
 import {test,expect} from '@playwright/test';
-import {existsSync} from 'node:fs';
-const imported=existsSync('creative/p3/manifest.json');
 test('creative package actually loads in the shared scene at mobile sizes',async({page})=>{
- test.skip(!imported,'Owner ZIP has not been imported into this checkout');
+ test.setTimeout(120000);
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  for(const width of [360,390,430]){
   await page.setViewportSize({width,height:width===360?800:width===390?844:932});

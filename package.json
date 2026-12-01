@@ -26,7 +26,10 @@
     "build:p3:master": "vite build --mode p3-master --outDir dist-p3-master",
     "data:p3": "node scripts/export-p3-data.mjs",
     "verify:creative": "node scripts/verify-p3-creative.mjs",
-    "verify:p3:integrated": "npm run verify:creative && npm run verify && npm run build:p3 && npm run build:p3:master"
+    "verify:p3:integrated": "npm run verify:creative && npm run verify && npm run build:p3 && npm run build:p3:master && npm run build:p3:aac && npm run build:p3:master:aac && npm run verify:p3:budgets",
+    "build:p3:aac": "vite build --mode p3-aac --outDir dist-p3-aac",
+    "build:p3:master:aac": "vite build --mode p3-master-aac --outDir dist-p3-master-aac",
+    "verify:p3:budgets": "node scripts/verify-p3-build.mjs"
   },
   "dependencies": {
     "three": "0.170.0"

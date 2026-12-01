@@ -19,5 +19,7 @@ export const creativeSlots={
 };
 const flatten=v=>typeof v==='string'||v===undefined?[v]:Array.isArray(v)?v.flatMap(flatten):typeof v==='object'?Object.values(v).flatMap(flatten):[];
 const required=flatten([creativeSlots.environment,creativeSlots.glass,creativeSlots.projection,creativeSlots.worldChanges,creativeSlots.sound,creativeSlots.music,creativeSlots.geometry.housing,creativeSlots.geometry.post]);
-export const creativeAvailable=required.every(Boolean);
+const banks=[...Object.values(creativeSlots.sound.action),creativeSlots.sound.region,creativeSlots.sound.face,creativeSlots.sound.completion,creativeSlots.sound.world,creativeSlots.music].flat();
+const visualRequired=flatten([creativeSlots.environment,creativeSlots.glass,creativeSlots.projection,creativeSlots.worldChanges,creativeSlots.geometry.housing,creativeSlots.geometry.post]);
+export const creativeAvailable=visualRequired.every(Boolean)&&banks.every(a=>a.ogg||a.aac);
 export const creativePartial=Object.keys(urls).length>0&&!creativeAvailable;
