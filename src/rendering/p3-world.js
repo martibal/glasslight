@@ -1,6 +1,7 @@
 // One WorldScene and WebGL context; authored assets are driven exclusively by the P3 snapshot.
 // The old procedural scene remains only as a clearly labelled missing-package diagnostic.
 import {Scene,PerspectiveCamera,WebGLRenderer,Color,Group,Mesh,BoxGeometry,MeshBasicMaterial,PlaneGeometry,DoubleSide,Raycaster,Vector2,TextureLoader,SRGBColorSpace,AmbientLight,DirectionalLight,MeshPhysicalMaterial} from 'three';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {creativeSlots as art,creativeAvailable,creativePartial,sites} from './p3-creative.js';
 export function createP3World(canvas,{onCell=()=>{},onFace=()=>{}}={}){
@@ -8,7 +9,7 @@ export function createP3World(canvas,{onCell=()=>{},onFace=()=>{}}={}){
  const renderer=new WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
  const camera=new PerspectiveCamera(45,1,.1,100);camera.position.set(0,2,8);camera.lookAt(0,1.1,0);
  const root=new Group();scene.add(root);scene.add(camera);
- const authored=creativeAvailable;let failed=creativePartial,loaded=0,pending=0;const textures=new Map(),planes=[],sitePlanes=new Map();let mountedModels=0,mountStart=0,previousWorld=null;
+ const authored=creativeAvailable;let failed=creativePartial,loaded=0,pending=0;const textures=new Map(),planes=[],sitePlanes=new Map();let mountedModels=0,mountStart=0,previousWorld=null,lastRenderMs=0;const faceGroups=[];let pulseStart=0,pulseLevel=0;
  const updateStatus=()=>{canvas.dataset.models=String(mountedModels);canvas.dataset.creative=failed?'error':!authored?'missing':pending?'loading':'ready';};
  function tex(url){if(!url)return null;if(textures.has(url))return textures.get(url);pending++;const t=new TextureLoader().load(url,()=>{pending--;loaded++;updateStatus();draw();},undefined,()=>{pending--;failed=true;updateStatus();});t.colorSpace=SRGBColorSpace;textures.set(url,t);return t;}
  const staticGeometry=[],staticMaterial=[],dynamicGeometry=[],dynamicMaterial=[];
@@ -29,7 +30,7 @@ export function createP3World(canvas,{onCell=()=>{},onFace=()=>{}}={}){
  const projectionGeometry=new PlaneGeometry(4,3);
  const projectionMaterial=new MeshBasicMaterial({color:authored?'#ffffff':'#f4bf70',map:authored?tex(art.projection.reversible):null,transparent:true,opacity:0,depthWrite:false,side:DoubleSide});
  staticGeometry.push(projectionGeometry);staticMaterial.push(projectionMaterial);
- const projection=new Mesh(projectionGeometry,projectionMaterial);projection.rotation.x=-Math.PI/2;projection.position.set(0,-.53,-.7);scene.add(projection);
+ const projection=new Mesh(projectionGeometry,projectionMaterial);projection.rotation.x=-Math.PI/2;projection.position.set(0,-.89,0);scene.add(projection);
  const lantern=new Group();root.add(lantern);lantern.position.set(0,1.05,0);
  let meshCells=[],facePanels=[],boardId=null,activeFace=0,faceCount=1,lastSnapshot=null,animation=0,targetAngle=0,targetZ=8,disposed=false;
  const ray=new Raycaster(),pointer=new Vector2();
@@ -38,7 +39,7 @@ export function createP3World(canvas,{onCell=()=>{},onFace=()=>{}}={}){
  function overlay(parent,url,size,order){const g=new PlaneGeometry(size,size),m=new MeshBasicMaterial({map:tex(url),transparent:true,depthWrite:false,side:DoubleSide,polygonOffset:true,polygonOffsetFactor:-order,polygonOffsetUnits:-order});const o=new Mesh(g,m);o.position.z=.035+order*.002;o.renderOrder=20+order;parent.add(o);dynamicGeometry.push(g);dynamicMaterial.push(m);return o;}
  function clearLantern(){
   dynamicGeometry.splice(0).forEach(g=>g.dispose());dynamicMaterial.splice(0).forEach(m=>m.dispose());
-  lantern.clear();lantern.add(modelRoot);meshCells=[];facePanels=[];
+  lantern.clear();lantern.add(modelRoot);meshCells=[];facePanels=[];faceGroups.length=0;
  }
  function makeBoard(board){
   clearLantern();boardId=board.id;faceCount=board.k;
@@ -49,21 +50,27 @@ export function createP3World(canvas,{onCell=()=>{},onFace=()=>{}}={}){
   const frames=board.k===1?3:board.k;
   for(let f=0;f<frames;f++){
    const group=new Group(),angle=f*2*Math.PI/frames;
-   group.rotation.y=angle;group.position.set(Math.sin(angle)*radius,0,Math.cos(angle)*radius);lantern.add(group);
+   group.rotation.y=angle;group.position.set(Math.sin(angle)*radius,0,Math.cos(angle)*radius);lantern.add(group);faceGroups.push(group);
    if(!authored)box(group,-width/2,0,0,.08,1.85,.08,'#776454',true);
    if(!authored)box(group,width/2,0,0,.08,1.85,.08,'#776454',true);
    if(!authored)box(group,0,width/2,0,width,.08,.08,'#776454',true);
    if(!authored)box(group,0,-width/2,0,width,.08,.08,'#776454',true);
    if(f>=board.k){const pane=box(group,0,0,0,width-.1,width-.1,.045,'#344653',true);if(authored){pane.material.map=tex(art.glass.empty[f]);pane.material.color.set('#ffffff');}facePanels.push(pane);continue;}
+   const leadParts=[];function lead(x,y,w,h){const g=new BoxGeometry(w,h,.045);g.translate(x,y,.067);leadParts.push(g);}
    for(let r=0;r<board.n;r++)for(let c=0;c<board.n;c++){
     const i=f*board.n*board.n+r*board.n+c;
+    if(authored){const x=(c+.5)*cell-width/2,y=width/2-(r+.5)*cell;if(c===0||board.reg[i]!==board.reg[i-1])lead(x-cell/2,y,.034,cell+.01);if(r===0||board.reg[i]!==board.reg[i-board.n])lead(x,y+cell/2,cell+.01,.034);if(c===board.n-1)lead(x+cell/2,y,.034,cell+.01);if(r===board.n-1)lead(x,y-cell/2,cell+.01,.034);}
     const o=box(group,(c+.5)*cell-width/2,width/2-(r+.5)*cell,.02,cell-.018,cell-.018,.055,'#344653',true);
     o.userData={cell:i,face:f};if(authored){const glassMaterial=new MeshPhysicalMaterial({map:tex(art.glass.empty[board.reg[i]%8]),color:'#ffffff',roughness:.48,metalness:.06,clearcoat:.38,clearcoatRoughness:.28});o.material=glassMaterial;dynamicMaterial.push(glassMaterial);o.userData.overlays={frost:overlay(o,art.glass.frost[i%4],cell-.018,1),light:overlay(o,art.glass.lit,cell-.018,2),given:overlay(o,art.glass.given,cell-.018,3),conflict:overlay(o,art.glass.conflict,cell-.018,4),hint:overlay(o,art.glass.hint,cell-.018,5)};Object.values(o.userData.overlays).forEach(x=>x.visible=false);}meshCells.push(o);
    }
+   if(leadParts.length){const g=mergeGeometries(leadParts),m=new MeshBasicMaterial({map:tex(art.glass.lead),color:'#635244'});leadParts.forEach(x=>x.dispose());dynamicGeometry.push(g);dynamicMaterial.push(m);group.add(new Mesh(g,m));}
   }
  }
  function draw(){
-  if(disposed)return;camera.lookAt(0,1.05,0);renderer.render(scene,camera);
+  if(disposed)return;const t=performance.now();camera.lookAt(0,1.05,0);
+  // Cull only faces pointing away from the camera. Raycast uses the same visible set.
+  for(let f=0;f<faceGroups.length;f++){const angle=lantern.rotation.y+f*2*Math.PI/faceGroups.length;faceGroups[f].visible=Math.cos(angle)>.02;}
+  renderer.render(scene,camera);lastRenderMs=performance.now()-t;canvas.dataset.drawCalls=String(renderer.info.render.calls);canvas.dataset.triangles=String(renderer.info.render.triangles);canvas.dataset.textures=String(renderer.info.memory.textures);
  }
  function resize(){
   const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
@@ -73,21 +80,22 @@ export function createP3World(canvas,{onCell=()=>{},onFace=()=>{}}={}){
  function animate(){
   if(disposed)return;
   const da=targetAngle-lantern.rotation.y,dz=targetZ-camera.position.z;const elapsed=mountStart?performance.now()-mountStart:350;const mount=Math.min(1,elapsed/350);for(const p of facePanels)if(p.visible)p.position.y=(1-mount)*.35;
-  if(Math.abs(da)<.002&&Math.abs(dz)<.002&&mount===1){lantern.rotation.y=targetAngle;camera.position.z=targetZ;animation=0;draw();return;}
+  const pulse=pulseStart?Math.max(0,1-(performance.now()-pulseStart)/(pulseLevel>=4?750:220)):0;projection.scale.setScalar(1+pulse*(pulseLevel>=4?.18:.05));
+  if(Math.abs(da)<.002&&Math.abs(dz)<.002&&mount===1&&pulse===0){lantern.rotation.y=targetAngle;camera.position.z=targetZ;animation=0;draw();return;}
   lantern.rotation.y+=da*.22;camera.position.z+=dz*.22;draw();animation=requestAnimationFrame(animate);
  }
  function render(snapshot){
-  lastSnapshot=snapshot;
-  const {world,position,board,cells,face,faces,regions,conflicts,hint,focus,motion=true,rewardLevel=0}=snapshot;
-  const changed=boardId!==board.id;const firstCommit=previousWorld&&Object.keys(world).some(id=>world[id]&&!previousWorld[id]);previousWorld={...world};
+  const {world,position,board,cells,face,faces,regions,conflicts,hint,focus,view=focus?'Focus':'Discover',motion=true,rewardLevel=0}=snapshot;
+  const changed=boardId!==board.id;const firstCommit=previousWorld&&Object.keys(world).some(id=>world[id]&&!previousWorld[id]);const prior=lastSnapshot;previousWorld={...world};
   if(changed){makeBoard(board);lantern.rotation.y=0;targetAngle=0;if(authored&&position<=3&&position>1&&motion)mountStart=performance.now();}
   if(firstCommit&&motion)mountStart=performance.now();
+  const changedCells=prior?.board.id===board.id&&cells.some((x,i)=>x!==prior.cells[i]);const newReward=rewardLevel!==prior?.rewardLevel&&rewardLevel>0; if(motion&&(changedCells||firstCommit||newReward)){pulseStart=performance.now();pulseLevel=firstCommit?5:newReward?rewardLevel:1;}lastSnapshot={...snapshot,cells:[...cells]};
   activeFace=face;
-  for(const [id,o] of sitePlanes)o.visible=!!world[id]||rewardLevel===5;
+  for(const [id,o] of sitePlanes)o.visible=!!world[id]||rewardLevel===5&&id===sites[position-1];
   Object.values(world).forEach((on,i)=>windows[i]?.material.color.set(on?'#f4bf70':'#17202b'));
   if(rewardLevel>=4)windows[Math.max(0,position-1)]?.material.color.set('#f4bf70');
   if(rewardLevel===5)windows.forEach(w=>w.material.color.set('#f4bf70'));
-  facePanels.forEach((p,i)=>{p.visible=i<Math.max(0,position-1);p.material.color.set(authored?'#ffffff':'#b38c58');});
+  facePanels.forEach((p,i)=>{const mounted=Math.max(0,position-1)+(view==='Celebrate'||rewardLevel>=4?1:0);p.visible=i<Math.min(2,mounted);p.material.color.set(authored?'#ffffff':'#b38c58');});
   const bad=new Set(conflicts.flatMap(x=>x.slice(0,2)));
   const completed=new Set(regions);
   const palette=new Color();
@@ -101,14 +109,15 @@ export function createP3World(canvas,{onCell=()=>{},onFace=()=>{}}={}){
    if(rewardLevel>=1&&i===0)palette.set('#e8ae63');
    if(rewardLevel>=2&&reg===board.reg[0])palette.lerp(new Color('#ddba87'),.35);
    if(rewardLevel>=3&&f===face)palette.lerp(new Color('#e5c18c'),.35);
-   if(authored){const x=o.userData.overlays;x.light.visible=v===3||rewardLevel>=1&&i===0;x.frost.visible=v===1;x.given.visible=board.given.includes(i);x.conflict.visible=bad.has(i);x.hint.visible=!!hint&&(hint.focus.includes(i)||hint.action?.cells.includes(i));o.material.color.set(completed.has(reg)||faces[f]?'#ffffff':'#c4c4c4');}else o.material.color.copy(palette);
+   if(authored){const x=o.userData.overlays;x.light.visible=v===3||rewardLevel>=1&&i===0;x.frost.visible=v===1;x.given.visible=board.given.includes(i);x.conflict.visible=bad.has(i);x.hint.visible=!!hint&&(hint.focus.includes(i)||hint.action?.cells.includes(i));const neutral=completed.has(reg)||faces[f]||rewardLevel===2&&reg===board.reg[0]||rewardLevel===3&&f===face||rewardLevel===4&&f===face;o.material.color.set(neutral?'#ffffff':'#c4c4c4');}else o.material.color.copy(palette);
   }
   projectionMaterial.opacity=rewardLevel>=3?.46:Math.min(authored?.68:.28,(cells.filter(v=>v===3).length/(board.k*board.n))*.16+faces.filter(Boolean).length*.035);
   const desired=board.k>1?-face*2*Math.PI/board.k:0;
   const current=lantern.rotation.y;
   targetAngle=current+Math.atan2(Math.sin(desired-current),Math.cos(desired-current));
-  targetZ=authored?(focus?Math.min(4.5,Math.max(2.8,canvas.clientHeight*1.7/(2*Math.tan(camera.fov*Math.PI/360)*Math.min(canvas.clientWidth*.78,board.n*50))+.49)):position===1?5.2:7):focus?4.5:8;
-  if(!motion){mountStart=0;for(const p of facePanels)p.position.y=0;if(animation)cancelAnimationFrame(animation);animation=0;lantern.rotation.y=targetAngle;camera.position.z=targetZ;draw();}
+  const aspect=Math.max(.2,canvas.clientWidth/Math.max(1,canvas.clientHeight));const fit=1.7/(2*Math.tan(camera.fov*Math.PI/360)*aspect*.78)+.49;
+  targetZ=authored?(view==='Celebrate'||rewardLevel>=4?Math.max(5.8,fit):focus?Math.max(2.8,fit):Math.max(position===1?3.8:4.6,fit)):focus?4.5:8;
+  if(!motion){mountStart=0;pulseStart=0;projection.scale.setScalar(1);for(const p of facePanels)p.position.y=0;if(animation)cancelAnimationFrame(animation);animation=0;lantern.rotation.y=targetAngle;camera.position.z=targetZ;draw();}
   else if(!animation)animation=requestAnimationFrame(animate);
  }
  let down=null;
@@ -118,9 +127,9 @@ export function createP3World(canvas,{onCell=()=>{},onFace=()=>{}}={}){
   if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.4&&faceCount>1){onFace((activeFace+(dx<0?1:-1)+faceCount)%faceCount,'swipe');return;}
   if(Math.hypot(dx,dy)>15)return;
   const r=canvas.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
-  scene.updateMatrixWorld(true);ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(meshCells,false)[0]?.object;
+  scene.updateMatrixWorld(true);ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(meshCells.filter(o=>o.parent.visible),false)[0]?.object;
   if(hit){const {cell,face}=hit.userData;if(face!==activeFace)onFace(face,'surface');else onCell(cell,held>=500?'frost':undefined);}
  };
  const cancel=()=>{down=null;};canvas.addEventListener('pointerdown',downHandler);canvas.addEventListener('pointerup',upHandler);canvas.addEventListener('pointercancel',cancel);
- return {render,dispose(){disposed=true;if(animation)cancelAnimationFrame(animation);observer.disconnect();canvas.removeEventListener('pointerdown',downHandler);canvas.removeEventListener('pointerup',upHandler);canvas.removeEventListener('pointercancel',cancel);clearLantern();modelRoot.traverse(o=>{o.geometry?.dispose();o.material?.dispose?.();});textures.forEach(t=>t.dispose());staticGeometry.forEach(g=>g.dispose());staticMaterial.forEach(m=>m.dispose());renderer.dispose();}};
+ return {render,diagnostics:()=>({calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures,lastRenderMs}),dispose(){disposed=true;if(animation)cancelAnimationFrame(animation);observer.disconnect();canvas.removeEventListener('pointerdown',downHandler);canvas.removeEventListener('pointerup',upHandler);canvas.removeEventListener('pointercancel',cancel);clearLantern();modelRoot.traverse(o=>{o.geometry?.dispose();o.material?.dispose?.();});textures.forEach(t=>t.dispose());staticGeometry.forEach(g=>g.dispose());staticMaterial.forEach(m=>m.dispose());renderer.dispose();}};
 }

@@ -13,7 +13,7 @@ export interface P3SceneSnapshot {
  board:P3BoardPresentation; cells:readonly PaneState[]; face:number; faces:readonly boolean[];
  regions:readonly number[]; conflicts:readonly (readonly [number,number,string])[];
  hint:P3HintPresentation|null; world:Readonly<Record<string,boolean>>; position:number; focus:boolean;
- motion:boolean; rewardLevel:P3RewardLevel; // nonzero is a synthetic Master override only
+ view?:P3View; motion:boolean; rewardLevel:P3RewardLevel; // nonzero is a synthetic Master override only
 }
 export interface P3ScenePort {render(snapshot:P3SceneSnapshot):void;dispose():void}
 export interface P3SceneInput {onCell(cell:number,kind?:'frost'):void;onFace(face:number,kind:'direct'|'swipe'|'surface'|'hint'):void}

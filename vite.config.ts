@@ -19,7 +19,7 @@ function stripDeveloperUi(): Plugin {
 
 // Standalone P3 distributions contain one codec each; dev retains both for format probing.
 function p3Codec(mode:string):Plugin {
- return {name:'glasslight-p3-codec',enforce:'pre',transform(code,id){
+ return {name:'glasslight-p3-codec',apply:'build',enforce:'pre',transform(code,id){
   if(!id.endsWith('/src/rendering/p3-creative.js')||!mode.startsWith('p3'))return null;
   return code.replace('*.{ogg,m4a}',mode.endsWith('-aac')?'*.m4a':'*.ogg');
  }};

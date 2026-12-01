@@ -1,6 +1,6 @@
 // Local P3 validation events: bounded, session/attempt scoped, no personal identifiers or network.
 export const P3_METRICS_KEY='glasslight-p3-metrics-v1';
-export function createP3Measurement(store,{now=()=>performance.now(),enabled=true,startedAt=now()}={}){
+export function createP3Measurement(store,{now=()=>performance.now(),enabled=true,startedAt=now(),build='p3-technical'}={}){
  let ready=null,last=null,events=[];
  if(enabled)try{const raw=JSON.parse(store.getItem(P3_METRICS_KEY)||'[]');if(Array.isArray(raw))events=raw.slice(-600);}catch{}
  const session=(events.at(-1)?.session||0)+1;
@@ -15,6 +15,6 @@ export function createP3Measurement(store,{now=()=>performance.now(),enabled=tru
   if(events.length>600)events=events.slice(-600);
   try{store.setItem(P3_METRICS_KEY,JSON.stringify(events));}catch{}
  }
- record({type:'app_started',variant:'E1',build:'p3-technical'});
+ record({type:'app_started',variant:'E1',build});
  return {record,export:()=>JSON.stringify({version:2,variant:'E1',events},null,2)};
 }

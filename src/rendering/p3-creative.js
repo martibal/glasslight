@@ -18,7 +18,6 @@ export const creativeSlots={
  geometry:{housing:uri('geometry/lantern_housing.glb'),post:uri('geometry/lantern_post.glb'),radius:.4907477288111819}
 };
 const flatten=v=>typeof v==='string'||v===undefined?[v]:Array.isArray(v)?v.flatMap(flatten):typeof v==='object'?Object.values(v).flatMap(flatten):[];
-const required=flatten([creativeSlots.environment,creativeSlots.glass,creativeSlots.projection,creativeSlots.worldChanges,creativeSlots.sound,creativeSlots.music,creativeSlots.geometry.housing,creativeSlots.geometry.post]);
 const banks=[...Object.values(creativeSlots.sound.action),creativeSlots.sound.region,creativeSlots.sound.face,creativeSlots.sound.completion,creativeSlots.sound.world,creativeSlots.music].flat();
 const visualRequired=flatten([creativeSlots.environment,creativeSlots.glass,creativeSlots.projection,creativeSlots.worldChanges,creativeSlots.geometry.housing,creativeSlots.geometry.post]);
 export const creativeAvailable=visualRequired.every(Boolean)&&banks.every(a=>a.ogg||a.aac);
