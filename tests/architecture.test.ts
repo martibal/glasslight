@@ -11,3 +11,21 @@ test('runtime validator accepts all stored solutions and rejects incomplete boar
 test('progress unlocks next board, retains stars and does not reward replay',()=>{const state=defaults();state.hints=0;const first=recordCompletion(state,de,de[0],[3],0,1);expect(first.next).toBe(1);expect(state.done[de[0].id].clear).toBe(true);expect(state.done[de[0].id].noHint).toBe(false);expect(continueIndex(de,state)).toBe(1);recordCompletion(state,de,de[0],[3],2,0);expect(state.hints).toBe(1);expect(state.done[de[0].id]).toEqual({clear:true,noHint:true});});
 test('navigation cancels pending session effects',()=>{vi.useFakeTimers();try{const t=new SessionTimers(),action=vi.fn();t.schedule(action,100);t.cancelAll();vi.advanceTimersByTime(200);expect(action).not.toHaveBeenCalled();t.schedule(action,100);vi.advanceTimersByTime(100);expect(action).toHaveBeenCalledTimes(1);}finally{vi.useRealTimers();}});
 test('GPU cleanup releases owned resources but preserves shared textures',()=>{const root=new Group(),parent=new Group(),geometry=new BoxGeometry(),map=new Texture(),material=new MeshBasicMaterial({map});parent.add(root);root.add(new Mesh(geometry,material),new Mesh(geometry,material));const g=vi.spyOn(geometry,'dispose'),m=vi.spyOn(material,'dispose'),t=vi.spyOn(map,'dispose');disposeTree(root,new Set([map]));expect(parent.children).toHaveLength(0);expect(g).toHaveBeenCalledTimes(1);expect(m).toHaveBeenCalledTimes(1);expect(t).not.toHaveBeenCalled();});
+
+// Layering: domain code (engine, gameplay, progression, storage) must not depend on rendering, UI,
+// worlds, audio or effects, so it can be tested without a browser and reused by every front end.
+import {readdirSync,readFileSync,statSync} from 'node:fs';
+import {join,resolve,dirname} from 'node:path';
+test('domain layers never import presentation layers',()=>{
+  const root=resolve(__dirname,'../src');
+  const domain=['engine','gameplay','progression','storage','levels'];
+  const presentation=['rendering','ui','worlds','audio','effects','main.js'];
+  const walk=(d:string):string[]=>readdirSync(d).flatMap(f=>{const p=join(d,f);return statSync(p).isDirectory()?walk(p):[p];});
+  const bad:string[]=[];
+  for(const layer of domain)for(const file of walk(join(root,layer))){
+    const re=/(?:from\s+|import\s*\(\s*|import\s+)['"](\.[^'"]+)['"]/g;const src=readFileSync(file,'utf8');let m;
+    while((m=re.exec(src))){const target=resolve(dirname(file),m[1]).slice(root.length+1);if(presentation.some(x=>target===x||target.startsWith(x+'/')||target.startsWith(x+'.')))bad.push(file.slice(root.length+1)+' -> '+m[1]);}
+    if(/from\s+['"]three['"]/.test(src))bad.push(file.slice(root.length+1)+' -> three');
+  }
+  expect(bad).toEqual([]);
+});

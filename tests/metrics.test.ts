@@ -1,5 +1,5 @@
 import {test,expect} from 'vitest';
-import {loadMetrics,saveMetrics,startSession,boardStart,boardComplete,milestone,hardest,exportMetrics,METRICS_KEY} from '../src/progression/metrics';
+import {loadMetrics,saveMetrics,startSession,boardStart,boardComplete,milestone,hardest,exportMetrics,METRICS_KEY,boardFirstAction,boardAbandon,boardInterrupt,ActiveClock} from '../src/progression/metrics';
 const mem=()=>{const d:Record<string,string>={};return{getItem:(k:string)=>d[k]??null,setItem:(k:string,v:string)=>{d[k]=v}}};
 
 test('sessions record play days and return milestones',()=>{
@@ -21,5 +21,20 @@ test('saves, reloads, survives damage and exports',()=>{
   expect(loadMetrics(s).boards.a.starts).toBe(1);
   s.setItem(METRICS_KEY,'{bad json');expect(loadMetrics(s).sessions).toBe(0);
   s.setItem(METRICS_KEY,JSON.stringify({days:'x',boards:{a:{starts:-4,completes:'y'}}}));expect(loadMetrics(s).boards.a).toEqual({starts:0,completes:0,seconds:0,hints:0,conflicts:0});
-  expect(JSON.parse(exportMetrics(m)).version).toBe(1);
+  expect(JSON.parse(exportMetrics(m)).version).toBe(2);
+});
+
+test('engagement: first action, abandon and interruption are aggregated and survive reload',()=>{
+  const s=mem(),m=loadMetrics(s);
+  boardFirstAction(m,'a',4);boardFirstAction(m,'a',8);boardAbandon(m,'a');boardInterrupt(m,'a');boardInterrupt(m,'a');saveMetrics(s,m);
+  expect(loadMetrics(s).engage.a).toEqual({firstActionSum:12,firstActionCount:2,abandons:1,interruptions:2});
+  boardFirstAction(m,'b',99999);expect(m.engage.b.firstActionSum).toBe(600);
+  s.setItem(METRICS_KEY,JSON.stringify({engage:{a:{abandons:'x',interruptions:-1}}}));expect(loadMetrics(s).engage.a).toEqual({firstActionSum:0,firstActionCount:0,abandons:0,interruptions:0});
+  s.setItem(METRICS_KEY,JSON.stringify({sessions:2}));expect(loadMetrics(s).engage).toEqual({});
+});
+test('active clock excludes background time and is safe against odd call order',()=>{
+  const c=new ActiveClock();c.start(1000);expect(c.seconds(3000)).toBe(2);
+  c.pause(3000);expect(c.seconds(60000)).toBe(2);c.pause(61000);expect(c.seconds(61000)).toBe(2);
+  c.resume(70000);c.resume(71000);expect(c.seconds(75000)).toBe(7);
+  c.start(80000);expect(c.seconds(80000)).toBe(0);
 });
