@@ -9,12 +9,24 @@ const framed = (k, n) => ({k, n, open: true, wrap: false});
 const joined = (k, n, wrap = false) => ({k, n, open: false, wrap});
 // [count, shape, {minL,maxL,crystals,pairs,prisms,stars,givens:[...]}]
 const CHAPTERS = [
-  [ // The Quay: a few tiny panes to learn the rules, then bigger panes and the first framed lanterns
+  [ // The Quay: a few small panes, the first lantern by board 13, then lanterns with the odd bigger pane as a breather
     [3, pane(4), {maxL: 2, givens: [2, 1, 0]}],
-    [8, pane(5), {maxL: 2, givens: [1, 0]}], [6, pane(5), {maxL: 3}],
-    [6, pane(6), {maxL: 2}], [6, pane(6), {maxL: 3}],
-    [5, pane(7), {maxL: 2}],
-    [6, framed(3, 5), {maxL: 2}], [6, framed(4, 5), {maxL: 2}], [4, framed(5, 5), {maxL: 3}],
+    [5, pane(5), {maxL: 2, givens: [1, 0]}],
+    [4, pane(6), {maxL: 2}],
+    [4, framed(3, 5), {maxL: 2, givens: [4, 2, 0, 0]}],
+    [1, pane(6), {maxL: 3}],
+    [4, framed(3, 5), {maxL: 2}],
+    [1, pane(7), {maxL: 2}],
+    [4, framed(4, 5), {maxL: 2}],
+    [1, pane(6), {maxL: 3}],
+    [4, framed(3, 5), {maxL: 3}],
+    [1, pane(7), {maxL: 2}],
+    [4, framed(4, 5), {maxL: 3}],
+    [1, pane(7), {maxL: 3}],
+    [4, framed(5, 5), {maxL: 3}],
+    [1, pane(6), {maxL: 3}],
+    [4, framed(4, 5), {maxL: 3}],
+    [4, framed(5, 5), {maxL: 3}],
   ],
   [ // Crystal Lane: crystals, bigger panes, more sides
     [6, pane(6), {maxL: 3, crystals: 1}], [8, pane(6), {maxL: 3, crystals: 2}],
