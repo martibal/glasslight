@@ -1,0 +1,47 @@
+import {test,expect,beforeAll,describe} from 'vitest';
+import {build} from 'vite';
+import {readFileSync,readdirSync,rmSync,mkdtempSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+
+// Developer functions must not exist in the production bundle. Each marker is a string that only
+// the developer code contains.
+const FORBIDDEN: Record<string,string> = {
+  'Master Edition lab': 'DEVELOPMENT SANDBOX',
+  'Master markup ids': 'masterLab',
+  'Master tools': 'masterSolve',
+  'test hook object': 'harbourStats',
+  'stats screen': 'Play metrics',
+};
+
+async function bundle(mode: string): Promise<string> {
+  const outDir = mkdtempSync(join(tmpdir(), `gl-${mode}-`));
+  // Vitest sets NODE_ENV=test, which Vite treats as a dev build; a real build runs as production.
+  const previous = process.env.NODE_ENV;
+  process.env.NODE_ENV = 'production';
+  try { await build({mode, logLevel: 'silent', build: {outDir, emptyOutDir: true, write: true}}); }
+  finally { process.env.NODE_ENV = previous; }
+  const files = readdirSync(outDir).filter(f => f.endsWith('.html'));
+  const text = files.map(f => readFileSync(join(outDir, f), 'utf8')).join('\n');
+  rmSync(outDir, {recursive: true, force: true});
+  return text;
+}
+
+describe('production bundle', () => {
+  let prod = '';
+  let master = '';
+  beforeAll(async () => { prod = await bundle('production'); master = await bundle('master'); }, 180000);
+
+  test('is a single self-contained html with the game in it', () => {
+    expect(prod.length).toBeGreaterThan(100000);
+    expect(prod).toContain('GLASSLYS');
+  });
+  for (const [label, marker] of Object.entries(FORBIDDEN)) {
+    test(`production has no ${label}`, () => { expect(prod.includes(marker)).toBe(false); });
+  }
+  test('the master build still has the sandbox (so the checks above can fail)', () => {
+    expect(master).toContain('masterLab');
+    expect(master).toContain('DEVELOPMENT SANDBOX');
+    expect(master).toContain('Play metrics');
+  });
+});

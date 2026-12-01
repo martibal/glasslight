@@ -21,11 +21,9 @@ test('stored levels are within the solver technique range and rise across the ca
   assert.ok(avg(3)>avg(0),'the middle of the campaign is harder than the start');
 });
 
-// Known data issue: 69 of 300 boards store a `level` one or more steps higher than the deductive
-// solver now needs (generation-time value). The solver is never surprised upwards, so players are
-// not affected and `level` is not used by the game; this pins the count so regeneration is a
-// conscious decision and the number can only improve.
-test('stale (over-stated) stored levels do not grow beyond the known 69',()=>{
-  const stale=de.filter(p=>analyse(p).maxL<p.level).length;
-  assert.ok(stale<=69,'over-stated levels: '+stale);
+// D-9: the stored level is metadata only; it equals the technique the deductive solver needs.
+// Fix with: node scripts/fix-levels.mjs
+test('stored level equals the technique the solver needs, for every board',()=>{
+  const off=de.filter(p=>analyse(p).maxL!==p.level).map(p=>p.id);
+  assert.deepEqual(off,[]);
 });

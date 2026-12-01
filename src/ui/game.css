@@ -278,16 +278,16 @@ body{background:#2c4a5e}
 .week-win{list-style:none;margin:0 0 8px;padding:8px 10px;border-radius:12px;background:#e3c07a1f;border:1px solid #e3c07a55}
 .week-win li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 0;font-size:12px;color:#ffe9c0}.week-win b{display:inline-flex;gap:3px;align-items:center;color:#bdf1fb;white-space:nowrap}.week-win svg{width:12px;height:12px}
 
-/* Hidden stats screen */
+/* master:start *//* Hidden stats screen */
 .card.stats{max-height:86vh;overflow:auto;text-align:left}
 .stats h2{margin:4px 0}.stats h3{margin:14px 0 6px;font:400 18px Georgia,serif;color:#fff0cf}
 .st-sum{font-size:12px;color:#b9c6c9}
 .stats table{width:100%;border-collapse:collapse;font-size:12px;color:#dfe7e8}
-.stats td,.stats th{padding:4px 6px;border-bottom:1px solid #ffffff14;text-align:left}
+.stats td,.stats th{padding:4px 6px;border-bottom:1px solid #ffffff14;text-align:left}/* master:end */
 .funnel tr td:first-child{width:16px;color:#5a6a70}.funnel tr.yes td:first-child{color:#ffd27a}.funnel tr td:last-child{color:#8fa3a8;white-space:nowrap}
 .hard th{color:#e3c07a;font-weight:600}
 /* Master sandbox: intentionally separate from the campaign UI. */
-#masterHome{margin:12px 16px;padding:12px;border:1px solid #a5b8cc55;border-radius:12px;display:grid;gap:9px;background:#111e2d}
+/* master:start */#masterHome{margin:12px 16px;padding:12px;border:1px solid #a5b8cc55;border-radius:12px;display:grid;gap:9px;background:#111e2d}
 #masterHome b{font-size:11px;letter-spacing:.18em;color:#a9dbea}
 #masterHome button,#masterTools button{background:#24384a;border:1px solid #7995ae66;border-radius:8px;padding:9px 12px}
 #masterHome label,#masterLab label{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#ccd9e5}
@@ -302,7 +302,7 @@ body{background:#2c4a5e}
 #masterClose{font-size:30px;min-width:44px;min-height:44px}
 #masterLevels h3{font:19px Georgia,serif;color:#e4c38b;margin:20px 0 8px}
 .master-level{display:block;width:100%;text-align:left;border-bottom:1px solid #8798a52b;padding:12px 4px;touch-action:pan-y}
-.master-level strong,.master-level small{display:block}.master-level small{color:#a5b7c9;margin-top:4px;font-size:12px}
+.master-level strong,.master-level small{display:block}.master-level small{color:#a5b7c9;margin-top:4px;font-size:12px}/* master:end */
 
 /* Contextual rules, shared by normal and Master play. */
 #liveRules{position:fixed;z-index:3;left:50%;transform:translateX(-50%);width:min(480px,calc(100% - 24px));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 64px);pointer-events:auto;color:#f5ead8;font-size:12px;touch-action:pan-y}

@@ -1,0 +1,38 @@
+{
+ "unlocked": 40,
+ "done": {
+  "l1": {
+   "clear": true
+  },
+  "l2": {
+   "clear": true,
+   "noHint": true
+  }
+ },
+ "saves": {},
+ "hints": 3,
+ "sound": true,
+ "music": true,
+ "intro": true,
+ "seenHow": true,
+ "seen": {
+  "x": true
+ },
+ "daily": {
+  "2026-01-01": 1
+ },
+ "openCh": 2,
+ "cv": 3,
+ "city": {
+  "wallet": {
+   "shards": 12,
+   "blueprints": 1
+  },
+  "tiers": {
+   "inn": 2
+  }
+ },
+ "unknownFutureField": {
+  "keep": "me"
+ }
+}
