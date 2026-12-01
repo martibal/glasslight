@@ -1,5 +1,6 @@
 import './p3-preview.css';
 import {P3} from '../levels/p3-manifest.js';
+import {onboardingFor} from '../gameplay/p3-onboarding.js';
 import {createP3Session} from '../gameplay/p3-session.js';
 import {createP3World} from '../rendering/p3-world.js';
 import {defaults,loadProgressResult,saveProgress} from '../storage/progress.ts';
@@ -22,23 +23,25 @@ function run(){
  document.addEventListener('pointerdown',()=>audio.wn(),{capture:true});
  root.innerHTML='<div class="technical">INTERNAL TECHNICAL PREVIEW · PLACEHOLDER ART</div><h1>The Quay</h1><div class="street"><canvas aria-hidden="true"></canvas><span class="world-label"></span></div><div class="sites" aria-label="Restored places"></div><div id="p3-controls"></div>';
  const canvas=root.querySelector('canvas'),controls=root.querySelector('#p3-controls');
- let world;try{world=createP3World(canvas,{onCell:i=>act(i,mode),onFace:(i,kind)=>{session.face(i,kind);render();}});}catch{root.querySelector('.world-label').textContent='3D unavailable';}
+ let world;try{world=createP3World(canvas,{onCell:(i,kind)=>act(i,kind??mode),onFace:(i,kind)=>{session.face(i,kind);render();}});}catch{root.querySelector('.world-label').textContent='3D unavailable';}
  const make=(tag,text,props={})=>{const e=document.createElement(tag);e.textContent=text;Object.assign(e,props);return e;};
  const button=(text,fn,disabled=false)=>make('button',text,{onclick:fn,disabled,type:'button'});
  function act(i,kind){const before=session.feedback();if(session.change(i,kind)){notice='';const after=session.feedback();if(settings.haptics)audio.ur(12);audio.ye(kind==='frost'?330:523,.18,.045);if(after.regions.length>before.regions.length)audio.ye(659,.25,.035,.04);if(session.state.complete){audio.Ye(523,.06);audio.Ye(784,.06,.12);if(settings.haptics)audio.ur([15,40,25]);}render();}}
  function render(){
   const s=session.state,b=s.position.board,f=session.feedback(),n=b.n,offset=s.face*n*n;
+  const oldFocus=controls.contains(document.activeElement)?document.activeElement.dataset.focusKey:null;
+  const onboarding=onboardingFor(s.position,s.cells,guide&&!s.complete);
   const worldState=preview??f.world;
   root.querySelector('.world-label').textContent='The Quay · '+Object.values(worldState).filter(Boolean).length+' places lit';
   root.querySelector('.sites').replaceChildren(...P3.map(p=>{const e=make('span',(worldState[p.site]?'✓ ':'○ ')+p.site.replaceAll('-',' '));e.className=worldState[p.site]?'on':'';return e;}));
   world?.render({world:worldState,position:P3.indexOf(s.position)+1,board:b,cells:s.cells,face:s.face,faces:f.faces,regions:f.regions,conflicts:f.conflicts,hint:s.hint,focus:s.view==='Focus',rewardLevel:rewardPreview,motion:settings.motion});
   controls.className=s.view==='Focus'?'focused':'';root.classList.toggle('focus-view',s.view==='Focus');controls.replaceChildren(make('h1',s.position.title));
-  if(guide&&s.position.onboarding&&!s.complete)controls.append(make('p',s.position.onboarding));
+  if(onboarding.text)controls.append(make('p',onboarding.text));
   if(s.complete){
    controls.append(make('p','Lantern restored. Its light stays in the street.'),button('Continue',()=>{if(session.next()){guide=true;mode='light';render();}},s.position.id==='Q06'),button('Replay',()=>{session.restart();render();}));
   }else{
    const nav=make('div','',{className:'row'});
-   if(b.k>1){for(let i=0;i<b.k;i++){const btn=button('Face '+(i+1)+(f.faces[i]?' ✓':''),()=>{session.face(i);render();});btn.setAttribute('aria-pressed',String(i===s.face));nav.append(btn);}}
+   if(b.k>1){for(let i=0;i<b.k;i++){const marked=[...onboarding.focus,...(s.hint?.focus??[])].some(cell=>Math.floor(cell/(n*n))===i);const btn=button('Face '+(i+1)+(f.faces[i]?' ✓':'')+(marked?' · Hint':''),()=>{session.face(i);render();});btn.dataset.focusKey='face-'+i;btn.setAttribute('aria-pressed',String(i===s.face));nav.append(btn);}}
    nav.append(button(s.view==='Focus'?'World view':'Focus view',()=>{session.focus(s.view!=='Focus');render();}));
    controls.append(nav);
    const modes=make('div','',{className:'row'});for(const k of ['light','frost']){const btn=button(k==='light'?'Place light':'Mark frost',()=>{mode=k;render();});btn.setAttribute('aria-pressed',String(mode===k));modes.append(btn);}modes.append(button('Undo',()=>{session.undo();render();},!s.history.length));controls.append(modes);
@@ -46,10 +49,10 @@ function run(){
    const grid=make('div','',{className:'board'});grid.style.gridTemplateColumns='repeat('+n+',1fr)';grid.setAttribute('role','group');grid.setAttribute('aria-label','Face '+(s.face+1)+' puzzle');
    const bad=new Set(f.conflicts.flatMap(x=>x.slice(0,2)));
    for(let j=0;j<n*n;j++){const i=offset+j,v=s.cells[i],given=b.given.includes(i),region=b.reg[i];
-    const el=button('',()=>act(i,mode),given||region<0);el.className='cell '+(v===3?'lit':v===1?'frost':'')+(given?' given':'')+(bad.has(i)?' conflict':'')+(s.hint?.focus.includes(i)?' hinted':'')+(s.hint?.action?.cells.includes(i)?' target':'');
+    let heldAt=null;const el=button('',()=>act(i,heldAt!==null&&performance.now()-heldAt>=500?'frost':mode),given||region<0);el.dataset.focusKey='cell-'+i;el.onpointerdown=()=>{heldAt=performance.now();};el.onpointercancel=()=>{heldAt=null;};el.className='cell '+(v===3?'lit':v===1?'frost':'')+(given?' given':'')+(bad.has(i)?' conflict':'')+(s.hint?.focus.includes(i)||onboarding.focus.includes(i)?' hinted':'')+(s.hint?.action?.cells.includes(i)?' target':'');
     el.style.setProperty('--pane','hsl('+((region*73+190)%360)+' 24% 31%)');el.append(make('small','R'+(region+1)),make('span',v===3?'●':v===1?'×':'·'));
     el.setAttribute('aria-label','Face '+(s.face+1)+', row '+(Math.floor(j/n)+1)+', column '+(j%n+1)+', region '+(region+1)+', '+(given?'given light':v===3?'light':v===1?'frost':'empty'));
-    el.oncontextmenu=e=>{e.preventDefault();act(i,'frost');};grid.append(el);
+    el.oncontextmenu=e=>{e.preventDefault();if(e.pointerType!=='touch'){heldAt=null;act(i,'frost');}};grid.append(el);
    }
    controls.append(grid);
    const hintbar=make('div','',{className:'row'});for(let level=1;level<=3;level++)hintbar.append(button('Hint '+level,()=>{const h=session.hint(level);notice=h?.reason??(h?'Look at the highlighted panes.':'No deduction available.');if(h?.action){const i=h.action.cells[0];session.face(Math.floor(i/(n*n)),'hint');notice+=' '+({light:'Place a light',frost:'Mark frost',clear:'Remove the assumption'}[h.action.type])+'.';}render();}));controls.append(hintbar);
@@ -61,6 +64,7 @@ function run(){
   if(inspect){const panel=make('div','',{className:'inspection'});panel.append(make('p','Master inspection — no player storage or metrics'));const sel=make('select','');for(const p of P3)sel.append(new Option(p.id+' '+p.title,p.id));sel.value=s.position.id;sel.onchange=()=>{session.open(sel.value);notice='';render();};panel.append(sel,button('World before',()=>{preview=Object.fromEntries(P3.map(p=>[p.site,false]));render();}),button('World after',()=>{preview=Object.fromEntries(P3.map(p=>[p.site,true]));render();}),button('Live world',()=>{preview=null;render();}));const rewards=make('div','',{className:'row'});for(let i=0;i<=5;i++)rewards.append(button(i?'Feedback '+i:'Live feedback',()=>{rewardPreview=i;render();}));panel.append(rewards,make('p',rewardPreview?'Inspect feedback level '+rewardPreview:'Live feedback'));controls.append(panel);}
   else controls.append(button('Export local test data',()=>{if(!confirm('Export local play-test data from this device?'))return;const url=URL.createObjectURL(new Blob([measure.export()],{type:'application/json'})),a=make('a','',{href:url,download:'glasslight-p3-metrics.json'});a.click();setTimeout(()=>URL.revokeObjectURL(url),0);}));
   session.markReady();
+  if(oldFocus)Array.from(controls.querySelectorAll('[data-focus-key]')).find(e=>e.dataset.focusKey===oldFocus)?.focus({preventScroll:true});
  }
  session.start();render();
  document.addEventListener('visibilitychange',()=>{audio.onVisibility(document.hidden);if(document.hidden){session.pause();measure.record({type:'session_paused',board:session.state.position.id});}else session.resume();});

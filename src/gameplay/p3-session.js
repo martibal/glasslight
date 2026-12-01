@@ -80,8 +80,9 @@ export function createP3Session(progress,{persist=()=>true,inspect=false,emit=()
   const old=state.cells[i],next=kind==='clear'?0:kind==='light'?(old===3?0:3):(old===1?0:1);
   if(old===next)return false;
   markReady();tick();state.history.push([i,old]);state.cells[i]=next;state.hint=null;
-  if(!state.firstActed){state.firstActed=true;report('first_action',{kind,activeMs:state.activeMs});}
-  report('cell_action',{kind,face:topology.face(i)});
+  const action=next===3?'light_placed':next===1?'frost_marked':old===3?'light_removed':'frost_removed';
+  if(!state.firstActed){state.firstActed=true;report('first_action',{kind:action,activeMs:state.activeMs});}
+  report('cell_action',{kind:action,face:topology.face(i)});
   if(conflicts(topology,b.reg,state.cells).length)state.conflictCount++;
   saveCells();
   if(isSolved(topology,b.reg,state.cells,b.cons))finish();else commit();

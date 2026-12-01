@@ -99,14 +99,14 @@ export function createP3World(canvas,{onCell=()=>{},onFace=()=>{}}={}){
   else if(!animation)animation=requestAnimationFrame(animate);
  }
  let down=null;
- const downHandler=e=>{down={x:e.clientX,y:e.clientY};};
+ const downHandler=e=>{down={x:e.clientX,y:e.clientY,at:performance.now()};};
  const upHandler=e=>{
-  if(!down||!lastSnapshot)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;down=null;
+  if(!down||!lastSnapshot)return;const dx=e.clientX-down.x,dy=e.clientY-down.y,held=performance.now()-down.at;down=null;
   if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.4&&faceCount>1){onFace((activeFace+(dx<0?1:-1)+faceCount)%faceCount,'swipe');return;}
   if(Math.hypot(dx,dy)>15)return;
   const r=canvas.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
   scene.updateMatrixWorld(true);ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(meshCells,false)[0]?.object;
-  if(hit){const {cell,face}=hit.userData;if(face!==activeFace)onFace(face,'surface');else onCell(cell);}
+  if(hit){const {cell,face}=hit.userData;if(face!==activeFace)onFace(face,'surface');else onCell(cell,held>=500?'frost':undefined);}
  };
  canvas.addEventListener('pointerdown',downHandler);canvas.addEventListener('pointerup',upHandler);
  return {render,dispose(){disposed=true;if(animation)cancelAnimationFrame(animation);observer.disconnect();canvas.removeEventListener('pointerdown',downHandler);canvas.removeEventListener('pointerup',upHandler);clearLantern();staticGeometry.forEach(g=>g.dispose());staticMaterial.forEach(m=>m.dispose());renderer.dispose();}};
