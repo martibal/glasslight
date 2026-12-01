@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Glasslys · P2 Papirklipp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Paper tags, not web buttons: each control is a cut card lying one layer above the scene,
+   with a hard offset shadow (the layer below) and the pale cut edge on top. No glow, no glass. */
+html,body{margin:0;height:100%;background:#0E1A2B;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;font-family:Inter,system-ui,sans-serif;color:#E9E2D3}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.top{position:fixed;left:max(18px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));pointer-events:none}
+.top h1{margin:0;font:600 24px/1 Fraunces,Georgia,serif;color:#E9E2D3}
+.top p{margin:6px 0 0;font:400 12px/1.3 Inter,sans-serif;color:#9fb3cf}
+.tally{position:fixed;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));display:flex;gap:6px;align-items:center;pointer-events:none;font:500 12px Inter,sans-serif;color:#9fb3cf}
+.tally i{width:16px;height:22px;background:#1F3A5F;clip-path:polygon(50% 0,100% 22%,100% 100%,0 100%,0 22%);box-shadow:inset 0 0 0 1px #6E8CB3;transition:background .6s}
+.tally i.on{background:#E8A33D}
+#hint{position:fixed;left:0;right:0;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 78px);text-align:center;font:400 17px Fraunces,Georgia,serif;color:#E9E2D3;transition:opacity .7s;pointer-events:none;text-shadow:0 1px 0 #0E1A2B}
+.bar{position:fixed;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:12px}
+.bar button{font:500 14px/1 Inter,sans-serif;color:#2A2420;background:#E9E2D3;border:0;padding:15px 20px;min-height:48px;
+  clip-path:polygon(0 8%,6% 0,100% 0,100% 92%,94% 100%,0 100%);filter:drop-shadow(3px 4px 0 #0b1320);transition:transform .12s}
+.bar button:active{transform:translate(2px,3px);filter:drop-shadow(1px 1px 0 #0b1320)}
+.bar button.alt{background:#8E2F25;color:#E9E2D3}
+.bar button:focus-visible{outline:2px solid #F2D16B;outline-offset:4px}
+.note{position:fixed;left:12px;bottom:4px;font-size:10px;color:#6E8CB3;pointer-events:none}
+</style></head>
+<body>
+<canvas id="c"></canvas>
+<div class="top"><h1>Glasslys</h1><p>P2 · Papirklipp · Naustene</p></div>
+<div class="tally" aria-label="District progress"><span>Naustene</span><i></i><i></i><i></i></div>
+<div id="hint">Tap the lantern to light it</div>
+<div class="bar"><button id="bNext">Next lantern</button><button id="bSound" class="alt">Sound on</button></div>
+<div class="note">art prototype · drag the street to look around · drag the lantern to turn it</div>
+<script type="module" src="./main.js"></script>
+</body></html>
