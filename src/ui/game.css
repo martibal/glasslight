@@ -116,3 +116,67 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-rad
 .audio-toggles .tg{width:32px;height:32px;display:grid;place-items:center;padding:0;border:1px solid #7f9ba477;border-radius:5px;background:#142b37db;color:#e7e6d8}
 .audio-toggles .tg svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .audio-toggles .tg.off{opacity:.4}
+
+/* Restorable buildings on the harbour map */
+.harbour-pin.building{width:34px;height:34px;border-radius:9px;background:#f3ead6;border:2px solid #fff8ea;color:#5b3b26;box-shadow:0 3px 8px #0a141c99}
+.harbour-pin.building::after{border-color:#fff8ea}
+.harbour-pin.building svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.harbour-pin.building i{position:absolute;top:100%;margin-top:7px;font:700 8px/1 system-ui;letter-spacing:1px;color:#ffe6b0;font-style:normal;text-shadow:0 1px 3px #000c;white-space:nowrap}
+.harbour-pin.building.can{background:#ffd27a;border-color:#fff4d6;color:#4a2b12;animation:pinCall 1.6s ease-in-out infinite}
+.harbour-pin.building.max{background:#e9c46a;border-color:#fff0c2}
+@keyframes pinCall{0%,100%{box-shadow:0 0 0 0 #ffd27aaa,0 3px 8px #0a141c99}50%{box-shadow:0 0 0 9px #ffd27a00,0 3px 8px #0a141c99}}
+@media (prefers-reduced-motion:reduce){.harbour-pin.building.can{animation:none}}
+
+/* Wallet on the harbour */
+.wallet{position:absolute;left:10px;top:10px;z-index:2;display:flex;gap:6px;pointer-events:none}
+.coin{display:inline-flex;align-items:center;gap:5px;padding:5px 10px 5px 7px;border-radius:20px;background:#0d1d27d9;border:1px solid #ffffff22;color:#f4ead2;font:700 13px/1 system-ui;box-shadow:0 2px 6px #0006}
+.coin svg{width:16px;height:16px}
+.i-shard{fill:#9fe3f0;stroke:#e9fbff;stroke-width:1.2;stroke-linejoin:round;filter:drop-shadow(0 0 4px #7fd8ee88)}
+.i-bp{fill:#e7d3a4;stroke:#7a5a2e;stroke-width:1.4;stroke-linejoin:round}
+.i-star{fill:#ffd27a;stroke:#fff3d0;stroke-width:1}
+.coin.bump{animation:coinBump .35s ease-out}
+@keyframes coinBump{40%{transform:scale(1.18);box-shadow:0 0 16px #9fe3f0aa}}
+
+/* Building panel */
+.building-card{background:linear-gradient(170deg,#203543,#101c26)!important;border-color:#c9a86b88!important}
+#bsheetBody{padding:0 6px 4px;text-align:left}
+#bsheetBody h3{margin:4px 0 4px;font:400 26px/1.1 Georgia,serif;color:#fff0cf}
+.bc-tier{display:flex;justify-content:space-between;align-items:center;font:600 10px system-ui;letter-spacing:.18em;text-transform:uppercase;color:#b9c8c8}
+.bc-steps{display:flex;gap:5px}.bc-steps i{width:22px;height:5px;border-radius:3px;background:#ffffff1f}.bc-steps i.on{background:#e3c07a}.bc-steps i.cur{box-shadow:0 0 8px #ffd27a}
+.bc-story{margin:4px 0 10px;color:#c9d2d2;font-size:14px}
+.bc-have{margin:0 0 10px;padding:0 0 0 18px;color:#9fd9c8;font-size:12px}
+.bc-next{margin-top:6px;padding:12px;border-radius:12px;background:#ffffff0a;border:1px solid #ffffff14}
+.bc-next.done{text-align:center}
+.bc-label{font:600 10px system-ui;letter-spacing:.18em;text-transform:uppercase;color:#e3c07a}
+.bc-next p{margin:5px 0 8px;font-size:13px;color:#c9d2d2}
+.bc-unlock{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:9px;background:#e3c07a1a;color:#ffe7b5;font-size:13px}
+.bc-unlock svg{width:16px;height:16px;flex:none}
+.bc-costs{display:flex;gap:8px;margin:10px 0 2px}
+.cost{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:9px;background:#0b161e;font:700 14px system-ui;color:#f4ead2}
+.cost svg{width:16px;height:16px}.cost small{font-weight:500;font-size:11px;color:#9fb0b4}
+.cost.short{color:#ff9d8a;outline:1px solid #ff9d8a44}
+#bRestore:disabled{filter:grayscale(.7) brightness(.7);font-size:14px}
+.bc-hint{font-size:11px!important;color:#8fa3a8!important;margin:6px 0 0!important}
+.ws-head{margin:14px 0 6px;font:600 10px system-ui;letter-spacing:.18em;text-transform:uppercase;color:#9fd9e6}
+.ws-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
+.ws{padding:9px 8px;border-radius:9px;background:#16323e;border:1px solid #5aa9b866;color:#e9f6f4;text-align:left}
+.ws b{display:block;font:600 13px system-ui}.ws small{font-size:10px;color:#9fc9cf}
+.ws.lit{background:#3a3424;border-color:#e3c07a88}
+
+/* Rewards on the win card */
+.reward{margin:6px 0 4px}
+.reward ul{list-style:none;margin:0 0 8px;padding:0}
+.reward li{display:flex;justify-content:space-between;align-items:center;padding:3px 4px;font-size:13px;color:#d9dde4;animation:rewardIn .35s ease-out both}
+.reward li b{display:inline-flex;gap:3px;align-items:center;color:#bdf1fb}.reward li svg{width:14px;height:14px}
+.reward-wallet{display:flex;justify-content:center;gap:8px}
+@keyframes rewardIn{from{opacity:0;transform:translateX(-10px)}}
+.fly-shard{position:fixed;z-index:20;width:20px;height:20px;pointer-events:none;animation:flyShard .62s cubic-bezier(.5,0,.6,1) forwards}
+.fly-shard svg{width:20px;height:20px}
+@keyframes flyShard{0%{transform:translate(0,0) scale(.4) rotate(0);opacity:0}15%{opacity:1;transform:translate(calc(var(--arc)*.4),-30px) scale(1.15) rotate(40deg)}100%{transform:translate(var(--dx),var(--dy)) scale(.6) rotate(220deg);opacity:.9}}
+#toast.long{font-size:13px;letter-spacing:.12em;white-space:normal;width:min(86vw,360px);text-align:center;line-height:1.4}
+.restored{position:fixed;left:50%;top:max(24%,150px);z-index:9;transform:translateX(-50%);width:min(88vw,340px);padding:16px 18px 14px;border-radius:16px;text-align:center;background:linear-gradient(165deg,#2a3a44f2,#14212bf2);border:1px solid #e9c77d;box-shadow:0 0 40px #ffcf7a55,0 14px 40px #000a;animation:restoredIn .55s cubic-bezier(.2,.9,.3,1.25) both}
+.restored h3{margin:4px 0 6px;font:400 24px/1.1 Georgia,serif;color:#fff0cf;text-shadow:0 0 18px #ffc66a77}
+.restored p{display:flex;gap:8px;align-items:center;justify-content:center;margin:0;color:#ffe2a8;font-size:13px}
+.restored p svg{width:16px;height:16px;flex:none}
+.restored.out{transition:opacity .5s,transform .5s;opacity:0;transform:translate(-50%,-12px)}
+@keyframes restoredIn{from{opacity:0;transform:translate(-50%,16px) scale(.9)}}

@@ -27,7 +27,7 @@ export function createMusic(getContext, opts = {}) {
   const every = opts.setInterval || setInterval.bind(globalThis);
   const stopEvery = opts.clearInterval || clearInterval.bind(globalThis);
   const later = opts.setTimeout || setTimeout.bind(globalThis);
-  let m = null;
+  let m = null, layers = 0;
 
   function reverbBuffer(ac) {
     const len = Math.floor(ac.sampleRate * 3.5);
@@ -78,6 +78,8 @@ export function createMusic(getContext, opts = {}) {
     s.next = ac.currentTime + 0.1;
     s.bar = 0;
     s.noteAt = ac.currentTime + 3;
+    s.shimmerAt = ac.currentTime + 2;
+    s.counterAt = ac.currentTime + 4;
     m = s;
     s.timer = every(schedule, 300);
     schedule();
@@ -126,6 +128,16 @@ export function createMusic(getContext, opts = {}) {
       m.next += BAR_SECONDS;
       m.bar++;
     }
+    // Extra voices as the harbour comes alive: a high shimmer, then a counter-melody.
+    while (layers >= 1 && m.shimmerAt < now + LOOKAHEAD) {
+      shimmer(m.shimmerAt, CHORDS[(m.bar + 3) % 4][3] + 12, BAR_SECONDS);
+      m.shimmerAt += BAR_SECONDS;
+    }
+    while (layers >= 2 && m.counterAt < now + LOOKAHEAD) {
+      const pool = notesForChord(CHORDS[(m.bar + 3) % 4]).map(n => n - 12);
+      bell(m.counterAt, pool[Math.floor(random() * pool.length)] || 60, 0.035);
+      m.counterAt += 2;
+    }
     while (m.noteAt < now + LOOKAHEAD) {
       if (random() < 0.7) {
         const pool = notesForChord(CHORDS[(m.bar + 3) % 4]);
@@ -133,6 +145,27 @@ export function createMusic(getContext, opts = {}) {
       }
       m.noteAt += 1.3 + random() * 2.6;
     }
+  }
+
+  function shimmer(t, n, dur) {
+    const {ac} = m, o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine';
+    o.frequency.value = midiToHz(n);
+    o.detune.value = 4;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.018, t + dur * 0.5);
+    g.gain.linearRampToValueAtTime(0, t + dur + 1);
+    o.connect(g);
+    g.connect(m.rev);
+    o.start(t);
+    o.stop(t + dur + 1.2);
+  }
+
+  /** 0 = pad and bells, 1 = adds a high shimmer, 2 = adds a counter-melody. */
+  function setLayers(n) {
+    const prev = layers;
+    layers = Math.max(0, Math.min(2, n | 0));
+    if (m && layers > prev) { m.shimmerAt = Math.max(m.shimmerAt, m.ac.currentTime + 0.5); m.counterAt = Math.max(m.counterAt, m.ac.currentTime + 1); }
   }
 
   function stop() {
@@ -159,5 +192,5 @@ export function createMusic(getContext, opts = {}) {
     g.linearRampToValueAtTime(MUSIC_VOLUME, t + 5);
   }
 
-  return { start, stop, duck, isPlaying: () => !!m };
+  return { start, stop, duck, setLayers, layers: () => layers, isPlaying: () => !!m };
 }

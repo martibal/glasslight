@@ -1,4 +1,5 @@
 import type {Progress} from '../storage/progress';
+import {hintsPerNewLantern} from './city';
 export interface CampaignLevel {id:string;ch:number;daily?:boolean;date?:string}
 export function chapterCounts(levels:CampaignLevel[],progress:Progress,chapters:number):number[]{
  return Array.from({length:chapters},(_,chapter)=>levels.filter(l=>l.ch===chapter&&progress.done[l.id]).length);
@@ -16,6 +17,6 @@ export function recordCompletion(progress:Progress,levels:CampaignLevel[],level:
  progress.saves[level.id]=cells.slice();
  if(index>=0)progress.unlocked=Math.min(levels.length,Math.max(progress.unlocked,index+2));
  if(level.daily&&level.date)progress.daily[level.date]=1;
- if(first)progress.hints=Math.min(3,progress.hints+1);
+ if(first)progress.hints=Math.min(3,progress.hints+hintsPerNewLantern(progress));
  return {clear:conflictCount===0&&hintCount===0,next,first};
 }

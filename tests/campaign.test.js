@@ -2,9 +2,9 @@ import {test} from 'vitest';
 import assert from 'node:assert/strict';
 import {de} from '../src/levels/campaign.js';
 import {createTopology,solveExact,solveDeductively,solutionCells} from '../src/engine/index.js';
-test('36 distinct campaign levels',()=>{assert.equal(de.length,36);assert.equal(new Set(de.map(p=>p.id)).size,36);});
+test('52 distinct campaign levels with a gentle start',()=>{assert.equal(de.length,52);assert.equal(new Set(de.map(p=>p.id)).size,52);assert.equal(de.filter(p=>p.ch===0).length,22);assert.ok(de.slice(0,10).every(p=>p.k===1));assert.ok(de.slice(0,2).every(p=>p.given&&p.given.length));for(let i=1;i<16;i++)assert.ok(de[i].k*de[i].n*de[i].n>=de[i-1].k*de[i-1].n*de[i-1].n,'boards grow through the opening: '+de[i].id);});
 for(const p of de)test(p.id+' has a unique, deductively reachable stored solution',()=>{
- const t=createTopology(p.k,p.n),cons=p.cons.map(x=>x.type==='crystal'?{...x,cells:t.nb[x.at].filter(i=>p.reg[i]>=0)}:x);
+ const t=createTopology(p.k,p.n,!!p.open),cons=p.cons.map(x=>x.type==='crystal'?{...x,cells:t.nb[x.at].filter(i=>p.reg[i]>=0)}:x);
  assert.equal(p.reg.length,t.N);
  const a=solveExact(t,p.reg,2,null,null,cons);
  assert.equal(a.length,1);assert.deepEqual(a[0],p.sol);

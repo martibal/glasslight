@@ -23,7 +23,7 @@ test('WebGL startup and campaign completion', async ({ page }) => {
     await next.click();
   }
   await expect(page.locator('#win')).toBeHidden();
-  await expect(page.locator('#title')).toHaveText('Ember', {ignoreCase: true});
+  await expect(page.locator('#title')).toHaveText('First Light', {ignoreCase: true});
   expect(errors).toEqual([]);
 
   // Check WebGL initialization and the actual game state before solving.
@@ -34,7 +34,8 @@ test('WebGL startup and campaign completion', async ({ page }) => {
     return { webgl: !!gl && !gl.isContextLost(), state: t.state() };
   });
   expect(started.webgl).toBe(true);
-  expect(started.state.id).toBe('ember');
+  expect(started.state.id).toBe('first-light');
+  expect(started.state.faces).toBe(1);
   expect(started.state.solved).toBe(false);
 
   await page.evaluate(() => {
@@ -45,9 +46,9 @@ test('WebGL startup and campaign completion', async ({ page }) => {
   await expect(page.locator('#wStay')).toBeVisible({timeout: 15000});
   await page.locator('#wStay').click();
   await page.locator('#bBack').click();
-  await expect(page.locator('#wsub')).toContainText('1 of 36');
+  await expect(page.locator('#wsub')).toContainText('1 of 52');
   await page.reload();
-  await expect(page.locator('#wsub')).toContainText('1 of 36');
-  await expect(page.locator('#bContinue')).toContainText('Dawn');
+  await expect(page.locator('#wsub')).toContainText('1 of 52');
+  await expect(page.locator('#bContinue')).toContainText('Spark');
   expect(errors).toEqual([]);
 });
