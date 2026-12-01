@@ -72,8 +72,8 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-rad
 .sheethead{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 12px}.sheethead b{font:600 13px Georgia,serif;letter-spacing:.16em;color:#e3c48c;text-transform:uppercase}.sheethead button{font-size:26px;width:40px;height:40px;color:#cdb68a}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* Art-directed world menu, separate from the game renderer. */
-#shelf{padding:0 0 max(7px,env(safe-area-inset-bottom));background:#101e29;overflow:auto;touch-action:pan-y;overscroll-behavior:contain;justify-content:flex-start;min-height:0;color:#e9e5d7}
-#shelf .wtop{width:min(100%,760px);padding:max(13px,env(safe-area-inset-top)) 18px 7px;text-align:left;display:flex;align-items:baseline;justify-content:space-between;gap:12px;background:#101e29}
+#shelf{padding:0 0 max(7px,env(safe-area-inset-bottom));background:linear-gradient(180deg,#24506a 0%,#3d7590 38%,#7fa9b4 72%,#e8c49a 100%) fixed;overflow:auto;touch-action:pan-y;overscroll-behavior:contain;justify-content:flex-start;min-height:0;color:#e9e5d7}
+#shelf .wtop{width:min(100%,760px);padding:max(13px,env(safe-area-inset-top)) 18px 7px;text-align:left;display:flex;align-items:baseline;justify-content:space-between;gap:12px;background:transparent}
 #shelf .wtop h1{font:500 24px/1.1 Georgia,serif;letter-spacing:.18em;color:#f4e5c5;text-shadow:none;margin:0}
 #shelf .wtop .sub{font:11px/1.2 system-ui,sans-serif;letter-spacing:.035em;color:#aab8bc;margin:0;text-align:right}
 #shelf .wbtns{position:relative;top:auto;width:min(100%,760px);padding:6px 14px 10px;gap:8px;background:none}
@@ -211,3 +211,14 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-rad
 @keyframes stopCall{0%,100%{box-shadow:0 0 0 0 #ffd27a88,0 3px 8px #0006}50%{box-shadow:0 0 0 12px #ffd27a00,0 3px 8px #0006}}
 @media (prefers-reduced-motion:reduce){.stop.current .disc{animation:none}}
 #harbour #districtOpen,#harbour #districtLevels{display:none}
+
+/* Brighter home: cards float on the sky gradient */
+.chapter header{background:linear-gradient(160deg,#1d4a60e6,#183a4ce6)!important;border-color:#ffffff30!important;box-shadow:0 6px 18px #0a1e2a55}
+.home-tabs{background:#16394bcc!important}
+.trail::before{background:repeating-linear-gradient(#ffffff66 0 6px,transparent 6px 12px)!important}
+.stop.locked .disc{background:#2a5568!important;border-color:#5f8a9a!important;color:#a9c6d0!important}
+.stop.open .disc{background:#2f6b82!important;border-color:#cfeef5!important}
+.stop .label b{text-shadow:0 1px 6px #0a1e2a}
+body{background:#2c4a5e}
+
+#title{color:#fff3d6;text-shadow:0 1px 2px #0b1a24,0 0 14px #0b1a2499}
