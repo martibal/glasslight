@@ -1,0 +1,36 @@
+{
+ "parameters": {
+  "W": 700,
+  "n": 5,
+  "strap": 30,
+  "thin": 8,
+  "thick": 24,
+  "band": 50,
+  "base_t": 40,
+  "base_over": 45,
+  "eave_over": 90,
+  "fascia": 30,
+  "pitch": 35,
+  "ring_d": 140,
+  "ring_w": 16,
+  "finial_d": 50,
+  "post_d": 70,
+  "collar_d": 110,
+  "post_top": 1100,
+  "bracket_drop": 250,
+  "icicle_max": 120
+ },
+ "derived": {
+  "L": 760,
+  "a": 219.3931022920578,
+  "R": 438.7862045841156,
+  "cap_h": 216.63938249498668,
+  "z_glass0": 1190,
+  "z_glass1": 1890,
+  "z_centre": 1540.0,
+  "z_apex": 2186.639382494987,
+  "total": 2376.639382494987,
+  "pitch_cell": 140.0,
+  "gap_unfolded": 60
+ }
+}
