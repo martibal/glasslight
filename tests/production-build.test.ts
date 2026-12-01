@@ -58,3 +58,13 @@ describe('production bundle', () => {
     expect(master).toContain('Play metrics');
   });
 });
+
+test('legacy production excludes the internal P3 preview entry',async()=>{
+ const prod=await bundle('production');expect(prod).not.toContain('INTERNAL TECHNICAL PREVIEW');expect(prod).not.toContain('Master inspection');
+},180000);
+test('standalone P3 player build strips inspection UI while P3 Master retains it',async()=>{
+ const p3=await bundle('p3'),master=await bundle('p3-master');
+ expect(p3).toContain('INTERNAL TECHNICAL PREVIEW');
+ expect(p3).not.toContain('Master inspection');
+ expect(master).toContain('Master inspection');
+},180000);

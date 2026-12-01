@@ -17,4 +17,4 @@ function stripDeveloperUi(): Plugin {
   };
 }
 
-export default defineConfig({base: './', plugins: [stripDeveloperUi(), viteSingleFile()], build: {target: 'es2022', assetsInlineLimit: 100000000}});
+export default defineConfig(({mode})=>({base: './', plugins: [stripDeveloperUi(), viteSingleFile()], build: {target: 'es2022', assetsInlineLimit: 100000000,...(['p3','p3-master'].includes(mode)?{rollupOptions:{input:'p3.html'}}:{})}}));

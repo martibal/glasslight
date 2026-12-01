@@ -20,7 +20,11 @@
     "check:syntax": "node scripts/check-syntax.mjs",
     "dev:master": "vite --mode master --host 127.0.0.1 --port 5174",
     "dev:master:lan": "vite --mode master --host 0.0.0.0 --port 5174",
-    "build:master": "vite build --mode master --outDir dist-master"
+    "build:master": "vite build --mode master --outDir dist-master",
+    "dev:p3": "vite --mode p3 --host 127.0.0.1 --open /p3.html",
+    "build:p3": "vite build --mode p3 --outDir dist-p3",
+    "build:p3:master": "vite build --mode p3-master --outDir dist-p3-master",
+    "data:p3": "node scripts/export-p3-data.mjs"
   },
   "dependencies": {
     "three": "0.170.0"

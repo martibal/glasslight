@@ -100,10 +100,10 @@ export function createP3Session(progress,{persist=()=>true,inspect=false,emit=()
   delete progress.saves[state.position.board.id];delete journey.attempts[id];
   return open(id,{fresh:true});
  }
- function face(i){
+ function face(i,kind='direct'){
   if(!topology||!Number.isInteger(i)||i<0||i>=topology.k)return false;
   const from=state.face;state.face=i;
-  if(from!==i){report('face_changed',{from,to:i,kind:'direct'});commit();}
+  if(from!==i){report('face_changed',{from,to:i,kind});commit();}
   return true;
  }
  function focus(on){if(!state.complete){state.view=on?'Focus':'Discover';commit();}}

@@ -5,11 +5,12 @@ import {createP3World} from '../rendering/p3-world.js';
 import {defaults,loadProgressResult,saveProgress} from '../storage/progress.ts';
 import {createP3Measurement} from '../progression/p3-measurement.js';
 import {createSound} from '../audio/sound.js';
-const startedAt=performance.now();
+// Navigation start is the browser's monotonic zero; T1 is recorded after DOM construction.
+const startedAt=0;
 
 // Separate technical entry until the representative art is integrated. Never imported by main.
 const root=document.querySelector('#p3-root');
-const inspect=import.meta.env.MODE==='master'||(import.meta.env.DEV&&new URLSearchParams(location.search).has('inspect'));
+const inspect=import.meta.env.MODE==='master'||import.meta.env.MODE==='p3-master'||(import.meta.env.DEV&&new URLSearchParams(location.search).has('inspect'));
 const loaded=inspect?{progress:defaults(),locked:false}:loadProgressResult();
 if(loaded.locked){root.textContent='Update needed. This save was created by a newer version.';}else run();
 function run(){
@@ -21,7 +22,7 @@ function run(){
  document.addEventListener('pointerdown',()=>audio.wn(),{capture:true});
  root.innerHTML='<div class="technical">INTERNAL TECHNICAL PREVIEW · PLACEHOLDER ART</div><h1>The Quay</h1><div class="street"><canvas aria-hidden="true"></canvas><span class="world-label"></span></div><div class="sites" aria-label="Restored places"></div><div id="p3-controls"></div>';
  const canvas=root.querySelector('canvas'),controls=root.querySelector('#p3-controls');
- let world;try{world=createP3World(canvas);}catch{root.querySelector('.world-label').textContent='3D unavailable';}
+ let world;try{world=createP3World(canvas,{onCell:i=>act(i,mode),onFace:(i,kind)=>{session.face(i,kind);render();}});}catch{root.querySelector('.world-label').textContent='3D unavailable';}
  const make=(tag,text,props={})=>{const e=document.createElement(tag);e.textContent=text;Object.assign(e,props);return e;};
  const button=(text,fn,disabled=false)=>make('button',text,{onclick:fn,disabled,type:'button'});
  function act(i,kind){const before=session.feedback();if(session.change(i,kind)){notice='';const after=session.feedback();if(settings.haptics)audio.ur(12);audio.ye(kind==='frost'?330:523,.18,.045);if(after.regions.length>before.regions.length)audio.ye(659,.25,.035,.04);if(session.state.complete){audio.Ye(523,.06);audio.Ye(784,.06,.12);if(settings.haptics)audio.ur([15,40,25]);}render();}}
@@ -30,8 +31,8 @@ function run(){
   const worldState=preview??f.world;
   root.querySelector('.world-label').textContent='The Quay · '+Object.values(worldState).filter(Boolean).length+' places lit';
   root.querySelector('.sites').replaceChildren(...P3.map(p=>{const e=make('span',(worldState[p.site]?'✓ ':'○ ')+p.site.replaceAll('-',' '));e.className=worldState[p.site]?'on':'';return e;}));
-  world?.render({world:worldState,position:P3.indexOf(s.position)+1,face:s.face,faces:f.faces,focus:s.view==='Focus',litCount:s.cells.filter(v=>v===3).length,rewardLevel:rewardPreview,motion:settings.motion});
-  controls.className=s.view==='Focus'?'focused':'';controls.replaceChildren(make('h1',s.position.title));
+  world?.render({world:worldState,position:P3.indexOf(s.position)+1,board:b,cells:s.cells,face:s.face,faces:f.faces,regions:f.regions,conflicts:f.conflicts,hint:s.hint,focus:s.view==='Focus',rewardLevel:rewardPreview,motion:settings.motion});
+  controls.className=s.view==='Focus'?'focused':'';root.classList.toggle('focus-view',s.view==='Focus');controls.replaceChildren(make('h1',s.position.title));
   if(guide&&s.position.onboarding&&!s.complete)controls.append(make('p',s.position.onboarding));
   if(s.complete){
    controls.append(make('p','Lantern restored. Its light stays in the street.'),button('Continue',()=>{if(session.next()){guide=true;mode='light';render();}},s.position.id==='Q06'),button('Replay',()=>{session.restart();render();}));
@@ -51,7 +52,7 @@ function run(){
     el.oncontextmenu=e=>{e.preventDefault();act(i,'frost');};grid.append(el);
    }
    controls.append(grid);
-   const hintbar=make('div','',{className:'row'});for(let level=1;level<=3;level++)hintbar.append(button('Hint '+level,()=>{const h=session.hint(level);notice=h?.reason??(h?'Look at the highlighted panes.':'No deduction available.');if(h?.action){const i=h.action.cells[0];session.face(Math.floor(i/(n*n)));notice+=' '+({light:'Place a light',frost:'Mark frost',clear:'Remove the assumption'}[h.action.type])+'.';}render();}));controls.append(hintbar);
+   const hintbar=make('div','',{className:'row'});for(let level=1;level<=3;level++)hintbar.append(button('Hint '+level,()=>{const h=session.hint(level);notice=h?.reason??(h?'Look at the highlighted panes.':'No deduction available.');if(h?.action){const i=h.action.cells[0];session.face(Math.floor(i/(n*n)),'hint');notice+=' '+({light:'Place a light',frost:'Mark frost',clear:'Remove the assumption'}[h.action.type])+'.';}render();}));controls.append(hintbar);
    controls.append(button(guide?'Hide guide':'Show guide',()=>{guide=!guide;render();}),button('Restart board',()=>{session.restart();render();}));
   }
   const msg=make('p',s.saveFailed?'Progress could not be saved. Retry before leaving.':notice,{className:'notice'});msg.setAttribute('role','status');controls.append(msg);
