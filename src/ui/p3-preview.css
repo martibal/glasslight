@@ -3,3 +3,6 @@
 .street{height:230px}.street canvas{touch-action:pan-y}.focus-view .street{height:265px}@media(max-width:360px){.street{height:190px}.focus-view .street{height:230px}}
 
 .cell{touch-action:manipulation;user-select:none}.cell:focus-visible{outline:3px solid #f7dfad;outline-offset:-3px}
+
+/* The authored street is a tall, contiguous viewport. The DOM grid remains an accessible alternative. */
+.authored .street{height:clamp(330px,57vh,570px);border-color:#776454;background:#172331}.authored.focus-view .street{height:clamp(330px,57vh,570px)}.authored .cell{background-position:center;box-shadow:inset 0 0 0 1px #3c3126}.authored .cell small,.authored .cell span{text-shadow:0 1px 3px #000,0 0 4px #000}.authored .cell.lit span{color:#fff2b4}.authored .cell.frost span{color:#fff}.authored .technical{color:#d3bea0}.authored .board{width:min(100%,330px)}
