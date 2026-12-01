@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2000 -1500 4000 1600" data-layer="L2" data-name="near-mountains">
+<!-- Glasslys P3 · The Quay street · L2 near-mountains. Near range. Fog 40 %. Units: cm, y flipped (svg_y = -world_y*100). -->
+<path id="e0006" data-role="landform" data-z="-17" data-depth="0.035" data-shadow="0" fill="#2A4569" fill-rule="evenodd" d="M-4000.0,100.0 L4000.0,100.0 L4000.0,0.0 L1305.0,-450.0 L1200.0,-600.0 L1112.5,-480.0 L850.0,-227.4 L520.0,-562.5 L400.0,-750.0 L300.0,-600.0 L0.0,-320.1 L-395.0,-412.5 L-500.0,-550.0 L-587.5,-440.0 L-850.0,-240.9 L-1180.0,-525.0 L-1300.0,-700.0 L-1400.0,-560.0 L-1700.0,-276.3 L-4000.0,0.0 Z"/>
+<path id="e0007" data-role="snowcap" data-z="-16.95" data-depth="0.035" data-shadow="0" fill="#C9D6E8" fill-rule="evenodd" d="M-1385.0,-581.0 L-1300.0,-702.0 L-1218.4,-581.0 L-1242.2,-586.0 L-1266.0,-635.1 L-1289.8,-586.0 L-1313.6,-633.6 L-1337.4,-586.0 L-1361.2,-632.5 Z"/>
+<path id="e0008" data-role="snowcap" data-z="-16.95" data-depth="0.035" data-shadow="0" fill="#C9D6E8" fill-rule="evenodd" d="M-574.4,-456.5 L-500.0,-552.0 L-428.6,-456.5 L-449.4,-461.5 L-470.2,-494.2 L-491.1,-461.5 L-511.9,-492.2 L-532.7,-461.5 L-553.5,-501.1 Z"/>
+<path id="e0009" data-role="snowcap" data-z="-16.95" data-depth="0.035" data-shadow="0" fill="#C9D6E8" fill-rule="evenodd" d="M315.0,-622.5 L400.0,-752.0 L481.6,-622.5 L457.8,-627.5 L434.0,-676.2 L410.2,-627.5 L386.4,-663.8 L362.6,-627.5 L338.8,-670.0 Z"/>
+<path id="e0010" data-role="snowcap" data-z="-16.95" data-depth="0.035" data-shadow="0" fill="#C9D6E8" fill-rule="evenodd" d="M1125.6,-498.0 L1200.0,-602.0 L1271.4,-498.0 L1250.6,-503.0 L1229.8,-540.9 L1208.9,-503.0 L1188.1,-554.2 L1167.3,-503.0 L1146.4,-556.6 Z"/>
+</svg>

@@ -1,0 +1,11 @@
+Glasslight P3 audio, creative package r2
+
+All sound in this folder is generated from mathematics by tools/gen_audio.py, which the project owns:
+modal glass synthesis, Karplus-Strong sympathetic strings, the stick-slip "glass bow" instrument,
+filtered-noise wind and snow, the bakery bell and every music layer (D dorian).
+
+No recordings, sample libraries or third-party sounds are used. CC0 material is not used either.
+The VSCO 2 CE material used in an earlier internal draft was removed in v2 (p3-2), and no file here
+contains it.
+
+Regenerate:  python3 tools/gen_audio.py   (needs numpy, scipy, ffmpeg)

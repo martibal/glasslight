@@ -1,0 +1,674 @@
+{
+ "name": "The Quay - first street",
+ "units": "metres, y up; SVG is cm with y flipped",
+ "version": "p3-1",
+ "ground": {
+  "kind": "plane",
+  "y": 0,
+  "z_from": -6.2,
+  "z_to": 12,
+  "color": "#DCE6F2",
+  "material": "paper/snow"
+ },
+ "fog": {
+  "color": "#1A2D4A",
+  "near": 14,
+  "far": 42
+ },
+ "layers": [
+  {
+   "id": "L0",
+   "name": "sky",
+   "z": -26.0,
+   "note": "Painted sky card with moon. Not lit by the lantern.",
+   "file": "L0-sky.svg",
+   "parallax": 0.217
+  },
+  {
+   "id": "L1",
+   "name": "far-mountains",
+   "z": -22.0,
+   "note": "Far range with snow caps. Fog 60 %.",
+   "file": "L1-far-mountains.svg",
+   "parallax": 0.238
+  },
+  {
+   "id": "L2",
+   "name": "near-mountains",
+   "z": -17.0,
+   "note": "Near range. Fog 40 %.",
+   "file": "L2-near-mountains.svg",
+   "parallax": 0.27
+  },
+  {
+   "id": "L3",
+   "name": "fjord",
+   "z": -12.0,
+   "note": "Water, ripples, far shore with lit windows (district reward).",
+   "file": "L3-fjord.svg",
+   "parallax": 0.312
+  },
+  {
+   "id": "L4",
+   "name": "quay-edge",
+   "z": -5.5,
+   "note": "Quay edge drift and back spruces.",
+   "file": "L4-quay-edge.svg",
+   "parallax": 0.392
+  },
+  {
+   "id": "L5",
+   "name": "street",
+   "z": -4.0,
+   "note": "Six houses, light masks, tier 1 of the Lanternmaker's house.",
+   "file": "L5-street.svg",
+   "parallax": 0.417
+  },
+  {
+   "id": "L6",
+   "name": "street-props",
+   "z": 0.0,
+   "note": "Snow banks, fence, barrels.",
+   "file": "L6-street-props.svg",
+   "parallax": 0.5
+  },
+  {
+   "id": "L7",
+   "name": "foreground",
+   "z": 6.0,
+   "note": "Foreground spruce and drift. Never lit by projection.",
+   "file": "L7-foreground.svg",
+   "parallax": 0.714
+  }
+ ],
+ "houses": {
+  "far-shore": {
+   "id": "far-shore",
+   "windows": [
+    {
+     "id": "far-w0",
+     "rect": [
+      -16.08,
+      1.393,
+      0.13,
+      0.13
+     ],
+     "z": -11.05,
+     "order": 0.0
+    },
+    {
+     "id": "far-w1",
+     "rect": [
+      -14.34,
+      1.394,
+      0.13,
+      0.13
+     ],
+     "z": -11.05,
+     "order": 0.111
+    },
+    {
+     "id": "far-w2",
+     "rect": [
+      -5.24,
+      0.916,
+      0.13,
+      0.13
+     ],
+     "z": -11.05,
+     "order": 0.222
+    },
+    {
+     "id": "far-w3",
+     "rect": [
+      -3.952,
+      0.97,
+      0.13,
+      0.13
+     ],
+     "z": -11.05,
+     "order": 0.333
+    },
+    {
+     "id": "far-w4",
+     "rect": [
+      -1.631,
+      1.02,
+      0.13,
+      0.13
+     ],
+     "z": -11.05,
+     "order": 0.444
+    },
+    {
+     "id": "far-w5",
+     "rect": [
+      4.481,
+      1.445,
+      0.13,
+      0.13
+     ],
+     "z": -11.05,
+     "order": 0.556
+    },
+    {
+     "id": "far-w6",
+     "rect": [
+      5.789,
+      1.368,
+      0.13,
+      0.13
+     ],
+     "z": -11.05,
+     "order": 0.667
+    },
+    {
+     "id": "far-w7",
+     "rect": [
+      7.56,
+      1.32,
+      0.13,
+      0.13
+     ],
+     "z": -11.05,
+     "order": 0.778
+    },
+    {
+     "id": "far-w8",
+     "rect": [
+      15.648,
+      0.928,
+      0.13,
+      0.13
+     ],
+     "z": -11.05,
+     "order": 0.889
+    }
+   ],
+   "chimneys": []
+  },
+  "h1": {
+   "id": "h1",
+   "name": "Boathouse",
+   "windows": [
+    {
+     "id": "h1-w0",
+     "rect": [
+      -7.82,
+      2.13,
+      0.44,
+      0.44
+     ],
+     "z": -4.46,
+     "order": 0.584
+    }
+   ],
+   "chimneys": [],
+   "x": -7.6,
+   "z": -4.4,
+   "w": 3.1
+  },
+  "h2": {
+   "id": "h2",
+   "name": "Skipper's house",
+   "windows": [
+    {
+     "id": "h2-w0",
+     "rect": [
+      -4.86,
+      0.62,
+      0.52,
+      0.66
+     ],
+     "z": -3.76,
+     "order": 0.14
+    },
+    {
+     "id": "h2-w1",
+     "rect": [
+      -3.96,
+      0.62,
+      0.52,
+      0.66
+     ],
+     "z": -3.76,
+     "order": 0.967
+    },
+    {
+     "id": "h2-w2",
+     "rect": [
+      -4.86,
+      1.82,
+      0.52,
+      0.66
+     ],
+     "z": -3.76,
+     "order": 0.747
+    },
+    {
+     "id": "h2-w3",
+     "rect": [
+      -3.96,
+      1.82,
+      0.52,
+      0.66
+     ],
+     "z": -3.76,
+     "order": 0.543
+    },
+    {
+     "id": "h2-w4",
+     "rect": [
+      -4.51,
+      3.547,
+      0.42,
+      0.42
+     ],
+     "z": -3.65,
+     "order": 0.475
+    }
+   ],
+   "chimneys": [
+    [
+     -3.65,
+     4.225,
+     -3.66
+    ]
+   ],
+   "x": -4.15,
+   "z": -3.7,
+   "w": 2.0
+  },
+  "h3": {
+   "id": "h3",
+   "name": "Lanternmaker's house",
+   "windows": [
+    {
+     "id": "h3-w0",
+     "rect": [
+      -1.57,
+      0.51,
+      0.54,
+      0.68
+     ],
+     "z": -4.06,
+     "order": 0.924
+    },
+    {
+     "id": "h3-w1",
+     "rect": [
+      0.63,
+      0.51,
+      0.54,
+      0.68
+     ],
+     "z": -4.06,
+     "order": 0.647
+    },
+    {
+     "id": "h3-w2",
+     "rect": [
+      -1.15,
+      1.75,
+      0.5,
+      0.6
+     ],
+     "z": -4.06,
+     "order": 0.182
+    },
+    {
+     "id": "h3-w3",
+     "rect": [
+      0.25,
+      1.75,
+      0.5,
+      0.6
+     ],
+     "z": -4.06,
+     "order": 0.997
+    }
+   ],
+   "chimneys": [
+    [
+     -1.1,
+     4.593,
+     -3.96
+    ]
+   ],
+   "x": -0.2,
+   "z": -4.0,
+   "w": 3.6,
+   "transom": {
+    "rect": [
+     -0.386,
+     0.83,
+     0.372,
+     0.18
+    ],
+    "glass": "#E8A33D",
+    "z": -3.95
+   }
+  },
+  "h4": {
+   "id": "h4",
+   "name": "Bakery",
+   "windows": [
+    {
+     "id": "h4-w0",
+     "rect": [
+      2.75,
+      0.59,
+      0.6,
+      0.72
+     ],
+     "z": -3.66,
+     "order": 0.602
+    },
+    {
+     "id": "h4-w1",
+     "rect": [
+      4.17,
+      1.2,
+      0.46,
+      0.5
+     ],
+     "z": -3.66,
+     "order": 0.155
+    }
+   ],
+   "chimneys": [
+    [
+     3.15,
+     3.375,
+     -3.56
+    ]
+   ],
+   "x": 3.75,
+   "z": -3.6,
+   "w": 2.6,
+   "transom": {
+    "rect": [
+     4.22,
+     0.63,
+     0.36,
+     0.18
+    ],
+    "glass": "#C6283E",
+    "z": -3.55
+   }
+  },
+  "h5": {
+   "id": "h5",
+   "name": "Net loft",
+   "windows": [
+    {
+     "id": "h5-w0",
+     "rect": [
+      6.14,
+      0.6,
+      0.52,
+      0.6
+     ],
+     "z": -4.36,
+     "order": 0.476
+    },
+    {
+     "id": "h5-w1",
+     "rect": [
+      7.24,
+      0.6,
+      0.52,
+      0.6
+     ],
+     "z": -4.36,
+     "order": 0.893
+    }
+   ],
+   "chimneys": [
+    [
+     7.0,
+     3.374,
+     -4.26
+    ]
+   ],
+   "x": 7.3,
+   "z": -4.3,
+   "w": 3.4
+  },
+  "h6": {
+   "id": "h6",
+   "name": "Lean-to",
+   "windows": [],
+   "chimneys": [],
+   "x": 9.6,
+   "z": -4.1,
+   "w": 1.3
+  }
+ },
+ "tiers": {
+  "h3-q01": [
+   "e0308"
+  ],
+  "h3-q02": [
+   "e0309",
+   "e0310",
+   "e0311",
+   "e0312",
+   "e0313",
+   "e0314",
+   "e0315",
+   "e0316",
+   "e0317",
+   "e0318",
+   "e0319",
+   "e0320",
+   "e0321",
+   "e0322",
+   "e0323",
+   "e0324",
+   "e0325",
+   "e0326",
+   "e0327",
+   "e0328",
+   "e0329",
+   "e0330",
+   "e0331",
+   "e0332"
+  ],
+  "h3-q03": [
+   "e0333",
+   "e0334",
+   "e0335",
+   "e0336",
+   "e0337",
+   "e0338",
+   "e0339",
+   "e0342",
+   "e0343",
+   "e0344",
+   "e0345",
+   "e0346",
+   "e0347",
+   "e0348"
+  ],
+  "h4-q05": [
+   "e0351",
+   "e0352",
+   "e0353",
+   "e0354",
+   "e0355",
+   "e0356",
+   "e0357",
+   "e0358",
+   "e0359",
+   "e0360"
+  ],
+  "h2-q06": [
+   "e0361",
+   "e0362",
+   "e0363",
+   "e0364",
+   "e0365",
+   "e0366",
+   "e0367",
+   "e0368",
+   "e0369",
+   "e0370",
+   "e0371",
+   "e0372",
+   "e0373",
+   "e0374",
+   "e0375",
+   "e0376",
+   "e0377",
+   "e0378",
+   "e0379",
+   "e0380",
+   "e0381",
+   "e0382",
+   "e0383",
+   "e0384",
+   "e0385",
+   "e0386",
+   "e0387",
+   "e0388",
+   "e0389",
+   "e0390",
+   "e0393",
+   "e0394"
+  ]
+ },
+ "lanterns": [
+  {
+   "id": "L1",
+   "name": "The first lantern",
+   "center": [
+    0.15,
+    1.5,
+    1.0
+   ],
+   "faces": 3,
+   "face_size": 0.7,
+   "wakes": "h3",
+   "quests": [
+    "Q01",
+    "Q02",
+    "Q03"
+   ],
+   "sites": [
+    "first-window",
+    "first-pane",
+    "first-entrance"
+   ]
+  },
+  {
+   "id": "L4",
+   "name": "The quay lantern",
+   "center": [
+    1.3,
+    1.35,
+    2.6
+   ],
+   "faces": 3,
+   "face_size": 0.7,
+   "wakes": null,
+   "quests": [
+    "Q04"
+   ],
+   "sites": [
+    "opposite-lantern"
+   ]
+  },
+  {
+   "id": "L2",
+   "name": "The bakery lantern",
+   "center": [
+    3.6,
+    1.45,
+    0.5
+   ],
+   "faces": 3,
+   "face_size": 0.7,
+   "wakes": "h4",
+   "quests": [
+    "Q05"
+   ],
+   "sites": [
+    "corner-window"
+   ]
+  },
+  {
+   "id": "L3",
+   "name": "The skipper's lantern",
+   "center": [
+    -3.4,
+    1.45,
+    0.6
+   ],
+   "faces": 3,
+   "face_size": 0.7,
+   "wakes": "h2",
+   "quests": [
+    "Q06"
+   ],
+   "sites": [
+    "joined-street"
+   ]
+  }
+ ],
+ "camera": {
+  "discover": {
+   "pos": [
+    0,
+    2.6,
+    13.4
+   ],
+   "look": [
+    0,
+    1.75,
+    -3
+   ],
+   "fov_portrait": 52,
+   "fov_landscape": 38,
+   "pos_portrait": [
+    0.2,
+    2.15,
+    10.2
+   ],
+   "look_portrait": [
+    0.15,
+    2.05,
+    -2.5
+   ]
+  },
+  "focus": {
+   "pos": [
+    0.15,
+    1.55,
+    3.3
+   ],
+   "look": [
+    0.15,
+    1.5,
+    1.0
+   ],
+   "fov_portrait": 48,
+   "fov_landscape": 34
+  },
+  "celebrate": {
+   "pos": [
+    0,
+    3.2,
+    15.5
+   ],
+   "look": [
+    0,
+    2.6,
+    -4
+   ],
+   "fov_portrait": 54,
+   "fov_landscape": 40
+  }
+ },
+ "elements": 424
+}

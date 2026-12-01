@@ -1,0 +1,2 @@
+# Preserve exact bytes so manifest hashes hold on every platform.
+* -text

@@ -1,0 +1,90 @@
+{
+ "rav": {
+  "hex": "#E8A33D",
+  "surface": "hammered",
+  "roughness": 0.14,
+  "transmission": 0.92,
+  "normal_scale": 1.0,
+  "thickness_mm": [
+   2.5,
+   5.0
+  ]
+ },
+ "rubin": {
+  "hex": "#C6283E",
+  "surface": "seedy",
+  "roughness": 0.14,
+  "transmission": 0.92,
+  "normal_scale": 0.7,
+  "thickness_mm": [
+   2.5,
+   5.0
+  ]
+ },
+ "kobolt": {
+  "hex": "#2D5BB8",
+  "surface": "reamy",
+  "roughness": 0.14,
+  "transmission": 0.92,
+  "normal_scale": 0.7,
+  "thickness_mm": [
+   2.5,
+   5.0
+  ]
+ },
+ "smaragd": {
+  "hex": "#2E9E6A",
+  "surface": "ripple",
+  "roughness": 0.08,
+  "transmission": 0.92,
+  "normal_scale": 0.7,
+  "thickness_mm": [
+   2.5,
+   5.0
+  ]
+ },
+ "ametyst": {
+  "hex": "#8A4FC1",
+  "surface": "hammered-fine",
+  "roughness": 0.14,
+  "transmission": 0.92,
+  "normal_scale": 1.0,
+  "thickness_mm": [
+   2.5,
+   5.0
+  ]
+ },
+ "fjordgronn": {
+  "hex": "#2FA3A0",
+  "surface": "seedy-dense",
+  "roughness": 0.14,
+  "transmission": 0.92,
+  "normal_scale": 0.7,
+  "thickness_mm": [
+   2.5,
+   5.0
+  ]
+ },
+ "solvgul": {
+  "hex": "#F2D16B",
+  "surface": "reamy-cross",
+  "roughness": 0.14,
+  "transmission": 0.92,
+  "normal_scale": 0.7,
+  "thickness_mm": [
+   2.5,
+   5.0
+  ]
+ },
+ "rosenkvarts": {
+  "hex": "#E58FB0",
+  "surface": "ripple-wide",
+  "roughness": 0.08,
+  "transmission": 0.92,
+  "normal_scale": 0.7,
+  "thickness_mm": [
+   2.5,
+   5.0
+  ]
+ }
+}

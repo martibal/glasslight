@@ -1,0 +1,41 @@
+{
+ "version": "p3-1",
+ "principles": [
+  "Paper moves like paper: it lifts, tips and settles; it never scales from a point or fades in from nothing.",
+  "Glass does not move; light moves through it. Feedback on glass is a change of light, never a bounce.",
+  "The camera is a person stepping closer, not a drone: one axis of travel at a time, no roll, ease in and out.",
+  "Input is never blocked longer than one frame; any sequence longer than 600 ms can be tapped through.",
+  "Intensity follows meaning: level 1 is the smallest and most frequent; level 5 happens once per district."
+ ],
+ "curves": {
+  "paper":   {"type": "cubic-bezier", "p": [0.65, 0.0, 0.35, 1.0], "use": "camera moves, mode changes"},
+  "lift":    {"type": "cubic-bezier", "p": [0.22, 1.0, 0.36, 1.0], "use": "light spreading in a cell, projection opening"},
+  "drop":    {"type": "cubic-bezier", "p": [0.55, 0.0, 1.0, 0.45], "use": "things leaving: frost wiped, focus dimming"},
+  "popup":   {"type": "cubic-bezier", "p": [0.34, 1.56, 0.64, 1.0], "use": "paper details folding up (tier reveals), 1 overshoot"},
+  "settle":  {"type": "spring", "stiffness": 220, "damping": 22, "mass": 1, "use": "lantern turn to a face, pane seating"},
+  "breath":  {"type": "sine", "period_s": 4.0, "use": "lantern sway 0.4 deg, flame"}
+ },
+ "camera": {
+  "discover_to_focus": {"ms": 900, "curve": "paper", "fov_to": 48, "sound": "paper_turn"},
+  "focus_to_discover": {"ms": 600, "curve": "paper", "sound": "paper_turn"},
+  "face_turn":         {"ms": 450, "curve": "settle", "overshoot_deg": 3, "input": "swipe or face notch"},
+  "celebrate_pullback":{"ms": 1400, "curve": "paper", "distance_factor": 1.15},
+  "celebrate_return":  {"ms": 900, "curve": "paper"},
+  "reduced_motion":    "every camera move becomes a 250 ms cross-fade between anchors"
+ },
+ "modes": {
+  "discover":  {"street_light": 1.0,  "lantern_glass": 0.25, "snow_speed": 1.0, "drone_db": -14, "ambience_db": -18, "bloom": 0.35, "ui": ["back", "sound"], "purpose": "see the place, choose what to light"},
+  "focus":     {"street_light": 0.30, "lantern_glass": 0.55, "snow_speed": 0.3, "drone_db": -18, "ambience_db": -24, "bloom": 0.30, "ui": ["back", "undo", "hint", "face-notches"], "finger_down_duck_db": -6, "purpose": "deduce: one face, large cells, nothing moves that is not information"},
+  "celebrate": {"street_light": 1.25, "lantern_glass": 1.2,  "snow_speed": 0.6, "drone_db": -10, "ambience_db": -20, "bloom": 0.45, "ui": ["continue after 600 ms"], "purpose": "see the consequence in the world"}
+ },
+ "feedback": {
+  "L1_light_placed":   {"ms": [60, 180], "visual": "cell core lights in 60 ms (lift), spreads to the cell edge in 180 ms; lantern breath 2 %", "sound": "glass_<midi> by region index, round robin", "haptic": "light, sharp (UIImpact light)", "blocks_input": false},
+  "L1_frost":          {"ms": 280, "visual": "frost grows from the cell edges inward following growth map", "sound": "frost_mark", "haptic": "none"},
+  "L0_conflict":       {"ms": 220, "visual": "both cells cool toward #6E8CB3 at 35 %, the came between them darkens; no motion", "sound": "glass_conflict", "haptic": "none"},
+  "L2_constraint_met": {"ms": 300, "visual": "came around the row/region warms 15 % and settles; never a flash", "sound": "level2_satisfied (-15 dB)", "haptic": "light double", "note": "signals 'rule satisfied', never 'correct'"},
+  "L3_face_complete":  {"ms": 600, "visual": "this face projects at 25 % onto the street; the pane seats with a 2 mm settle", "sound": "level3_face then pane_seat", "haptic": "medium"},
+  "L4_lantern_solved": {"ms": [1500, 3000], "visual": "flame swells 300 ms, all faces project, opening over 1300 ms (lift); street to celebrate light", "sound": "level4_lantern", "haptic": "medium, soft"},
+  "L5_world_change":   {"ms": [4000, 6000], "visual": "450 ms of quiet, then the house wakes: windows by order 120 ms apart, light pool 1600 ms, tier details pop up 500 ms each 140 ms apart, smoke after 2000 ms", "sound": "level5_world, bell_bakery", "haptic": "long rolling", "skippable_after_ms": 600, "first_time_skippable": false}
+ },
+ "reduced_motion": "camera cross-fades, no sway, no snow drift, pop-ups become 200 ms fades; light and sound feedback unchanged"
+}

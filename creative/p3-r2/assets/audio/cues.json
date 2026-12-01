@@ -1,0 +1,413 @@
+{
+ "version": "p3-2",
+ "mode": "D dorian",
+ "bpm_theme": 66,
+ "glass_notes": [
+  62,
+  64,
+  65,
+  67,
+  69,
+  71,
+  72,
+  74,
+  76,
+  77,
+  79,
+  81
+ ],
+ "cues": {
+  "glass_62_rr0": {
+   "file": "glass_62_rr0.ogg",
+   "dur": 5.7,
+   "peak_db": -6,
+   "level": 1,
+   "use": "light placed; note = region index in D dorian",
+   "midi": 62,
+   "rr": 0,
+   "origin": "gen_audio.py glass_note"
+  },
+  "glass_62_rr1": {
+   "file": "glass_62_rr1.ogg",
+   "dur": 5.7,
+   "peak_db": -6,
+   "level": 1,
+   "use": "light placed; note = region index in D dorian",
+   "midi": 62,
+   "rr": 1,
+   "origin": "gen_audio.py glass_note"
+  },
+  "glass_64_rr0": {
+   "file": "glass_64_rr0.ogg",
+   "dur": 5.7,
+   "peak_db": -6,
+   "level": 1,
+   "use": "light placed; note = region index in D dorian",
+   "midi": 64,
+   "rr": 0,
+   "origin": "gen_audio.py glass_note"
+  },
+  "glass_64_rr1": {
+   "file": "glass_64_rr1.ogg",
+   "dur": 5.7,
+   "peak_db": -6,
+   "level": 1,
+   "use": "light placed; note = region index in D dorian",
+   "midi": 64,
+   "rr": 1,
+   "origin": "gen_audio.py glass_note"
+  },
+  "glass_65_rr0": {
+   "file": "glass_65_rr0.ogg",
+   "dur": 5.7,
+   "peak_db": -6,
+   "level": 1,
+   "use": "light placed; note = region index in D dorian",
+   "midi": 65,
+   "rr": 0,
+   "origin": "gen_audio.py glass_note"
+  },
+  "glass_65_rr1": {
+   "file": "glass_65_rr1.ogg",
+   "dur": 5.7,
+   "peak_db": -6,
+   "level": 1,
+   "use": "light placed; note = region index in D dorian",
+   "midi": 65,
+   "rr": 1,
+   "origin": "gen_audio.py glass_note"
+  },
+  "glass_67_rr0": {
+   "file": "glass_67_rr0.ogg",
+   "dur": 5.7,
+   "peak_db": -6,
+   "level": 1,
+   "use": "light placed; note = region index in D dorian",
+   "midi": 67,
+   "rr": 0,
+   "origin": "gen_audio.py glass_note"
+  },
+  "glass_67_rr1": {
+   "file": "glass_67_rr1.ogg",
+   "dur": 5.7,
+   "peak_db": -6,
+   "level": 1,
+   "use": "light placed; note = region index in D dorian",
+   "midi": 67,
+   "rr": 1,
+   "origin": "gen_audio.py glass_note"
+  },
+  "glass_69_rr0": {
+   "file": "glass_69_rr0.ogg",
+   "dur": 5.7,
+   "peak_db": -6,
+   "level": 1,
+   "use": "light placed; note = region index in D dorian",
+   "midi": 69,
+   "rr": 0,
+   "origin": "gen_audio.py glass_note"
+  },
+  "glass_69_rr1": {
+   "file": "glass_69_rr1.ogg",
+   "dur": 5.7,
+   "peak_db": -6,
+   "level": 1,
+   "use": "light placed; note = region index in D dorian",
+   "midi": 69,
+   "rr": 1,
+   "origin": "gen_audio.py glass_note"
+  },
+  "glass_71_rr0": {
+   "file": "glass_71_rr0.ogg",
+   "dur": 5.7,
+   "peak_db": -6,
+   "level": 1,
+   "use": "light placed; note = region index in D dorian",
+   "midi": 71,
+   "rr": 0,
+   "origin": "gen_audio.py glass_note"
+  },
+  "glass_71_rr1": {
+   "file": "glass_71_rr1.ogg",
+   "dur": 5.7,
+   "peak_db": -6,
+   "level": 1,
+   "use": "light placed; note = region index in D dorian",
+   "midi": 71,
+   "rr": 1,
+   "origin": "gen_audio.py glass_note"
+  },
+  "glass_72_rr0": {
+   "file": "glass_72_rr0.ogg",
+   "dur": 5.7,
+   "peak_db": -6,
+   "level": 1,
+   "use": "light placed; note = region index in D dorian",
+   "midi": 72,
+   "rr": 0,
+   "origin": "gen_audio.py glass_note"
+  },
+  "glass_72_rr1": {
+   "file": "glass_72_rr1.ogg",
+   "dur": 5.7,
+   "peak_db": -6,
+   "level": 1,
+   "use": "light placed; note = region index in D dorian",
+   "midi": 72,
+   "rr": 1,
+   "origin": "gen_audio.py glass_note"
+  },
+  "glass_74_rr0": {
+   "file": "glass_74_rr0.ogg",
+   "dur": 5.7,
+   "peak_db": -6,
+   "level": 1,
+   "use": "light placed; note = region index in D dorian",
+   "midi": 74,
+   "rr": 0,
+   "origin": "gen_audio.py glass_note"
+  },
+  "glass_74_rr1": {
+   "file": "glass_74_rr1.ogg",
+   "dur": 5.7,
+   "peak_db": -6,
+   "level": 1,
+   "use": "light placed; note = region index in D dorian",
+   "midi": 74,
+   "rr": 1,
+   "origin": "gen_audio.py glass_note"
+  },
+  "glass_76_rr0": {
+   "file": "glass_76_rr0.ogg",
+   "dur": 5.7,
+   "peak_db": -6,
+   "level": 1,
+   "use": "light placed; note = region index in D dorian",
+   "midi": 76,
+   "rr": 0,
+   "origin": "gen_audio.py glass_note"
+  },
+  "glass_76_rr1": {
+   "file": "glass_76_rr1.ogg",
+   "dur": 5.7,
+   "peak_db": -6,
+   "level": 1,
+   "use": "light placed; note = region index in D dorian",
+   "midi": 76,
+   "rr": 1,
+   "origin": "gen_audio.py glass_note"
+  },
+  "glass_77_rr0": {
+   "file": "glass_77_rr0.ogg",
+   "dur": 5.7,
+   "peak_db": -6,
+   "level": 1,
+   "use": "light placed; note = region index in D dorian",
+   "midi": 77,
+   "rr": 0,
+   "origin": "gen_audio.py glass_note"
+  },
+  "glass_77_rr1": {
+   "file": "glass_77_rr1.ogg",
+   "dur": 5.7,
+   "peak_db": -6,
+   "level": 1,
+   "use": "light placed; note = region index in D dorian",
+   "midi": 77,
+   "rr": 1,
+   "origin": "gen_audio.py glass_note"
+  },
+  "glass_79_rr0": {
+   "file": "glass_79_rr0.ogg",
+   "dur": 5.7,
+   "peak_db": -6,
+   "level": 1,
+   "use": "light placed; note = region index in D dorian",
+   "midi": 79,
+   "rr": 0,
+   "origin": "gen_audio.py glass_note"
+  },
+  "glass_79_rr1": {
+   "file": "glass_79_rr1.ogg",
+   "dur": 5.7,
+   "peak_db": -6,
+   "level": 1,
+   "use": "light placed; note = region index in D dorian",
+   "midi": 79,
+   "rr": 1,
+   "origin": "gen_audio.py glass_note"
+  },
+  "glass_81_rr0": {
+   "file": "glass_81_rr0.ogg",
+   "dur": 5.7,
+   "peak_db": -6,
+   "level": 1,
+   "use": "light placed; note = region index in D dorian",
+   "midi": 81,
+   "rr": 0,
+   "origin": "gen_audio.py glass_note"
+  },
+  "glass_81_rr1": {
+   "file": "glass_81_rr1.ogg",
+   "dur": 5.7,
+   "peak_db": -6,
+   "level": 1,
+   "use": "light placed; note = region index in D dorian",
+   "midi": 81,
+   "rr": 1,
+   "origin": "gen_audio.py glass_note"
+  },
+  "glass_remove": {
+   "file": "glass_remove.ogg",
+   "dur": 2.1,
+   "peak_db": -14,
+   "level": 0,
+   "use": "light removed or undo",
+   "origin": "glass_note"
+  },
+  "glass_conflict": {
+   "file": "glass_conflict.ogg",
+   "dur": 2.6,
+   "peak_db": -12,
+   "level": 0,
+   "use": "rule broken; neutral, never punishing",
+   "origin": "glass_note"
+  },
+  "frost_mark": {
+   "file": "frost_mark.ogg",
+   "dur": 1.62,
+   "peak_db": -10,
+   "level": 1,
+   "use": "cell marked impossible; frost grows 280 ms",
+   "origin": "noise synthesis"
+  },
+  "frost_clear": {
+   "file": "frost_clear.ogg",
+   "dur": 1.5,
+   "peak_db": -14,
+   "level": 0,
+   "use": "frost wiped",
+   "origin": "noise synthesis"
+  },
+  "level2_region": {
+   "file": "level2_region.ogg",
+   "dur": 5.7,
+   "peak_db": -15,
+   "level": 2,
+   "use": "region rule met; neutral, never a verdict",
+   "origin": "glass_note"
+  },
+  "level3_face": {
+   "file": "level3_face.ogg",
+   "dur": 5.7,
+   "peak_db": -9,
+   "level": 3,
+   "use": "a face/pane complete; it seats and projects faintly",
+   "origin": "glass_note + glassbue"
+  },
+  "pane_seat": {
+   "file": "pane_seat.ogg",
+   "dur": 2.4,
+   "peak_db": -9,
+   "level": 3,
+   "use": "a pane clicks into the lantern frame",
+   "origin": "glass_note + noise"
+  },
+  "level4_lantern": {
+   "file": "level4_lantern.ogg",
+   "dur": 7.2,
+   "peak_db": -6,
+   "level": 4,
+   "use": "lantern solved; projection opens over 1.3 s",
+   "origin": "glass_note + harmonica + glassbue"
+  },
+  "level5_small": {
+   "file": "level5_small.ogg",
+   "dur": 5.7,
+   "peak_db": -9,
+   "level": 5,
+   "use": "a small permanent change (one window, a star); after 300 ms quiet",
+   "origin": "harmonica + glass_note"
+  },
+  "level5_house": {
+   "file": "level5_house.ogg",
+   "dur": 16.11,
+   "peak_db": -4,
+   "level": 5,
+   "use": "a house wakes; preceded by 450 ms of silence; the first 4 bars of the Quay theme",
+   "origin": "theme(4 bars) + bell + chimes"
+  },
+  "level6_milestone": {
+   "file": "level6_milestone.ogg",
+   "dur": 39.93,
+   "peak_db": -3,
+   "level": 6,
+   "use": "district milestone: the Quay theme in full (36 beats at 66 bpm)",
+   "origin": "theme(12 bars) + bell + chimes"
+  },
+  "bell_bakery": {
+   "file": "bell_bakery.ogg",
+   "dur": 7.2,
+   "peak_db": -8,
+   "level": 5,
+   "use": "bakery bell when its house wakes",
+   "origin": "bell"
+  },
+  "chimes": {
+   "file": "chimes.ogg",
+   "dur": 4.7,
+   "peak_db": -10,
+   "level": 5,
+   "use": "glass chimes; replaces the sleigh bell",
+   "origin": "chimes"
+  },
+  "paper_tap": {
+   "file": "paper_tap.ogg",
+   "dur": 1.29,
+   "peak_db": -12,
+   "level": 0,
+   "use": "UI tag pressed",
+   "origin": "noise synthesis"
+  },
+  "paper_turn": {
+   "file": "paper_turn.ogg",
+   "dur": 2.1,
+   "peak_db": -16,
+   "level": 0,
+   "use": "camera Discover<->Focus, panes unfolding",
+   "origin": "noise synthesis"
+  },
+  "drone_quay_loop": {
+   "file": "drone_quay_loop.ogg",
+   "dur": 24.0,
+   "peak_db": -14,
+   "level": "bed",
+   "use": "music layer 1 from Q01: the glassbue drone on D and A",
+   "origin": "glassbue + strings_halo"
+  },
+  "arps_quay_loop": {
+   "file": "arps_quay_loop.ogg",
+   "dur": 25.2,
+   "peak_db": -18,
+   "level": "bed",
+   "use": "music layer 2 from Q03: sparse glass in D dorian",
+   "origin": "glass_note"
+  },
+  "pad_quay_loop": {
+   "file": "pad_quay_loop.ogg",
+   "dur": 25.2,
+   "peak_db": -20,
+   "level": "bed",
+   "use": "music layer 3 from Q05: glass harmonica pad",
+   "origin": "harmonica"
+  },
+  "ambience_quay_loop": {
+   "file": "ambience_quay_loop.ogg",
+   "dur": 28.0,
+   "peak_db": -18,
+   "level": "bed",
+   "use": "place ambience, always on",
+   "origin": "wind + water synthesis"
+  }
+ }
+}
