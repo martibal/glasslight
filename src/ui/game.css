@@ -222,3 +222,14 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-rad
 body{background:#2c4a5e}
 
 #title{color:#fff3d6;text-shadow:0 1px 2px #0b1a24,0 0 14px #0b1a2499}
+
+/* Master lantern: streak, flames and sharing */
+.wbtn .streak{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:10px;background:#ff8a3a33;color:#ffd2a0;font-size:.8em}
+.daily-box{margin:4px 0 10px;padding:12px;border-radius:14px;background:linear-gradient(160deg,#2a1d4ecc,#1a1438cc);border:1px solid #b48cff55}
+.streak-big{display:flex;align-items:baseline;justify-content:center;gap:8px;font-size:22px}
+.streak-big b{font:700 34px/1 Georgia,serif;color:#ffd27a}.streak-big span{font-size:13px;color:#d8cdf2}
+.daily-box p{margin:6px 0;font-size:13px;color:#d8cdf2;text-align:center}.daily-box .newflame b{color:#ffd27a}
+.flames{display:flex;justify-content:center;gap:10px;margin:10px 0 8px}
+.flame{width:30px;height:38px;border:0;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff8e0 0 18%,hsl(var(--h) var(--s) 62%) 45%,hsl(var(--h) var(--s) 40%) 100%);box-shadow:0 0 12px hsl(var(--h) var(--s) 60% / .7);opacity:.95}
+.flame.locked{filter:grayscale(1) brightness(.45);box-shadow:none}
+.flame.on{outline:2px solid #fff3d0;outline-offset:3px}

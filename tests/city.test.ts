@@ -55,7 +55,7 @@ test('building effects: inn hints and bonuses, glassworks unlocks workshop serie
   expect(hintsPerNewLantern(p)).toBe(1);expect(workshopUnlocked(p)).toHaveLength(0);
   c.tiers.inn=2;c.tiers.glassworks=2;expect(hintsPerNewLantern(p)).toBe(2);expect(workshopUnlocked(p).map(r=>r.id)).toEqual(['ws-1','ws-2','ws-3']);
   c.tiers.glassworks=4;expect(workshopUnlocked(p)).toHaveLength(7);
-  c.tiers.inn=3;expect(rewardCompletion(p,de,{id:'daily-x',ch:-1,daily:true},1,1).shards).toBe(50);
+  c.tiers.inn=3;expect(rewardCompletion(p,de,{id:'daily-x',ch:-1,daily:true},1,1)).toMatchObject({shards:80,blueprints:1});
   c.tiers.inn=4;expect(rewardCompletion(p,de,{id:'ws-1',ch:-1,workshop:true},1,1).shards).toBe(Math.round(25*1.5));
 });
 test('city life grows from 0 to 1 with lanterns and restorations',()=>{

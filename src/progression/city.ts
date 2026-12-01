@@ -52,7 +52,7 @@ export const BUILDINGS: Building[] = [
   },
 ];
 
-export const REWARD = {lit: 20, clear: 10, noHint: 10, replay: 5, perfectBlueprint: 1, districtBlueprint: 1, workshop: 25, daily: 25};
+export const REWARD = {lit: 20, clear: 10, noHint: 10, replay: 5, perfectBlueprint: 1, districtBlueprint: 1, workshop: 25, daily: 40};
 
 export function defaultCity(): CityState {
   return {wallet: {shards: 0, blueprints: 0}, tiers: {glassworks: 1, inn: 1, belltower: 1}, paid: {}, districts: {}};
@@ -120,7 +120,7 @@ export function rewardCompletion(progress: Progress, levels: LevelLike[], level:
   const clear = conflictCount === 0, noHint = hintCount === 0;
   if (!paid.lit) {
     paid.lit = true;
-    add(level.daily ? "Tonight's lantern" : level.workshop ? 'Workshop lantern' : 'Lantern lit', level.daily ? REWARD.daily : level.workshop ? REWARD.workshop : REWARD.lit);
+    add(level.daily ? 'Master lantern' : level.workshop ? 'Workshop lantern' : 'Lantern lit', level.daily ? REWARD.daily : level.workshop ? REWARD.workshop : REWARD.lit, level.daily ? 1 : 0);
   } else add('Played again', REWARD.replay);
   if (clear && !paid.clear) { paid.clear = true; add('No conflicts', REWARD.clear); }
   if (noHint && !paid.noHint) { paid.noHint = true; add('No hints', REWARD.noHint); }
