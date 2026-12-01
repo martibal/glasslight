@@ -24,7 +24,6 @@ export function createP3Audio({onError=()=>{},onStatus=()=>{}}={}){
  async function unlock(){
   if(!creativeAvailable||disposed||hidden)return false;
   if(!settings.sound&&!settings.music)return false;
-  if(ctx?.state==='running'&&!ready){void startMusic();return true;}
   if(!ready)ready=(async()=>{try{if(!ctx){const C=globalThis.AudioContext||globalThis.webkitAudioContext;if(!C)throw Error('WebAudio unavailable');ctx=new C();sfx=ctx.createGain();music=ctx.createGain();sfx.connect(ctx.destination);music.connect(ctx.destination);updateGain();}
    await suspension;if(hidden||disposed)return false;if(ctx.state!=='running')await ctx.resume();onStatus(ctx.state);return ctx.state==='running';
   }catch(e){onError(String(e));return false;}})().finally(()=>{ready=null;});

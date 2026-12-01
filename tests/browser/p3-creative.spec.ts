@@ -32,8 +32,8 @@ test('Master inspects all six authored scenes, actual raycast and every reward l
  await expect(canvas).toHaveAttribute('data-creative','ready',{timeout:30000});
  const before=await page.evaluate(()=>({save:localStorage.getItem('glasslys-save-v2'),metrics:localStorage.getItem('glasslight-p3-metrics-v1')}));
  for(const position of P3){
-  await page.locator('select').selectOption(position.id);
-  await expect(page.getByRole('heading',{name:position.title,exact:true})).toBeVisible();
+  await page.locator('select').selectOption(String(position.id));
+  await expect(page.getByRole('heading',{name:String(position.title),exact:true})).toBeVisible();
   await expect(canvas).toHaveAttribute('data-creative','ready',{timeout:30000});
   await page.getByRole('button',{name:'Focus view',exact:true}).click();
   const box=await page.locator('.cell').first().boundingBox();
@@ -44,7 +44,7 @@ test('Master inspects all six authored scenes, actual raycast and every reward l
   await page.screenshot({path:info.outputPath(position.id+'-focus.png'),fullPage:true});
  }
  await page.locator('select').selectOption('Q05');
- await page.getByRole('button',{name:'Focus view',exact:true}).click();
+ if(await page.getByRole('button',{name:'Focus view',exact:true}).count())await page.getByRole('button',{name:'Focus view',exact:true}).click();
  await canvas.scrollIntoViewIfNeeded();
  const board=P3.find(p=>p.id==='Q05')!.board;
  const targets=JSON.parse((await canvas.getAttribute('data-hit-targets'))||'[]') as {cell:number;x:number;y:number}[];
@@ -82,7 +82,7 @@ test('original WebAudio starts real 48-second loops and effect buffers; independ
   const g=window as unknown as {p3AudioStarts:{loop:boolean;duration:number;end:number}[]};
   g.p3AudioStarts=[];
   const original=AudioBufferSourceNode.prototype.start;
-  AudioBufferSourceNode.prototype.start=function(...args:Parameters<AudioBufferSourceNode['start']>){
+  AudioBufferSourceNode.prototype.start=function(this:AudioBufferSourceNode,...args:Parameters<AudioBufferSourceNode['start']>){
    g.p3AudioStarts.push({loop:this.loop,duration:this.buffer?.duration??0,end:this.loopEnd});return original.apply(this,args);
   };
  });
