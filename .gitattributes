@@ -1,0 +1,2 @@
+# Approved creative package: preserve exact bytes across platforms, including text sources.
+creative/p3/** -text

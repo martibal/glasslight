@@ -4,6 +4,8 @@ const baseURL = 'http://127.0.0.1:5173';
 export default defineConfig({
   testDir: './tests/browser',
   timeout: 60000,
+  // SwiftShader is CPU-bound; deterministic serial browser verification on CI and local machines.
+  workers: 1,
   use: {
     baseURL,
     browserName: 'chromium',

@@ -17,4 +17,11 @@ function stripDeveloperUi(): Plugin {
   };
 }
 
-export default defineConfig({base: './', plugins: [stripDeveloperUi(), viteSingleFile()], build: {target: 'es2022', assetsInlineLimit: 100000000}});
+// Standalone P3 distributions contain one codec each; dev retains both for format probing.
+function p3Codec(mode:string):Plugin {
+ return {name:'glasslight-p3-codec',apply:'build',enforce:'pre',transform(code,id){
+  if(!id.endsWith('/src/rendering/p3-creative.js')||!mode.startsWith('p3'))return null;
+  return code.replace('*.{ogg,m4a}',mode.endsWith('-aac')?'*.m4a':'*.ogg');
+ }};
+}
+export default defineConfig(({mode})=>({base: './', plugins: [stripDeveloperUi(), p3Codec(mode), viteSingleFile()], build: {target: 'es2022', assetsInlineLimit: 100000000,...(mode.startsWith('p3')?{rollupOptions:{input:'p3.html'}}:{})}}));

@@ -10,15 +10,36 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - name: Verify creative manifest (strict byte hashes)
+        run: npm run verify:creative
       - run: npm run audit
       - run: npm run check:syntax
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - run: npm run build:p3
+      - run: npm run build:p3:master
+      - run: npm run build:p3:aac
+      - run: npm run build:p3:master:aac
+      - run: npm run verify:p3:budgets
       - run: npx playwright --version
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:browser
+      - run: npm run test:browser -- --forbid-only --workers=1 --reporter=list,json
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_FILE: test-results/p3-results.json
+      - name: Enforce no skipped browser checks
+        run: node -e "const r=require('./test-results/p3-results.json'); if(r.stats.skipped||r.stats.unexpected||r.stats.flaky)process.exit(1)"
       - uses: actions/upload-artifact@v4
         with:
           name: glasslight-standalone
-          path: dist/index.html
+          path: |
+            dist/index.html
+            dist-p3/p3.html
+            dist-p3-master/p3.html
+            dist-p3-aac/p3.html
+            dist-p3-master-aac/p3.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: glasslight-browser-evidence
+          path: test-results/

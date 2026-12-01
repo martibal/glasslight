@@ -1,0 +1,116 @@
+{
+  "viewBox": [
+    0,
+    0,
+    480,
+    960
+  ],
+  "layers": [
+    {
+      "id": "00_sky",
+      "depth": -8,
+      "svg": "assets/world/00_sky.svg",
+      "texture": "assets/world/00_sky.png"
+    },
+    {
+      "id": "01_fjord",
+      "depth": -7,
+      "svg": "assets/world/01_fjord.svg",
+      "texture": "assets/world/01_fjord.png"
+    },
+    {
+      "id": "02_harbour",
+      "depth": -6,
+      "svg": "assets/world/02_harbour.svg",
+      "texture": "assets/world/02_harbour.png"
+    },
+    {
+      "id": "03_street",
+      "depth": -4,
+      "svg": "assets/world/03_street.svg",
+      "texture": "assets/world/03_street.png"
+    },
+    {
+      "id": "04_far_houses",
+      "depth": -3,
+      "svg": "assets/world/04_far_houses.svg",
+      "texture": "assets/world/04_far_houses.png"
+    },
+    {
+      "id": "05_near_houses",
+      "depth": -2,
+      "svg": "assets/world/05_near_houses.svg",
+      "texture": "assets/world/05_near_houses.png"
+    },
+    {
+      "id": "06_windows",
+      "depth": -1,
+      "svg": "assets/world/06_windows.svg",
+      "texture": "assets/world/06_windows.png"
+    },
+    {
+      "id": "07_foreground",
+      "depth": 0,
+      "svg": "assets/world/07_foreground.svg",
+      "texture": "assets/world/07_foreground.png"
+    }
+  ],
+  "worldChanges": {
+    "first-window": {
+      "overlay": "assets/world/first-window.png",
+      "svg": "assets/world/first-window.svg",
+      "mask": "assets/world/first-window_mask.png"
+    },
+    "first-pane": {
+      "overlay": "assets/world/first-pane.png",
+      "svg": "assets/world/first-pane.svg",
+      "mask": "assets/world/first-pane_mask.png"
+    },
+    "first-entrance": {
+      "overlay": "assets/world/first-entrance.png",
+      "svg": "assets/world/first-entrance.svg",
+      "mask": "assets/world/first-entrance_mask.png"
+    },
+    "opposite-lantern": {
+      "overlay": "assets/world/opposite-lantern.png",
+      "svg": "assets/world/opposite-lantern.svg",
+      "mask": "assets/world/opposite-lantern_mask.png"
+    },
+    "corner-window": {
+      "overlay": "assets/world/corner-window.png",
+      "svg": "assets/world/corner-window.svg",
+      "mask": "assets/world/corner-window_mask.png"
+    },
+    "joined-street": {
+      "overlay": "assets/world/joined-street.png",
+      "svg": "assets/world/joined-street.svg",
+      "mask": "assets/world/joined-street_mask.png"
+    }
+  },
+  "anchors": {
+    "lantern": [
+      240,
+      558
+    ],
+    "projection": [
+      240,
+      730
+    ],
+    "nextLandmark": [
+      243,
+      333
+    ]
+  },
+  "glassPalette": [
+    "#9d805a",
+    "#63817b",
+    "#977276",
+    "#78849e",
+    "#b0a078",
+    "#56717c",
+    "#a78772",
+    "#777f64"
+  ],
+  "seed": 120126,
+  "textureEstimateRGBABytes": 46399488
+}

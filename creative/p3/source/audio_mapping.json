@@ -1,0 +1,277 @@
+{
+  "seed": 20261201,
+  "sampleRate": 44100,
+  "key": "D Dorian",
+  "files": [
+    {
+      "id": "light_0",
+      "role": "action.light",
+      "seconds": 0.58,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peakDBFS": -10.82,
+      "loopSamples": null,
+      "ogg": "assets/audio/light_0.ogg",
+      "fallback": "assets/audio/light_0.m4a"
+    },
+    {
+      "id": "frost_0",
+      "role": "action.frost",
+      "seconds": 0.42,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peakDBFS": -7.46,
+      "loopSamples": null,
+      "ogg": "assets/audio/frost_0.ogg",
+      "fallback": "assets/audio/frost_0.m4a"
+    },
+    {
+      "id": "clear_0",
+      "role": "action.clear",
+      "seconds": 0.25,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peakDBFS": -5.55,
+      "loopSamples": null,
+      "ogg": "assets/audio/clear_0.ogg",
+      "fallback": "assets/audio/clear_0.m4a"
+    },
+    {
+      "id": "region_0",
+      "role": "region.neutral",
+      "seconds": 0.78,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peakDBFS": -13.34,
+      "loopSamples": null,
+      "ogg": "assets/audio/region_0.ogg",
+      "fallback": "assets/audio/region_0.m4a"
+    },
+    {
+      "id": "face_0",
+      "role": "face.neutral",
+      "seconds": 0.95,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peakDBFS": -12.13,
+      "loopSamples": null,
+      "ogg": "assets/audio/face_0.ogg",
+      "fallback": "assets/audio/face_0.m4a"
+    },
+    {
+      "id": "completion_0",
+      "role": "valid.completion",
+      "seconds": 2.5,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peakDBFS": -5.62,
+      "loopSamples": null,
+      "ogg": "assets/audio/completion_0.ogg",
+      "fallback": "assets/audio/completion_0.m4a"
+    },
+    {
+      "id": "world_0",
+      "role": "permanent.world",
+      "seconds": 3.4,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peakDBFS": -7.32,
+      "loopSamples": null,
+      "ogg": "assets/audio/world_0.ogg",
+      "fallback": "assets/audio/world_0.m4a"
+    },
+    {
+      "id": "light_1",
+      "role": "action.light",
+      "seconds": 0.58,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peakDBFS": -11.82,
+      "loopSamples": null,
+      "ogg": "assets/audio/light_1.ogg",
+      "fallback": "assets/audio/light_1.m4a"
+    },
+    {
+      "id": "frost_1",
+      "role": "action.frost",
+      "seconds": 0.42,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peakDBFS": -8.38,
+      "loopSamples": null,
+      "ogg": "assets/audio/frost_1.ogg",
+      "fallback": "assets/audio/frost_1.m4a"
+    },
+    {
+      "id": "clear_1",
+      "role": "action.clear",
+      "seconds": 0.25,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peakDBFS": -5.52,
+      "loopSamples": null,
+      "ogg": "assets/audio/clear_1.ogg",
+      "fallback": "assets/audio/clear_1.m4a"
+    },
+    {
+      "id": "region_1",
+      "role": "region.neutral",
+      "seconds": 0.78,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peakDBFS": -13.5,
+      "loopSamples": null,
+      "ogg": "assets/audio/region_1.ogg",
+      "fallback": "assets/audio/region_1.m4a"
+    },
+    {
+      "id": "face_1",
+      "role": "face.neutral",
+      "seconds": 0.95,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peakDBFS": -12.62,
+      "loopSamples": null,
+      "ogg": "assets/audio/face_1.ogg",
+      "fallback": "assets/audio/face_1.m4a"
+    },
+    {
+      "id": "completion_1",
+      "role": "valid.completion",
+      "seconds": 2.5,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peakDBFS": -5.42,
+      "loopSamples": null,
+      "ogg": "assets/audio/completion_1.ogg",
+      "fallback": "assets/audio/completion_1.m4a"
+    },
+    {
+      "id": "world_1",
+      "role": "permanent.world",
+      "seconds": 3.4,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peakDBFS": -7.52,
+      "loopSamples": null,
+      "ogg": "assets/audio/world_1.ogg",
+      "fallback": "assets/audio/world_1.m4a"
+    },
+    {
+      "id": "light_2",
+      "role": "action.light",
+      "seconds": 0.58,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peakDBFS": -12.32,
+      "loopSamples": null,
+      "ogg": "assets/audio/light_2.ogg",
+      "fallback": "assets/audio/light_2.m4a"
+    },
+    {
+      "id": "frost_2",
+      "role": "action.frost",
+      "seconds": 0.42,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peakDBFS": -9.02,
+      "loopSamples": null,
+      "ogg": "assets/audio/frost_2.ogg",
+      "fallback": "assets/audio/frost_2.m4a"
+    },
+    {
+      "id": "clear_2",
+      "role": "action.clear",
+      "seconds": 0.25,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peakDBFS": -5.82,
+      "loopSamples": null,
+      "ogg": "assets/audio/clear_2.ogg",
+      "fallback": "assets/audio/clear_2.m4a"
+    },
+    {
+      "id": "region_2",
+      "role": "region.neutral",
+      "seconds": 0.78,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peakDBFS": -14.4,
+      "loopSamples": null,
+      "ogg": "assets/audio/region_2.ogg",
+      "fallback": "assets/audio/region_2.m4a"
+    },
+    {
+      "id": "face_2",
+      "role": "face.neutral",
+      "seconds": 0.95,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peakDBFS": -11.27,
+      "loopSamples": null,
+      "ogg": "assets/audio/face_2.ogg",
+      "fallback": "assets/audio/face_2.m4a"
+    },
+    {
+      "id": "completion_2",
+      "role": "valid.completion",
+      "seconds": 2.5,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peakDBFS": -5.92,
+      "loopSamples": null,
+      "ogg": "assets/audio/completion_2.ogg",
+      "fallback": "assets/audio/completion_2.m4a"
+    },
+    {
+      "id": "world_2",
+      "role": "permanent.world",
+      "seconds": 3.4,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peakDBFS": -6.92,
+      "loopSamples": null,
+      "ogg": "assets/audio/world_2.ogg",
+      "fallback": "assets/audio/world_2.m4a"
+    },
+    {
+      "id": "winter_air",
+      "role": "ambient.original",
+      "seconds": 48.0,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peakDBFS": -19.18,
+      "loopSamples": [
+        0,
+        2116800
+      ],
+      "ogg": "assets/audio/winter_air.ogg",
+      "fallback": "assets/audio/winter_air.m4a"
+    },
+    {
+      "id": "quay_bowed_resonator",
+      "role": "music.original_bowed_and_glass",
+      "seconds": 48.0,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peakDBFS": -4.91,
+      "loopSamples": [
+        0,
+        2116800
+      ],
+      "ogg": "assets/audio/quay_bowed_resonator.ogg",
+      "fallback": "assets/audio/quay_bowed_resonator.m4a"
+    },
+    {
+      "id": "demo_the_quay",
+      "role": "audition",
+      "seconds": 52.0,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peakDBFS": -4.54,
+      "loopSamples": null,
+      "ogg": "assets/audio/demo_the_quay.ogg",
+      "fallback": "assets/audio/demo_the_quay.m4a"
+    }
+  ]
+}

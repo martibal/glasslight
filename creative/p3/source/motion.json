@@ -1,0 +1,9 @@
+{
+ "version":"1.0.0-candidate", "status":"proposed presentation parameters, not measured production timings", "units":{"time":"ms","distance":"metres"},
+ "camera":{"discover":{"distance":8,"worldBrightness":1,"duration":480,"curve":[0.2,0.7,0.2,1]},"focus":{"distance":4.5,"worldBrightness":0.7,"duration":480,"curve":[0.2,0.7,0.2,1],"adjacentFaces":"keep relevant seam columns visible and aligned"},"celebrate":{"duration":750,"worldBrightness":1,"inputLocked":false,"nextAvailableByMs":600}},
+ "actions":{"light":{"settleMs":170,"amplitude":0.04,"hapticMs":[8]},"frost":{"growthMs":180,"reverseMs":160,"hapticMs":[8]},"clear":{"durationMs":120,"hapticMs":[5]},"faceTurn":{"durationMs":290,"curve":[0.22,0.78,0.3,1]}},
+ "rewardLevels":[{"level":1,"semantic":"action, neutral, reversible","ms":170,"audio":"action","haptics":[8]},{"level":2,"semantic":"deductive progress or region constraint satisfied, neutral, reversible","ms":220,"audio":"region","haptics":[]},{"level":3,"semantic":"face constraint satisfied, neutral, reversible","ms":280,"audio":"face","haptics":[]},{"level":4,"semantic":"valid first completion and mounted pane/lantern","ms":650,"audio":"completion","haptics":[16,32,26]},{"level":5,"semantic":"committed world change","ms":750,"audio":"world","haptics":[]}],
+ "reducedMotion":{"cameraDurationMs":0,"actionMs":0,"worldChangeMs":0,"preserve":["glass state","edge pattern","conflict border","world state","next target","non-motion feedback"]},
+ "audio":{"maxConcurrentEffects":3,"maxEffectGain":0.224,"musicGain":0.24,"ambienceGain":0.10,"variation":"never immediate repeat in same role","pauseWhenHidden":true},
+ "projection":{"reversibleMaxOpacity":0.68,"blend":"alpha, not unrestricted additive","permanent":"use authored localized site overlays only","snowWhiteClipping":"avoid"}
+}

@@ -58,3 +58,25 @@ describe('production bundle', () => {
     expect(master).toContain('Play metrics');
   });
 });
+
+test('legacy production excludes the internal P3 preview entry',async()=>{
+ const prod=await bundle('production');expect(prod).not.toContain('INTERNAL TECHNICAL PREVIEW');expect(prod).not.toContain('Master inspection');
+},180000);
+test('standalone P3 player build strips inspection UI while P3 Master retains it',async()=>{
+ const p3=await bundle('p3'),master=await bundle('p3-master');
+ expect(p3).toContain('GLASSLIGHT · THE QUAY');
+ expect(p3).not.toContain('Master inspection');
+ expect(master).toContain('Master inspection');
+},180000);
+
+test('P3 offline distributions contain one complete codec, no audition and no source payload',async()=>{
+ const ogg=await bundle('p3'),aac=await bundle('p3-aac');
+ for(const file of readdirSync('creative/p3/assets/audio')){
+  const payload=readFileSync(join('creative/p3/assets/audio',file)).toString('base64');
+  const demo=file.startsWith('demo_');
+  expect(ogg.includes(payload),file+' in Ogg').toBe(!demo&&file.endsWith('.ogg'));
+  expect(aac.includes(payload),file+' in AAC').toBe(!demo&&file.endsWith('.m4a'));
+ }
+ expect(ogg).not.toContain('preview/Glasslight_P3.html');
+ expect(aac).not.toContain('preview/Glasslight_P3.html');
+},180000);
