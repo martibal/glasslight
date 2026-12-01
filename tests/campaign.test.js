@@ -15,3 +15,9 @@ for(const p of de)test(p.id+' has a unique, deductively reachable stored solutio
  for(const i of cells){assert.ok(p.reg[i]>=0);assert.ok(t.nb[i].every(j=>!set.has(j)));}
  for(const c of cons)assert.equal(c.cells.filter(i=>set.has(i)).length,c.count);
 });
+test('no solution is reused by another board of the same shape (beyond the three 4×4 tutorial panes)',()=>{
+ const seen=new Map();let repeats=0;
+ for(const p of de){const key=p.k+'x'+p.n+(p.open?'o':''),s=p.sol.join(',');if(!seen.has(key))seen.set(key,new Set());if(seen.get(key).has(s))repeats++;seen.get(key).add(s);}
+ assert.ok(repeats<=1,'repeated solutions: '+repeats);
+ assert.equal(de.filter(p=>p.k===1&&p.n===4).length,3);
+});

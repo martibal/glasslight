@@ -28,7 +28,7 @@ export const BUILDINGS: Building[] = [
       {name: 'Master workshop', story: 'A crystal kiln roars and the glassblowers are back.', unlock: 'Workshop lanterns II: three harder lanterns'},
       {name: 'Legendary glassworks', story: 'A monument of glass that the whole harbour can see.', unlock: 'The Master Lantern: an exclusive challenge'},
     ],
-    costs: [{shards: 0, blueprints: 0}, {shards: 60, blueprints: 0}, {shards: 150, blueprints: 1}, {shards: 300, blueprints: 2}],
+    costs: [{shards: 0, blueprints: 0}, {shards: 60, blueprints: 0}, {shards: 250, blueprints: 1}, {shards: 500, blueprints: 2}],
   },
   {
     id: 'inn', name: 'The Lantern Inn', district: 0,
@@ -38,7 +38,7 @@ export const BUILDINGS: Building[] = [
       {name: 'Busy inn', story: 'Music, voices and lanterns strung over the terrace.', unlock: "Tonight's lantern pays double shards"},
       {name: 'Grand inn', story: 'The finest house on the waterfront.', unlock: 'All lanterns pay 50% more shards'},
     ],
-    costs: [{shards: 0, blueprints: 0}, {shards: 40, blueprints: 0}, {shards: 120, blueprints: 1}, {shards: 240, blueprints: 2}],
+    costs: [{shards: 0, blueprints: 0}, {shards: 40, blueprints: 0}, {shards: 200, blueprints: 1}, {shards: 400, blueprints: 2}],
   },
   {
     id: 'belltower', name: 'The Harbour Bell Tower', district: 0,
@@ -48,7 +48,7 @@ export const BUILDINGS: Building[] = [
       {name: 'Clockwork tower', story: 'The clock turns, and the boats and gulls return.', unlock: 'The harbour comes alive: boats and gulls'},
       {name: 'The Great Bell', story: 'A golden bell crowns the tower, a landmark of the Quay.', unlock: 'The bell rings for every lantern you light'},
     ],
-    costs: [{shards: 0, blueprints: 0}, {shards: 50, blueprints: 0}, {shards: 130, blueprints: 1}, {shards: 260, blueprints: 2}],
+    costs: [{shards: 0, blueprints: 0}, {shards: 50, blueprints: 0}, {shards: 220, blueprints: 1}, {shards: 450, blueprints: 2}],
   },
 ];
 

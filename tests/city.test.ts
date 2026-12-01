@@ -33,7 +33,7 @@ test('restoring spends the cost, climbs one tier and stops at the top',()=>{
   c.wallet={shards:1000,blueprints:10};
   for(let t=2;t<=MAX_TIER;t++)expect(restore(p,'glassworks')).toBe(t);
   expect(nextCost(p,'glassworks')).toBeNull();expect(restore(p,'glassworks')).toBeNull();
-  expect(c.wallet).toEqual({shards:1000-60-150-300,blueprints:7});
+  c.wallet={shards:2000,blueprints:10};for(let t=2;t<=MAX_TIER;t++)restore(p,'inn');expect(c.wallet).toEqual({shards:2000-40-200-400,blueprints:7});
 });
 test('costs rise with each tier and later tiers need blueprints',()=>{
   for(const b of BUILDINGS){expect(b.tiers).toHaveLength(4);for(let t=2;t<4;t++){expect(b.costs[t].shards).toBeGreaterThan(b.costs[t-1].shards);expect(b.costs[t].blueprints).toBeGreaterThan(0);}expect(b.costs[1].blueprints).toBe(0);}
