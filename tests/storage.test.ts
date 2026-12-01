@@ -1,7 +1,7 @@
 import {test,expect,describe} from 'vitest';
 import {readFileSync} from 'node:fs';
-import {defaults,loadProgress,saveProgress,resetProgress,SAVE_KEY_V2,SAVE_BACKUP_KEY,LEGACY_SAVE_KEY} from '../src/storage/progress';
-import {readSave,writeSave,encodeSave,checksum,SAVE_VERSION} from '../src/storage/save';
+import {defaults,loadProgress,loadProgressResult,saveProgress,resetProgress,SAVE_KEY_V2,SAVE_BACKUP_KEY,LEGACY_SAVE_KEY} from '../src/storage/progress';
+import {readSave,writeSave,encodeSave,inspectSave,checksum,SAVE_VERSION} from '../src/storage/save';
 import {migrateCampaign,CAMPAIGN_VERSION} from '../src/storage/migrations';
 
 class MemStore {
@@ -24,6 +24,18 @@ describe('save v2',()=>{
   test('a newer save is never read or overwritten',()=>{const s=new MemStore();const newer=JSON.stringify({v:99,savedAt:1,check:'',data:'{}'});s.setItem(SAVE_KEY_V2,newer);expect(readSave(s).source).toBe('newer-version');expect(writeSave(s,{n:1})).toBe(false);expect(s.getItem(SAVE_KEY_V2)).toBe(newer);expect(loadProgress(s)).toEqual(defaults());});
   test('reset removes every copy',()=>{const s=new MemStore();s.setItem(LEGACY_SAVE_KEY,'{}');saveProgress(defaults(),s);saveProgress(defaults(),s);resetProgress(s);expect([...s.m.keys()]).toEqual([]);});
   test('failed write reports false and keeps the old save',()=>{const s=new MemStore();writeSave(s,{n:1});s.failAfter=0;expect(writeSave(s,{n:2})).toBe(false);s.failAfter=Infinity;expect(readSave(s).data).toEqual({n:1});});
+});
+
+describe('guarantees: backup content and version conflicts',()=>{
+  const newer=JSON.stringify({v:99,savedAt:1,check:'',data:'{"unlocked":250}'});
+  test('the backup is the previous valid state only, not all history',()=>{const s=new MemStore();writeSave(s,{n:1});writeSave(s,{n:2});writeSave(s,{n:3});s.setItem(SAVE_KEY_V2,'broken');expect(readSave(s).data).toEqual({n:2});});
+  test('backup is not refreshed from a damaged live save',()=>{const s=new MemStore();writeSave(s,{n:1});writeSave(s,{n:2});s.setItem(SAVE_KEY_V2,'broken');writeSave(s,{n:3});expect(inspectSave(s.getItem(SAVE_BACKUP_KEY))).toMatchObject({status:'valid'});expect(JSON.parse(JSON.parse(s.getItem(SAVE_BACKUP_KEY)!).data)).toEqual({n:1});});
+  test('newer live save: reported as locked, not as defaults, even with a v1 save present',()=>{const s=new MemStore();s.setItem(LEGACY_SAVE_KEY,fixture('v1-early.json'));s.setItem(SAVE_KEY_V2,newer);const r=loadProgressResult(s);expect(r.locked).toBe(true);expect(r.source).toBe('newer-version');expect(r.progress.unlocked).toBe(defaults().unlocked);});
+  test('newer backup with a damaged live save is also locked and is never overwritten',()=>{const s=new MemStore();s.setItem(SAVE_KEY_V2,'broken');s.setItem(SAVE_BACKUP_KEY,newer);s.setItem(LEGACY_SAVE_KEY,fixture('v1-early.json'));expect(readSave(s).source).toBe('newer-version');expect(writeSave(s,{n:1})).toBe(false);expect(saveProgress(defaults(),s)).toBe(false);expect(s.getItem(SAVE_BACKUP_KEY)).toBe(newer);expect(s.getItem(SAVE_KEY_V2)).toBe('broken');});
+  test('newer backup next to a valid live save blocks writes and keeps the backup',()=>{const s=new MemStore();writeSave(s,{n:1});s.setItem(SAVE_BACKUP_KEY,newer);expect(readSave(s).source).toBe('newer-version');expect(writeSave(s,{n:2})).toBe(false);expect(s.getItem(SAVE_BACKUP_KEY)).toBe(newer);expect(JSON.parse(JSON.parse(s.getItem(SAVE_KEY_V2)!).data)).toEqual({n:1});});
+  test('restart is refused while a newer save exists and removes nothing',()=>{for(const slot of [SAVE_KEY_V2,SAVE_BACKUP_KEY]){const s=new MemStore();s.setItem(slot,newer);s.setItem(LEGACY_SAVE_KEY,'{}');expect(resetProgress(s)).toBe(false);expect([...s.m.keys()].sort()).toEqual([slot,LEGACY_SAVE_KEY].sort());}});
+  test('restart works normally without a newer save',()=>{const s=new MemStore();saveProgress(defaults(),s);expect(resetProgress(s)).toBe(true);expect(s.m.size).toBe(0);});
+  test('a legitimate v2 save after a damaged slot is not mistaken for newer',()=>{const s=new MemStore();s.setItem(SAVE_BACKUP_KEY,'x');writeSave(s,{n:1});expect(readSave(s).source).toBe('v2');});
 });
 
 describe('v1 -> v2 migration',()=>{

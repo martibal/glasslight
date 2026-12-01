@@ -64,11 +64,17 @@ export function migrateFromV1(raw: string | null): SaveData | null {
 
 export interface ReadResult {data: SaveData | null; source: SaveSource}
 
+/** True when the live save or the backup was written by a newer app version. */
+export function hasNewerSave(store: Store): boolean {
+  return inspectSave(store.getItem(SAVE_KEY_V2)).status === 'newer' || inspectSave(store.getItem(SAVE_BACKUP_KEY)).status === 'newer';
+}
+
 export function readSave(store: Store, now = Date.now()): ReadResult {
+  // A save written by a newer app, in either slot, is never read as ours, never replaced by older
+  // progress and never overwritten: the caller must tell the player to update the app.
+  if (hasNewerSave(store)) return {data: null, source: 'newer-version'};
   const live = inspectSave(store.getItem(SAVE_KEY_V2));
   if (live.status === 'valid') return {data: live.data, source: 'v2'};
-  // A save written by a newer app: never read it as ours and never overwrite it.
-  if (live.status === 'newer') return {data: null, source: 'newer-version'};
 
   const bak = inspectSave(store.getItem(SAVE_BACKUP_KEY));
   if (bak.status === 'valid') {
@@ -84,10 +90,14 @@ export function readSave(store: Store, now = Date.now()): ReadResult {
   return {data: null, source: 'defaults'};
 }
 
+/**
+ * Writes a new live save and keeps the previous valid live save as the backup. The backup is the
+ * last good state before this write, not a history of all progress. Refuses (returns false) when a
+ * newer app's save is present in either slot.
+ */
 export function writeSave(store: Store, data: SaveData, now = Date.now()): boolean {
-  const prevRaw = store.getItem(SAVE_KEY_V2);
-  const prev = inspectSave(prevRaw);
-  if (prev.status === 'newer') return false;
+  if (hasNewerSave(store)) return false;
+  const prev = inspectSave(store.getItem(SAVE_KEY_V2));
   try {
     const raw = encodeSave(data, now);
     if (prev.status === 'valid') { try { store.setItem(SAVE_BACKUP_KEY, prev.raw); } catch { /* backup is best effort */ } }
@@ -97,6 +107,8 @@ export function writeSave(store: Store, data: SaveData, now = Date.now()): boole
 }
 
 /** The player asked to start over: remove every copy, including the v1 rollback copy. */
-export function clearSaves(store: ResettableStore): void {
+export function clearSaves(store: ResettableStore & Store): boolean {
+  if (hasNewerSave(store)) return false; // never delete progress this version cannot read
   for (const key of [SAVE_KEY_V2, SAVE_BACKUP_KEY, LEGACY_SAVE_KEY]) { try { store.removeItem(key); } catch { /* ignore */ } }
+  return true;
 }

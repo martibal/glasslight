@@ -4,7 +4,7 @@
 |---|---|---|
 | `glasslys-lanterns-v1` | The original save: the bare progress object. | Never. Only removed by "Restart prototype". |
 | `glasslys-save-v2` | Live save: `{v, savedAt, check, data}`. `data` is the progress as a JSON string, `check` its FNV-1a checksum. | Every save. |
-| `glasslys-save-v2.bak` | The previous valid live save. | Before each live write. |
+| `glasslys-save-v2.bak` | The last valid live save from before the most recent write. | Before each live write. |
 | `glasslys-metrics-v1` | Local play metrics, see `metrics.md`. | Metrics code. |
 
 ## Reading, in order
@@ -12,7 +12,16 @@
 2. Backup, if valid. The live save is repaired from it.
 3. The v1 save. It is copied into a v2 envelope; v1 itself is not modified.
 4. Defaults.
-A live save with `v` greater than the app knows is never read or overwritten (`newer-version`), so an older build cannot destroy a newer save.
+
+## What the backup is, and is not
+The backup holds the **previous valid state**, one write back. It is not a history: progress made between that state and the damage can be lost when the app falls back to it, and it is not refreshed from a damaged live save. The v1 copy (made at migration time) is the oldest, coarsest fallback.
+
+## Saves from a newer version
+If the live save **or the backup** has `v` greater than this app knows:
+- The save is never read as ours and never replaced by older progress or by defaults, even if a v1 save exists.
+- The app shows a blocking "Update needed" notice (`#saveLock`) instead of the game, so progress does not appear to have vanished.
+- Every write is refused (`writeSave` returns false), including the backup slot, and "Restart prototype" is refused too (`clearSaves`/`resetProgress` return false). Nothing is changed or deleted.
+Tests: `tests/storage.test.ts` ("guarantees" block) and the newer-version journey in `tests/browser/journeys.spec.ts`.
 
 ## Guarantees and how they are tested (`tests/storage.test.ts`, `tests/browser/journeys.spec.ts`)
 - Idempotent: migrating twice gives the same result and the same stored bytes.

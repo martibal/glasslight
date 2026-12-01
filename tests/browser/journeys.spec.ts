@@ -106,3 +106,18 @@ test('hint: asks the engine for the next step, spends one hint, and never errors
   await expect.poll(async () => (await save(page)).hints, { timeout: 8000 }).toBe(start - 1);
   expect(errors).toEqual([]);
 });
+
+test('a save from a newer version is reported, blocks play and writes, and is never changed', async ({ page }) => {
+  const newer = JSON.stringify({ v: 99, savedAt: 1, check: 'x', data: '{"unlocked":250}' });
+  await page.addInitScript(raw => {
+    if (!localStorage.getItem('glasslys-save-v2')) localStorage.setItem('glasslys-save-v2', raw);
+  }, newer);
+  await page.goto('/?test');
+  await expect(page.locator('#saveLock')).toContainText('Update needed');
+  await page.evaluate(() => (document.getElementById('reset') as HTMLElement).click());
+  await page.evaluate(() => (document.getElementById('reset') as HTMLElement).click());
+  await page.reload();
+  await expect(page.locator('#saveLock')).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem('glasslys-save-v2'))).toBe(newer);
+  expect(await page.evaluate(() => localStorage.getItem('glasslys-save-v2.bak'))).toBeNull();
+});

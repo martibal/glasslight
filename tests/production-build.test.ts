@@ -10,6 +10,12 @@ const FORBIDDEN: Record<string,string> = {
   'Master Edition lab': 'DEVELOPMENT SANDBOX',
   'Master markup ids': 'masterLab',
   'Master tools': 'masterSolve',
+  'Master sandbox label': 'MASTER · Sandbox',
+  'Master browser text': 'Master level browser',
+  'Master buttons': 'Browse all boards',
+  'Master world preview': 'World preview',
+  'Master solution button': 'Show solution',
+  'Master level list class': 'master-level',
   'test hook object': 'harbourStats',
   'perf meter': 'longFrames',
   'stats screen': 'Play metrics',
@@ -40,8 +46,14 @@ describe('production bundle', () => {
   for (const [label, marker] of Object.entries(FORBIDDEN)) {
     test(`production has no ${label}`, () => { expect(prod.includes(marker)).toBe(false); });
   }
+  test('production index.html has no master element ids and no leftover markers', () => {
+    expect(/id="master/.test(prod)).toBe(false);
+    expect(prod.includes('master:start')).toBe(false);
+    expect(prod.includes('master:end')).toBe(false);
+  });
   test('the master build still has the sandbox (so the checks above can fail)', () => {
     expect(master).toContain('masterLab');
+    for (const marker of Object.values(FORBIDDEN).filter(m => m !== 'longFrames' && m !== 'harbourStats')) expect(master, marker).toContain(marker);
     expect(master).toContain('DEVELOPMENT SANDBOX');
     expect(master).toContain('Play metrics');
   });
