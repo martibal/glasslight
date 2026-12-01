@@ -4,7 +4,11 @@
 
 export const METRICS_KEY = 'glasslys-metrics-v1';
 export interface BoardStat {starts: number; completes: number; seconds: number; hints: number; conflicts: number}
-export interface Metrics {firstDay: string | null; days: string[]; sessions: number; boards: Record<string, BoardStat>; milestones: Record<string, string>}
+/** Engagement signals per board, kept apart from BoardStat so older data stays valid.
+ *  firstActionSum/firstActionCount: active seconds from opening the board to the first tap or mark.
+ *  abandons: left the board without solving it. interruptions: app went to the background mid-board. */
+export interface EngageStat {firstActionSum: number; firstActionCount: number; abandons: number; interruptions: number}
+export interface Metrics {firstDay: string | null; days: string[]; sessions: number; boards: Record<string, BoardStat>; milestones: Record<string, string>; engage: Record<string, EngageStat>}
 
 /** Funnel steps in the order a player meets them. */
 export const FUNNEL: {id: string; label: string}[] = [
@@ -24,7 +28,7 @@ export const FUNNEL: {id: string; label: string}[] = [
 ];
 
 type Store = {getItem(k: string): string | null; setItem(k: string, v: string): void};
-const blank = (): Metrics => ({firstDay: null, days: [], sessions: 0, boards: {}, milestones: {}});
+const blank = (): Metrics => ({firstDay: null, days: [], sessions: 0, boards: {}, milestones: {}, engage: {}});
 
 export function loadMetrics(store: Store): Metrics {
   try {
@@ -37,6 +41,10 @@ export function loadMetrics(store: Store): Metrics {
     if (raw.boards && typeof raw.boards === 'object') for (const [id, b] of Object.entries(raw.boards as Record<string, Partial<BoardStat>>)) {
       const n = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : 0);
       m.boards[id] = {starts: n(b.starts), completes: n(b.completes), seconds: n(b.seconds), hints: n(b.hints), conflicts: n(b.conflicts)};
+    }
+    if (raw.engage && typeof raw.engage === 'object') for (const [id, b] of Object.entries(raw.engage as Record<string, Partial<EngageStat>>)) {
+      const n = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : 0);
+      m.engage[id] = {firstActionSum: n(b.firstActionSum), firstActionCount: n(b.firstActionCount), abandons: n(b.abandons), interruptions: n(b.interruptions)};
     }
     if (raw.milestones && typeof raw.milestones === 'object') for (const [k, v] of Object.entries(raw.milestones)) if (typeof v === 'string') m.milestones[k] = v;
     return m;
@@ -65,6 +73,21 @@ export function boardComplete(m: Metrics, id: string, seconds: number, hints: nu
   s.completes++; s.seconds += Math.min(3600, Math.max(0, seconds)); s.hints += hints; s.conflicts += conflicts;
 }
 
+const eng = (m: Metrics, id: string) => (m.engage[id] ||= {firstActionSum: 0, firstActionCount: 0, abandons: 0, interruptions: 0});
+export function boardFirstAction(m: Metrics, id: string, activeSeconds: number) { const e = eng(m, id); e.firstActionSum += Math.min(600, Math.max(0, activeSeconds)); e.firstActionCount++; }
+export function boardAbandon(m: Metrics, id: string) { eng(m, id).abandons++; }
+export function boardInterrupt(m: Metrics, id: string) { eng(m, id).interruptions++; }
+
+/** Time on a board that excludes the time the app spent in the background. Pure: callers pass the clock. */
+export class ActiveClock {
+  private acc = 0; private since: number | null = null;
+  start(now: number) { this.acc = 0; this.since = now; }
+  pause(now: number) { if (this.since !== null) { this.acc += Math.max(0, now - this.since); this.since = null; } }
+  resume(now: number) { if (this.since === null) this.since = now; }
+  /** Active seconds so far (inputs in milliseconds). */
+  seconds(now: number) { return (this.acc + (this.since === null ? 0 : Math.max(0, now - this.since))) / 1000; }
+}
+
 /** Boards that are started but rarely finished, or that eat hints: candidates for tuning. */
 export function hardest(m: Metrics, levels: {id: string; name: string}[], limit = 8) {
   return levels.map((l, i) => {
@@ -75,4 +98,4 @@ export function hardest(m: Metrics, levels: {id: string; name: string}[], limit 
   }).filter((x): x is NonNullable<typeof x> => !!x && x.starts > 0).sort((a, b) => b.score - a.score).slice(0, limit);
 }
 
-export function exportMetrics(m: Metrics) { return JSON.stringify({version: 1, exported: new Date().toISOString(), ...m}); }
+export function exportMetrics(m: Metrics) { return JSON.stringify({version: 2, exported: new Date().toISOString(), ...m}); }

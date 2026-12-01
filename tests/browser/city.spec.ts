@@ -49,7 +49,8 @@ test('the living Quay: earn shards, restore a building, play a workshop lantern'
   await T(page, '__t.give(60)');
   await page.locator('[data-building="glassworks"]').click();
   await page.locator('#bRestore').click();
-  await page.waitForTimeout(2800);
+  // Wait for the restoration itself (state), not a fixed delay, so slow runners stay stable.
+  await expect.poll(async () => (await T(page, '__t.city()')).tiers.glassworks, { timeout: 15000 }).toBe(2);
   await page.locator('[data-building="glassworks"]').click();
   await expect(page.locator('[data-ws]')).toHaveCount(3);
   await page.locator('[data-ws="ws-1"]').click();

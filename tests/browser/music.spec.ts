@@ -29,7 +29,7 @@ test('background music: starts on first tap, toggles, persists, separate from so
   await page.locator('#tSound').click();
   await expect(page.locator('#tSound')).toHaveAttribute('aria-pressed', 'false');
   expect((await music(page)).playing).toBe(true);
-  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('glasslys-lanterns-v1') || '{}'));
+  const saved = await page.evaluate(() => JSON.parse(JSON.parse(localStorage.getItem('glasslys-save-v2') || '{"data":"{}"}').data));
   expect(saved).toMatchObject({ sound: false, music: true });
 
   await page.locator('#bContinue').click();
