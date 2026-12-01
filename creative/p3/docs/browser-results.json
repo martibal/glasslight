@@ -1,0 +1,109 @@
+{
+  "results": [
+    {
+      "viewport": [
+        360,
+        800
+      ],
+      "Q01_cell": {
+        "x": 59,
+        "y": 274.3999938964844,
+        "width": 60.5,
+        "height": 59.5
+      },
+      "grid_bottom": 521.4000244140625,
+      "dock_top": 643,
+      "Q05_cell": {
+        "x": 59,
+        "y": 252.15208435058594,
+        "width": 48.390625,
+        "height": 47.59376525878906
+      },
+      "Q05_grid_bottom": 499.152099609375,
+      "Q05_dock_top": 643
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "Q01_cell": {
+        "x": 63.5,
+        "y": 288,
+        "width": 65.75,
+        "height": 64.75
+      },
+      "grid_bottom": 556,
+      "dock_top": 687,
+      "Q05_cell": {
+        "x": 63.5,
+        "y": 263.164794921875,
+        "width": 52.59375,
+        "height": 51.796875
+      },
+      "Q05_grid_bottom": 530.9244995117188,
+      "Q05_dock_top": 687
+    },
+    {
+      "viewport": [
+        430,
+        932
+      ],
+      "Q01_cell": {
+        "x": 69.5,
+        "y": 320.79998779296875,
+        "width": 72.75,
+        "height": 71.75
+      },
+      "grid_bottom": 616.7999877929688,
+      "dock_top": 775,
+      "Q05_cell": {
+        "x": 69.5,
+        "y": 295.95599365234375,
+        "width": 58.1875,
+        "height": 57.390625
+      },
+      "Q05_grid_bottom": 591.3707275390625,
+      "Q05_dock_top": 775
+    },
+    {
+      "frost_undo_conflict": "PASS"
+    },
+    {
+      "position": "Q01",
+      "valid_completion_and_world": "PASS",
+      "next_visible": true
+    },
+    {
+      "position": "Q02",
+      "valid_completion_and_world": "PASS",
+      "next_visible": true
+    },
+    {
+      "position": "Q03",
+      "valid_completion_and_world": "PASS",
+      "next_visible": true
+    },
+    {
+      "position": "Q04",
+      "valid_completion_and_world": "PASS",
+      "next_visible": true
+    },
+    {
+      "position": "Q05",
+      "valid_completion_and_world": "PASS",
+      "next_visible": true
+    },
+    {
+      "position": "Q06",
+      "valid_completion_and_world": "PASS",
+      "next_visible": true
+    },
+    {
+      "inspection_isolated": "PASS",
+      "landmark": "PASS",
+      "reload": "NOT RUN \u2014 navigation blocked by browser policy"
+    }
+  ],
+  "pageErrors": []
+}

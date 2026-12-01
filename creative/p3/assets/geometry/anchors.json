@@ -1,0 +1,71 @@
+{
+  "units": "m",
+  "up": "+Y",
+  "face0Normal": [
+    0,
+    0,
+    1
+  ],
+  "faceWidth": 1.7,
+  "paneHeight": 1.7,
+  "paneCenterY": 0,
+  "faceRadius": 0.4907477288111819,
+  "cellPlaneOffset": 0.02,
+  "capTopY": 1.26,
+  "baseBottomY": -1.01,
+  "anchor_post": [
+    0,
+    -1.01,
+    0
+  ],
+  "anchor_projection": [
+    0,
+    -1.95,
+    0
+  ],
+  "faceAnglesDegrees": [
+    0,
+    120,
+    240
+  ],
+  "models": [
+    {
+      "file": "assets/geometry/lantern_housing.glb",
+      "triangles": 732,
+      "meshes": 24,
+      "bounds": [
+        [
+          -0.944350004196167,
+          -1.0099999904632568,
+          -1.0904414653778076
+        ],
+        [
+          0.944350004196167,
+          1.2728264331817627,
+          0.5452207326889038
+        ]
+      ],
+      "bytes": 19692,
+      "parse": "PASS"
+    },
+    {
+      "file": "assets/geometry/lantern_post.glb",
+      "triangles": 36,
+      "meshes": 3,
+      "bounds": [
+        [
+          -0.20999999344348907,
+          -1.9500000476837158,
+          -0.18000000715255737
+        ],
+        [
+          0.20999999344348907,
+          -0.9900000095367432,
+          0.18000000715255737
+        ]
+      ],
+      "bytes": 2716,
+      "parse": "PASS"
+    }
+  ]
+}

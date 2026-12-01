@@ -1,0 +1,1655 @@
+{
+  "package": "Glasslight P3 creative production candidate",
+  "version": "1.0.0-gpt",
+  "date": "2026-12-01",
+  "repoSnapshot": "9fe8e81e0e604c2bf6951df5e162a8aa244f0124",
+  "files": [
+    {
+      "file": "README.md",
+      "role": "README.md",
+      "format": "md",
+      "bytes": 4080,
+      "sha256": "c0c0a7872a79d9a7e2b2074f4a990848f94e5b00df731974002a8d1ed6c90d27",
+      "origin": "original authored in this GPT production",
+      "generator": null
+    },
+    {
+      "file": "assets/audio/clear_0.m4a",
+      "role": "audio.original",
+      "format": "m4a",
+      "bytes": 4270,
+      "sha256": "146a16780129998fec5b22b0ca9e539e2e64f777052bb43e356c73a048df53d3",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/clear_0.ogg",
+      "role": "audio.original",
+      "format": "ogg",
+      "bytes": 6405,
+      "sha256": "eee592647d7cbf0fdd78a76aa76aec504d25c64dfa553fb7cd9a30ee99f7b77d",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/clear_1.m4a",
+      "role": "audio.original",
+      "format": "m4a",
+      "bytes": 4286,
+      "sha256": "6192b9bd4dfd2e72ca1ffe96918e8e492859eb065978d15464ba6a570bb0ade1",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/clear_1.ogg",
+      "role": "audio.original",
+      "format": "ogg",
+      "bytes": 6337,
+      "sha256": "7ba1643ee337b088b92a60ecd60cf448cde0a29ff096ab35a1be129e0b53ad75",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/clear_2.m4a",
+      "role": "audio.original",
+      "format": "m4a",
+      "bytes": 4294,
+      "sha256": "a3e3bdef123b1e6ddc26623d30ac932479bf2d63a522db3874c281968fe1ab00",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/clear_2.ogg",
+      "role": "audio.original",
+      "format": "ogg",
+      "bytes": 6415,
+      "sha256": "b1314fe21225d8de5e714a01288920e58636aeb13e7e061dc4f4268f63830310",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/completion_0.m4a",
+      "role": "audio.original",
+      "format": "m4a",
+      "bytes": 31827,
+      "sha256": "c7cfd27dcd3c8b2ee3dab2398914c8c382b43899a9891ab205b0d280808be357",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/completion_0.ogg",
+      "role": "audio.original",
+      "format": "ogg",
+      "bytes": 20920,
+      "sha256": "17aec4b897f0802d0ceabbb0fcfa7b88260714c665c91ced21b21be38b7c6ae2",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/completion_1.m4a",
+      "role": "audio.original",
+      "format": "m4a",
+      "bytes": 31816,
+      "sha256": "69700da9daa2aa6478e1957534248ddab2751afd201f12a9d31da6a810eb66a4",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/completion_1.ogg",
+      "role": "audio.original",
+      "format": "ogg",
+      "bytes": 20915,
+      "sha256": "1b8f05055a145bd6105121f1311fce75b60faa83f53bbcbb8b6e62dd67c79b76",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/completion_2.m4a",
+      "role": "audio.original",
+      "format": "m4a",
+      "bytes": 31802,
+      "sha256": "d512ded8abd394c675d75ca6eecd5d9aab4bb9af0099a3a9e789b0ca81a6002d",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/completion_2.ogg",
+      "role": "audio.original",
+      "format": "ogg",
+      "bytes": 20747,
+      "sha256": "073ab4998e482bd7e3a06d171232a639c9ee3147bab09e2703a8a1ab0ef534a7",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/demo_the_quay.m4a",
+      "role": "audio.original",
+      "format": "m4a",
+      "bytes": 843156,
+      "sha256": "e86398f272815e2b4c08dfd421fd9658e1e1fbeb10e141522edd69931811a6f8",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/demo_the_quay.ogg",
+      "role": "audio.original",
+      "format": "ogg",
+      "bytes": 814522,
+      "sha256": "cedece91f6951c1f10d2cbc78674bded2df654ffed05c916d6b3c3a563e51d71",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/face_0.m4a",
+      "role": "audio.original",
+      "format": "m4a",
+      "bytes": 12736,
+      "sha256": "60b2c3d2034d3cd3b60497e1c43a0ca14e53caf1fa5cc327cc391a8792e8a37b",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/face_0.ogg",
+      "role": "audio.original",
+      "format": "ogg",
+      "bytes": 10028,
+      "sha256": "7f5a32a60ec93f6272880c75467eef0489c0fa59f5b092e749faaf2e0a05293d",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/face_1.m4a",
+      "role": "audio.original",
+      "format": "m4a",
+      "bytes": 12796,
+      "sha256": "5e33157e51198367d68973cecb829ba9d1a75dae0a876a661fa4bb02d2eb31e5",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/face_1.ogg",
+      "role": "audio.original",
+      "format": "ogg",
+      "bytes": 10197,
+      "sha256": "d7bce3c259c275aa88095a290ce729854f91558aaefb504b4a51d355ef204b23",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/face_2.m4a",
+      "role": "audio.original",
+      "format": "m4a",
+      "bytes": 12780,
+      "sha256": "91589fa4727d5892770cac41e963315f4d9fe4889669e1cb339c76d175192253",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/face_2.ogg",
+      "role": "audio.original",
+      "format": "ogg",
+      "bytes": 10580,
+      "sha256": "e24a600899f8ffc8ece60cf3a2ada0bf4f9d16620b603fa8463b73234f217641",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/frost_0.m4a",
+      "role": "audio.original",
+      "format": "m4a",
+      "bytes": 6305,
+      "sha256": "cde7878f266da1c266fc205a5d940c632b5122561eded8c3e7bddd9a22193973",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/frost_0.ogg",
+      "role": "audio.original",
+      "format": "ogg",
+      "bytes": 8293,
+      "sha256": "f9ffe28bc0757e13b5519b0ed5177ddbb58c249a68a6f6f22aec20a6d423677f",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/frost_1.m4a",
+      "role": "audio.original",
+      "format": "m4a",
+      "bytes": 6291,
+      "sha256": "05c5e78912e130de9595afca006cc35e3c75db4bfc73a10aae138097f84bae2f",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/frost_1.ogg",
+      "role": "audio.original",
+      "format": "ogg",
+      "bytes": 8254,
+      "sha256": "added60cbbaa2a9fdfeceb9cf16bddd1e3c2a5948300cc7da2e1efdf8132b212",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/frost_2.m4a",
+      "role": "audio.original",
+      "format": "m4a",
+      "bytes": 6297,
+      "sha256": "a8bc4334645369d5e2eb1c69725d32fa564578b937b384498dde988d4463613b",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/frost_2.ogg",
+      "role": "audio.original",
+      "format": "ogg",
+      "bytes": 8297,
+      "sha256": "60e639f666f5de4fd70f33d861cc72e6b1dc5293bfd5627e39edcf9a2d3e7e3a",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/light_0.m4a",
+      "role": "audio.original",
+      "format": "m4a",
+      "bytes": 8243,
+      "sha256": "d43f87e3dd495737ec9c12d9ede6e98e6f21a3e6a220e655a89b215beef470d5",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/light_0.ogg",
+      "role": "audio.original",
+      "format": "ogg",
+      "bytes": 7814,
+      "sha256": "7ea6575bc3d5556d30a45a2a9ffd6a0ce16d84c22c13540b95350e8fc0e3d17e",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/light_1.m4a",
+      "role": "audio.original",
+      "format": "m4a",
+      "bytes": 8250,
+      "sha256": "3343009e7016a80debed378197dabba4e16a519f31243a6eb7e007d5247b7328",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/light_1.ogg",
+      "role": "audio.original",
+      "format": "ogg",
+      "bytes": 7821,
+      "sha256": "a2c7b6eefd7e3949e001e3ea51cbfe3bac25d957e86594ec40f9506843973c44",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/light_2.m4a",
+      "role": "audio.original",
+      "format": "m4a",
+      "bytes": 8263,
+      "sha256": "90f5d919ba128476e2a5bfaa194088f796b831df27b321096832abe38457dc9e",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/light_2.ogg",
+      "role": "audio.original",
+      "format": "ogg",
+      "bytes": 7776,
+      "sha256": "cbc89134da02a88faa9efb6b1ea6438819363f4464c80d539f3cfff9b148ee55",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/quay_bowed_resonator.m4a",
+      "role": "audio.original",
+      "format": "m4a",
+      "bytes": 778883,
+      "sha256": "26b68d8985cab2c46a8c1977b2c2e5071980dcdb9ec21a2b9fce504f6343a978",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/quay_bowed_resonator.ogg",
+      "role": "audio.original",
+      "format": "ogg",
+      "bytes": 758932,
+      "sha256": "dcd288dca3890e1af63cc9adf3fd92a5826147e34ed688f5118dc1f81494cf46",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/region_0.m4a",
+      "role": "audio.original",
+      "format": "m4a",
+      "bytes": 10832,
+      "sha256": "72f65057bc2d9a6ff61a5e3ab0a28d8913b0d8d95bc0f2aabe721ec45e938e8c",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/region_0.ogg",
+      "role": "audio.original",
+      "format": "ogg",
+      "bytes": 9757,
+      "sha256": "8640f9bfe3a59660eb585182f5db9d9a54b95fae44be89a2ef5f773adaa8183c",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/region_1.m4a",
+      "role": "audio.original",
+      "format": "m4a",
+      "bytes": 10875,
+      "sha256": "113c046eeee31feb415e7768a1190890738416ca5abfdff5c1a44c77d4afc433",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/region_1.ogg",
+      "role": "audio.original",
+      "format": "ogg",
+      "bytes": 9792,
+      "sha256": "3c8d05a8fa913abb6e54a14572e2f96bcf12e837d18278ac172590963f7b1c30",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/region_2.m4a",
+      "role": "audio.original",
+      "format": "m4a",
+      "bytes": 10820,
+      "sha256": "f683232c15046625f301ef83fcd0501fc501d15132706e1b2057ff241f9e7e4e",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/region_2.ogg",
+      "role": "audio.original",
+      "format": "ogg",
+      "bytes": 9701,
+      "sha256": "e19170405ad077327794111b64458151d6502395dcfa66ed3a5becb8f789b89f",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/winter_air.m4a",
+      "role": "audio.original",
+      "format": "m4a",
+      "bytes": 777899,
+      "sha256": "9f69fd5eabb5f2b2e8ba45ce82fac81364fc6a39c8d3a18827a5b123e12b5b2b",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/winter_air.ogg",
+      "role": "audio.original",
+      "format": "ogg",
+      "bytes": 774724,
+      "sha256": "ecf546f6a4e662022006f9987589ee67e68d6c5b2e1b4b737c37d994bdbc62ec",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/world_0.m4a",
+      "role": "audio.original",
+      "format": "m4a",
+      "bytes": 42736,
+      "sha256": "5df97939088d4685472577e63614f306d9cf1973e8d41e57e6627908b451bdac",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/world_0.ogg",
+      "role": "audio.original",
+      "format": "ogg",
+      "bytes": 27596,
+      "sha256": "66a3c874f3fb183532988a998e433e642d01b92fae8bfba2b0ac7966f8799b37",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/world_1.m4a",
+      "role": "audio.original",
+      "format": "m4a",
+      "bytes": 42722,
+      "sha256": "6bb3df84946acf1b84b10d38baa3bfb723d86dcabc517136119b3926e35f2aea",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/world_1.ogg",
+      "role": "audio.original",
+      "format": "ogg",
+      "bytes": 27693,
+      "sha256": "7ee2f9da26656cb4cda8a95e0b8f6b5f841424290a309422cd5c9311518acf03",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/world_2.m4a",
+      "role": "audio.original",
+      "format": "m4a",
+      "bytes": 42437,
+      "sha256": "9ff0fe80d8a2a001f8344b504ec0163ab0e57c62ff31a797d35a1a3996bc372c",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/audio/world_2.ogg",
+      "role": "audio.original",
+      "format": "ogg",
+      "bytes": 27749,
+      "sha256": "945f7e72a97f6c91087a585688405d2cd44e22c04cf6907d84af144e9e27f72b",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_audio.py"
+    },
+    {
+      "file": "assets/geometry/anchors.json",
+      "role": "lantern.geometry_or_anchor",
+      "format": "json",
+      "bytes": 1220,
+      "sha256": "937db1688fe2f1d598817c67dc8011621ae96ebda8a838947fbcd6f3ce3b5d72",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_geometry.py"
+    },
+    {
+      "file": "assets/geometry/lantern_housing.glb",
+      "role": "lantern.geometry_or_anchor",
+      "format": "glb",
+      "bytes": 19692,
+      "sha256": "1a33852db1a146f0ece7c5777f2812939adf64e7e4472b6644ea6b765a2c23ea",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_geometry.py"
+    },
+    {
+      "file": "assets/geometry/lantern_post.glb",
+      "role": "lantern.geometry_or_anchor",
+      "format": "glb",
+      "bytes": 2716,
+      "sha256": "1a850116909e957b55eb62ae689ada4eda9e53182aa11f2001bfa4d2f54feaa6",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_geometry.py"
+    },
+    {
+      "file": "assets/glass/conflict.png",
+      "role": "glass.material_or_icon",
+      "format": "png",
+      "bytes": 2372,
+      "sha256": "fe66834c1b68921998648688bfefb90bdcd19ec140d0d98c0d62673fa15d2e89",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        256,
+        256
+      ],
+      "rgbaDecodedBytes": 262144
+    },
+    {
+      "file": "assets/glass/conflict.svg",
+      "role": "glass.material_or_icon",
+      "format": "svg",
+      "bytes": 302,
+      "sha256": "b50db1736cad9a63512192e4253f6ec624efdaf5a56ca482f184970b0323ac76",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/glass/frost_0.png",
+      "role": "glass.material_or_icon",
+      "format": "png",
+      "bytes": 28143,
+      "sha256": "4aec3e5b0fb6bd3f6127fcbed285275fa57eaca4ff551fc2750a9d6fce4e144d",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        256,
+        256
+      ],
+      "rgbaDecodedBytes": 262144
+    },
+    {
+      "file": "assets/glass/frost_0.svg",
+      "role": "glass.material_or_icon",
+      "format": "svg",
+      "bytes": 17413,
+      "sha256": "a253d144f8421cc8e77b84ed842269e4e46dc435dde649f4e2c644e4851491be",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/glass/frost_1.png",
+      "role": "glass.material_or_icon",
+      "format": "png",
+      "bytes": 30658,
+      "sha256": "aed7d8c8f0327ce80c6268b0cca980aa96be838593cbf084fd5b0fef8720378f",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        256,
+        256
+      ],
+      "rgbaDecodedBytes": 262144
+    },
+    {
+      "file": "assets/glass/frost_1.svg",
+      "role": "glass.material_or_icon",
+      "format": "svg",
+      "bytes": 17411,
+      "sha256": "0100c2da79cf90124627a07ef67e8a93f1d0f9c61441886acccf68d8efd39816",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/glass/frost_2.png",
+      "role": "glass.material_or_icon",
+      "format": "png",
+      "bytes": 28415,
+      "sha256": "26d7b0bc86dc74ad596febf8dba4366236163fb306c4dd61fab28796e2f9d200",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        256,
+        256
+      ],
+      "rgbaDecodedBytes": 262144
+    },
+    {
+      "file": "assets/glass/frost_2.svg",
+      "role": "glass.material_or_icon",
+      "format": "svg",
+      "bytes": 17432,
+      "sha256": "d7b8c67f65a5b0ef2c9ef8ee40d80b713ec107998497f0065f55fc54fb29a296",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/glass/frost_3.png",
+      "role": "glass.material_or_icon",
+      "format": "png",
+      "bytes": 28935,
+      "sha256": "7f737d4beae6d1f1e1656d5db19fa277f81aa57461fef43d03cc37d151f51bd0",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        256,
+        256
+      ],
+      "rgbaDecodedBytes": 262144
+    },
+    {
+      "file": "assets/glass/frost_3.svg",
+      "role": "glass.material_or_icon",
+      "format": "svg",
+      "bytes": 17430,
+      "sha256": "8b2903b2efdfe27a9638c93f756676e84554dee18b545e95d8f87e5618071e7e",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/glass/given.png",
+      "role": "glass.material_or_icon",
+      "format": "png",
+      "bytes": 7662,
+      "sha256": "aebe36cb6e1ba60058125227016e96187deae2723053a2caf1e6177081c8eee9",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        256,
+        256
+      ],
+      "rgbaDecodedBytes": 262144
+    },
+    {
+      "file": "assets/glass/given.svg",
+      "role": "glass.material_or_icon",
+      "format": "svg",
+      "bytes": 602,
+      "sha256": "bf1ddfa2dfa2a2d008ec9ee3a24cf7681807ff43d2461ee2e8d6136723bd6ee1",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/glass/glass_0.png",
+      "role": "glass.material_or_icon",
+      "format": "png",
+      "bytes": 10215,
+      "sha256": "8595c3397627ab178a3444167ae47879c4ea63bfe4097dfe03729dfb1e6c2bb3",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        256,
+        256
+      ],
+      "rgbaDecodedBytes": 262144
+    },
+    {
+      "file": "assets/glass/glass_0.svg",
+      "role": "glass.material_or_icon",
+      "format": "svg",
+      "bytes": 4235,
+      "sha256": "4d7d90118012904ecf63d124132981c1c1f1167499571bd748fcaba1d49ab50e",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/glass/glass_1.png",
+      "role": "glass.material_or_icon",
+      "format": "png",
+      "bytes": 12301,
+      "sha256": "47ab7089a16324fb63596b317ee4a7cc9a5a10eda9e76700cac475fd82fd7638",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        256,
+        256
+      ],
+      "rgbaDecodedBytes": 262144
+    },
+    {
+      "file": "assets/glass/glass_1.svg",
+      "role": "glass.material_or_icon",
+      "format": "svg",
+      "bytes": 4240,
+      "sha256": "2ea98ab7f5e425a68afa170de45bfc9c768ed90354ea8781bb92696ff5826548",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/glass/glass_2.png",
+      "role": "glass.material_or_icon",
+      "format": "png",
+      "bytes": 21218,
+      "sha256": "dd83097dd3f31f9f0f357654f6e3c4e98a8d9aeddd30890e6fcccc40c5c8cb85",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        256,
+        256
+      ],
+      "rgbaDecodedBytes": 262144
+    },
+    {
+      "file": "assets/glass/glass_2.svg",
+      "role": "glass.material_or_icon",
+      "format": "svg",
+      "bytes": 4339,
+      "sha256": "d327050db10f73a3f1c04fa46fac3db52113b1c650198a8eaeee1445d43b6014",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/glass/glass_3.png",
+      "role": "glass.material_or_icon",
+      "format": "png",
+      "bytes": 13657,
+      "sha256": "455f15052788b3e9cf208d33209b86e560143d90602310490e44e32c6aa1d34b",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        256,
+        256
+      ],
+      "rgbaDecodedBytes": 262144
+    },
+    {
+      "file": "assets/glass/glass_3.svg",
+      "role": "glass.material_or_icon",
+      "format": "svg",
+      "bytes": 4418,
+      "sha256": "d5b98037408ab0548e38107c709f247f7bc7a1a1299c7ddb337c835b1d8a933c",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/glass/glass_4.png",
+      "role": "glass.material_or_icon",
+      "format": "png",
+      "bytes": 11940,
+      "sha256": "2a9270c49fb626f2a23962898f4bf9c05e4d27da702e242141aaec97d915a4a7",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        256,
+        256
+      ],
+      "rgbaDecodedBytes": 262144
+    },
+    {
+      "file": "assets/glass/glass_4.svg",
+      "role": "glass.material_or_icon",
+      "format": "svg",
+      "bytes": 6487,
+      "sha256": "28ba97221ce2beccae9d9bc9d9afe72a2fbdc341c443f5f3933ffaca9cf52601",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/glass/glass_5.png",
+      "role": "glass.material_or_icon",
+      "format": "png",
+      "bytes": 12118,
+      "sha256": "8748594745c7c6eda0a387ff8ae30c29c678eb1eab07fb4463cf856b97b19041",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        256,
+        256
+      ],
+      "rgbaDecodedBytes": 262144
+    },
+    {
+      "file": "assets/glass/glass_5.svg",
+      "role": "glass.material_or_icon",
+      "format": "svg",
+      "bytes": 6498,
+      "sha256": "8ce3ec64d8b62d7f941d0359a9143b37c884f689f0b480c998e2c304f94cf50e",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/glass/glass_6.png",
+      "role": "glass.material_or_icon",
+      "format": "png",
+      "bytes": 21590,
+      "sha256": "63b749729e604480f1f6fd29f98226f854d1263d3dc0b6bc608a60c33c029246",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        256,
+        256
+      ],
+      "rgbaDecodedBytes": 262144
+    },
+    {
+      "file": "assets/glass/glass_6.svg",
+      "role": "glass.material_or_icon",
+      "format": "svg",
+      "bytes": 6598,
+      "sha256": "af9b23b2717cd9ae42f519ddb86f1c3df9728eb9ed210aecfa869151fec367d3",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/glass/glass_7.png",
+      "role": "glass.material_or_icon",
+      "format": "png",
+      "bytes": 20369,
+      "sha256": "e6cdce645877bcff54819c7f98d9cc4ce1ab20ed465f8ac96eccfca69cbdd27b",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        256,
+        256
+      ],
+      "rgbaDecodedBytes": 262144
+    },
+    {
+      "file": "assets/glass/glass_7.svg",
+      "role": "glass.material_or_icon",
+      "format": "svg",
+      "bytes": 6667,
+      "sha256": "1078b635175e06d2351a77d2dc42ad05d2d74104aa704e138355e6ad5695afc9",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/glass/hint.png",
+      "role": "glass.material_or_icon",
+      "format": "png",
+      "bytes": 839,
+      "sha256": "8984cac0ae07a7fd670e7aa13492ff59ad9d4849749e1ff89be630fdd25ee576",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        256,
+        256
+      ],
+      "rgbaDecodedBytes": 262144
+    },
+    {
+      "file": "assets/glass/hint.svg",
+      "role": "glass.material_or_icon",
+      "format": "svg",
+      "bytes": 203,
+      "sha256": "a6f892940e7e44c75ca2d9aac32708692717797d831b7ff00ed40d33a8b4ba1d",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/glass/lantern_base.svg",
+      "role": "glass.material_or_icon",
+      "format": "svg",
+      "bytes": 590,
+      "sha256": "16b4c7ff6bc2b8bcdb9c214207a82d6c81ecf81c5a4cdb380a318d19ed0a5320",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/glass/lantern_cap.svg",
+      "role": "glass.material_or_icon",
+      "format": "svg",
+      "bytes": 937,
+      "sha256": "76d4b78cfe3a40e8d95aa2482c1506626235e592d49a692085ebbcbb3d3b2e37",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/glass/lead_material.png",
+      "role": "glass.material_or_icon",
+      "format": "png",
+      "bytes": 17607,
+      "sha256": "86557a4bc40d8edca1c5a8ed5aacf590e545369b3dfb2171eb4bd3f2242938ad",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        256,
+        256
+      ],
+      "rgbaDecodedBytes": 262144
+    },
+    {
+      "file": "assets/glass/lead_material.svg",
+      "role": "glass.material_or_icon",
+      "format": "svg",
+      "bytes": 69473,
+      "sha256": "3513e97e88ef9ccb8ea2826f7920bbcffb1b36b3f2d765b50689afdea14760c2",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/glass/light.png",
+      "role": "glass.material_or_icon",
+      "format": "png",
+      "bytes": 6811,
+      "sha256": "dc5797a77dce45e8082b1223f97557a06346d096b87ded54598ced598d6fb522",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        256,
+        256
+      ],
+      "rgbaDecodedBytes": 262144
+    },
+    {
+      "file": "assets/glass/light.svg",
+      "role": "glass.material_or_icon",
+      "format": "svg",
+      "bytes": 432,
+      "sha256": "2c151cae3501b41c8607e914395cab439526adaec2175a99ea6fede1ac8580bc",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/glass/paper_grain.png",
+      "role": "glass.material_or_icon",
+      "format": "png",
+      "bytes": 25946,
+      "sha256": "d53b253d1b9e57e2aa5799f3725bf6ee19fe7810113bf720507c9605a286d1d3",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        256,
+        256
+      ],
+      "rgbaDecodedBytes": 262144
+    },
+    {
+      "file": "assets/glass/paper_grain.svg",
+      "role": "glass.material_or_icon",
+      "format": "svg",
+      "bytes": 119830,
+      "sha256": "5de7813644cf4ab7505e2517cf7040d4bf6b39e3b283c1a4b15b568dfa68f51d",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/glass/projection.png",
+      "role": "glass.material_or_icon",
+      "format": "png",
+      "bytes": 35382,
+      "sha256": "087a931289cf8791b4c0b640960e3cb6935975d9cdfeba88bf5ef1d230a6702a",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        256,
+        256
+      ],
+      "rgbaDecodedBytes": 262144
+    },
+    {
+      "file": "assets/glass/projection.svg",
+      "role": "glass.material_or_icon",
+      "format": "svg",
+      "bytes": 462,
+      "sha256": "7372c74e7edcd3de7460142395208fcc082168bbfd350a4b545d47dacc9c7eb5",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/world/00_sky.png",
+      "role": "world.layer",
+      "format": "png",
+      "bytes": 20956,
+      "sha256": "2a2f9a1a62af8bc1230277db037635a335b25009c1c061eb2fc72ee0112a6f00",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        512,
+        1024
+      ],
+      "rgbaDecodedBytes": 2097152
+    },
+    {
+      "file": "assets/world/00_sky.svg",
+      "role": "world.layer",
+      "format": "svg",
+      "bytes": 105051,
+      "sha256": "a6a40f02d62f057d77800a024a017e1f512b9ca639c3fa43077f5cd88cbbdcb5",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/world/01_fjord.png",
+      "role": "world.layer",
+      "format": "png",
+      "bytes": 18240,
+      "sha256": "24acb13e3bedc2d369454712962875ea1eb0888c7b152666f9eeb4fc5c3e2345",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        512,
+        1024
+      ],
+      "rgbaDecodedBytes": 2097152
+    },
+    {
+      "file": "assets/world/01_fjord.svg",
+      "role": "world.layer",
+      "format": "svg",
+      "bytes": 769,
+      "sha256": "5b60992bf1d47c58357558b1a50c0c42d8486437541d2884ecf01ab16f5193e3",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/world/02_harbour.png",
+      "role": "world.layer",
+      "format": "png",
+      "bytes": 12455,
+      "sha256": "8b823a2196010965250c7a8216b4e049aa53d892633704e4ea2b1d7bf773a7ce",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        512,
+        1024
+      ],
+      "rgbaDecodedBytes": 2097152
+    },
+    {
+      "file": "assets/world/02_harbour.svg",
+      "role": "world.layer",
+      "format": "svg",
+      "bytes": 21426,
+      "sha256": "34a218ae4d66c2747858f4fa5b707833eeeaa47ae710ee43cbeccc78f6970a6d",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/world/03_street.png",
+      "role": "world.layer",
+      "format": "png",
+      "bytes": 58629,
+      "sha256": "102c4dd932fb9df1f60ade6cf6e04434fe824f29179c8bac01241f0a523afc8b",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        512,
+        1024
+      ],
+      "rgbaDecodedBytes": 2097152
+    },
+    {
+      "file": "assets/world/03_street.svg",
+      "role": "world.layer",
+      "format": "svg",
+      "bytes": 160947,
+      "sha256": "39bb59855bb74f4a00323c621f6fedd9a64fa5f9d26a35c0892d83ea276539da",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/world/04_far_houses.png",
+      "role": "world.layer",
+      "format": "png",
+      "bytes": 23465,
+      "sha256": "b3f7077fb1695505322636c887c2ddc372c76146b18d3133bfd177d35b142ca7",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        512,
+        1024
+      ],
+      "rgbaDecodedBytes": 2097152
+    },
+    {
+      "file": "assets/world/04_far_houses.svg",
+      "role": "world.layer",
+      "format": "svg",
+      "bytes": 19031,
+      "sha256": "2881cbe2615cc5214c907f13b6e1e735bdefb820c315428395a4d2779b92b303",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/world/05_near_houses.png",
+      "role": "world.layer",
+      "format": "png",
+      "bytes": 19479,
+      "sha256": "3b327e59cd2ccfa735dc64e1dca7acded4c09725fcad10d2837d8762aa16b5ce",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        512,
+        1024
+      ],
+      "rgbaDecodedBytes": 2097152
+    },
+    {
+      "file": "assets/world/05_near_houses.svg",
+      "role": "world.layer",
+      "format": "svg",
+      "bytes": 17464,
+      "sha256": "2c7f1e2768a694d4bfea33005bde860b8e6eccbc75c839be5ed78397e92c18e3",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/world/06_windows.png",
+      "role": "world.layer",
+      "format": "png",
+      "bytes": 7448,
+      "sha256": "aa1c7d2211465d7a3fb301360fd6693831888732723977a2e091ea020d14f03c",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        512,
+        1024
+      ],
+      "rgbaDecodedBytes": 2097152
+    },
+    {
+      "file": "assets/world/06_windows.svg",
+      "role": "world.layer",
+      "format": "svg",
+      "bytes": 5586,
+      "sha256": "13eecb4a534e743f619a739def2295409f261c1c7bc2e830f15dfb7def1ae98d",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/world/07_foreground.png",
+      "role": "world.layer",
+      "format": "png",
+      "bytes": 30538,
+      "sha256": "7d9278a396f75d59dc05781cf98e1b1121353143c757700791ca6fb4823ded49",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        512,
+        1024
+      ],
+      "rgbaDecodedBytes": 2097152
+    },
+    {
+      "file": "assets/world/07_foreground.svg",
+      "role": "world.layer",
+      "format": "svg",
+      "bytes": 77704,
+      "sha256": "6a780f4a20526291b8a4cfa69ec90d390dc685e27d57ff436d9310f97be91487",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/world/corner-window.png",
+      "role": "world.change",
+      "format": "png",
+      "bytes": 7699,
+      "sha256": "c52dbcf50bc05a250d597d2754eb4d9d7e3fafd308b6910dbea6dda37fe7011d",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        512,
+        1024
+      ],
+      "rgbaDecodedBytes": 2097152
+    },
+    {
+      "file": "assets/world/corner-window.svg",
+      "role": "world.change",
+      "format": "svg",
+      "bytes": 2267,
+      "sha256": "7594fdbcdc3b998d6e0b430f7b0404166d9ba977ded4e6b62f219d9caf8d5a9c",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/world/corner-window_mask.png",
+      "role": "world.mask",
+      "format": "png",
+      "bytes": 2433,
+      "sha256": "e7e66a10ae0f7876ebdb380c4640226b0c07807a92075c47d515ab019be5940b",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        512,
+        1024
+      ],
+      "rgbaDecodedBytes": 2097152
+    },
+    {
+      "file": "assets/world/corner-window_mask.svg",
+      "role": "world.mask",
+      "format": "svg",
+      "bytes": 192,
+      "sha256": "2169f68104bc5d8670f351789f1df3fff246aa296eca51410fffd5ba5f8c9c66",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/world/first-entrance.png",
+      "role": "world.change",
+      "format": "png",
+      "bytes": 9720,
+      "sha256": "75238550a044646d4567875b5dbfac8ad6c2b0eaca2bdc0bf3f8af38b513493f",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        512,
+        1024
+      ],
+      "rgbaDecodedBytes": 2097152
+    },
+    {
+      "file": "assets/world/first-entrance.svg",
+      "role": "world.change",
+      "format": "svg",
+      "bytes": 1949,
+      "sha256": "dafbbd38176135c0607e492a87f0ad062763dce0c3b4e6f9e11b410d88d77003",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/world/first-entrance_mask.png",
+      "role": "world.mask",
+      "format": "png",
+      "bytes": 2626,
+      "sha256": "56f16a65b764acc51a275677078f7946f851679e08dbbf4fa6826c08c8e51403",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        512,
+        1024
+      ],
+      "rgbaDecodedBytes": 2097152
+    },
+    {
+      "file": "assets/world/first-entrance_mask.svg",
+      "role": "world.mask",
+      "format": "svg",
+      "bytes": 191,
+      "sha256": "f4b28769aa8c262045856adc72db3c2f8145bcc15b4ad8215738193dea0bd3fd",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/world/first-pane.png",
+      "role": "world.change",
+      "format": "png",
+      "bytes": 3932,
+      "sha256": "21bcaad2dd15e4f2acadcd47d73126fd2969f720fcc1f7cea00003a7e2e862bd",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        512,
+        1024
+      ],
+      "rgbaDecodedBytes": 2097152
+    },
+    {
+      "file": "assets/world/first-pane.svg",
+      "role": "world.change",
+      "format": "svg",
+      "bytes": 197,
+      "sha256": "f95bbe4d6f63269c1004bbc800a74c76c1fba1f1b26dadada586a62c6fbb78f8",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/world/first-pane_mask.png",
+      "role": "world.mask",
+      "format": "png",
+      "bytes": 3593,
+      "sha256": "565e91ff135b275ff66cb868c97c38c1e4a46ce21f735faeb52b25a8dcec5ee2",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        512,
+        1024
+      ],
+      "rgbaDecodedBytes": 2097152
+    },
+    {
+      "file": "assets/world/first-pane_mask.svg",
+      "role": "world.mask",
+      "format": "svg",
+      "bytes": 184,
+      "sha256": "3b9c31f8c4af541dc7438426c3c52e8a027d4fb29602398234ca9d87abe91bb7",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/world/first-window.png",
+      "role": "world.change",
+      "format": "png",
+      "bytes": 5546,
+      "sha256": "91699c91d07ae5f151e04df31340a62dcf79521c558473c0b098464e7f119213",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        512,
+        1024
+      ],
+      "rgbaDecodedBytes": 2097152
+    },
+    {
+      "file": "assets/world/first-window.svg",
+      "role": "world.change",
+      "format": "svg",
+      "bytes": 1283,
+      "sha256": "792bd6acacba28837593cfd7d3cd7729640e861f511d9ec20849c0d9839aebf4",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/world/first-window_mask.png",
+      "role": "world.mask",
+      "format": "png",
+      "bytes": 2354,
+      "sha256": "766e7783a5bbdb893d39c3a79b5b5f063a8bb7f08a937ca964abebb528ee490d",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        512,
+        1024
+      ],
+      "rgbaDecodedBytes": 2097152
+    },
+    {
+      "file": "assets/world/first-window_mask.svg",
+      "role": "world.mask",
+      "format": "svg",
+      "bytes": 129,
+      "sha256": "374d3d9f84dc7c37e3098fd35fe5c61f79d09171c2dd558f167d2025c6de8424",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/world/joined-street.png",
+      "role": "world.change",
+      "format": "png",
+      "bytes": 11634,
+      "sha256": "94b72fdf87995f5c6198f5917894f4ddca3fad4e458c1855b4e2dabbee02ead2",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        512,
+        1024
+      ],
+      "rgbaDecodedBytes": 2097152
+    },
+    {
+      "file": "assets/world/joined-street.svg",
+      "role": "world.change",
+      "format": "svg",
+      "bytes": 3657,
+      "sha256": "018522deac4a07cdc44f352ddbb1825cf53954c348df08b5abb0a20146af0f62",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/world/joined-street_mask.png",
+      "role": "world.mask",
+      "format": "png",
+      "bytes": 2582,
+      "sha256": "c79c5d639d30b62116cac887ad7d50aa92276f127b81ac4160011265a2d24402",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        512,
+        1024
+      ],
+      "rgbaDecodedBytes": 2097152
+    },
+    {
+      "file": "assets/world/joined-street_mask.svg",
+      "role": "world.mask",
+      "format": "svg",
+      "bytes": 315,
+      "sha256": "372042008a4bf1c2ce25bc5a80500c26e3862fb280e909c31b447a02f000174f",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/world/opposite-lantern.png",
+      "role": "world.change",
+      "format": "png",
+      "bytes": 7882,
+      "sha256": "173778fcf591bcdebeee6a6965832de8fb15d11b177477a0de09c7de5293eada",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        512,
+        1024
+      ],
+      "rgbaDecodedBytes": 2097152
+    },
+    {
+      "file": "assets/world/opposite-lantern.svg",
+      "role": "world.change",
+      "format": "svg",
+      "bytes": 2101,
+      "sha256": "7bfbc08bdf43796652233c5b5bfbd4b83b95f96b587498ef48dbebf6cc8ee81d",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "assets/world/opposite-lantern_mask.png",
+      "role": "world.mask",
+      "format": "png",
+      "bytes": 2419,
+      "sha256": "446c92d9b9e87152a3765df6e9e21a7a760f1e14a7fb8112fa9483b09404e124",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py",
+      "dimensions": [
+        512,
+        1024
+      ],
+      "rgbaDecodedBytes": 2097152
+    },
+    {
+      "file": "assets/world/opposite-lantern_mask.svg",
+      "role": "world.mask",
+      "format": "svg",
+      "bytes": 192,
+      "sha256": "24ff7b1b806007d67297e0622037b550c23aca7ee0197afba9d519d99c3b0f4a",
+      "origin": "original authored in this GPT production",
+      "generator": "source/generate_visuals.py"
+    },
+    {
+      "file": "docs/ACCEPTANCE.md",
+      "role": "verification_or_handover",
+      "format": "md",
+      "bytes": 7299,
+      "sha256": "8b86985ea798e66cc2b0793e215c9c3fe4c3613e0771c261f8d37d29794b6663",
+      "origin": "original authored in this GPT production",
+      "generator": null
+    },
+    {
+      "file": "docs/HANDOVER.md",
+      "role": "verification_or_handover",
+      "format": "md",
+      "bytes": 5771,
+      "sha256": "4cf98768c8eb359d786f06eb314d0abdc25360a20ae3c6e2d8acdda2ad17300f",
+      "origin": "original authored in this GPT production",
+      "generator": null
+    },
+    {
+      "file": "docs/INTEGRATION.md",
+      "role": "verification_or_handover",
+      "format": "md",
+      "bytes": 10601,
+      "sha256": "25228860043f800d418c140971d98722584db04c771f46bdd0a570f6c9c471d1",
+      "origin": "original authored in this GPT production",
+      "generator": null
+    },
+    {
+      "file": "docs/audio-results.json",
+      "role": "verification_or_handover",
+      "format": "json",
+      "bytes": 17445,
+      "sha256": "40fdd66b04b083afa5793317120bfea70be7000e4fb7580a1e1dacbfdf86d3a6",
+      "origin": "original authored in this GPT production",
+      "generator": null
+    },
+    {
+      "file": "docs/browser-results.json",
+      "role": "verification_or_handover",
+      "format": "json",
+      "bytes": 2254,
+      "sha256": "eea7f523010e2418d33e6eaf47db74a362ad8030f9aef438d7320c33d9a5bfcf",
+      "origin": "original authored in this GPT production",
+      "generator": null
+    },
+    {
+      "file": "preview/Glasslight_P3.html",
+      "role": "preview.interactive",
+      "format": "html",
+      "bytes": 5956234,
+      "sha256": "de1104e8b0a9b0ac500f6feb2ca1195954ffa56f1c30f439edf20f90502c28ec",
+      "origin": "original authored in this GPT production",
+      "generator": "source/build_preview.py"
+    },
+    {
+      "file": "preview/Q01_360x800.png",
+      "role": "preview.browser_screenshot",
+      "format": "png",
+      "bytes": 147019,
+      "sha256": "07b47ce699ff8ae345ea592444b12c116eeddb6128834ffc228613060f95063c",
+      "origin": "original authored in this GPT production",
+      "generator": "source/verify_preview.py"
+    },
+    {
+      "file": "preview/Q01_390x844.png",
+      "role": "preview.browser_screenshot",
+      "format": "png",
+      "bytes": 163248,
+      "sha256": "c3acc633376a402a6207a9ba99321567248429badb6d3e73df735a5d2273ca25",
+      "origin": "original authored in this GPT production",
+      "generator": "source/verify_preview.py"
+    },
+    {
+      "file": "preview/Q01_430x932.png",
+      "role": "preview.browser_screenshot",
+      "format": "png",
+      "bytes": 184731,
+      "sha256": "9fec833f6e0d64f12219974f9bdfe275a8837f6be16e2e6f195344799812ca14",
+      "origin": "original authored in this GPT production",
+      "generator": "source/verify_preview.py"
+    },
+    {
+      "file": "preview/Q05_gray_360x800.png",
+      "role": "preview.browser_screenshot",
+      "format": "png",
+      "bytes": 127052,
+      "sha256": "9f7f14f900da6a974e409ffcfe59c958ab12a51d67c2bb50caa0f06e98f6b774",
+      "origin": "original authored in this GPT production",
+      "generator": "source/verify_preview.py"
+    },
+    {
+      "file": "preview/Q05_gray_390x844.png",
+      "role": "preview.browser_screenshot",
+      "format": "png",
+      "bytes": 139552,
+      "sha256": "7775756e1e573066c68b18b53a997fb75019ba0d219ebf00a3ed44fa93d40563",
+      "origin": "original authored in this GPT production",
+      "generator": "source/verify_preview.py"
+    },
+    {
+      "file": "preview/Q05_gray_430x932.png",
+      "role": "preview.browser_screenshot",
+      "format": "png",
+      "bytes": 155588,
+      "sha256": "f83bced2564a1c16548ff1367310ffbf40b6cdb23fa8bf982bd06d661c30c3d3",
+      "origin": "original authored in this GPT production",
+      "generator": "source/verify_preview.py"
+    },
+    {
+      "file": "preview/Q05_seam_color.png",
+      "role": "preview.browser_screenshot",
+      "format": "png",
+      "bytes": 186459,
+      "sha256": "667ef6ab7c5c6415d661061ba4fbb27e83330ed79a210aa38db96ea393c3bb95",
+      "origin": "original authored in this GPT production",
+      "generator": "source/verify_preview.py"
+    },
+    {
+      "file": "preview/demo_the_quay.mp3",
+      "role": "preview.audio_audition",
+      "format": "mp3",
+      "bytes": 1089087,
+      "sha256": "ec04a84e6e712f0b9f4192ca0d73e3dc14d11ea0f4b4a8de4654eaf84313d63b",
+      "origin": "original authored in this GPT production",
+      "generator": "FFmpeg MP3 conversion of generated demo Ogg"
+    },
+    {
+      "file": "preview/restored_street.png",
+      "role": "preview.browser_screenshot",
+      "format": "png",
+      "bytes": 121902,
+      "sha256": "65174f95f52ad7768dcd75b1f728ec195cb872e4c5b18437333e46e3c677fa2e",
+      "origin": "original authored in this GPT production",
+      "generator": "source/verify_preview.py"
+    },
+    {
+      "file": "source/audio_mapping.json",
+      "role": "source",
+      "format": "json",
+      "bytes": 6905,
+      "sha256": "84f8dba7247321374dc000709caa3b7aa89a846ce98bbdbe49849f2c5bb92921",
+      "origin": "original authored in this GPT production",
+      "generator": null
+    },
+    {
+      "file": "source/boards.json",
+      "role": "preview.board_fixture",
+      "format": "json",
+      "bytes": 1818,
+      "sha256": "ac4f236b633c0c82dcf81429eceb631cc8f6160cedc819abd62aaf6eacb948c0",
+      "origin": "read-only selected P3 metadata from repository 9fe8e81 (existing Glasslight project data)",
+      "generator": null
+    },
+    {
+      "file": "source/build_manifest.py",
+      "role": "source",
+      "format": "py",
+      "bytes": 2565,
+      "sha256": "5fe4cadc868b54aa148d26e4414eacb5236d0e64d584fd82467dede7970f9fbf",
+      "origin": "original authored in this GPT production",
+      "generator": null
+    },
+    {
+      "file": "source/build_preview.py",
+      "role": "source",
+      "format": "py",
+      "bytes": 676,
+      "sha256": "7d300710ef8670f27532b57be74a7ef738371d4222c36e6a65a790513b0131f6",
+      "origin": "original authored in this GPT production",
+      "generator": null
+    },
+    {
+      "file": "source/generate_audio.py",
+      "role": "source",
+      "format": "py",
+      "bytes": 6809,
+      "sha256": "ee29f43ec193778f519a27205ce5f8f60b7392fabb9edca5c4d1c85f3b5c3151",
+      "origin": "original authored in this GPT production",
+      "generator": null
+    },
+    {
+      "file": "source/generate_geometry.py",
+      "role": "source",
+      "format": "py",
+      "bytes": 3941,
+      "sha256": "559476bab14c4b3c71060f248f75b659af349c7ba411d04a208fc5761eeb1e7b",
+      "origin": "original authored in this GPT production",
+      "generator": null
+    },
+    {
+      "file": "source/generate_visuals.py",
+      "role": "source",
+      "format": "py",
+      "bytes": 14891,
+      "sha256": "2a4022a349de86367fe1773ad3b57b6988ca7ba703f03ab9a609104a6cd70961",
+      "origin": "original authored in this GPT production",
+      "generator": null
+    },
+    {
+      "file": "source/motion.json",
+      "role": "source",
+      "format": "json",
+      "bytes": 1810,
+      "sha256": "0006e958a91d18882ab47314b2de888db944ad7877a42a498ef803a82c7cd1d1",
+      "origin": "original authored in this GPT production",
+      "generator": null
+    },
+    {
+      "file": "source/prototype.template.html",
+      "role": "source",
+      "format": "html",
+      "bytes": 28312,
+      "sha256": "b9abe4a437f7013452f7fc19e968f4973f1848676e7bb73d7a170074e9d15054",
+      "origin": "original authored in this GPT production",
+      "generator": null
+    },
+    {
+      "file": "source/verify_audio.py",
+      "role": "source",
+      "format": "py",
+      "bytes": 2467,
+      "sha256": "f8b7e1df78488dad7aa8a54c865d9e8c754a9db487ac5bb48b7f8ff5028b96c7",
+      "origin": "original authored in this GPT production",
+      "generator": null
+    },
+    {
+      "file": "source/verify_preview.py",
+      "role": "source",
+      "format": "py",
+      "bytes": 4438,
+      "sha256": "add1c4eb6177c6690285a90b85815c7dc6fc962b381f99b5ce8f3185105b1ecf",
+      "origin": "original authored in this GPT production",
+      "generator": null
+    },
+    {
+      "file": "source/visual_mapping.json",
+      "role": "source",
+      "format": "json",
+      "bytes": 2739,
+      "sha256": "65e6ee761cc03b177420f7f50f2c1b1af1fabc438915190f4249cfe9f48c7e83",
+      "origin": "original authored in this GPT production",
+      "generator": null
+    }
+  ],
+  "fileCountExcludingManifest": 159,
+  "assetCount": 131,
+  "assetBytes": 6711951,
+  "allRasterDecodedRGBABytes": 46923776,
+  "roleCounts": {
+    "README.md": 1,
+    "audio.original": 48,
+    "lantern.geometry_or_anchor": 3,
+    "glass.material_or_icon": 40,
+    "world.layer": 16,
+    "world.change": 12,
+    "world.mask": 12,
+    "verification_or_handover": 5,
+    "preview.interactive": 1,
+    "preview.browser_screenshot": 8,
+    "preview.audio_audition": 1,
+    "source": 11,
+    "preview.board_fixture": 1
+  },
+  "externalVisualOrAudioAssets": 0,
+  "notes": "Manifest does not hash itself. Sources and project board data included. GLB and PNG original; system fonts used by preview, no bundled external font. No production repo modification."
+}
