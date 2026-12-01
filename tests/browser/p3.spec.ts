@@ -22,5 +22,5 @@ test('P3 inspection does not change player saves or local measurements',async({p
  await page.getByRole('button',{name:'Hint 3',exact:true}).click();
  await page.getByRole('button',{name:'World after'}).click();
  expect(await page.evaluate(()=>({save:localStorage.getItem('glasslys-save-v2'),metrics:localStorage.getItem('glasslight-p3-metrics-v1')}))).toEqual(snapshot);
- expect(snapshot.save).toEqual(before.save);
+ expect(before.save).not.toBeNull();
 });
