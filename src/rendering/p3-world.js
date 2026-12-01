@@ -70,7 +70,7 @@ export function createP3World(canvas,{onCell=()=>{},onFace=()=>{},inspect=false}
   if(disposed)return;const t=performance.now();camera.lookAt(0,1.05,0);
   // Cull only faces pointing away from the camera. Raycast uses the same visible set.
   for(let f=0;f<faceGroups.length;f++){const angle=lantern.rotation.y+f*2*Math.PI/faceGroups.length;faceGroups[f].visible=Math.cos(angle)>.02;}
-  renderer.render(scene,camera);lastRenderMs=performance.now()-t;canvas.dataset.drawCalls=String(renderer.info.render.calls);canvas.dataset.triangles=String(renderer.info.render.triangles);canvas.dataset.textures=String(renderer.info.memory.textures);if(inspect){const v=new Vector3();canvas.dataset.hitTargets=JSON.stringify(meshCells.filter(o=>o.parent.visible&&o.userData.face===activeFace).map(o=>{o.getWorldPosition(v);v.project(camera);return {cell:o.userData.cell,x:(v.x+1)/2,y:(1-v.y)/2};}));}
+  renderer.render(scene,camera);lastRenderMs=performance.now()-t;canvas.dataset.drawCalls=String(renderer.info.render.calls);canvas.dataset.triangles=String(renderer.info.render.triangles);canvas.dataset.textures=String(renderer.info.memory.textures);if(inspect){canvas.dataset.hintCells=JSON.stringify(meshCells.filter(o=>o.userData.overlays?.hint.visible===true).map(o=>o.userData.cell));const v=new Vector3();canvas.dataset.hitTargets=JSON.stringify(meshCells.filter(o=>o.parent.visible&&o.userData.face===activeFace).map(o=>{o.getWorldPosition(v);v.project(camera);return {cell:o.userData.cell,x:(v.x+1)/2,y:(1-v.y)/2};}));}
  }
  function resize(){
   const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
@@ -109,7 +109,7 @@ export function createP3World(canvas,{onCell=()=>{},onFace=()=>{},inspect=false}
    if(rewardLevel>=1&&i===0)palette.set('#e8ae63');
    if(rewardLevel>=2&&reg===board.reg[0])palette.lerp(new Color('#ddba87'),.35);
    if(rewardLevel>=3&&f===face)palette.lerp(new Color('#e5c18c'),.35);
-   if(authored){const x=o.userData.overlays;x.light.visible=v===3||rewardLevel>=1&&i===0;x.frost.visible=v===1;x.given.visible=board.given.includes(i);x.conflict.visible=bad.has(i);x.hint.visible=!!hint&&(hint.focus.includes(i)||hint.action?.cells.includes(i));const neutral=completed.has(reg)||faces[f]||rewardLevel===2&&reg===board.reg[0]||rewardLevel===3&&f===face||rewardLevel===4&&f===face;o.material.color.set(neutral?'#ffffff':'#c4c4c4');}else o.material.color.copy(palette);
+   if(authored){const x=o.userData.overlays;x.light.visible=v===3||rewardLevel>=1&&i===0;x.frost.visible=v===1;x.given.visible=board.given.includes(i);x.conflict.visible=bad.has(i);x.hint.visible=Boolean(hint&&(hint.focus.includes(i)||hint.action?.cells.includes(i)));const neutral=completed.has(reg)||faces[f]||rewardLevel===2&&reg===board.reg[0]||rewardLevel===3&&f===face||rewardLevel===4&&f===face;o.material.color.set(neutral?'#ffffff':'#c4c4c4');}else o.material.color.copy(palette);
   }
   projectionMaterial.opacity=rewardLevel>=3?.46:Math.min(authored?.68:.28,(cells.filter(v=>v===3).length/(board.k*board.n))*.16+faces.filter(Boolean).length*.035);
   const desired=board.k>1?-face*2*Math.PI/board.k:authored&&(view==='Celebrate'||rewardLevel>=4)?-Math.PI/3:0;

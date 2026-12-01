@@ -35,6 +35,9 @@ test('Master inspects all six authored scenes, actual raycast and every reward l
   await page.locator('select').selectOption(String(position.id));
   await expect(page.getByRole('heading',{name:String(position.title),exact:true})).toBeVisible();
   await expect(canvas).toHaveAttribute('data-creative','ready',{timeout:30000});
+  if(position.id==='Q02')await expect(canvas).toHaveAttribute('data-hint-cells','[0,1]');
+  if(position.id==='Q05')await expect(canvas).toHaveAttribute('data-hint-cells','[34,50]');
+  if(position.id==='Q06')await expect(canvas).toHaveAttribute('data-hint-cells','[]');
   await page.getByRole('button',{name:'Focus view',exact:true}).click();
   const box=await page.locator('.cell').first().boundingBox();
   expect(box?.width).toBeGreaterThanOrEqual(44);expect(box?.height).toBeGreaterThanOrEqual(44);
