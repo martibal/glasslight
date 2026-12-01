@@ -35,3 +35,16 @@ See docs/f1-p3-creative-status.md for PX3 status and exact binary-import workflo
 
 ## Representative import and acceptance work
 Owner imported all originals in 19ff196; both CI runs for that commit succeeded. The former transfer blocker is closed. See docs/f1-p3-creative-status.md for current requirements, one-codec offline distributions, strict CI, serial browser execution and the Node 22.11 environment deviation. npm run verify:p3:integrated is the full local gate. No merge or G1 approval.
+
+## Correction round R01–R10 (after commit 6722659)
+
+Implemented in one pass on `f1/p3-foundation`; nothing here is a G1 pass. Observations come from actual runs listed in the PR; everything about human perception remains a hypothesis until real players and a physical device are used.
+
+| Item | Change | Evidence |
+|---|---|---|
+| R01 | Full-viewport stage: the 3D lantern is the play surface (tap/long-press, swipe, keyboard: arrows, Enter/Space, F, L, U, `[` `]`, 1–3, G, Esc). Compact dock (mode with ✓ and pressed state, Undo, faces, Focus, hints, Grid, Menu). The DOM grid is a drawer (precision/accessibility) with the same tools, faces and hints. Settings and Master inspection moved to a Menu drawer. | `scrollHeight == innerHeight` at 360×800, 390×844 in browser tests; screenshots in `docs/evidence/f1-correction-round/` |
+| R02–R04 | World layers are planes at world depth behind the lantern with camera x-sway (real parallax), still one WebGL context; PMREM environment, bump map, clearcoat and per-cell emissive on lit glass; solved Q01–Q03 faces painted on the mounted panes from the player's own saved cells; Q03 and Q06 add a lantern turn, Q06 a pull-back. | screenshots; render stats attributes |
+| R05 | Q01 names the first action, then the rule; Q05 shows one cause→corner→target relation (arc, camera turns to show both faces) that fades after the player acts on the affected pane; Q06 stays unguided. | `tests/p3-seam.test.js`, browser test |
+| R10 | `board_ready` fires only after the scene has been drawn with all requested resources; browser test checks the event and that nothing scrolls. | `tests/browser/p3.spec.ts` |
+
+Known limits: software-GL only (no physical device, K-22 open); no human listening; the Q06 closing text and the finale pull-back are unreviewed by the creative lead; the glass look is procedural and has not been judged against the creative evaluation by a human.

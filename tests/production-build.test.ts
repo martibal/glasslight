@@ -64,7 +64,7 @@ test('legacy production excludes the internal P3 preview entry',async()=>{
 },180000);
 test('standalone P3 player build strips inspection UI while P3 Master retains it',async()=>{
  const p3=await bundle('p3'),master=await bundle('p3-master');
- expect(p3).toContain('THE LIVING DIORAMA');
+ expect(p3).toContain('GLASSLIGHT · THE QUAY');
  expect(p3).not.toContain('Master inspection');
  expect(master).toContain('Master inspection');
 },180000);
