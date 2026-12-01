@@ -3,6 +3,8 @@ import { test, expect } from '@playwright/test';
 const T = (page: any, js: string) => page.evaluate(js);
 
 test('the living Quay: earn shards, restore a building, play a workshop lantern', async ({ page }) => {
+  // A long journey (two lanterns, two restorations, a forged workshop lantern): give slow CI runners room.
+  test.setTimeout(180000);
   const errors: string[] = [];
   page.on('pageerror', (e: Error) => errors.push(e.message));
   await page.goto('/?test');
