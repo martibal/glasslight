@@ -16,7 +16,7 @@
     "format": "prettier --write src tests *.ts",
     "dev:lan": "vite --host 0.0.0.0",
     "audit": "npm audit --audit-level=moderate",
-    "verify": "npm run audit && npm run check:syntax && npm run typecheck && npm test && npm run build && npm run test:browser",
+    "verify": "npm run verify:creative && npm run audit && npm run check:syntax && npm run typecheck && npm test && npm run build && npm run build:p3 && npm run build:p3:master && npm run build:p3:aac && npm run build:p3:master:aac && npm run verify:p3:budgets && npm run test:browser -- --forbid-only",
     "check:syntax": "node scripts/check-syntax.mjs",
     "dev:master": "vite --mode master --host 127.0.0.1 --port 5174",
     "dev:master:lan": "vite --mode master --host 0.0.0.0 --port 5174",
@@ -26,10 +26,11 @@
     "build:p3:master": "vite build --mode p3-master --outDir dist-p3-master",
     "data:p3": "node scripts/export-p3-data.mjs",
     "verify:creative": "node scripts/verify-p3-creative.mjs",
-    "verify:p3:integrated": "npm run verify:creative && npm run verify && npm run build:p3 && npm run build:p3:master && npm run build:p3:aac && npm run build:p3:master:aac && npm run verify:p3:budgets",
+    "verify:p3:integrated": "npm run verify",
     "build:p3:aac": "vite build --mode p3-aac --outDir dist-p3-aac",
     "build:p3:master:aac": "vite build --mode p3-master-aac --outDir dist-p3-master-aac",
-    "verify:p3:budgets": "node scripts/verify-p3-build.mjs"
+    "verify:p3:budgets": "node scripts/verify-p3-build.mjs",
+    "dev:p3:master": "vite --mode p3-master --host 127.0.0.1 --port 5174 --open /p3.html"
   },
   "dependencies": {
     "three": "0.170.0"

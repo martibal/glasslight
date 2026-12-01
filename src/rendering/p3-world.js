@@ -1,15 +1,15 @@
 // One WorldScene and WebGL context; authored assets are driven exclusively by the P3 snapshot.
 // The old procedural scene remains only as a clearly labelled missing-package diagnostic.
-import {Scene,PerspectiveCamera,WebGLRenderer,Color,Group,Mesh,BoxGeometry,MeshBasicMaterial,PlaneGeometry,DoubleSide,Raycaster,Vector2,TextureLoader,SRGBColorSpace,AmbientLight,DirectionalLight,MeshPhysicalMaterial} from 'three';
+import {Scene,PerspectiveCamera,WebGLRenderer,Color,Group,Mesh,BoxGeometry,MeshBasicMaterial,PlaneGeometry,DoubleSide,Raycaster,Vector2,Vector3,TextureLoader,SRGBColorSpace,AmbientLight,DirectionalLight,MeshPhysicalMaterial} from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {creativeSlots as art,creativeAvailable,creativePartial,sites} from './p3-creative.js';
-export function createP3World(canvas,{onCell=()=>{},onFace=()=>{}}={}){
+export function createP3World(canvas,{onCell=()=>{},onFace=()=>{},inspect=false}={}){
  const scene=new Scene();scene.background=new Color('#141e2a');
  const renderer=new WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
  const camera=new PerspectiveCamera(45,1,.1,100);camera.position.set(0,2,8);camera.lookAt(0,1.1,0);
  const root=new Group();scene.add(root);scene.add(camera);
- const authored=creativeAvailable;let failed=creativePartial,loaded=0,pending=0;const textures=new Map(),planes=[],sitePlanes=new Map();let mountedModels=0,mountStart=0,previousWorld=null,lastRenderMs=0;const faceGroups=[];let pulseStart=0,pulseLevel=0;
+ const authored=creativeAvailable;let failed=creativePartial,loaded=0,pending=0;const textures=new Map(),planes=[],sitePlanes=new Map();let mountedModels=0,mountStart=0,previousWorld=null,lastRenderMs=0;const faceGroups=[];let pulseStart=0,pulseLevel=0,mountIndex=-1,maskPlane=null,maskUrl=null;
  const updateStatus=()=>{canvas.dataset.models=String(mountedModels);canvas.dataset.creative=failed?'error':!authored?'missing':pending?'loading':'ready';};
  function tex(url){if(!url)return null;if(textures.has(url))return textures.get(url);pending++;const t=new TextureLoader().load(url,()=>{pending--;loaded++;updateStatus();draw();},undefined,()=>{pending--;failed=true;updateStatus();});t.colorSpace=SRGBColorSpace;textures.set(url,t);return t;}
  const staticGeometry=[],staticMaterial=[],dynamicGeometry=[],dynamicMaterial=[];
@@ -26,7 +26,7 @@ export function createP3World(canvas,{onCell=()=>{},onFace=()=>{}}={}){
   windows.push(box(root,x,1.6,z+.3,.62,.9,.12,'#17202b'));
  }
  function paper(url,depth,order,visible=true){const g=new PlaneGeometry(1,1),m=new MeshBasicMaterial({map:tex(url),transparent:order!==0,depthWrite:false,side:DoubleSide});const o=new Mesh(g,m);o.position.z=-depth;o.renderOrder=order;o.visible=visible;camera.add(o);planes.push(o);staticGeometry.push(g);staticMaterial.push(m);return o;}
- if(authored){const env=[art.environment.sky,...art.environment.background,...art.environment.buildings,art.environment.foreground];env.forEach((url,i)=>paper(url,28-i*.35,i));sites.forEach((id,i)=>{const o=paper(art.worldChanges[id],25.5,8+i,false);sitePlanes.set(id,o);});const ambient=new AmbientLight('#c9d7e7',2.2),key=new DirectionalLight('#ffd7a2',3);key.position.set(3,5,7);scene.add(ambient,key);}
+ if(authored){const env=[art.environment.sky,...art.environment.background,...art.environment.buildings,art.environment.foreground];env.forEach((url,i)=>paper(url,28-i*.35,i));sites.forEach((id,i)=>{const o=paper(art.worldChanges[id],25.5,8+i,false);sitePlanes.set(id,o);});maskPlane=paper(null,25.1,15,false);maskPlane.material.color.set('#ffd99a');maskPlane.material.opacity=0;const ambient=new AmbientLight('#c9d7e7',2.2),key=new DirectionalLight('#ffd7a2',3);key.position.set(3,5,7);scene.add(ambient,key);}
  const projectionGeometry=new PlaneGeometry(4,3);
  const projectionMaterial=new MeshBasicMaterial({color:authored?'#ffffff':'#f4bf70',map:authored?tex(art.projection.reversible):null,transparent:true,opacity:0,depthWrite:false,side:DoubleSide});
  staticGeometry.push(projectionGeometry);staticMaterial.push(projectionMaterial);
@@ -70,32 +70,32 @@ export function createP3World(canvas,{onCell=()=>{},onFace=()=>{}}={}){
   if(disposed)return;const t=performance.now();camera.lookAt(0,1.05,0);
   // Cull only faces pointing away from the camera. Raycast uses the same visible set.
   for(let f=0;f<faceGroups.length;f++){const angle=lantern.rotation.y+f*2*Math.PI/faceGroups.length;faceGroups[f].visible=Math.cos(angle)>.02;}
-  renderer.render(scene,camera);lastRenderMs=performance.now()-t;canvas.dataset.drawCalls=String(renderer.info.render.calls);canvas.dataset.triangles=String(renderer.info.render.triangles);canvas.dataset.textures=String(renderer.info.memory.textures);
+  renderer.render(scene,camera);lastRenderMs=performance.now()-t;canvas.dataset.drawCalls=String(renderer.info.render.calls);canvas.dataset.triangles=String(renderer.info.render.triangles);canvas.dataset.textures=String(renderer.info.memory.textures);if(inspect){const v=new Vector3();canvas.dataset.hitTargets=JSON.stringify(meshCells.filter(o=>o.parent.visible&&o.userData.face===activeFace).map(o=>{o.getWorldPosition(v);v.project(camera);return {cell:o.userData.cell,x:(v.x+1)/2,y:(1-v.y)/2};}));}
  }
  function resize(){
   const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
-  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();for(const o of planes){const depth=-o.position.z,hh=2*depth*Math.tan(camera.fov*Math.PI/360),ww=hh*camera.aspect;const height=Math.max(hh,ww*2);o.scale.set(height/2,height,1);o.position.y=height*.04;}draw();
+  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();for(const o of planes){const depth=-o.position.z,hh=2*depth*Math.tan(camera.fov*Math.PI/360),ww=hh*camera.aspect;const height=Math.max(hh,ww*2);o.scale.set(height/2,height,1);o.position.y=height*.04;}if(lastSnapshot)render(lastSnapshot);else draw();
  }
  const observer=new ResizeObserver(resize);observer.observe(canvas);updateStatus();
  function animate(){
   if(disposed)return;
-  const da=targetAngle-lantern.rotation.y,dz=targetZ-camera.position.z;const elapsed=mountStart?performance.now()-mountStart:350;const mount=Math.min(1,elapsed/350);for(const p of facePanels)if(p.visible)p.position.y=(1-mount)*.35;
-  const pulse=pulseStart?Math.max(0,1-(performance.now()-pulseStart)/(pulseLevel>=4?750:220)):0;projection.scale.setScalar(1+pulse*(pulseLevel>=4?.18:.05));
+  const da=targetAngle-lantern.rotation.y,dz=targetZ-camera.position.z;const elapsed=mountStart?performance.now()-mountStart:350;const mount=Math.min(1,elapsed/350);for(let i=0;i<facePanels.length;i++)facePanels[i].position.y=i===mountIndex?(1-mount)*.35:0;
+  const pulse=pulseStart?Math.max(0,1-(performance.now()-pulseStart)/(pulseLevel>=4?750:220)):0;projection.scale.setScalar(1+pulse*(pulseLevel>=4?.18:.05));if(maskPlane){maskPlane.visible=pulse>0&&pulseLevel===5&&!!maskUrl;maskPlane.material.opacity=pulse*.2;}
   if(Math.abs(da)<.002&&Math.abs(dz)<.002&&mount===1&&pulse===0){lantern.rotation.y=targetAngle;camera.position.z=targetZ;animation=0;draw();return;}
   lantern.rotation.y+=da*.22;camera.position.z+=dz*.22;draw();animation=requestAnimationFrame(animate);
  }
  function render(snapshot){
   const {world,position,board,cells,face,faces,regions,conflicts,hint,focus,view=focus?'Focus':'Discover',motion=true,rewardLevel=0}=snapshot;
-  const changed=boardId!==board.id;const firstCommit=previousWorld&&Object.keys(world).some(id=>world[id]&&!previousWorld[id]);const prior=lastSnapshot;previousWorld={...world};
-  if(changed){makeBoard(board);lantern.rotation.y=0;targetAngle=0;if(authored&&position<=3&&position>1&&motion)mountStart=performance.now();}
-  if(firstCommit&&motion)mountStart=performance.now();
-  const changedCells=prior?.board.id===board.id&&cells.some((x,i)=>x!==prior.cells[i]);const newReward=rewardLevel!==prior?.rewardLevel&&rewardLevel>0; if(motion&&(changedCells||firstCommit||newReward)){pulseStart=performance.now();pulseLevel=firstCommit?5:newReward?rewardLevel:1;}lastSnapshot={...snapshot,cells:[...cells]};
+  const changed=boardId!==board.id;const newlyCommitted=previousWorld&&Object.keys(world).find(id=>world[id]&&!previousWorld[id]);const firstCommit=!!newlyCommitted;const prior=lastSnapshot;previousWorld={...world};
+  if(changed){makeBoard(board);lantern.rotation.y=0;targetAngle=0;mountStart=0;mountIndex=-1;}
+  if(firstCommit&&motion&&position<=2){mountStart=performance.now();mountIndex=position-1;}
+  const changedCells=prior?.board.id===board.id&&cells.some((x,i)=>x!==prior.cells[i]);const newReward=rewardLevel!==prior?.rewardLevel&&rewardLevel>0; if(motion&&(changedCells||firstCommit||newReward)){pulseStart=performance.now();pulseLevel=firstCommit?5:newReward?rewardLevel:1;if(maskPlane&&pulseLevel===5){const url=art.projection.permanent[sites.indexOf(newlyCommitted||sites[position-1])];if(maskUrl&&maskUrl!==url){textures.get(maskUrl)?.dispose();textures.delete(maskUrl);}maskUrl=url;maskPlane.material.map=tex(url);maskPlane.material.needsUpdate=true;}}lastSnapshot={...snapshot,cells:[...cells]};
   activeFace=face;
   for(const [id,o] of sitePlanes)o.visible=!!world[id]||rewardLevel===5&&id===sites[position-1];
   Object.values(world).forEach((on,i)=>windows[i]?.material.color.set(on?'#f4bf70':'#17202b'));
   if(rewardLevel>=4)windows[Math.max(0,position-1)]?.material.color.set('#f4bf70');
   if(rewardLevel===5)windows.forEach(w=>w.material.color.set('#f4bf70'));
-  facePanels.forEach((p,i)=>{const mounted=Math.max(0,position-1)+(view==='Celebrate'||rewardLevel>=4?1:0);p.visible=i<Math.min(2,mounted);p.material.color.set(authored?'#ffffff':'#b38c58');});
+  facePanels.forEach((p,i)=>{const mounted=Number(!!world['first-window'])+Number(!!world['first-pane']);p.visible=i<Math.min(2,Math.max(mounted,rewardLevel>=4?position:0));p.material.color.set(authored?'#ffffff':'#b38c58');});
   const bad=new Set(conflicts.flatMap(x=>x.slice(0,2)));
   const completed=new Set(regions);
   const palette=new Color();
@@ -112,12 +112,12 @@ export function createP3World(canvas,{onCell=()=>{},onFace=()=>{}}={}){
    if(authored){const x=o.userData.overlays;x.light.visible=v===3||rewardLevel>=1&&i===0;x.frost.visible=v===1;x.given.visible=board.given.includes(i);x.conflict.visible=bad.has(i);x.hint.visible=!!hint&&(hint.focus.includes(i)||hint.action?.cells.includes(i));const neutral=completed.has(reg)||faces[f]||rewardLevel===2&&reg===board.reg[0]||rewardLevel===3&&f===face||rewardLevel===4&&f===face;o.material.color.set(neutral?'#ffffff':'#c4c4c4');}else o.material.color.copy(palette);
   }
   projectionMaterial.opacity=rewardLevel>=3?.46:Math.min(authored?.68:.28,(cells.filter(v=>v===3).length/(board.k*board.n))*.16+faces.filter(Boolean).length*.035);
-  const desired=board.k>1?-face*2*Math.PI/board.k:0;
+  const desired=board.k>1?-face*2*Math.PI/board.k:authored&&(view==='Celebrate'||rewardLevel>=4)?-Math.PI/3:0;
   const current=lantern.rotation.y;
   targetAngle=current+Math.atan2(Math.sin(desired-current),Math.cos(desired-current));
   const aspect=Math.max(.2,canvas.clientWidth/Math.max(1,canvas.clientHeight));const fit=1.7/(2*Math.tan(camera.fov*Math.PI/360)*aspect*.78)+.49;
   targetZ=authored?(view==='Celebrate'||rewardLevel>=4?Math.max(5.8,fit):focus?Math.max(2.8,fit):Math.max(position===1?3.8:4.6,fit)):focus?4.5:8;
-  if(!motion){mountStart=0;pulseStart=0;projection.scale.setScalar(1);for(const p of facePanels)p.position.y=0;if(animation)cancelAnimationFrame(animation);animation=0;lantern.rotation.y=targetAngle;camera.position.z=targetZ;draw();}
+  if(!motion){mountStart=0;pulseStart=0;if(maskPlane)maskPlane.visible=false;projection.scale.setScalar(1);for(const p of facePanels)p.position.y=0;if(animation)cancelAnimationFrame(animation);animation=0;lantern.rotation.y=targetAngle;camera.position.z=targetZ;draw();}
   else if(!animation)animation=requestAnimationFrame(animate);
  }
  let down=null;

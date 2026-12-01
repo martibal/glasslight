@@ -1,7 +1,7 @@
 import {creativeSlots,creativeAvailable} from '../rendering/p3-creative.js';
 // P3AudioPort. The offline distribution ships a single codec; dev supports both.
 export function createP3Audio({onError=()=>{},onStatus=()=>{}}={}){
- let ctx=null,sfx,music,settings={sound:true,music:true,haptics:true,motion:true},hidden=false,disposed=false,starting=false,ready=null,epoch=0;
+ let ctx=null,sfx,music,settings={sound:true,music:true,haptics:true,motion:true},hidden=false,disposed=false,starting=false,ready=null,epoch=0,suspension=Promise.resolve();
  const cache=new Map(),last=new Map(),voices=new Map(),loops=[];
  const choose=(key,items)=>{const previous=last.get(key);const choices=items.map((_,i)=>i).filter(i=>i!==previous);const i=choices[Math.floor(Math.random()*choices.length)];last.set(key,i);return items[i];};
  async function buffer(asset){
@@ -24,9 +24,10 @@ export function createP3Audio({onError=()=>{},onStatus=()=>{}}={}){
  async function unlock(){
   if(!creativeAvailable||disposed||hidden)return false;
   if(!settings.sound&&!settings.music)return false;
+  if(ctx?.state==='running'&&!ready){void startMusic();return true;}
   if(!ready)ready=(async()=>{try{if(!ctx){const C=globalThis.AudioContext||globalThis.webkitAudioContext;if(!C)throw Error('WebAudio unavailable');ctx=new C();sfx=ctx.createGain();music=ctx.createGain();sfx.connect(ctx.destination);music.connect(ctx.destination);updateGain();}
-   if(ctx.state!=='running')await ctx.resume();onStatus(ctx.state);return ctx.state==='running';
-  }catch(e){onError(String(e));return false;}finally{ready=null;}})();
+   await suspension;if(hidden||disposed)return false;if(ctx.state!=='running')await ctx.resume();onStatus(ctx.state);return ctx.state==='running';
+  }catch(e){onError(String(e));return false;}})().finally(()=>{ready=null;});
   const ok=await ready;if(ok)void startMusic();return ok;
  }
  async function play(key,bank,level){
@@ -46,7 +47,7 @@ export function createP3Audio({onError=()=>{},onStatus=()=>{}}={}){
   else if(level===4){if(settings.haptics)navigator.vibrate?.(creativeSlots.haptics.completion);void play('completion',creativeSlots.sound.completion,level);}
   else if(level===5)void play('world',creativeSlots.sound.world,level);
  }
- function pause(value){hidden=value;if(!ctx)return;if(value){stopEffects();void ctx.suspend().catch(()=>{});onStatus('paused');}else void unlock();}
+ function pause(value){hidden=value;if(!ctx)return;if(value){stopEffects();suspension=ctx.suspend().catch(()=>{});onStatus('paused');}else void unlock();}
  function dispose(){disposed=true;stopEffects();for(const s of loops){try{s.stop();}catch{}}if(ctx)void ctx.close().catch(()=>{});cache.clear();}
  return {configure,feedback,pause,dispose,unlock};
 }

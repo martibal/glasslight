@@ -32,3 +32,6 @@ Verified base ff107a8 and green CI 46705674847. Owner ZIP v1.0.0-gpt: 160 files,
 Implemented adapter slots, authored paper planes/site overlays, GLB loading, per-cell textures, original WebAudio sample bank with variation, separate settings and pause, committed-state feedback, accessible fallback. Missing package is explicitly labelled as technical preview; partial package is an error. Art still needs actual integrated rendering, camera/mounting refinement, mask/projection validation, visual/mobile tests and listening. This commit is not a representative integrated build and no G1 pass is claimed.
 
 See docs/f1-p3-creative-status.md for PX3 status and exact binary-import workflow; 48/48 codec files independently decoded. Asset-dependent tests are conditional until package is committed.
+
+## Representative import and acceptance work
+Owner imported all originals in 19ff196; both CI runs for that commit succeeded. The former transfer blocker is closed. See docs/f1-p3-creative-status.md for current requirements, one-codec offline distributions, strict CI, serial browser execution and the Node 22.11 environment deviation. npm run verify:p3:integrated is the full local gate. No merge or G1 approval.
