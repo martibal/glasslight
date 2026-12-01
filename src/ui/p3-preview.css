@@ -6,3 +6,5 @@
 
 /* The authored street is a tall, contiguous viewport. The DOM grid remains an accessible alternative. */
 .authored .street{height:clamp(330px,57vh,570px);border-color:#776454;background:#172331}.authored.focus-view .street{height:clamp(330px,57vh,570px)}.authored .cell{background-position:center;box-shadow:inset 0 0 0 1px #3c3126}.authored .cell small,.authored .cell span{text-shadow:0 1px 3px #000,0 0 4px #000}.authored .cell.lit span{color:#fff2b4}.authored .cell.frost span{color:#fff}.authored .technical{color:#d3bea0}.authored .board{width:min(100%,330px)}
+
+.board-wrap{display:grid;grid-template-columns:minmax(28px,1fr) minmax(0,8fr) minmax(28px,1fr);gap:4px;max-width:390px;margin:8px auto;align-items:stretch}.board-wrap .board{width:100%;margin:0}.seam-column{display:grid;gap:2px}.seam-cell{padding:0;min-height:0;min-width:0;font-size:17px;background-size:cover;border-radius:2px}.seam-cell.lit{color:#ffe1a1}.seam-cell.frost{color:#d7edf7}.seam-cell.hinted{outline:2px solid #ffebae;outline-offset:-2px}.authored .board-wrap .board{width:100%}@media(max-width:360px){.board-wrap{grid-template-columns:28px minmax(0,1fr) 28px;gap:3px}}

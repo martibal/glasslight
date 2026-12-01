@@ -51,7 +51,7 @@ export function createP3Session(progress,{persist=()=>true,inspect=false,emit=()
   const b=p.board;topology=createTopology(b.k,b.n,!!b.open);
   const saved=fresh?null:progress.saves[b.id],a=fresh?null:journey.attempts[id];
   const validSaved=Array.isArray(saved)&&saved.length===topology.N;
-  state.position=p;state.face=Number.isInteger(a?.face)&&a.face>=0&&a.face<topology.k?a.face:0;
+  state.position=p;state.face=Number.isInteger(a?.face)&&a.face>=0&&a.face<topology.k?a.face:p.id==='Q05'?1:0;
   state.view=a?.view==='Focus'?'Focus':'Discover';state.hint=null;
   state.history=validSaved&&Array.isArray(a?.history)?a.history.filter(x=>Array.isArray(x)&&Number.isInteger(x[0])&&x[0]>=0&&x[0]<topology.N&&!b.given.includes(x[0])&&[0,1,3].includes(x[1])).slice(-300):[];
   state.attemptId=a?.id??(++journey.sequence);state.activeMs=Number.isFinite(a?.activeMs)?Math.max(0,a.activeMs):0;

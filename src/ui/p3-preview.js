@@ -49,7 +49,7 @@ function run(){
    nav.append(button(s.view==='Focus'?'World view':'Focus view',()=>{session.focus(s.view!=='Focus');render();}));
    controls.append(nav);
    const modes=make('div','',{className:'row'});for(const k of ['light','frost']){const btn=button(k==='light'?'Place light':'Mark frost',()=>{mode=k;render();});btn.setAttribute('aria-pressed',String(mode===k));modes.append(btn);}modes.append(button('Undo',()=>{const before=session.feedback();if(session.undo())rewards(before,session.feedback(),'clear',false);render();},!s.history.length));controls.append(modes);
-   if(b.k>1&&!b.open){const edge=make('div','',{className:'edge'});for(const [fno,col,label] of [[(s.face+b.k-1)%b.k,n-1,'Left'],[(s.face+1)%b.k,0,'Right']]){edge.append(make('b',label+' '+(fno+1)));for(let r=0;r<n;r++){const v=s.cells[fno*n*n+r*n+col];edge.append(make('span',v===3?'●':v===1?'×':'·',{title:'Row '+(r+1)}));}}controls.append(edge);}
+
    const grid=make('div','',{className:'board'});grid.style.gridTemplateColumns='repeat('+n+',1fr)';grid.setAttribute('role','group');grid.setAttribute('aria-label','Face '+(s.face+1)+' puzzle');
    const bad=new Set(f.conflicts.flatMap(x=>x.slice(0,2)));
    for(let j=0;j<n*n;j++){const i=offset+j,v=s.cells[i],given=b.given.includes(i),region=b.reg[i];
@@ -58,7 +58,7 @@ function run(){
     el.setAttribute('aria-label','Face '+(s.face+1)+', row '+(Math.floor(j/n)+1)+', column '+(j%n+1)+', region '+(region+1)+', '+(given?'given light':v===3?'light':v===1?'frost':'empty'));
     el.oncontextmenu=e=>{e.preventDefault();if(e.pointerType!=='touch'){heldAt=null;act(i,'frost');}};grid.append(el);
    }
-   controls.append(grid);
+   if(b.k>1&&!b.open){const wrap=make('div','',{className:'board-wrap'});const edge=(fno,col,label)=>{const pane=make('div','',{className:'seam-column'});pane.style.gridTemplateRows='repeat('+n+',1fr)';pane.setAttribute('aria-label',label+' neighbouring face '+(fno+1));for(let r=0;r<n;r++){const i=fno*n*n+r*n+col,v=s.cells[i],e=button(v===3?'●':v===1?'×':'·',()=>{session.face(fno,'direct');render();});e.className='seam-cell '+(v===3?'lit':v===1?'frost':'')+([...onboarding.focus,...(s.hint?.focus??[]),...(s.hint?.action?.cells??[])].includes(i)?' hinted':'');e.setAttribute('aria-label',label+' face '+(fno+1)+', row '+(r+1)+', '+(v===3?'light':v===1?'frost':'empty')+'; select face');if(creativeAvailable)e.style.backgroundImage='url("'+art.glass.empty[b.reg[i]%8]+'")';pane.append(e);}return pane;};wrap.append(edge((s.face+b.k-1)%b.k,n-1,'Left'),grid,edge((s.face+1)%b.k,0,'Right'));controls.append(wrap);}else controls.append(grid);
    const hintbar=make('div','',{className:'row'});for(let level=1;level<=3;level++)hintbar.append(button('Hint '+level,()=>{const h=session.hint(level);notice=h?.reason??(h?'Look at the highlighted panes.':'No deduction available.');if(h?.action){const i=h.action.cells[0];session.face(Math.floor(i/(n*n)),'hint');notice+=' '+({light:'Place a light',frost:'Mark frost',clear:'Remove the assumption'}[h.action.type])+'.';}render();}));controls.append(hintbar);
    controls.append(button(guide?'Hide guide':'Show guide',()=>{guide=!guide;render();}),button('Restart board',()=>{session.restart();render();}));
   }
