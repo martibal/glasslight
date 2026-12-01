@@ -489,8 +489,15 @@ export function createHarbour({ getProgress, Nc, at, pr, wn, ye, Vn, onBuilding 
     const WALLS2 = ["#e9dcc3", "#e6c79f", "#d9a27a", "#efe6d4", "#d58c64", "#e2b984", "#f1e2c6", "#c9876a", "#dfe3dc", "#cfd8e2"];
     const ROOFS2 = ["#b5603f", "#a5523a", "#c06e45", "#9c4b35"];
     const SHUTTERS2 = ["#3f6f73", "#4d7f6b", "#2f5f7f", "#7a4e3a", "#5f7f8f"];
+    /** The district's lamps light up in proportion to how much of its chapter is done. */
+    function districtDone(ch, count) {
+      const levels = de.filter((a) => a.ch === ch),
+        lit = levels.filter((a) => getProgress().done[a.id]).length,
+        on = Math.round((lit / Math.max(1, levels.length)) * count);
+      return Array.from({ length: count }, (_, j) => j < on);
+    }
     function buildQuayDistrict() {
-      const done = de.filter((a) => a.ch === 0).map((a) => !!getProgress().done[a.id]);
+      const done = districtDone(0, 22);
       const tiers = { ...cityOf(getProgress()).tiers };
       const q = buildQuay(done, tiers);
       const [x, z] = locations[0];
@@ -508,7 +515,7 @@ export function createHarbour({ getProgress, Nc, at, pr, wn, ye, Vn, onBuilding 
       island(g, rng, idx);
       cobbles(g, rng);
       dock(g, rng);
-      let done = de.filter((a) => a.ch === idx).map((a) => !!getProgress().done[a.id]);
+      let done = districtDone(idx, 6);
       let cols = palette[idx];
       const monument = districtLandmark(idx, done.filter(Boolean).length);
       monument.position.set(0, 0.2, -0.45);
@@ -763,18 +770,9 @@ export function createHarbour({ getProgress, Nc, at, pr, wn, ye, Vn, onBuilding 
         b.classList.toggle("available", state.open[k]);
         b.setAttribute("aria-pressed", k === c ? "true" : "false");
       });
-      markers.innerHTML = levels
-        .map(
-          ({ a, i }, j) =>
-            `<button id="lamp-${c}-${j}" class="harbour-pin ${getProgress().done[a.id] ? "lit" : i < getProgress().unlocked ? "ready" : "dark"}" data-lantern="${i}" aria-label="${a.name}${i < getProgress().unlocked ? "" : " (locked)"}" title="${a.name}">${getProgress().done[a.id] ? "✓" : j + 1}</button>`,
-        )
-        .join("") + (c === 0 && world[0]?.quay ? buildingPins() : "");
-      stage.querySelector("#districtLevels").innerHTML = levels
-        .map(
-          ({ a, i }, j) =>
-            `<button class="mini-level ${getProgress().done[a.id] ? "lit" : i < getProgress().unlocked ? "ready" : "dark"}" data-lantern="${i}" aria-label="${a.name}${i < getProgress().unlocked ? "" : " (locked)"}">${getProgress().done[a.id] ? "✓" : String(j + 1).padStart(2, "0")}</button>`,
-        )
-        .join("");
+      // Lanterns are played from the path; the harbour shows the city and its buildings.
+      markers.innerHTML = c === 0 && world[0]?.quay ? buildingPins() : "";
+      stage.querySelector("#districtLevels").innerHTML = "";
     }
     function renderWallet() {
       const el = stage?.querySelector("#wallet");
@@ -1022,7 +1020,7 @@ export function createHarbour({ getProgress, Nc, at, pr, wn, ye, Vn, onBuilding 
       if (
         renderer &&
         scene &&
-        (world.some((v, i) => v.done.some((d, j) => d !== !!getProgress().done[de.filter((a) => a.ch === i)[j].id])) ||
+        (world.some((v, i) => v.done.some((d, j) => d !== districtDone(i, v.done.length)[j])) ||
           (world[0]?.tiers && Object.entries(cityOf(getProgress()).tiers).some(([k, t]) => world[0].tiers[k] !== t)))
       ) {
         let gg = new Set(),
@@ -1146,7 +1144,7 @@ export function createHarbour({ getProgress, Nc, at, pr, wn, ye, Vn, onBuilding 
     }
     function html(opts) {
       requestAnimationFrame(() => mount(opts));
-      return `<section id="harbourStage" aria-label="Interactive harbour"><div class="district-heading"><span id="districtCount"></span><h2 id="districtName"></h2><p id="districtSub"></p></div><div class="harbour-scene"><div id="wallet" class="wallet" aria-label="Your resources"></div><canvas id="harbourCanvas" aria-label="Three-dimensional harbour. Drag to rotate the view."></canvas><div id="harbourMarkers"></div><div id="harbourFallback" hidden>3D view unavailable. Choose a lantern below.</div><div class="orbit-tools"><button id="harbourZoomOut" aria-label="Zoom out">−</button><button id="harbourZoomIn" aria-label="Zoom in">+</button></div><div class="scene-hint">Drag to explore · Tap a lantern</div></div><div class="district-details"><div class="district-status"><span id="districtProgress"></span><span class="district-meter"><i id="districtFill"></i></span></div><div id="districtLevels"></div><button id="districtOpen" class="district open" data-district="0">Explore lanterns</button></div><nav class="district-nav" aria-label="Districts"><button id="districtPrev" aria-label="Previous district">‹</button><div class="district-tabs">${names.map((n, i) => `<button data-view="${i}" aria-label="${n}" title="${n}"><span>${String(i + 1).padStart(2, "0")}</span></button>`).join("")}</div><button id="districtNext" aria-label="Next district">›</button></nav><div class="future-worlds">Beyond the harbour <span>The Glass Isles · The Fjord City · The Monastery of Dawn</span></div></section>`;
+      return `<section id="harbourStage" aria-label="Interactive harbour"><div class="district-heading"><span id="districtCount"></span><h2 id="districtName"></h2><p id="districtSub"></p></div><div class="harbour-scene"><div id="wallet" class="wallet" aria-label="Your resources"></div><canvas id="harbourCanvas" aria-label="Three-dimensional harbour. Drag to rotate the view."></canvas><div id="harbourMarkers"></div><div id="harbourFallback" hidden>3D view unavailable. Choose a lantern below.</div><div class="orbit-tools"><button id="harbourZoomOut" aria-label="Zoom out">−</button><button id="harbourZoomIn" aria-label="Zoom in">+</button></div><div class="scene-hint">Drag to explore · Tap a building</div></div><div class="district-details"><div class="district-status"><span id="districtProgress"></span><span class="district-meter"><i id="districtFill"></i></span></div><div id="districtLevels"></div><button id="districtOpen" class="district open" data-district="0">Explore lanterns</button></div><nav class="district-nav" aria-label="Districts"><button id="districtPrev" aria-label="Previous district">‹</button><div class="district-tabs">${names.map((n, i) => `<button data-view="${i}" aria-label="${n}" title="${n}"><span>${String(i + 1).padStart(2, "0")}</span></button>`).join("")}</div><button id="districtNext" aria-label="Next district">›</button></nav><div class="future-worlds">Beyond the harbour <span>The Glass Isles · The Fjord City · The Monastery of Dawn</span></div></section>`;
     }
     return { html, choose, restoreBuilding, refresh: () => refresh(), stats: () => (renderer ? { ...renderer.info.render, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures } : null) };
   })();

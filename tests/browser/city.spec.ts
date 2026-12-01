@@ -6,6 +6,7 @@ test('the living Quay: earn shards, restore a building, play a workshop lantern'
   const errors: string[] = [];
   page.on('pageerror', (e: Error) => errors.push(e.message));
   await page.goto('/?test');
+  await page.locator('#tabCity').click();
   await expect(page.locator('#harbourCanvas')).toBeVisible();
   await expect(page.locator('#wallet')).toContainText('0');
   await expect(page.locator('[data-building]')).toHaveCount(3);
@@ -28,6 +29,7 @@ test('the living Quay: earn shards, restore a building, play a workshop lantern'
   expect(earned).toBeLessThan(20); // a small pane pays a small reward
   await page.locator('#wHang').click();
   await expect(page.locator('#shelf')).toBeVisible();
+  await page.locator('#tabCity').click();
   await expect(page.locator('#wallet')).toContainText(String(earned));
   await T(page, `__t.give(${40 - earned})`);
 
@@ -38,6 +40,7 @@ test('the living Quay: earn shards, restore a building, play a workshop lantern'
   await expect(page.locator('.restored')).toContainText('Open inn', { timeout: 5000 });
   expect((await T(page, '__t.city()')).tiers.inn).toBe(2);
   await page.reload();
+  await page.locator('#tabCity').click();
   expect((await T(page, '__t.city()'))).toMatchObject({ tiers: { inn: 2 }, wallet: { shards: 0 } });
 
   // The glassworks unlocks workshop lanterns, which open as playable lanterns.

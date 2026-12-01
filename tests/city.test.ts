@@ -16,7 +16,7 @@ test('damaged city data is repaired, not trusted',()=>{
   const c=cityOf(p);expect(c.wallet).toEqual({shards:0,blueprints:0});expect(c.tiers).toEqual({glassworks:4,inn:1,belltower:1});
 });
 test('each star pays once; replays pay a little; flawless pays a blueprint',()=>{
-  const p=defaults();const ember=de.find((l:any)=>l.id==='ember');
+  const p=defaults();const ember=de.find((l:any)=>!l.open&&l.k===3&&l.n===5);
   expect(win(p,ember,1,1).shards).toBe(20);
   const second=win(p,ember,0,0);expect(second.shards).toBe(5+10+10);expect(second.blueprints).toBe(1);
   const third=win(p,ember,0,0);expect(third).toMatchObject({shards:5,blueprints:0});
