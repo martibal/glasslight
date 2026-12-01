@@ -35,7 +35,7 @@ export function getP3Hint(t,reg,cells,cons=[],given=[],level=1){
   const d=nextDeduction(t,reg,deductionCells(reg,cells),createGroups(t,reg),cons);
   if(!d?.act)return null;
   const cell=d.act.cells[0];
-  const cross=d.focus.some(i=>t.face(i)!==t.face(cell)&&t.nb[i].includes(cell));
+  const cross=d.act.type==='x'&&d.focus.length===1&&cells[d.focus[0]]===3&&d.focus.some(i=>t.face(i)!==t.face(cell)&&t.nb[i].includes(cell));
   step={focus:[...new Set([...d.focus,...(cross?[cell]:[])])],reason:cross?'A light on the neighbouring face rules out this pane.':d.tech,action:{type:d.act.type==='q'?'light':'frost',cells:[cell]}};
  }
  return {level,focus:step.focus,reason:level>=2?step.reason:null,action:level===3?step.action:null};

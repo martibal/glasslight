@@ -1,0 +1,62 @@
+import './p3-preview.css';
+import {P3} from '../levels/p3-manifest.js';
+import {createP3Session} from '../gameplay/p3-session.js';
+import {createP3World} from '../rendering/p3-world.js';
+import {defaults,loadProgressResult,saveProgress} from '../storage/progress.ts';
+import {createP3Measurement} from '../progression/p3-measurement.js';
+
+// Separate technical entry until the representative art is integrated. Never imported by main.
+const root=document.querySelector('#p3-root');
+const inspect=import.meta.env.MODE==='master'||(import.meta.env.DEV&&new URLSearchParams(location.search).has('inspect'));
+const loaded=inspect?{progress:defaults(),locked:false}:loadProgressResult();
+if(loaded.locked){root.textContent='Update needed. This save was created by a newer version.';}else run();
+function run(){
+ const progress=loaded.progress,measure=createP3Measurement(localStorage,{enabled:!inspect});
+ let mode='light',guide=true,notice='',preview=null,rewardPreview=0;
+ const settings={sound:true,music:true,haptics:true,motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,...progress.p3Settings};
+ const session=createP3Session(progress,{inspect,persist:saveProgress,emit:measure.record});
+ root.innerHTML='<div class="technical">INTERNAL TECHNICAL PREVIEW · PLACEHOLDER ART</div><h1>The Quay</h1><div class="street"><canvas aria-hidden="true"></canvas><span class="world-label"></span></div><div class="sites" aria-label="Restored places"></div><div id="p3-controls"></div>';
+ const canvas=root.querySelector('canvas'),controls=root.querySelector('#p3-controls');
+ let world;try{world=createP3World(canvas);}catch{root.querySelector('.world-label').textContent='3D unavailable';}
+ const make=(tag,text,props={})=>{const e=document.createElement(tag);e.textContent=text;Object.assign(e,props);return e;};
+ const button=(text,fn,disabled=false)=>make('button',text,{onclick:fn,disabled,type:'button'});
+ function act(i,kind){if(session.change(i,kind)){notice='';if(settings.haptics&&navigator.vibrate)navigator.vibrate(12);render();}}
+ function render(){
+  const s=session.state,b=s.position.board,f=session.feedback(),n=b.n,offset=s.face*n*n;
+  const worldState=preview??f.world;
+  root.querySelector('.world-label').textContent='The Quay · '+Object.values(worldState).filter(Boolean).length+' places lit';
+  root.querySelector('.sites').replaceChildren(...P3.map(p=>{const e=make('span',(worldState[p.site]?'✓ ':'○ ')+p.site.replaceAll('-',' '));e.className=worldState[p.site]?'on':'';return e;}));
+  world?.render({world:worldState,position:P3.indexOf(s.position)+1,face:s.face,faces:f.faces,focus:s.view==='Focus',litCount:s.cells.filter(v=>v===3).length,rewardLevel:rewardPreview});
+  controls.className=s.view==='Focus'?'focused':'';controls.replaceChildren(make('h1',s.position.title));
+  if(guide&&s.position.onboarding&&!s.complete)controls.append(make('p',s.position.onboarding));
+  if(s.complete){
+   controls.append(make('p','Lantern restored. Its light stays in the street.'),button('Continue',()=>{if(session.next()){guide=true;mode='light';render();}},s.position.id==='Q06'),button('Replay',()=>{session.restart();render();}));
+  }else{
+   const nav=make('div','',{className:'row'});
+   if(b.k>1){for(let i=0;i<b.k;i++){const btn=button('Face '+(i+1)+(f.faces[i]?' ✓':''),()=>{session.face(i);render();});btn.setAttribute('aria-pressed',String(i===s.face));nav.append(btn);}}
+   nav.append(button(s.view==='Focus'?'World view':'Focus view',()=>{session.focus(s.view!=='Focus');render();}));
+   controls.append(nav);
+   const modes=make('div','',{className:'row'});for(const k of ['light','frost']){const btn=button(k==='light'?'Place light':'Mark frost',()=>{mode=k;render();});btn.setAttribute('aria-pressed',String(mode===k));modes.append(btn);}modes.append(button('Undo',()=>{session.undo();render();},!s.history.length));controls.append(modes);
+   if(b.k>1&&!b.open){const edge=make('div','',{className:'edge'});for(const [fno,col,label] of [[(s.face+b.k-1)%b.k,n-1,'Left'],[(s.face+1)%b.k,0,'Right']]){edge.append(make('b',label+' '+(fno+1)));for(let r=0;r<n;r++){const v=s.cells[fno*n*n+r*n+col];edge.append(make('span',v===3?'●':v===1?'×':'·',{title:'Row '+(r+1)}));}}controls.append(edge);}
+   const grid=make('div','',{className:'board'});grid.style.gridTemplateColumns='repeat('+n+',1fr)';grid.setAttribute('role','group');grid.setAttribute('aria-label','Face '+(s.face+1)+' puzzle');
+   const bad=new Set(f.conflicts.flatMap(x=>x.slice(0,2)));
+   for(let j=0;j<n*n;j++){const i=offset+j,v=s.cells[i],given=b.given.includes(i),region=b.reg[i];
+    const el=button('',()=>act(i,mode),given||region<0);el.className='cell '+(v===3?'lit':v===1?'frost':'')+(given?' given':'')+(bad.has(i)?' conflict':'')+(s.hint?.focus.includes(i)?' hinted':'')+(s.hint?.action?.cells.includes(i)?' target':'');
+    el.style.setProperty('--pane','hsl('+((region*73+190)%360)+' 24% 31%)');el.append(make('small','R'+(region+1)),make('span',v===3?'●':v===1?'×':'·'));
+    el.setAttribute('aria-label','Face '+(s.face+1)+', row '+(Math.floor(j/n)+1)+', column '+(j%n+1)+', region '+(region+1)+', '+(given?'given light':v===3?'light':v===1?'frost':'empty'));
+    el.oncontextmenu=e=>{e.preventDefault();act(i,'frost');};grid.append(el);
+   }
+   controls.append(grid);
+   const hintbar=make('div','',{className:'row'});for(let level=1;level<=3;level++)hintbar.append(button('Hint '+level,()=>{const h=session.hint(level);notice=h?.reason??(h?'Look at the highlighted panes.':'No deduction available.');if(h?.action){const i=h.action.cells[0];session.face(Math.floor(i/(n*n)));notice+=' '+({light:'Place a light',frost:'Mark frost',clear:'Remove the assumption'}[h.action.type])+'.';}render();}));controls.append(hintbar);
+   controls.append(button(guide?'Hide guide':'Show guide',()=>{guide=!guide;render();}));
+  }
+  const msg=make('p',s.saveFailed?'Progress could not be saved. Retry before leaving.':notice,{className:'notice'});msg.setAttribute('role','status');controls.append(msg);
+  if(s.saveFailed)controls.append(button('Retry save',()=>{session.retrySave();render();}));
+  const setting=make('div','',{className:'settings'});for(const [key,label] of [['sound','Sound'],['music','Music'],['haptics','Haptics'],['motion','Motion']]){const l=make('label',''),c=make('input','',{type:'checkbox',checked:settings[key]});c.onchange=()=>{settings[key]=c.checked;if(!inspect){progress.p3Settings={...settings};session.retrySave();}};l.append(c,document.createTextNode(label));setting.append(l);}controls.append(setting);
+  if(inspect){const panel=make('div','',{className:'inspection'});panel.append(make('p','Master inspection — no player storage or metrics'));const sel=make('select','');for(const p of P3)sel.append(new Option(p.id+' '+p.title,p.id));sel.value=s.position.id;sel.onchange=()=>{session.open(sel.value);notice='';render();};panel.append(sel,button('World before',()=>{preview=Object.fromEntries(P3.map(p=>[p.site,false]));render();}),button('World after',()=>{preview=Object.fromEntries(P3.map(p=>[p.site,true]));render();}),button('Live world',()=>{preview=null;render();}));controls.append(panel);}
+  else controls.append(button('Export local test data',()=>{if(!confirm('Export local play-test data from this device?'))return;const url=URL.createObjectURL(new Blob([measure.export()],{type:'application/json'})),a=make('a','',{href:url,download:'glasslight-p3-metrics.json'});a.click();setTimeout(()=>URL.revokeObjectURL(url),0);}));
+ }
+ session.start();render();
+ document.addEventListener('visibilitychange',()=>measure.record({type:document.hidden?'session_paused':'board_resumed',board:session.state.position.id}));
+ addEventListener('pagehide',()=>measure.record({type:'session_ended',board:session.state.position.id}));
+}
