@@ -233,3 +233,24 @@ body{background:#2c4a5e}
 .flame{width:30px;height:38px;border:0;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff8e0 0 18%,hsl(var(--h) var(--s) 62%) 45%,hsl(var(--h) var(--s) 40%) 100%);box-shadow:0 0 12px hsl(var(--h) var(--s) 60% / .7);opacity:.95}
 .flame.locked{filter:grayscale(1) brightness(.45);box-shadow:none}
 .flame.on{outline:2px solid #fff3d0;outline-offset:3px}
+
+/* Collection */
+.home-tabs button{position:relative}
+.home-tabs button.badge::after{content:"";position:absolute;top:6px;right:10px;width:8px;height:8px;border-radius:50%;background:#ff6a5a;box-shadow:0 0 6px #ff6a5a}
+.collection{width:min(100% - 24px,560px);margin:10px auto 40px}
+.coll-wallet{display:flex;align-items:center;gap:8px;justify-content:center;padding:8px;color:#f4ead2;font:600 14px system-ui}.coll-wallet svg{width:18px;height:18px}.coll-wallet span{font-weight:400;color:#cfe0e4}
+.coll{margin:12px 0;padding:14px;border-radius:14px;background:linear-gradient(160deg,#1d4a60e6,#183a4ce6);border:1px solid #ffffff30}
+.coll header{display:grid;grid-template-columns:1fr auto;align-items:baseline}
+.coll h3{margin:0;font:400 22px Georgia,serif;color:#fff0cf}.coll header span{font:600 12px system-ui;color:#d8dfe0}.coll header p{grid-column:1/-1;margin:2px 0 10px;font-size:12px;color:#a9c0c6}
+.coll-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.item{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 6px;border-radius:12px;background:#0f2a37;border:1px solid #ffffff1c;color:#e9f1f2}
+.item b{font:600 12px system-ui}.item small{display:flex;align-items:center;gap:3px;font-size:10px;color:#9fbac2;text-align:center;line-height:1.25}.item small svg{width:11px;height:11px}
+.item.locked{opacity:.75}.item.locked .sw{filter:grayscale(.85) brightness(.6)}
+.item.on{border-color:#ffd27a;box-shadow:0 0 0 2px #ffd27a55;background:#22404d}.item.on small{color:#ffd27a}
+.item.armed{border-color:#9fe3f0}.item.armed small{color:#bff1f8}
+.sw{display:block;width:40px;height:40px;border-radius:10px}
+.sw.metal{border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9 0 8%,var(--c) 40%,color-mix(in srgb,var(--c) 45%,#000) 100%)}
+.sw.metal.chapter{background:conic-gradient(#8a6a45,#c9a35c,#5f9e8a,#c4733f,#8a6a45)}
+.sw.glass{border:3px solid #8a6a45;box-shadow:inset 0 0 8px #fff6}
+.sw.flame{width:30px;height:40px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff8e0 0 18%,hsl(var(--h) var(--s) 62%) 45%,hsl(var(--h) var(--s) 40%) 100%);box-shadow:0 0 10px hsl(var(--h) var(--s) 60% / .6)}
+.restored .coll-new{margin-top:6px;color:#bff1f8}.restored .coll-new b{color:#fff}

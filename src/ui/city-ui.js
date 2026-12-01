@@ -1,6 +1,7 @@
 // UI for the Living City: wallet, building panel, workshop lanterns and reward animations.
 import {cityOf, BUILDINGS, buildingById, nextCost, canRestore, restore, workshopUnlocked, MAX_TIER} from '../progression/city.ts';
 import {generatePuzzle, hashSeed} from '../engine/index.js';
+import {ITEMS} from '../progression/collection.ts';
 
 export const ICON = {
   shard: '<svg viewBox="0 0 24 24" class="i-shard"><path d="M12 2l5 6-2.5 13h-5L7 8z"/><path d="M7 8h10M12 2v19" opacity=".45"/></svg>',
@@ -81,7 +82,7 @@ export function createCityUI(deps) {
     const el = document.createElement('div');
     el.className = 'restored';
     el.setAttribute('role', 'status');
-    el.innerHTML = `<div class="eyebrow">${esc(b.name)} restored</div><h3>${esc(b.tiers[tier - 1].name)}</h3><p>${ICON.shard.replace('i-shard', 'i-star')}<span>${esc(b.tiers[tier - 1].unlock)}</span></p>`;
+    el.innerHTML = `<div class="eyebrow">${esc(b.name)} restored</div><h3>${esc(b.tiers[tier - 1].name)}</h3><p>${ICON.shard.replace('i-shard', 'i-star')}<span>${esc(b.tiers[tier - 1].unlock)}</span></p>${ITEMS.filter(i => i.how.building === b.id && i.how.tier === tier).map(i => `<p class="coll-new">New for your lanterns: <b>${esc(i.name)}</b></p>`).join('')}`;
     el.onclick = () => el.remove();
     document.body.appendChild(el);
     setTimeout(() => el.classList.add('out'), 4200);
