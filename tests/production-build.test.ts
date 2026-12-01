@@ -11,6 +11,7 @@ const FORBIDDEN: Record<string,string> = {
   'Master markup ids': 'masterLab',
   'Master tools': 'masterSolve',
   'test hook object': 'harbourStats',
+  'perf meter': 'longFrames',
   'stats screen': 'Play metrics',
 };
 

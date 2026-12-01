@@ -10,10 +10,12 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - run: npm run audit
       - run: npm run check:syntax
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - run: npx playwright --version
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
       - uses: actions/upload-artifact@v4
