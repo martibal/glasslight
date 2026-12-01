@@ -12,6 +12,7 @@ export type How =
   | {masters: number}
   | {streak: number}
   | {price: number}
+  | {event: string}
   | {free: true};
 export interface Item {id: string; kind: Kind; name: string; how: How; color?: string; rough?: number; finish?: string; hue?: number; sat?: number}
 
@@ -35,6 +36,11 @@ export const ITEMS: Item[] = [
   {id: 'glass-opal', kind: 'glass', name: 'Opal', how: {building: 'glassworks', tier: 4}, finish: 'opal'},
   {id: 'glass-night', kind: 'glass', name: 'Night', how: {masters: 5}, finish: 'night'},
   {id: 'glass-aurora', kind: 'glass', name: 'Aurora', how: {price: 400}, finish: 'aurora'},
+  // weekly event exclusives
+  {id: 'frame-festival', kind: 'frame', name: 'Festival red', how: {event: 'Lantern Festival'}, color: '#c8362e', rough: 0.3},
+  {id: 'glass-rime', kind: 'glass', name: 'Rime', how: {event: 'Frost Week'}, finish: 'rime'},
+  {id: 'frame-starlit', kind: 'frame', name: 'Starlit', how: {event: 'Star Shower'}, color: '#7f9cff', rough: 0.18},
+  {id: 'glass-harvest', kind: 'glass', name: 'Harvest', how: {event: 'Harvest Moon'}, finish: 'harvest'},
   // flames come from the master lantern streak
   ...FLAMES.map(f => ({id: 'flame-' + f.id, kind: 'flame' as Kind, name: f.name, how: (f.nights ? {streak: f.nights} : {free: true}) as How, hue: f.hue, sat: f.sat})),
 ];
@@ -69,6 +75,7 @@ export function owns(progress: Progress, levels: {id: string; ch: number}[], ite
   if ('chapter' in h) return chapterDone(progress, levels, h.chapter as number);
   if ('masters' in h) return mastersLit(progress) >= (h.masters as number);
   if ('streak' in h) return streakOf(progress).best >= (h.streak as number);
+  if ('event' in h) { const ev = (progress as Progress & {eventItems?: string[]}).eventItems; return Array.isArray(ev) && ev.includes(item.id); }
   return false;
 }
 
@@ -81,6 +88,7 @@ export function howText(item: Item): string {
   if ('chapter' in h) return `Finish chapter ${(h.chapter as number) + 1}`;
   if ('masters' in h) return `Light ${h.masters} master lanterns`;
   if ('streak' in h) return `${h.streak}-night streak`;
+  if ('event' in h) return `${h.event} event`;
   return '';
 }
 

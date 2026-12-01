@@ -98,7 +98,7 @@ export function restore(progress: Progress, id: BuildingId): number | null {
 
 export interface RewardLine {label: string; shards: number; blueprints: number}
 export interface Reward {shards: number; blueprints: number; lines: RewardLine[]}
-interface LevelLike {id: string; ch: number; daily?: boolean; workshop?: boolean; k?: number; n?: number}
+interface LevelLike {id: string; ch: number; daily?: boolean; workshop?: boolean; event?: boolean; k?: number; n?: number}
 
 /** Rewards scale with the size of the board: a 4×4 pane pays a fraction of a full lantern. */
 export function sizeFactor(level: LevelLike): number {
@@ -120,16 +120,16 @@ export function rewardCompletion(progress: Progress, levels: LevelLike[], level:
   const clear = conflictCount === 0, noHint = hintCount === 0;
   if (!paid.lit) {
     paid.lit = true;
-    add(level.daily ? 'Master lantern' : level.workshop ? 'Workshop lantern' : 'Lantern lit', level.daily ? REWARD.daily : level.workshop ? REWARD.workshop : REWARD.lit, level.daily ? 1 : 0);
+    add(level.daily ? 'Master lantern' : level.event ? 'Event lantern' : level.workshop ? 'Workshop lantern' : 'Lantern lit', level.daily ? REWARD.daily : level.workshop || level.event ? REWARD.workshop : REWARD.lit, level.daily ? 1 : 0);
   } else add('Played again', REWARD.replay);
   if (clear && !paid.clear) { paid.clear = true; add('No conflicts', REWARD.clear); }
   if (noHint && !paid.noHint) { paid.noHint = true; add('No hints', REWARD.noHint); }
-  if (clear && noHint && !paid.perfect && !level.daily && paysBlueprints(level)) { paid.perfect = true; add('Flawless', 0, REWARD.perfectBlueprint); }
+  if (clear && noHint && !paid.perfect && !level.daily && !level.event && paysBlueprints(level)) { paid.perfect = true; add('Flawless', 0, REWARD.perfectBlueprint); }
   // Bonuses from restored buildings.
   if (level.daily && city.tiers.inn >= 3) lines.push({label: 'The Lantern Inn', shards: lines.reduce((s, l) => s + l.shards, 0), blueprints: 0});
   if (city.tiers.inn >= 4) lines.push({label: 'Grand inn', shards: Math.round(lines.reduce((s, l) => s + l.shards, 0) * 0.5), blueprints: 0});
   // Finishing a whole district once pays a blueprint.
-  if (level.ch >= 0 && !level.workshop && !city.districts[level.ch]) {
+  if (level.ch >= 0 && !level.workshop && !level.event && !city.districts[level.ch]) {
     const district = levels.filter(l => l.ch === level.ch);
     if (district.length && district.every(l => progress.done[l.id])) {
       city.districts[level.ch] = true;

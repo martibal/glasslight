@@ -11,6 +11,8 @@ export const FINISHES = {
   opal: {color: '#ffffff', emissive: '#ffffff', glow: 1.2, rough: 0.2, drift: [0, 1, 0.45, 0.82]},
   night: {color: '#8a96bc', emissive: '#b4c2ff', glow: 1.0, rough: 0.2},
   aurora: {color: '#ffffff', emissive: '#ffffff', glow: 1.25, rough: 0.22, drift: [0.33, 0.8, 0.6, 0.72]},
+  rime: {color: '#dcecff', emissive: '#cfe8ff', glow: 0.95, rough: 0.7},
+  harvest: {color: '#ffe2c0', emissive: '#ffb860', glow: 1.25, rough: 0.25},
 };
 
 /** Materials of a face: the face itself and the bevelled panes laid on it. */

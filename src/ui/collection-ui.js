@@ -18,6 +18,8 @@ const GLASS_LOOK = {
   opal: 'linear-gradient(135deg,#f3c6ff,#c6f2ff,#fff2c6)',
   night: 'linear-gradient(135deg,#4a4f9a 0 50%,#26305f 50%)',
   aurora: 'linear-gradient(135deg,#3ee0a0,#7a5cff,#3ec6ff)',
+  rime: 'linear-gradient(135deg,#cfe3f6 0 50%,#9fc4e8 50%)',
+  harvest: 'linear-gradient(135deg,#ff9a3a 0 50%,#e8c25a 50%)',
 };
 
 function swatch(item) {
