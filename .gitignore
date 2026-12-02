@@ -5,3 +5,4 @@ test-results/
 
 dist-master/
 dist-rq/
+node_modules
