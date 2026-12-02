@@ -1,0 +1,6 @@
+captured to /tmp/ab
+{'scene': 'X00-01.png', 'differing_pixels_pct': 3.156, 'mean_abs_diff': 1.766, 'pass': True}
+{'scene': 'X00-02.png', 'differing_pixels_pct': 0.379, 'mean_abs_diff': 0.493, 'pass': True}
+{'scene': 'X00-03.png', 'differing_pixels_pct': 1.034, 'mean_abs_diff': 0.877, 'pass': True}
+{'scene': 'X00-04.png', 'differing_pixels_pct': 0.927, 'mean_abs_diff': 1.112, 'pass': True}
+RESULT PASS (thresholds: 4.00% pixels differing by >12/255, mean abs diff 2.50; baseline-vs-baseline self-noise peaks at 3.1% / 1.65)

@@ -1,0 +1,55 @@
+
+Running 47 tests using 1 worker
+
+  ✓   1 tests/browser-rq/behaviour.spec.ts:9:1 › chooser: 28 tasks in 7 families, direct choice of every task, filters, no horizontal overflow (2.5s)
+  ✓   2 tests/browser-rq/behaviour.spec.ts:26:1 › every one of the 28 tasks can be chosen directly and shows its own title (1.7m)
+  ✓   3 tests/browser-rq/behaviour.spec.ts:39:1 › intro card per family explains the rules in plain English and the help button reopens it (4.9s)
+  ✓   4 tests/browser-rq/behaviour.spec.ts:50:1 › undo, reset, hold-to-mark and persistence work on the real glass (X01-02) (13.2s)
+  ✓   5 tests/browser-rq/behaviour.spec.ts:72:1 › hints come from the current board, grow in three levels and never move a piece (8.6s)
+  ✓   6 tests/browser-rq/behaviour.spec.ts:88:1 › wrong move is explained as a conflict, in words (X03-01) (7.6s)
+  ✓   7 tests/browser-rq/behaviour.spec.ts:97:1 › win card: next task and task list, solved state persists, results export has a row (46.2s)
+  ✓   8 tests/browser-rq/behaviour.spec.ts:117:1 › reduced motion: tasks stay playable and the win card follows quickly (13.8s)
+  ✓   9 tests/browser-rq/behaviour.spec.ts:126:1 › mobile layout: HUD buttons are at least 44 px and nothing overflows (X05 and X06 controls included) (11.8s)
+  ✓  10 tests/browser-rq/behaviour.spec.ts:140:1 › ring input: drag to turn, buttons to turn and lock (X05-02) (14.8s)
+  -  11 tests/browser-rq/evidence.spec.ts:9:3 › evidence X01-02
+  -  12 tests/browser-rq/evidence.spec.ts:9:3 › evidence X02-02
+  -  13 tests/browser-rq/evidence.spec.ts:9:3 › evidence X03-02
+  -  14 tests/browser-rq/evidence.spec.ts:9:3 › evidence X04-02
+  -  15 tests/browser-rq/evidence.spec.ts:9:3 › evidence X05-02
+  -  16 tests/browser-rq/evidence.spec.ts:9:3 › evidence X06-02
+  ✓  17 tests/browser-rq/families.spec.ts:8:3 › X01-01 First glow: choose, play with real input, light the lantern (46.5s)
+  ✓  18 tests/browser-rq/families.spec.ts:8:3 › X01-02 Across the wall: choose, play with real input, light the lantern (50.8s)
+  ✓  19 tests/browser-rq/families.spec.ts:8:3 › X01-03 Hidden light: choose, play with real input, light the lantern (1.2m)
+  ✓  20 tests/browser-rq/families.spec.ts:8:3 › X01-04 Lantern keeper: choose, play with real input, light the lantern (1.4m)
+  ✓  21 tests/browser-rq/families.spec.ts:8:3 › X02-01 First link: choose, play with real input, light the lantern (11.6s)
+  ✓  22 tests/browser-rq/families.spec.ts:8:3 › X02-02 Turn the branch: choose, play with real input, light the lantern (28.5s)
+  ✓  23 tests/browser-rq/families.spec.ts:8:3 › X02-03 Interlocking paths: choose, play with real input, light the lantern (48.2s)
+  ✓  24 tests/browser-rq/families.spec.ts:8:3 › X02-04 Glass weave: choose, play with real input, light the lantern (42.9s)
+  ✓  25 tests/browser-rq/families.spec.ts:8:3 › X03-01 Through the Glass: choose, play with real input, light the lantern (47.1s)
+  ✓  26 tests/browser-rq/families.spec.ts:8:3 › X03-02 Twin Shadows: choose, play with real input, light the lantern (56.0s)
+  ✓  27 tests/browser-rq/families.spec.ts:8:3 › X03-03 Inner Witness: choose, play with real input, light the lantern (1.3m)
+  ✓  28 tests/browser-rq/families.spec.ts:8:3 › X03-04 Four-face Sight: choose, play with real input, light the lantern (1.7m)
+  ✓  29 tests/browser-rq/families.spec.ts:8:3 › X04-01 First mosaic: choose, play with real input, light the lantern (16.2s)
+  ✓  30 tests/browser-rq/families.spec.ts:8:3 › X04-02 Shared border: choose, play with real input, light the lantern (46.5s)
+  ✓  31 tests/browser-rq/families.spec.ts:8:3 › X04-03 Interwoven glass: choose, play with real input, light the lantern (55.9s)
+  ✓  32 tests/browser-rq/families.spec.ts:8:3 › X04-04 Master glazier: choose, play with real input, light the lantern (1.3m)
+  ✓  33 tests/browser-rq/families.spec.ts:8:3 › X05-01 First turn: choose, play with real input, light the lantern (12.5s)
+  ✓  34 tests/browser-rq/families.spec.ts:8:3 › X05-02 Two seams: choose, play with real input, light the lantern (18.3s)
+  ✓  35 tests/browser-rq/families.spec.ts:8:3 › X05-03 Pattern lock: choose, play with real input, light the lantern (13.2s)
+  ✓  36 tests/browser-rq/families.spec.ts:8:3 › X05-04 Master rings: choose, play with real input, light the lantern (19.6s)
+  ✓  37 tests/browser-rq/families.spec.ts:8:3 › X06-01 First crystal: choose, play with real input, light the lantern (47.2s)
+  ✓  38 tests/browser-rq/families.spec.ts:8:3 › X06-02 Side view: choose, play with real input, light the lantern (1.1m)
+  ✓  39 tests/browser-rq/families.spec.ts:8:3 › X06-03 Cross section: choose, play with real input, light the lantern (1.6m)
+  ✓  40 tests/browser-rq/families.spec.ts:8:3 › X06-04 Crystal core: choose, play with real input, light the lantern (2.6m)
+  ✓  41 tests/browser-rq/offline.spec.ts:8:1 › single-file build: opens from file://, offline, plays a task, makes no external request (6.6s)
+  ✓  42 tests/browser-rq/offline.spec.ts:25:1 › the html file references no remote resource (8ms)
+  ✓  43 tests/browser-rq/x00.spec.ts:8:3 › X00-01: native board played to the end on the 0.6.0 engine (8.1s)
+  ✓  44 tests/browser-rq/x00.spec.ts:8:3 › X00-02: native board played to the end on the 0.6.0 engine (8.0s)
+  ✓  45 tests/browser-rq/x00.spec.ts:8:3 › X00-03: native board played to the end on the 0.6.0 engine (12.5s)
+  ✓  46 tests/browser-rq/x00.spec.ts:8:3 › X00-04: native board played to the end on the 0.6.0 engine (15.4s)
+  ✓  47 tests/browser-rq/x00.spec.ts:27:1 › X00 hint and undo/reset are the native ones and are counted for the evaluation (9.3s)
+
+  Slow test file: tests/browser-rq/families.spec.ts (21.7m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  6 skipped
+  41 passed (26.5m)
