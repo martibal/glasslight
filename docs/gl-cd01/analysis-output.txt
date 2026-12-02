@@ -1,0 +1,25 @@
+kind	id	shape	givens	unique	deduct	level	steps	seamSteps	firstSeamStep	seamNecessary
+native	l001	1x4o	2	true	true	2	4	0		false
+native	l002	1x4o	1	true	true	2	6	0		false
+native	l003	1x4o	0	true	true	2	7	0		false
+native	l013	3x5o	4	true	true	2	21	0		false
+native	l101	3x5j	0	true	true	3	42	1	29	true
+native	l102	3x5j	0	true	true	3	37	0		false
+native	l103	3x5j	0	true	true	3	35	0		false
+native	l104	3x5j	0	true	true	2	29	0		false
+native	l105	3x5j	0	true	true	3	37	2	25	true
+native	l106	3x5j	0	true	true	3	41	1	38	true
+native	l107	3x5j	0	true	true	3	44	3	31	true
+native	l108	3x5j	0	true	true	3	29	1	23	true
+native	l109	3x5j	0	true	true	3	38	1	31	true
+native	l110	3x5j	0	true	true	3	37	2	27	true
+P3var-Q04	l013+Q04	3x5o	12	true	true	2	15	0		false
+P3var-Q05	l101+Q05	3x5j	9	true	true	2	27	1	14	true
+P3var-Q06	l106+Q06	3x5j	9	true	true	3	24	1	21	true
+first faces>1 indexes: 12,13,14,15,17,18,19,20
+first 14 shapes: l001:1x4o l002:1x4o l003:1x4o l004:1x5o l005:1x5o l006:1x5o l007:1x5o l008:1x5o l009:1x6o l010:1x6o l011:1x6o l012:1x6o l013:3x5o l014:3x5o
+--- generated consolidation variants (seeded, 9 givens) ---
+l105 {"seed":374,"given":[3,14,15,22,28,31,39,42,45],"p":{"steps":24,"seamSteps":2,"firstSeam":12},"level":3}
+l107 {"seed":278,"given":[27,34,36,43,45,52,61,68,70],"p":{"steps":25,"seamSteps":2,"firstSeam":16},"level":2}
+l108 {"seed":308,"given":[0,14,16,23,28,31,39,42,66],"p":{"steps":19,"seamSteps":1,"firstSeam":13},"level":2}
+l110 {"seed":278,"given":[28,30,37,44,46,52,63,66,74],"p":{"steps":21,"seamSteps":1,"firstSeam":15},"level":3}
