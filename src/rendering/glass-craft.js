@@ -1,3 +1,4 @@
+import {artisanUV} from './artisan-surface.js';
 import { BufferGeometry, Float32BufferAttribute, Mesh, MeshStandardMaterial, Color, Group, TorusGeometry, CylinderGeometry, SphereGeometry, BoxGeometry, DataTexture, RGBAFormat } from 'three';
 
 // Each pane is an individually bevelled, UV-mapped solid. The existing
@@ -20,17 +21,19 @@ export function paneGeometry(size, uv, bevel=size*.055, depth=size*.085, peak=de
   return geometry;
 }
 export function createGlassPanes(faces, textures, n, width, chapter, finish='classic'){
-  const panes=[], margin=18/512, span=(1-2*margin)/n, size=width*span;
+  const panes=[], materials=[], margin=18/512, span=(1-2*margin)/n, size=width*span;
   const normal=finish==='satin'?satinNormal():null;
   for(let f=0;f<faces.length;f++){
     const texture=textures[f].tex;
     const material=new MeshStandardMaterial({map:texture,emissiveMap:texture,emissive:new Color('#ffffff'),emissiveIntensity:.24,metalness:.12,roughness:.28,...(normal?{normalMap:normal}: {})});
+    materials.push({material,normal:material.normalMap,rough:material.roughnessMap,scale:material.normalScale.clone(),env:material.envMapIntensity});
     for(let row=0;row<n;row++)for(let col=0;col<n;col++){
       const u=margin+col*span,v=1-margin-(row+1)*span;
       // A gap between individual panes preserves the leaded grid underneath.
       const inset=.045, actual=size*(1-2*inset);
       const uv={u:u+span*inset,v:v+span*inset,span:span*(1-2*inset)};
       const geometry=finish==='cut'?paneGeometry(actual,uv,actual*.16,actual*.13,actual*.22):paneGeometry(actual,uv);
+      geometry.setAttribute('uv1',new Float32BufferAttribute(artisanUV(geometry,uv,f*n*n+row*n+col),2));
       const mesh=new Mesh(geometry,material);
       mesh.position.set((u+span/2-.5)*width,(v+span/2-.5)*width,.008);
       faces[f].add(mesh);
@@ -40,7 +43,24 @@ export function createGlassPanes(faces, textures, n, width, chapter, finish='cla
   let last=-1;
   function press(index,now=performance.now()){if(panes[index]){panes[index].pressed=now;last=index;}}
   function update(now){if(last<0)return;for(const p of panes){if(!p.pressed)continue;const age=(now-p.pressed)/220;if(age>=1){p.mesh.position.z=p.base;p.mesh.scale.setScalar(1);p.pressed=0;continue;}const pulse=Math.sin(Math.PI*age);p.mesh.position.z=p.base-.016*pulse;p.mesh.scale.setScalar(1-.045*pulse);}}
-  return {panes,press,update};
+  let enabled=false;
+  function setArtisan(on,surface){
+   if(on&&!surface)return false;
+   if(enabled===on)return true;
+   for(const original of materials){const m=original.material;
+    m.normalMap=on?(finish==='satin'?surface.satin:surface.normal):original.normal;
+    m.roughnessMap=on?surface.rough:original.rough;
+    if(on)m.normalScale.set(.82,.82);else m.normalScale.copy(original.scale);
+    m.envMapIntensity=on?1.85:original.env;
+    m.needsUpdate=true;
+   }
+   enabled=on;return true;
+  }
+  // Called before disposing a board, so the original per-board satin map is
+  // still discoverable by disposeTree and the shared artisan maps are detached.
+  function restore(){setArtisan(false);}
+  function inspection(){return {enabled,finish,panes:panes.length,materials:materials.length,normalMap:materials[0]?.material.normalMap?.channel??null,roughnessMap:materials[0]?.material.roughnessMap?.channel??null,env:materials[0]?.material.envMapIntensity,original:materials.every(x=>x.material.normalMap===x.normal&&x.material.roughnessMap===x.rough&&x.material.normalScale.equals(x.scale)&&x.material.envMapIntensity===x.env)};}
+  return {panes,press,update,setArtisan,restore,inspection};
 }
 const finishes=[
  ['#95714b','#e1ba78'],['#527b83','#9cd6d1'],['#55566d','#a9adcb'],

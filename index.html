@@ -14,6 +14,7 @@
  <div class="hud">
   <button class="ib" id="bBack" aria-label="Back to the lanterns"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <span class="sp"></span>
+  <button type="button" class="ib" id="artisanCompare" aria-pressed="false" disabled>A · Original</button>
   <button class="ib" id="bHelp" aria-label="How to play"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 115 1c-.8.8-2.5 1.2-2.5 3"/><path d="M12 17v.5"/></svg></button>
   <button class="ib" id="bReset" aria-label="Clear the lantern and start again"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button>
   <button class="ib" id="bUndo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
@@ -28,7 +29,7 @@
   <div><svg viewBox="0 0 32 32"><path d="M10 10l12 12M22 10L10 22"/></svg>Hold to mark</div>
  </div>
 </div>
-<section id="cosmeticPreview" role="dialog" aria-modal="true" aria-labelledby="lookTitle" hidden><header><small>LIVE LANTERN PREVIEW</small><h2 id="lookTitle"></h2><p data-preview-info></p></header><footer><button type="button" data-preview-turn>Turn lantern</button><button type="button" data-preview-accept></button><button type="button" data-preview-close>Back to collection</button></footer></section><div id="toast"></div>
+<section id="cosmeticPreview" role="dialog" aria-modal="true" aria-labelledby="lookTitle" hidden><header><small>LIVE LANTERN PREVIEW</small><h2 id="lookTitle"></h2><p data-preview-info></p><button type="button" id="artisanPreview" aria-pressed="false" disabled>A · Original</button></header><footer><button type="button" data-preview-turn>Turn lantern</button><button type="button" data-preview-accept></button><button type="button" data-preview-close>Back to collection</button></footer></section><div id="toast"></div>
 <div id="shelf" hidden>
  <div class="wtop"><h1>GLASSLYS</h1><div class="sub" id="wsub"></div><div class="audio-toggles"><button class="tg" id="tSound" aria-pressed="true"></button><button class="tg" id="tMusic" aria-pressed="true"></button></div></div>
  <div class="wbtns"><button id="bContinue" class="wbtn main"></button><button id="bTonight" class="wbtn"></button></div>
