@@ -16,13 +16,11 @@ export function x06(model: X06Model): Adapter<X06State> & {lines: number[][]} {
   const d = model.dims, N = d[0] * d[1] * d[2];
   const lines = model.clues.map(c => lineCells(d, c.axis, c.at));
   const domains = Array.from({length: N}, () => [0, 1]);
-  const AX = ['across', 'up', 'deep'];
   const constraints: Constraint[] = model.clues.map((c, j) => ({
     vars: lines[j], allowed: tuples(domains, lines[j], t => t.reduce((a, b) => a + b, 0) === c.count),
     label: `This line of ${lines[j].length} voxels holds exactly ${c.count} filled ${c.count === 1 ? 'voxel' : 'voxels'}.`,
     focus: [{t: 'line', id: j}, ...lines[j].map((v): Focus => ({t: 'voxel', id: v}))],
   }));
-  void AX;
   const csp: Csp = {domains, constraints};
   return {
     lines, csp,

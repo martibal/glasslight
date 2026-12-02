@@ -28,14 +28,14 @@ export function x04Geometry(m: X04Model): X04Geometry {
   return {w, h, hCount, edges, anchorCell, sizes: m.sizes, shapes};
 }
 
-export interface X04Pieces { comp: number[]; comps: number[][]; closed: boolean[]; redundant: number[]; bad: Set<number>; good: Set<number> }
+export interface X04Pieces { comp: number[]; comps: number[][]; redundant: number[]; bad: Set<number>; good: Set<number> }
 export function x04Pieces(g: X04Geometry, s: X04State): X04Pieces {
   const n = g.w * g.h, comp = Array(n).fill(-1), adj: number[][] = Array.from({length: n}, () => []);
   g.edges.forEach(([a, b], i) => { if (s.e[i] !== 1) { adj[a].push(b); adj[b].push(a); } });
   const comps: number[][] = [];
   for (let i = 0; i < n; i++) if (comp[i] < 0) { const id = comps.length, st = [i], list: number[] = []; comp[i] = id; while (st.length) { const a = st.pop() as number; list.push(a); for (const b of adj[a]) if (comp[b] < 0) { comp[b] = id; st.push(b); } } comps.push(list); }
   const redundant = g.edges.flatMap(([a, b], i) => (s.e[i] === 1 && comp[a] === comp[b] ? [i] : []));
-  const bad = new Set<number>(), good = new Set<number>(), closed = comps.map(() => true);
+  const bad = new Set<number>(), good = new Set<number>();
   // Definite errors only: a piece with no number, or a fenced-in piece already smaller than its number.
   // Pieces that are still too big or still hold two numbers are simply unfinished, not wrong.
   comps.forEach((list, id) => {
@@ -43,7 +43,7 @@ export function x04Pieces(g: X04Geometry, s: X04State): X04Pieces {
     if (anchors.length === 0 || (anchors.length === 1 && list.length < g.sizes[anchors[0]])) list.forEach(c => bad.add(c));
     else if (anchors.length === 1 && list.length === g.sizes[anchors[0]]) list.forEach(c => good.add(c));
   });
-  return {comp, comps, closed, redundant, bad, good};
+  return {comp, comps, redundant, bad, good};
 }
 export const boundary = (g: X04Geometry, shape: number[]): number[] => g.edges.flatMap(([a, b], i) => (shape.includes(a) !== shape.includes(b) ? [i] : []));
 

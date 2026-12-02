@@ -65,7 +65,7 @@ export function x05(model: X05Model): Adapter<X05State> & {rep: number[][]} {
     describe(d, s) {
       const c = csp.constraints[d.constraint], i = d.variable;
       const steps = Array.from({length: n}, (_, r) => r).filter(r => rep[i][mod(s.o[i] + r, n)] === d.value).map(r => (r > n / 2 ? r - n : r)).sort((a, b) => Math.abs(a) - Math.abs(b))[0] ?? 0;
-      const how = steps === 0 ? 'It is already in place.' : `Turn it ${Math.abs(steps)} ${Math.abs(steps) === 1 ? 'step' : 'steps'} ${steps > 0 ? 'clockwise' : 'anticlockwise'}.`;
+      const how = steps === 0 ? 'It is already in place.' : `Turn it ${Math.abs(steps)} ${Math.abs(steps) === 1 ? 'step' : 'steps'} ${steps > 0 ? 'to the left' : 'to the right'}.`;
       return {focus: c ? c.focus : [ring(i)], targets: [ring(i)], text: c ? c.label : 'Seams decide how a ring can sit.',
         detail: `${c ? c.label + ' ' : ''}Given the rings already fixed or locked, ring ${i + 1} has only one position that fits. ${how}`};
     },
