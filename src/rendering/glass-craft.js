@@ -1,3 +1,4 @@
+import {createOpticalMaterial} from './optical-material.js';
 import { BufferGeometry, Float32BufferAttribute, Mesh, MeshStandardMaterial, Color, Group, TorusGeometry, CylinderGeometry, SphereGeometry, BoxGeometry, DataTexture, RGBAFormat } from 'three';
 
 // Each pane is an individually bevelled, UV-mapped solid. The existing
@@ -20,11 +21,12 @@ export function paneGeometry(size, uv, bevel=size*.055, depth=size*.085, peak=de
   return geometry;
 }
 export function createGlassPanes(faces, textures, n, width, chapter, finish='classic'){
-  const panes=[], margin=18/512, span=(1-2*margin)/n, size=width*span;
+  const panes=[], materials=[], margin=18/512, span=(1-2*margin)/n, size=width*span;
   const normal=finish==='satin'?satinNormal():null;
   for(let f=0;f<faces.length;f++){
     const texture=textures[f].tex;
     const material=new MeshStandardMaterial({map:texture,emissiveMap:texture,emissive:new Color('#ffffff'),emissiveIntensity:.24,metalness:.12,roughness:.28,...(normal?{normalMap:normal}: {})});
+    const group={original:material,optical:null,meshes:[]};materials.push(group);
     for(let row=0;row<n;row++)for(let col=0;col<n;col++){
       const u=margin+col*span,v=1-margin-(row+1)*span;
       // A gap between individual panes preserves the leaded grid underneath.
@@ -33,14 +35,29 @@ export function createGlassPanes(faces, textures, n, width, chapter, finish='cla
       const geometry=finish==='cut'?paneGeometry(actual,uv,actual*.16,actual*.13,actual*.22):paneGeometry(actual,uv);
       const mesh=new Mesh(geometry,material);
       mesh.position.set((u+span/2-.5)*width,(v+span/2-.5)*width,.008);
-      faces[f].add(mesh);
+      faces[f].add(mesh);group.meshes.push(mesh);
       panes.push({mesh,base:.008,pressed:0});
     }
   }
   let last=-1;
   function press(index,now=performance.now()){if(panes[index]){panes[index].pressed=now;last=index;}}
   function update(now){if(last<0)return;for(const p of panes){if(!p.pressed)continue;const age=(now-p.pressed)/220;if(age>=1){p.mesh.position.z=p.base;p.mesh.scale.setScalar(1);p.pressed=0;continue;}const pulse=Math.sin(Math.PI*age);p.mesh.position.z=p.base-.016*pulse;p.mesh.scale.setScalar(1-.045*pulse);}}
-  return {panes,press,update};
+  let enabled=false;
+  function setOptical(on){
+   if(on===enabled)return;
+   for(const entry of materials){
+    if(on){
+     entry.optical??=createOpticalMaterial(entry.original,finish);
+     entry.optical.color.copy(entry.original.color);
+     entry.optical.emissive.copy(entry.original.emissive);
+     for(const mesh of entry.meshes)mesh.material=entry.optical;
+    }else for(const mesh of entry.meshes)mesh.material=entry.original;
+   }
+   enabled=on;
+  }
+  function releaseOptical(){setOptical(false);for(const entry of materials){entry.optical?.dispose();entry.optical=null;}}
+  function inspection(){return {enabled,panes:panes.length,materials:materials.length,original:materials.every(e=>e.meshes.every(m=>m.material===e.original)),physical:materials.every(e=>e.meshes.every(m=>m.material.isMeshPhysicalMaterial===true)),metalness:panes[0]?.mesh.material.metalness,ior:panes[0]?.mesh.material.ior??null,finish};}
+  return {panes,press,update,setOptical,releaseOptical,inspection};
 }
 const finishes=[
  ['#95714b','#e1ba78'],['#527b83','#9cd6d1'],['#55566d','#a9adcb'],
