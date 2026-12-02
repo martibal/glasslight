@@ -1,8 +1,28 @@
-# GL-CD01 – Samlet implementeringsplan (teknisk konsolidering)
+# GL-CD01 – Samlet implementeringsklart underlag (teknisk konsolidering, v1.0)
 
-Status: **plan til godkjenning – ingen produksjonskode er endret.** Grunnlag: `baseline-selective` / `ba7da65` / PR #8 (CI grønn). Dette dokumentet er kun docs på grenen `gl-cd01-plan`.
+Status: **underlag til godkjenning av implementeringsomfang – ingen produksjonskode er endret.** Produkteier har godkjent GL-CD01 og de forberedende gjennomgangene (2. desember); omfanget under er ikke godkjent for produksjon ennå. Grunnlag: `baseline-selective` / `ba7da65` / PR #8 (CI grønn). Dette dokumentet er kun docs på grenen `gl-cd01-plan`.
 
 **Hva som er verifisert og hva som ikke er det.** Alt under merket *Verifisert* er kjørt mot koden i `ba7da65` (se `docs/gl-cd01/analysis-output.txt`, reproduserbart med `analyze-intro-sequence.mjs`). Alt merket *Forslag* er design som ikke er bygget. Kreative seksjoner er teknisk grensesnitt og krav til kreativt underlag; **kreativt og teknisk medansvarlig sine underlag foreligger ikke for meg i denne sesjonen**, så de er ikke gjengitt her og må føyes inn før godkjenning.
+
+
+## 0. Beslutningsgrunnlag og standardvalg for kjøringen
+
+Produkteiers bindende presiseringer er innarbeidet: navnet **Glasslight** overalt i den ordinære opplevelsen; ba7da65/PR #8 er fundamentet; lanterne, glass og dynamisk bakgrunn bevares eller forbedres; deduktiv hintmotor videreføres og konflikter forklares uten fasitoppslag; pilot med minst tre løste lanterner; økonomi beholdes og første verdensendring kommer i tillegg; romlig deduksjon tidlig og med kontinuitet; fysisk mobiltest er obligatorisk port; ingen kostnader, tjenester eller monetisering.
+
+For at kjøringen ikke skal stoppe på åpne punkter er hvert punkt gitt et **standardvalg** (gjelder med mindre du endrer det ved godkjenning). Valg som endrer regler eller innhold du ikke har sagt noe om leveres **avslått bak et flagg**, slik at de kan slås på uten ny utvikling.
+
+| ID | Standardvalg i kjøringen | Status |
+|---|---|---|
+| D-1 | Hintmotor uten fasitoppslag beholdes (dekket av presiseringen). Intro I01–I08: ubegrenset gratis hjelp via egen teller; ordinært: H1/H2 gratis, H3 som i dag (1 hint). Dagens hintrelaterte restaureringsfordeler uendret. | gjelder |
+| D-2 | Variantlisten i §1 brukes. Byggetest feiler hvis tallene endres. | gjelder |
+| D-3 | Gave av ett eksisterende valg ved I08 bygges, men **flagg av** (endrer opplåsingsregler, krever din godkjenning). | flagg av |
+| D-4 | Måling samtykkebasert: spørsmål etter I03, standard av, kan endres i innstillinger, lokal eksport. | gjelder |
+| D-5 | Lanternebilde via 3D-fangst fra den faktiske lanternen (liten PNG). Fall tilbake til 2D-miniatyr hvis fysisk test viser ytelsesproblem. | gjelder |
+| D-6 | Kontinuitet: tolv forhåndsberegnede, verifiserte sømvarianter (offline-generert, sendes som data) blandes inn i daglig utfordring hver tredje dag for spillere som har fullført I05. Kampanjen er uendret; streak og belønning uendret. | gjelder, flagg på |
+| D-7 | Ny spiller starter direkte i I01; eksisterende forside nås etter første brett. | gjelder |
+| D-8 | Mobilporten utføres på din Android-telefon med Chrome (samme som i spilltesten) etter protokoll i §8. Port står åpen til den er utført. | åpen |
+| D-9 | Daglig vises etter I08. | gjelder |
+| D-10 | Kreativt eier utseendet på første verdensendring; teknisk leverer krok og data. Frem til kreativt underlag foreligger brukes ett enkelt lyst vindu i baselines egen glass- og lysstil. | avventer kreativt |
 
 ---
 
@@ -109,3 +129,55 @@ Kreativt underlag for §3, første verdensendring og lanternebilder; fysisk enhe
 - **D-10** Utseendet på første verdensendring (kreativt avgjør; teknisk leverer kun krok og data).
 
 *Ingen nye tjenester, kostnader, annonser, kjøp eller monetiseringsintegrasjoner inngår. G1/Port A/Port B er ikke bestått.*
+
+---
+
+## 14. Arbeidspakker (én kjøring, fem milepæler)
+
+| WP | Innhold | Hovedfiler (nye merket *) | Milepæl |
+|---|---|---|---|
+| WP1 | Navneopprydding: sidetittel, overskrift, «Restart prototype» → «Reset progress» (med bekreftelse), deling, README; lagringsnøkler `glasslys-*` urørt | `index.html`, `main.js` (tekst), `progression/daily.ts` (deling) | M2 |
+| WP2 | Introduksjonsrekkefølge og varianter med egne ID-er, journey-tilstand, hopp/skip | `journey/journey.ts*`, `journey/variants.ts*` | M2 |
+| WP3 | Kontekstuell veiledning uten kortserie, «Skip guidance», nabo-regel før første konflikt | `ui/journey-guide.js*`, `ui/live-rules.js`, `ui/tutorials.js` | M2 |
+| WP4 | Hint H1/H2/H3 og pedagogiske konfliktforklaringer | `gameplay/hint-engine.js`, `main.js` (hint-kall) | M2 |
+| WP5 | Søm-fremheving (årsakslys, hjørne, påvirket rute), kamera til flaten som viser begge | `gameplay/seam-relation.js*` (fra `p3-seam.js`), `main.js` (kall) | M3 |
+| WP6 | Game feel: seks-nivå hendelsesbuss, regionstatus (se §15), 600 ms-grense for «Next» | `effects/feel.js*`, `effects/particles.js`, `audio/sound.js` | M3 |
+| WP7 | Første permanente verdensendring | `progression/city.ts`, `worlds/harbour.js` | M4 |
+| WP8 | Lanternebilder (≥3) | `progression/keepsakes.ts*`, `ui/collection-ui.js` | M4 |
+| WP9 | Gave ved I08 (flagg av) og tidlig personalisering | `progression/collection.ts` | M4 |
+| WP10 | Daglig etter I08, sømvarianter i daglig (D-6), spoilerfri deling | `progression/daily.ts`, `journey/reprise.ts*` | M4 |
+| WP11 | Måling, samtykke, kohortdager, lokal eksport | `progression/metrics.ts`, `ui/stats-ui.js` | M5 |
+| WP12 | Tester, visuell regresjon, bygg, pakker, rapport | `tests/*`, `scripts/visual-regression.mjs` | M5 |
+
+Porter per milepæl (automatiske): typecheck, syntaks, alle enhetstester, relevante nettlesertester, visuell regresjon (uendret lanterne/bakgrunn/forside). Kjøringen stopper kun hvis en port feiler; feil rettes i samme milepæl.
+
+## 15. Spilltest fra produkteier (konseptpakken) – hva som er innarbeidet
+
+Konseptpakken inneholder produkteiers siste spilltest (ensformig etter 5–10 minutter; mange flate brett tidlig; glasset trenger optisk dybde; lysmarkeringer må vise hvilke regioner som har lys). *Observasjon:* spilltesten er gjort på et eldre referansebygg («A/B/C/D»-varianter), ikke ba7da65, så den er ikke den obligatoriske mobilporten. *Det som tas inn i GL-CD01 uten ny konseptfase:*
+- **Regionstatus (WP6):** en region som inneholder et lys får en tydelig, ikke-fargebasert markering (f.eks. varm kant/glød i regionens eget glass) beregnet av en ren funksjon fra cellene; omfattes av GL-CD01-04 nivå «region» og GL-CD01-10 «informasjon ikke bare farge». Utseende leveres av kreativt.
+- **Flate brett tidlig:** I04–I08 gir flersidige og sømbrett innen første ca. 15 minutter. Dette løser *ikke* den dypere mekaniske ensformigheten på lang sikt; det er et konseptspørsmål (se under).
+- **Optisk dybde i glasset:** er et kreativt kvalitetskrav (GL-CD01-04/-10) og ikke besluttet teknisk her.
+
+*Ikke utført:* selve konseptsparringen i pakken (5–10 nye mekanikker, Radiant Quests, eksperimenter). Den er et eget, ikke-implementerende oppdrag, og den motsier «ikke start en ny konseptfase» i godkjenningen. Si fra om du vil ha den, og i så fall hvordan den skal prioriteres mot GL-CD01.
+
+## 16. Sporbarhet: krav → arbeidspakke → bevis
+
+| Krav | WP | Bevis |
+|---|---|---|
+| 01 Onboarding | 3, 2 | nettlesertest første handling uten kort; skip; tilbakevendende ikke tvunget; måling av tid til første handling |
+| 02 Romlig deduksjon | 2, 5 | `board-analysis`-test på I05–I08 (entydig, deduktiv, sømnødvendig); søm-fremheving i nettlesertest; I06 uten veiledning |
+| 03 Hint | 4 | test over 300 + I01–I08; intro-hjelp kan ikke brukes opp; ingen fasit-argument (signaturtest) |
+| 04 Game feel | 6 | hendelsestest per nivå; redusert bevegelse/lyd; «Next» ≤ 600 ms målt; visuell regresjon |
+| 05 Verdensendring | 7 | idempotent flagg, persistens etter restart, ingen duplikat, uendret skår/kostnad |
+| 06 Lanterner | 8 | tre ulike bilder knyttet til fullføringer; persistens; havn uforringet |
+| 07 Ressurser | 7 | tid/hint til første oppgradering måles; satser uendret (snapshot-test) |
+| 08 Personalisering | 9 | valg synlig på lanterne; ingenting fjernes; flagg av som standard |
+| 09 Daglig | 10 | stabil identitet ved restart; spoilerfri deling; streak uendret |
+| 10 Mobil/regresjon | 12 | visuell regresjon + fysisk A/B (åpen port) |
+| 11 Måling | 11 | utelukkelser (Master/test/dev), kohortdager, eksport; ingen nettverk |
+
+## 17. Avvik fra GL-CD01 og ting som ikke kan bevises teknisk
+- Målet «Next ≤ 600 ms» er ikke målt i dag; porten settes først i M1.
+- Fysisk mobiltest og Port B (12–20 spillere) kan ikke utføres av meg; Port A/B forblir åpne.
+- D-3 endrer opplåsingsregler og leveres derfor avslått.
+- I04–I08 er varianter, ikke originale kampanjebrett; kampanjens 300 brett og fullføringer er uendret.
