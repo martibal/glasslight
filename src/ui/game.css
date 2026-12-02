@@ -314,3 +314,13 @@ body{background:#2c4a5e}
 .rule-group{display:flex;align-items:center;text-align:left;width:100%;gap:10px;padding:10px 0;border-top:1px solid #a6b7ca26}
 .rule-group strong,.rule-group small{display:block}.rule-group small{font-size:11px;color:#c0cbda;line-height:1.35;margin-top:3px}.rule-symbol{font-size:16px;min-width:38px;font-weight:700}.rule-state{margin-left:auto;color:#a6b7ca;font-size:18px}.rule-group.complete .rule-state{color:#9fe4b9}.rule-group.conflict .rule-state{color:#ff8e86}
 #intro{bottom:155px}
+
+.coll-intro{text-align:center;font:13px/1.5 system-ui;color:#172b39;background:#e8d9bd;padding:10px;border-radius:10px}
+.item.locked .sw{filter:none}.item.locked{opacity:1}.sw.sky{background:linear-gradient(145deg,#163a60,#73a9b5,#efc78b)}.sw.sky.mist{background:linear-gradient(155deg,#1b394b,#7da6ab,#d7e8ee)}.sw.sky.embers{background:radial-gradient(ellipse at bottom,#ffc16a,#99492d,#251526)}
+body.looking #game{visibility:hidden}body.looking #gl{pointer-events:none}
+#cosmeticPreview{position:fixed;inset:0;z-index:12;display:flex;flex-direction:column;justify-content:space-between;color:#fff2d9;text-align:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));background:linear-gradient(#07141cb0,transparent 25%,transparent 70%,#07141ce0)}
+#cosmeticPreview[hidden]{display:none}
+#cosmeticPreview header,#cosmeticPreview footer{width:min(100%,450px);margin:0 auto;box-sizing:border-box;padding:10px;border-radius:12px;background:#132934ed;border:1px solid #ffffff35}
+#cosmeticPreview h2{margin:4px;font:25px Georgia,serif}#cosmeticPreview p{margin:4px;font:13px system-ui}#cosmeticPreview small{letter-spacing:.13em;font:11px system-ui}
+#cosmeticPreview footer{display:grid;grid-template-columns:1fr 1fr;gap:8px}#cosmeticPreview button{min-height:44px;color:#f6ead2;background:#274452;border:1px solid #829ba1;border-radius:7px;font:600 13px system-ui;padding:7px}#cosmeticPreview button[data-preview-accept]{background:#d9bc87;color:#172a35}#cosmeticPreview button:disabled{opacity:.65}#cosmeticPreview button[data-preview-close]{grid-column:1/-1}
+@media(max-height:480px) and (orientation:landscape){#cosmeticPreview{flex-direction:row;align-items:flex-end;gap:8px}#cosmeticPreview header,#cosmeticPreview footer{width: min(30%,220px);margin:0}}

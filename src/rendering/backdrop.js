@@ -14,13 +14,17 @@ const PALETTES = [
   ['#1a2a8a', '#4f7ae6', '#ffd24a'], // Star Hill: blue hour and gold
   ['#a03a1e', '#f08a46', '#ffe0a0'], // The Lighthouse: sunset
 ];
+const CUSTOM = {
+  mist: ['#132c42','#648d99','#d7e8ee'],
+  embers: ['#251526','#99492d','#ffc16a'],
+};
 const NIGHT = ['#24146e', '#7048d0', '#ffc6ee']; // Tonight's lantern
 
 const vertexShader = `varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,.9999,1.);}`;
 const fragmentShader = `
 precision highp float;
 varying vec2 vUv;
-uniform float uTime,uAspect,uProgress,uPulse,uRippleT,uFlash,uLevel;
+uniform float uTime,uAspect,uProgress,uPulse,uRippleT,uFlash,uLevel,uStyle;
 uniform vec3 uA,uB,uC,uRipple,uFlashColor;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
@@ -58,6 +62,8 @@ void main(){
   // small sparks rising faster in front
   vec2 g2=p*6.+vec2(0.,-t*.55);vec2 c2=floor(g2),f2=fract(g2)-.5;float r2=h(c2+11.);
   col+=uC*smoothstep(.07,0.,length(f2-(vec2(h(c2+1.3),h(c2+5.9))-.5)*.7))*step(.82,r2)*.5*(.5+.5*sin(t*3.+r2*30.));
+  if(uStyle>0.5&&uStyle<1.5){vec3 mistCol=mix(uA,uB,clamp(p.y*.45+.45,0.,1.));for(int j=0;j<3;j++){float fj=float(j);float band=exp(-pow((p.y+.65-fj*.48+.09*sin(p.x*2.+t*.18+fj*3.))*5.,2.));mistCol=mix(mistCol,uC*.75,band*.42);}col=mix(col,mistCol,.72);}
+  if(uStyle>1.5){col=mix(uA,uB,exp(-pow((p.y+.9)*1.5,2.))*.85);vec2 eg=p*5.+vec2(t*.14,-t*.48);vec2 ef=fract(eg)-.5;float er=h(floor(eg));ef.x+=.15*sin(t+er*30.);col+=uC*exp(-dot(ef*vec2(1.8,.48),ef*vec2(1.8,.48))*90.)*step(.48,er)*.65;}
   // warm halo behind the lantern, growing with progress and each pulse
   float halo=exp(-dot(p*vec2(.8,1.),p*vec2(.8,1.))*1.1);
   col+=uC*halo*(.05+uProgress*.16+uPulse*.28);
@@ -79,7 +85,7 @@ void main(){
 
 export function createBackdrop(scene, {reducedMotion = false} = {}) {
   const uniforms = {
-    uTime: {value: 0}, uLevel: {value: 0.62}, uAspect: {value: innerWidth / innerHeight}, uProgress: {value: 0}, uPulse: {value: 0},
+    uStyle: {value: 0}, uTime: {value: 0}, uLevel: {value: 0.62}, uAspect: {value: innerWidth / innerHeight}, uProgress: {value: 0}, uPulse: {value: 0},
     uRippleT: {value: -10}, uRipple: {value: new Vector3(0, 0, 0)}, uFlash: {value: 0}, uFlashColor: {value: new Color('#ffd9a0')},
     uA: {value: new Color(PALETTES[0][0])}, uB: {value: new Color(PALETTES[0][1])}, uC: {value: new Color(PALETTES[0][2])},
   };
@@ -95,9 +101,11 @@ export function createBackdrop(scene, {reducedMotion = false} = {}) {
   return {
     mesh,
     /** Fade to a chapter's palette (-1 for the nightly lantern). */
-    setChapter(ch) {
-      const pal = ch < 0 ? NIGHT : PALETTES[Math.max(0, Math.min(PALETTES.length - 1, ch))];
+    setChapter(ch, style = 'chapter', immediate = false) {
+      const pal = CUSTOM[style] || (ch < 0 ? NIGHT : PALETTES[Math.max(0, Math.min(PALETTES.length - 1, ch))]);
+      uniforms.uStyle.value = style === 'mist' ? 1 : style === 'embers' ? 2 : 0;
       target.A.set(pal[0]); target.B.set(pal[1]); target.C.set(pal[2]);
+      if(immediate){uniforms.uA.value.copy(target.A);uniforms.uB.value.copy(target.B);uniforms.uC.value.copy(target.C);uniforms.uPulse.value=0;uniforms.uFlash.value=0;}
     },
     setProgress(v) { progressGoal = v; },
     /** A soft swell of light (each placed light). */

@@ -5,7 +5,7 @@ import type {Progress} from '../storage/progress';
 import {cityOf, type BuildingId} from './city';
 import {streakOf, FLAMES} from './daily';
 
-export type Kind = 'frame' | 'glass' | 'flame';
+export type Kind = 'frame' | 'glass' | 'flame' | 'backdrop';
 export type How =
   | {building: BuildingId; tier: number}
   | {chapter: number}
@@ -14,9 +14,18 @@ export type How =
   | {price: number}
   | {event: string}
   | {free: true};
-export interface Item {id: string; kind: Kind; name: string; how: How; color?: string; rough?: number; finish?: string; hue?: number; sat?: number}
+export interface Item {id: string; kind: Kind; name: string; how: How; color?: string; rough?: number; finish?: string; hue?: number; sat?: number; backdrop?: string}
 
 export const ITEMS: Item[] = [
+  {id: 'frame-seaglass', kind: 'frame', name: 'Sea bronze', how: {price: 12}, color: '#338d83', rough: 0.48},
+  {id: 'frame-porcelain', kind: 'frame', name: 'Ivory enamel', how: {price: 16}, color: '#eee2c8', rough: 0.24},
+  {id: 'glass-satin', kind: 'glass', name: 'Satin', how: {price: 12}, finish: 'satin'},
+  {id: 'glass-cut', kind: 'glass', name: 'Cut crystal', how: {price: 16}, finish: 'cut'},
+  {id: 'flame-tide', kind: 'flame', name: 'Tide blue', how: {price: 12}, hue: 0.53, sat: 0.94},
+  {id: 'flame-jade', kind: 'flame', name: 'Jade', how: {price: 16}, hue: 0.36, sat: 0.9},
+  {id: 'backdrop-chapter', kind: 'backdrop', name: 'Chapter sky', how: {free: true}, backdrop: 'chapter'},
+  {id: 'backdrop-mist', kind: 'backdrop', name: 'Silver mist', how: {price: 12}, backdrop: 'mist'},
+  {id: 'backdrop-embers', kind: 'backdrop', name: 'Emberfall', how: {price: 16}, backdrop: 'embers'},
   // frames: the metal of posts, rings, cap and base ('chapter' keeps each chapter's own metalwork)
   {id: 'frame-chapter', kind: 'frame', name: 'Chapter metal', how: {free: true}},
   {id: 'frame-copper', kind: 'frame', name: 'Copper', how: {building: 'inn', tier: 2}, color: '#c4733f', rough: 0.32},
@@ -53,9 +62,9 @@ export function collectionOf(progress: Progress): CollectionState {
   const list = (v: unknown) => (Array.isArray(v) ? v.filter(x => typeof x === 'string' && ids.has(x)) : []);
   const eq = c.equipped && typeof c.equipped === 'object' ? c.equipped : {};
   const state: CollectionState = {bought: list(c.bought), equipped: {}, seen: list(c.seen)};
-  for (const k of ['frame', 'glass', 'flame'] as Kind[]) if (typeof eq[k] === 'string' && ids.has(eq[k]!)) state.equipped[k] = eq[k];
+  for (const k of ['frame', 'glass', 'flame', 'backdrop'] as Kind[]) if (typeof eq[k] === 'string' && ITEMS.some(i => i.id === eq[k] && i.kind === k)) state.equipped[k] = eq[k];
   // earlier saves stored the flame on its own
-  if (!state.equipped.flame && typeof p.flame === 'string') state.equipped.flame = 'flame-' + p.flame;
+  if (!state.equipped.flame && typeof p.flame === 'string') if (ITEMS.some(i => i.id === 'flame-' + p.flame && i.kind === 'flame')) state.equipped.flame = 'flame-' + p.flame;
   p.collection = state;
   return state;
 }
@@ -112,7 +121,7 @@ export function equip(progress: Progress, levels: {id: string; ch: number}[], id
 
 export function equipped(progress: Progress, levels: {id: string; ch: number}[], kind: Kind): Item {
   const id = collectionOf(progress).equipped[kind];
-  const item = ITEMS.find(i => i.id === id);
+  const item = ITEMS.find(i => i.id === id && i.kind === kind);
   return item && owns(progress, levels, item) ? item : ITEMS.find(i => i.kind === kind && 'free' in i.how)!;
 }
 
@@ -122,6 +131,16 @@ export function newlyEarned(progress: Progress, levels: {id: string; ch: number}
   return ITEMS.filter(i => !('free' in i.how) && !('price' in i.how) && owns(progress, levels, i) && !seen.has(i.id));
 }
 export function markSeen(progress: Progress, levels: {id: string; ch: number}[]) {
+  const owned = ITEMS.filter(i => owns(progress, levels, i)).map(i => i.id);
   const c = collectionOf(progress);
-  for (const i of ITEMS) if (owns(progress, levels, i) && !c.seen.includes(i.id)) c.seen.push(i.id);
+  c.seen = [...new Set([...c.seen,...owned])];
+}
+
+/** Preview is a value, never equipment or a transaction. */
+export function previewLook(progress: Progress, levels: {id:string;ch:number}[], id?: string): Record<Kind,Item> {
+  const copy = structuredClone(progress);
+  const look = Object.fromEntries((['frame','glass','flame','backdrop'] as Kind[]).map(k => [k,equipped(copy,levels,k)])) as Record<Kind,Item>;
+  const item = ITEMS.find(i => i.id === id);
+  if (item) look[item.kind] = item;
+  return look;
 }

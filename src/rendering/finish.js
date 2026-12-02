@@ -3,6 +3,8 @@ import {Color} from 'three';
 
 /** Glass finishes: tint of the glass, glow strength, roughness and optional colour drift. */
 export const FINISHES = {
+  satin: {color: '#f2f0e9', emissive: '#fff7e8', glow: 0.86, rough: 0.92},
+  cut: {color: '#edf8ff', emissive: '#e6f5ff', glow: 1.25, rough: 0.06},
   classic: {color: '#ffffff', emissive: '#ffffff', glow: 1, rough: 0.28},
   frosted: {color: '#e9eef3', emissive: '#f2f6ff', glow: 0.8, rough: 0.85},
   pastel: {color: '#f4f0ff', emissive: '#fff4fa', glow: 1.35, rough: 0.4},
@@ -52,16 +54,15 @@ export function updateFinish(faces, name, seconds) {
 /** Recolours the lantern's metal parts (posts, rings, cap, base, finials). */
 export function applyFrame(root, item) {
   if (!item || !item.color) return;
-  const done = new Map();
+  const done = new Set();
   root.traverse(o => {
-    if (!o.isMesh || !o.material || o.material.metalness < 0.5 || o.userData.face != null) return;
+    if (!o.isMesh || !o.material || (o.material.metalness < 0.5 && !(['frame-seaglass','frame-porcelain'].includes(item.id) && !o.material.map && o.material.metalness >= 0.15)) || o.userData.face != null) return;
     if (!done.has(o.material)) {
-      const m = o.material.clone();
+      const m = o.material;
       m.color.set(item.color);
       m.roughness = item.rough ?? m.roughness;
       if (m.emissive) m.emissive.set('#000000');
-      done.set(o.material, m);
+      done.add(m);
     }
-    o.material = done.get(o.material);
   });
 }

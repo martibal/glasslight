@@ -15,10 +15,28 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-      - run: npx playwright --version
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:browser
+      - run: npm run build:master
       - uses: actions/upload-artifact@v4
         with:
           name: glasslight-standalone
           path: dist/index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glasslight-master-standalone
+          path: dist-master/index.html
+      - run: npx playwright --version
+      - run: npx playwright install --with-deps chromium
+      - name: Build approved visual baseline
+        run: |
+          git fetch --depth=1 origin ba7da65696d8eff14e336367a9461c6409d8fad3
+          git worktree add --detach "$RUNNER_TEMP/gl-baseline" FETCH_HEAD
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/gl-baseline/node_modules"
+          npm --prefix "$RUNNER_TEMP/gl-baseline" run build
+      - name: Capture baseline and candidate screenshots
+        run: node scripts/cosmetic-regression.mjs "$RUNNER_TEMP/gl-baseline/dist" dist visual-check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: glasslight-visual-check
+          path: visual-check
+      - run: npm run test:browser
