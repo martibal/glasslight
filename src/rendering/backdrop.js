@@ -62,8 +62,8 @@ void main(){
   // small sparks rising faster in front
   vec2 g2=p*6.+vec2(0.,-t*.55);vec2 c2=floor(g2),f2=fract(g2)-.5;float r2=h(c2+11.);
   col+=uC*smoothstep(.07,0.,length(f2-(vec2(h(c2+1.3),h(c2+5.9))-.5)*.7))*step(.82,r2)*.5*(.5+.5*sin(t*3.+r2*30.));
-  if(uStyle>0.5&&uStyle<1.5){float mist=exp(-pow((p.y+.32+.12*sin(p.x*2.+t*.12))*3.,2.));col=mix(col,uC*.55,mist*.35);}
-  if(uStyle>1.5){vec2 eg=p*5.+vec2(t*.12,t*.48);vec2 ef=fract(eg)-.5;float er=h(floor(eg));col+=uC*exp(-dot(ef,ef)*100.)*step(.72,er)*.42;}
+  if(uStyle>0.5&&uStyle<1.5){vec3 mistCol=mix(uA,uB,clamp(p.y*.45+.45,0.,1.));for(int j=0;j<3;j++){float fj=float(j);float band=exp(-pow((p.y+.65-fj*.48+.09*sin(p.x*2.+t*.18+fj*3.))*5.,2.));mistCol=mix(mistCol,uC*.75,band*.42);}col=mix(col,mistCol,.72);}
+  if(uStyle>1.5){col=mix(uA,uB,exp(-pow((p.y+.9)*1.5,2.))*.85);vec2 eg=p*5.+vec2(t*.14,-t*.48);vec2 ef=fract(eg)-.5;float er=h(floor(eg));ef.x+=.15*sin(t+er*30.);col+=uC*exp(-dot(ef*vec2(1.8,.48),ef*vec2(1.8,.48))*90.)*step(.48,er)*.65;}
   // warm halo behind the lantern, growing with progress and each pulse
   float halo=exp(-dot(p*vec2(.8,1.),p*vec2(.8,1.))*1.1);
   col+=uC*halo*(.05+uProgress*.16+uPulse*.28);

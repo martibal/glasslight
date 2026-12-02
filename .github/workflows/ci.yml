@@ -26,7 +26,6 @@ jobs:
           path: dist-master/index.html
       - run: npx playwright --version
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:browser
       - name: Build approved visual baseline
         run: |
           git fetch --depth=1 origin ba7da65696d8eff14e336367a9461c6409d8fad3
@@ -40,3 +39,4 @@ jobs:
         with:
           name: glasslight-visual-check
           path: visual-check
+      - run: npm run test:browser
