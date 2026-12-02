@@ -32,7 +32,7 @@ export async function perform(page: Page, family: string, a: {type: string; id: 
   if (family === 'X06') {
     const dims: number[] = await page.evaluate(() => (window as any).__rq.current().model.dims);
     const z = a.id % dims[2];
-    await page.locator('[data-axis="2"]').click();
+    if ((await page.locator('[data-axis="2"]').getAttribute('aria-pressed')) !== 'true') await page.locator('[data-axis="2"]').click();
     const cur = await page.locator('.rq-slicectl b').textContent();
     let at = Number(/Layer (\d+)/.exec(cur ?? '')![1]) - 1;
     while (at !== z) { await page.locator(`[data-layer="${at < z ? 1 : -1}"]`).click(); at += at < z ? 1 : -1; }

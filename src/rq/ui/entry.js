@@ -48,7 +48,7 @@ export function startRq(ctx) {
     if (cur) { commitSession(true); persist(); }
     stage.close(); leaveX00(); cur = null; engine = null; winEl.hidden = true;
     document.body.classList.remove('rq-playing'); at('liveRules').classList.remove('rq-on'); restoreHud();
-    render(); root.hidden = false; ctx.backdrop.setChapter(2, 'chapter', true);
+    render(); root.hidden = false;
     for (const e of document.querySelectorAll('.rq-rings,.rq-slice,.rq-slicectl')) e.remove();
   }
   function render() {

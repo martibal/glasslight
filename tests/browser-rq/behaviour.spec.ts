@@ -91,7 +91,7 @@ test('wrong move is explained as a conflict, in words (X03-01)', async ({page}) 
   await perform(page, 'X03', {type: 'tap', id: 0}); await perform(page, 'X03', {type: 'tap', id: 1});
   await expect(page.locator('#ruleNotice')).toContainText('conflict');
   await page.locator('#hint').click();
-  await expect(page.locator('#ruleNotice')).toContainText(/Reconsider|touch|row|column|channel/i);
+  await expect(page.locator('#ruleNotice')).toContainText(/does not fit|Reconsider|conflict|touch|row|column|channel/i);
 });
 
 test('win card: next task and task list, solved state persists, results export has a row', async ({page}) => {

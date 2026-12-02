@@ -29,5 +29,7 @@ async function capture(label, file, open) {
   await b.close(); s.close();
 }
 await capture('baseline', ref, async (p, id, idx) => { await p.evaluate(i => { const b = document.querySelector('[data-play="' + i + '"]'); b.scrollIntoView(); b.click(); }, idx); });
-await capture('candidate', cand, async (p, id) => { await p.evaluate(i => window.__rq.open(i, false), id); });
+const refOpen = async (p, id, idx) => { await p.evaluate(i => { const b = document.querySelector('[data-play="' + i + '"]'); b.scrollIntoView(); b.click(); }, idx); };
+// SELF=1 measures the noise floor (reference against reference: animated backdrop, lantern bob, sparkles).
+await capture('candidate', cand, process.env.SELF ? refOpen : async (p, id) => { await p.evaluate(i => window.__rq.open(i, false), id); });
 console.log('captured to', out);

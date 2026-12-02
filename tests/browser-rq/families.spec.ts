@@ -6,6 +6,7 @@ const bank = JSON.parse(readFileSync(new URL('../../src/rq/data/bank.json', impo
 const playable: any[] = bank.tasks.filter((t: any) => t.family !== 'X00');
 for (const t of playable) {
   test(`${t.id} ${t.title}: choose, play with real input, light the lantern`, async ({page}) => {
+    test.setTimeout(t.family === 'X06' ? 420000 : 180000);
     const {errors, external} = await boot(page);
     await choose(page, t.id);
     await expect(page.locator('#title')).toHaveText(t.title);

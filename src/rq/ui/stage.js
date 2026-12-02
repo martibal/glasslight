@@ -36,7 +36,7 @@ export function createStage(ctx) {
     if (!view) return;
     const k = view.k || 4, fc = view.kind === 'faces';
     const r = fc ? (k === 1 ? E * .62 : k === 2 ? 1.45 : E / (2 * Math.sin(Math.PI / k)) + .4) : view.radius, w = 2 * r + .5, h = fc ? (k === 1 ? E + 1.6 : E + 2.8) : view.height;
-    const f = qe.fov * Math.PI / 180, dh = h / 2 / Math.tan(f / 2), dw = w / 2 / Math.tan(f / 2) / qe.aspect, d = (Math.max(dh, dw) + r * .5) * (view.kind === 'rings' ? 1.1 : 1);
+    const f = qe.fov * Math.PI / 180, dh = h / 2 / Math.tan(f / 2), dw = w / 2 / Math.tan(f / 2) / qe.aspect, d = (Math.max(dh, dw) + r * .5) * (view.kind === 'rings' ? 1.1 + .07 * Math.max(0, task.model.rings - 2) : 1);
     const look = view.kind === 'crystal' ? -1.1 : view.kind === 'rings' ? -(.35 + (view.height - 2.4) * .3) : 0.05;
     qe.position.set(0, look + d * .2, d); qe.lookAt(0, look, 0);
   }
@@ -237,7 +237,7 @@ export function createStage(ctx) {
         ringBar.append(row);
       }
       ringBar.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; const i = +b.dataset.ring; if (b.dataset.lock) act({type: 'lock', id: i}); else if (eng.state.lock[i]) toast('Locked · unlock first'); else act({type: 'turn', id: i, value: +b.dataset.dir}); };
-      document.body.append(ringBar);
+      document.body.append(ringBar); requestAnimationFrame(place);
     }
     if (task.family === 'X06') {
       slicePanel = document.createElement('canvas'); slicePanel.className = 'rq-slice'; slicePanel.width = 440; slicePanel.height = 360; slicePanel.setAttribute('aria-label', 'Layer editor'); slicePanel.setAttribute('role', 'img');
@@ -246,7 +246,7 @@ export function createStage(ctx) {
       view.setSlice(2, 0);
       sliceCtl.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; const s = view.slice(); if (b.dataset.axis != null) view.setSlice(+b.dataset.axis, 0); else view.setSlice(s.axis, s.index + +b.dataset.layer); sliceBar(); paintAll(0); snd.ye(660, .08, .025); };
       slicePanel.addEventListener('pointerdown', ev => { const r = slicePanel.getBoundingClientRect(), s = view.slice(); const id = sliceHit(m, s.axis, s.index, slicePanel, (ev.clientX - r.left) * slicePanel.width / r.width, (ev.clientY - r.top) * slicePanel.height / r.height); if (id == null) return; ev.preventDefault(); slicePanel.setPointerCapture(ev.pointerId); let held = false; const t0 = performance.now(), timer = setTimeout(() => { held = true; act({type: 'mark', id}); }, 380); const up = () => { clearTimeout(timer); slicePanel.removeEventListener('pointerup', up); if (!held && performance.now() - t0 >= 380) { held = true; act({type: 'mark', id}); } if (!held) act({type: 'tap', id}); }; slicePanel.addEventListener('pointerup', up); slicePanel.addEventListener('pointercancel', () => clearTimeout(timer), {once: true}); });
-      document.body.append(slicePanel, sliceCtl); sliceBar();
+      document.body.append(slicePanel, sliceCtl); sliceBar(); requestAnimationFrame(place);
     }
     void bottom;
   }
@@ -285,7 +285,14 @@ export function createStage(ctx) {
     else if (view.kind !== 'faces' || task.family === 'X01') { /* beams glint */ if (!reduced && task.family === 'X01' && eng.state.c.includes(1)) paintAll((t * .5) % 1); else if (view.kind === 'rings' || view.kind === 'crystal') view.sync(eng.state, lastCheck, null, t, dt); }
     particles?.update(dt, now);
   }
-  function setNotice(text) { const n = at('ruleNotice'); n.textContent = text; n.hidden = !text; }
+  function setNotice(text) { const n = at('ruleNotice'); if (n.textContent === text && n.hidden === !text) return; n.textContent = text; n.hidden = !text; requestAnimationFrame(place); }
+  // The ring and slice controls sit just above the rules bar, wherever its hint text makes it grow to.
+  function place() {
+    const r = at('liveRules').getBoundingClientRect(); if (!r.height) return;
+    const b = Math.max(0, innerHeight - r.top + 8) + 'px';
+    if (ringBar) ringBar.style.bottom = b;
+    if (sliceCtl) { sliceCtl.style.bottom = b; if (slicePanel) slicePanel.style.bottom = (parseFloat(b) + sliceCtl.offsetHeight + 8) + 'px'; }
+  }
 
   return {
     tick,
@@ -326,7 +333,7 @@ export function createStage(ctx) {
     },
     clearHint() { hint = null; setNotice(''); dirty = true; },
     repaint() { dirty = true; },
-    resize() { frame(); },
+    resize() { frame(); place(); },
     setChannelFocus(k) { channelFocus = k; dirty = true; },
     snapshotView: () => ({yaw, pitch}),
   };
