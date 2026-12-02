@@ -3,6 +3,8 @@ import {Color} from 'three';
 
 /** Glass finishes: tint of the glass, glow strength, roughness and optional colour drift. */
 export const FINISHES = {
+  satin: {color: '#f7f5f2', emissive: '#ffffff', glow: 1.02, rough: 0.92},
+  cut: {color: '#ffffff', emissive: '#ffffff', glow: 1.3, rough: 0.06},
   classic: {color: '#ffffff', emissive: '#ffffff', glow: 1, rough: 0.28},
   frosted: {color: '#e9eef3', emissive: '#f2f6ff', glow: 0.8, rough: 0.85},
   pastel: {color: '#f4f0ff', emissive: '#fff4fa', glow: 1.35, rough: 0.4},
@@ -54,7 +56,7 @@ export function applyFrame(root, item) {
   if (!item || !item.color) return;
   const done = new Map();
   root.traverse(o => {
-    if (!o.isMesh || !o.material || o.material.metalness < 0.5 || o.userData.face != null) return;
+    if (!o.isMesh || !o.material || (o.material.metalness < 0.5 && !(['frame-seaglass','frame-porcelain'].includes(item.id) && !o.material.map && o.material.metalness >= 0.15)) || o.userData.face != null) return;
     if (!done.has(o.material)) {
       const m = o.material.clone();
       m.color.set(item.color);
