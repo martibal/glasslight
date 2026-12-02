@@ -1,0 +1,17 @@
+
+Running 12 tests using 1 worker
+
+  ✓   1 tests/browser/city.spec.ts:5:1 › the living Quay: earn shards, restore a building, play a workshop lantern (44.9s)
+  ✓   2 tests/browser/collection.spec.ts:2:1 › live cosmetic preview, cancellation, purchase, equip and reload on mobile (17.6s)
+  ✓   3 tests/browser/collection.spec.ts:38:1 › first cosmetic earned by solving real early boards, then persisted and equipped (18.4s)
+  ✓   4 tests/browser/game.spec.ts:3:1 › WebGL startup and campaign completion (15.3s)
+  ✓   5 tests/browser/journeys.spec.ts:20:1 › an existing v1 save is migrated without loss and the v1 copy stays untouched (3.6s)
+  ✓   6 tests/browser/journeys.spec.ts:34:1 › interrupt and resume: a half-played board comes back after a reload and after the app is backgrounded (6.3s)
+  ✓   7 tests/browser/journeys.spec.ts:68:1 › navigate away and back keeps progress and counts the unsolved board as left (4.7s)
+  ✓   8 tests/browser/journeys.spec.ts:84:1 › a damaged live save is repaired from the backup and nothing is lost (5.0s)
+  ✓   9 tests/browser/journeys.spec.ts:98:1 › hint: asks the engine for the next step, spends one hint, and never errors (4.6s)
+  ✓  10 tests/browser/journeys.spec.ts:110:1 › a save from a newer version is reported, blocks play and writes, and is never changed (3.4s)
+  ✓  11 tests/browser/music.spec.ts:5:1 › background music: starts on first tap, toggles, persists, separate from sound effects (6.0s)
+  ✓  12 tests/browser/production.spec.ts:6:1 › production bundle runs and exposes no developer or Master functions (8.4s)
+
+  12 passed (2.3m)

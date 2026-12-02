@@ -20,7 +20,10 @@
     "check:syntax": "node scripts/check-syntax.mjs",
     "dev:master": "vite --mode master --host 127.0.0.1 --port 5174",
     "dev:master:lan": "vite --mode master --host 0.0.0.0 --port 5174",
-    "build:master": "vite build --mode master --outDir dist-master"
+    "build:master": "vite build --mode master --outDir dist-master",
+    "dev:rq": "vite --mode rqx01 --host 127.0.0.1 --port 5175",
+    "build:rq": "vite build --mode rqx01 --outDir dist-rq",
+    "test:rq": "npm run build:rq && playwright test -c playwright.rq.config.ts"
   },
   "dependencies": {
     "three": "0.170.0"

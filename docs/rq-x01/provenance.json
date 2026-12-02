@@ -1,0 +1,182 @@
+{
+ "sources": {
+  "technical/bank.json": {
+   "file": "docs/rq-x01/sources/technical-bank.json",
+   "sha256": "1a68be59cba2501d34f0c0981a6f915941fe31dff26975fc54a34782c9a8b36a"
+  },
+  "product/manifest.json": {
+   "file": "docs/rq-x01/sources/product-manifest.json",
+   "sha256": "062a3675087c09b2b54a0a01f2884c38932441124debced9c6aa9aaaf7269941"
+  }
+ },
+ "tasks": [
+  {
+   "id": "X00-01",
+   "source": "technical/bank.json",
+   "sourceId": "X00-01",
+   "title": "Amber Light"
+  },
+  {
+   "id": "X00-02",
+   "source": "technical/bank.json",
+   "sourceId": "X00-02",
+   "title": "Tide Glow"
+  },
+  {
+   "id": "X00-03",
+   "source": "technical/bank.json",
+   "sourceId": "X00-03",
+   "title": "Wick Window"
+  },
+  {
+   "id": "X00-04",
+   "source": "technical/bank.json",
+   "sourceId": "X00-04",
+   "title": "Dusk Light"
+  },
+  {
+   "id": "X01-01",
+   "source": "technical/bank.json",
+   "sourceId": "X01-01",
+   "title": "First glow"
+  },
+  {
+   "id": "X01-02",
+   "source": "technical/bank.json",
+   "sourceId": "X01-02",
+   "title": "Across the wall"
+  },
+  {
+   "id": "X01-03",
+   "source": "technical/bank.json",
+   "sourceId": "X01-03",
+   "title": "Hidden light"
+  },
+  {
+   "id": "X01-04",
+   "source": "technical/bank.json",
+   "sourceId": "X01-04",
+   "title": "Lantern keeper"
+  },
+  {
+   "id": "X02-01",
+   "source": "technical/bank.json",
+   "sourceId": "X02-01",
+   "title": "First link"
+  },
+  {
+   "id": "X02-02",
+   "source": "technical/bank.json",
+   "sourceId": "X02-02",
+   "title": "Turn the branch"
+  },
+  {
+   "id": "X02-03",
+   "source": "technical/bank.json",
+   "sourceId": "X02-03",
+   "title": "Interlocking paths"
+  },
+  {
+   "id": "X02-04",
+   "source": "technical/bank.json",
+   "sourceId": "X02-04",
+   "title": "Glass weave"
+  },
+  {
+   "id": "X03-01",
+   "source": "product/manifest.json",
+   "sourceId": "X03-01",
+   "title": "Through the Glass"
+  },
+  {
+   "id": "X03-02",
+   "source": "product/manifest.json",
+   "sourceId": "X03-02",
+   "title": "Twin Shadows"
+  },
+  {
+   "id": "X03-03",
+   "source": "product/manifest.json",
+   "sourceId": "X03-03",
+   "title": "Inner Witness"
+  },
+  {
+   "id": "X03-04",
+   "source": "product/manifest.json",
+   "sourceId": "X03-04",
+   "title": "Four-face Sight"
+  },
+  {
+   "id": "X04-01",
+   "source": "technical/bank.json",
+   "sourceId": "X04-01",
+   "title": "First mosaic"
+  },
+  {
+   "id": "X04-02",
+   "source": "technical/bank.json",
+   "sourceId": "X04-02",
+   "title": "Shared border"
+  },
+  {
+   "id": "X04-03",
+   "source": "technical/bank.json",
+   "sourceId": "X04-03",
+   "title": "Interwoven glass"
+  },
+  {
+   "id": "X04-04",
+   "source": "technical/bank.json",
+   "sourceId": "X04-04",
+   "title": "Master glazier"
+  },
+  {
+   "id": "X05-01",
+   "source": "technical/bank.json",
+   "sourceId": "X05-01",
+   "title": "First turn"
+  },
+  {
+   "id": "X05-02",
+   "source": "technical/bank.json",
+   "sourceId": "X05-02",
+   "title": "Two seams"
+  },
+  {
+   "id": "X05-03",
+   "source": "technical/bank.json",
+   "sourceId": "X05-03",
+   "title": "Pattern lock"
+  },
+  {
+   "id": "X05-04",
+   "source": "technical/bank.json",
+   "sourceId": "X05-04",
+   "title": "Master rings"
+  },
+  {
+   "id": "X06-01",
+   "source": "technical/bank.json",
+   "sourceId": "X06-01",
+   "title": "First crystal"
+  },
+  {
+   "id": "X06-02",
+   "source": "technical/bank.json",
+   "sourceId": "X06-02",
+   "title": "Side view"
+  },
+  {
+   "id": "X06-03",
+   "source": "technical/bank.json",
+   "sourceId": "X06-03",
+   "title": "Cross section"
+  },
+  {
+   "id": "X06-04",
+   "source": "technical/bank.json",
+   "sourceId": "X06-04",
+   "title": "Crystal core"
+  }
+ ]
+}

@@ -46,6 +46,12 @@ describe('production bundle', () => {
   for (const [label, marker] of Object.entries(FORBIDDEN)) {
     test(`production has no ${label}`, () => { expect(prod.includes(marker)).toBe(false); });
   }
+  // RQ-X01 playtest code (isolated storage, chooser, rq stage, test helpers) must never reach the production or master bundles.
+  const RQ_MARKERS = ['glasslight-rq-x01-v1', 'PLAYTEST BUILD RQ-X01', '__rqx00', 'Glass weave', 'Crosscut'];
+  for (const marker of RQ_MARKERS) {
+    test(`production has no RQ-X01 code (${marker})`, () => { expect(prod.includes(marker)).toBe(false); });
+    test(`master has no RQ-X01 code (${marker})`, () => { expect(master.includes(marker)).toBe(false); });
+  }
   test('production index.html has no master element ids and no leftover markers', () => {
     expect(/id="master/.test(prod)).toBe(false);
     expect(prod.includes('master:start')).toBe(false);

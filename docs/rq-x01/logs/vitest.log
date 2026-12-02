@@ -1,0 +1,9 @@
+
+ RUN  v4.1.12 /tmp/rqwt
+
+
+ Test Files  23 passed (23)
+      Tests  600 passed (600)
+   Start at  21:52:33
+   Duration  46.54s (transform 628ms, setup 0ms, import 4.46s, tests 39.13s, environment 2ms)
+

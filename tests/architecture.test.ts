@@ -18,7 +18,7 @@ import {readdirSync,readFileSync,statSync} from 'node:fs';
 import {join,resolve,dirname} from 'node:path';
 test('domain layers never import presentation layers',()=>{
   const root=resolve(__dirname,'../src');
-  const domain=['engine','gameplay','progression','storage','levels'];
+  const domain=['engine','gameplay','progression','storage','levels','rq/logic'];
   const presentation=['rendering','ui','worlds','audio','effects','main.js'];
   const walk=(d:string):string[]=>readdirSync(d).flatMap(f=>{const p=join(d,f);return statSync(p).isDirectory()?walk(p):[p];});
   const bad:string[]=[];
