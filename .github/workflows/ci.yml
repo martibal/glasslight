@@ -16,9 +16,6 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run build:master
-      - run: npx playwright --version
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:browser
       - uses: actions/upload-artifact@v4
         with:
           name: glasslight-standalone
@@ -27,3 +24,6 @@ jobs:
         with:
           name: glasslight-master-standalone
           path: dist-master/index.html
+      - run: npx playwright --version
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser

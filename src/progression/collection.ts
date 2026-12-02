@@ -131,8 +131,9 @@ export function newlyEarned(progress: Progress, levels: {id: string; ch: number}
   return ITEMS.filter(i => !('free' in i.how) && !('price' in i.how) && owns(progress, levels, i) && !seen.has(i.id));
 }
 export function markSeen(progress: Progress, levels: {id: string; ch: number}[]) {
+  const owned = ITEMS.filter(i => owns(progress, levels, i)).map(i => i.id);
   const c = collectionOf(progress);
-  for (const i of ITEMS) if (owns(progress, levels, i) && !c.seen.includes(i.id)) c.seen.push(i.id);
+  c.seen = [...new Set([...c.seen,...owned])];
 }
 
 /** Preview is a value, never equipment or a transaction. */

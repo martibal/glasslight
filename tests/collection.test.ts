@@ -73,3 +73,19 @@ test('old collections and new looks survive JSON roundtrip',()=>{
  expect(equipped(q,L,'flame').id).toBe('flame-tide');
  expect(equipped(q,L,'backdrop').id).toBe('backdrop-mist');
 });
+
+test('all collection combinations resolve with independent ownership',()=>{
+ const p:any=defaults();
+ p.done=Object.fromEntries(L.map((l:any)=>[l.id,{clear:true,noHint:true}]));
+ for(let i=0;i<10;i++)p.done['daily-'+i]={};
+ p.streak={best:30};p.eventItems=ITEMS.filter(i=>'event' in i.how).map(i=>i.id);
+ const city=cityOf(p);city.tiers={glassworks:4,inn:4,belltower:4};city.wallet.shards=10000;
+ for(const i of ITEMS)if('price' in i.how)expect(buy(p,L,i.id)).toBe(true);
+ const kinds=['frame','glass','flame','backdrop'] as const;
+ const [frames,glass,flames,skies]=kinds.map(k=>ITEMS.filter(i=>i.kind===k));
+ for(const frame of frames)for(const pane of glass)for(const flame of flames)for(const sky of skies){
+  for(const i of [frame,pane,flame,sky])expect(equip(p,L,i.id)).toBe(true);
+  const look=previewLook(p,L);
+  expect(kinds.map(k=>look[k].id)).toEqual([frame.id,pane.id,flame.id,sky.id]);
+ }
+});

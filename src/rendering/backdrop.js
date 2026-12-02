@@ -101,10 +101,11 @@ export function createBackdrop(scene, {reducedMotion = false} = {}) {
   return {
     mesh,
     /** Fade to a chapter's palette (-1 for the nightly lantern). */
-    setChapter(ch, style = 'chapter') {
+    setChapter(ch, style = 'chapter', immediate = false) {
       const pal = CUSTOM[style] || (ch < 0 ? NIGHT : PALETTES[Math.max(0, Math.min(PALETTES.length - 1, ch))]);
       uniforms.uStyle.value = style === 'mist' ? 1 : style === 'embers' ? 2 : 0;
       target.A.set(pal[0]); target.B.set(pal[1]); target.C.set(pal[2]);
+      if(immediate){uniforms.uA.value.copy(target.A);uniforms.uB.value.copy(target.B);uniforms.uC.value.copy(target.C);uniforms.uPulse.value=0;uniforms.uFlash.value=0;}
     },
     setProgress(v) { progressGoal = v; },
     /** A soft swell of light (each placed light). */

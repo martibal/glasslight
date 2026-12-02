@@ -1,5 +1,5 @@
 // The Collection tab: frames, glass and flames for your lanterns.
-import {ITEMS, owns, howText, buy, equip, equipped, newlyEarned, markSeen, howText as unlockText} from '../progression/collection.ts';
+import {ITEMS, owns, howText, buy, equip, equipped, newlyEarned, markSeen} from '../progression/collection.ts';
 import {cityOf} from '../progression/city.ts';
 import {ICON} from './city-ui.js';
 
@@ -53,7 +53,7 @@ export function wireCollection(container, {getProgress, levels, save, toast, sou
     const p = getProgress(), item = ITEMS.find(i => i.id === b.dataset.item);
     if (!item) return;
     const own = owns(p, levels, item), price = 'price' in item.how ? item.how.price : 0;
-    preview(item, {owned: own, price, condition: unlockText(item), balance: cityOf(p).wallet.shards}, () => {
+    preview(item, {owned: own, price, condition: howText(item), balance: cityOf(p).wallet.shards}, () => {
       const current = getProgress(), before = structuredClone(current);
       if (!owns(current,levels,item) && !buy(current,levels,item.id)) { toast('Not enough shards yet'); return false; }
       if (!equip(current,levels,item.id) || !save()) {
