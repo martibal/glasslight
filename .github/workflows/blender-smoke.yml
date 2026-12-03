@@ -1,0 +1,32 @@
+name: Blender CPU smoke test
+on:
+  push:
+    branches: [art/blender-production]
+    paths: ['.github/workflows/blender-smoke.yml']
+permissions:
+  contents: read
+concurrency:
+  group: blender-production
+  cancel-in-progress: false
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Install Blender
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender
+          blender --version
+      - name: Verify render and export
+        run: |
+          mkdir -p output
+          blender -b -noaudio --python-exit-code 1 --python-expr "import bpy; s=bpy.context.scene; s.render.engine='CYCLES'; s.cycles.device='CPU'; s.cycles.samples=8; s.render.resolution_x=256; s.render.resolution_y=256; s.render.resolution_percentage=100; s.render.filepath='output/smoke.png'; bpy.ops.render.render(write_still=True); bpy.ops.export_scene.gltf(filepath='output/smoke.glb', export_format='GLB')"
+          test -s output/smoke.png
+          test -s output/smoke.glb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-smoke
+          path: output/
+          retention-days: 1
+          if-no-files-found: error
