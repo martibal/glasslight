@@ -1,4 +1,4 @@
-name: Sakura Garden Gate 1 revision 2 - Blender provenance
+name: Sakura Garden Gate 1 revision 3 - Blender provenance
 on:
   push:
     branches: [art/blender-production]
@@ -8,7 +8,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Install Blender and Mesa
@@ -59,7 +59,7 @@ jobs:
               for obj in ['pond','sakura','bridge','toro','teahouse']:
                   im=Image.open(p/(st+'_id_'+obj+'.png')).convert('L')
                   print(st,obj,'mask bbox normalized',tuple(round(v/d,4) for v,d in zip(im.getbbox(),(1290,2796,1290,2796))))
-          h='<!doctype html><html><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"><title>Sakura Garden – Gate 1</title><style>body{background:#151b30;color:#fff;font:16px system-ui;margin:0;text-align:center}main{max-width:900px;margin:auto}img{width:100%;height:auto}button{padding:12px 20px;margin:4px;border:0;border-radius:8px}p{padding:0 16px}</style><main><h2>Sakura Garden · Gate 1</h2><p>Blender composition skeleton. Not final illustration.</p><button onclick="show(0)">Decayed</button><button onclick="show(1)">Restored</button><button onclick="show(2)">Compare</button><button onclick="show(3)">UI zones</button><div id="view"></div>'
+          h='<!doctype html><html><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"><title>Sakura Garden – Gate 1</title><style>body{background:#151b30;color:#fff;font:16px system-ui;margin:0;text-align:center}main{max-width:900px;margin:auto}img{width:100%;height:auto}button{padding:12px 20px;margin:4px;border:0;border-radius:8px}p{padding:0 16px}</style><main><h2>Sakura Garden · Gate 1</h2><p>Revision 3: continuous landscape. Actual Blender geometry, not final illustration.</p><button onclick="show(0)">Decayed</button><button onclick="show(1)">Restored</button><button onclick="show(2)">Compare</button><button onclick="show(3)">UI zones</button><div id="view"></div>'
           for i,name in enumerate(['decayed_beauty.png','restored_beauty.png','comparison.jpg','ui_zones.jpg']):
               f=p/name; h+='<template id="s'+str(i)+'"><img src="data:image/'+('jpeg' if i>=2 else 'png')+';base64,'+base64.b64encode(f.read_bytes()).decode()+'"></template>'
           h+='<script>function show(i){document.getElementById("view").replaceChildren(document.getElementById("s"+i).content.cloneNode(true))}show(2)</script></main></html>'
@@ -71,7 +71,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: sakura-gate1
+          name: sakura-gate1-rev3
           path: renders/
           retention-days: 3
           if-no-files-found: error
