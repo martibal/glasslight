@@ -1,0 +1,59 @@
+name: Sakura Garden Gate 1
+on:
+  push:
+    branches: [art/blender-production]
+    paths: ['.github/workflows/sakura-gate1.yml','tools/blender/build_garden.py']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender and Mesa
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender xvfb xauth libgl1-mesa-dri python3-pil
+          blender --version
+      - name: Render both states
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          LP_NUM_THREADS: '4'
+        run: |
+          mkdir -p renders
+          set -o pipefail
+          xvfb-run -a blender -b -noaudio --python-exit-code 1 -P tools/blender/build_garden.py 2>&1 | tee renders/render.log
+      - name: Verify and build mobile review
+        run: |
+          python3 - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          import base64, json, shutil
+          p=Path('renders')
+          for st in ['decayed','restored']:
+              for kind in ['beauty','line','depth']+['id_'+k for k in ['pond','sakura','bridge','toro','teahouse']]:
+                  f=p/(st+'_'+kind+'.png')
+                  im=Image.open(f); im.load()
+                  assert im.size==(1290,2796), (f,im.size)
+                  if kind.startswith('id_'): assert im.convert('L').getextrema()[0] < im.convert('L').getextrema()[1], str(f)
+          pair=Image.new('RGB',(1290,1398))
+          for i,st in enumerate(['decayed','restored']):
+              pair.paste(Image.open(p/(st+'_beauty.png')).convert('RGB').resize((645,1398)),(i*645,0))
+          pair.save(p/'comparison.jpg',quality=92)
+          h='<!doctype html><html><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"><title>Sakura Garden – Gate 1</title><style>body{background:#151b30;color:#fff;font:16px system-ui;margin:0;text-align:center}main{max-width:900px;margin:auto}img{width:100%;height:auto}button{padding:12px 20px;margin:4px;border:0;border-radius:8px}p{padding:0 16px}</style><main><h2>Sakura Garden · Gate 1</h2><p>Blender composition skeleton. Not final illustration.</p><button onclick="show(0)">Decayed</button><button onclick="show(1)">Restored</button><button onclick="show(2)">Compare</button><div id="view"></div>'
+          for i,name in enumerate(['decayed_beauty.png','restored_beauty.png','comparison.jpg']):
+              f=p/name; h+='<template id="s'+str(i)+'"><img src="data:image/'+('jpeg' if i==2 else 'png')+';base64,'+base64.b64encode(f.read_bytes()).decode()+'"></template>'
+          h+='<script>function show(i){document.getElementById("view").replaceChildren(document.getElementById("s"+i).content.cloneNode(true))}show(2)</script></main></html>'
+          (p/'Glasslight_Sakura_Gate1.html').write_text(h)
+          shutil.copy('tools/blender/build_garden.py',p/'build_garden.py')
+          PY
+          cd renders
+          sha256sum *.png *.blend *.py *.jpg *.html *.json > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sakura-gate1
+          path: renders/
+          retention-days: 3
+          if-no-files-found: error
