@@ -215,29 +215,68 @@ def bridge(ok):
                 rod("bridge_rail",(x,y,z+.78),(nx,y,nz+.78),.08,red if ok else decay)
             if ok and j in (2,14):
                 cube("bridge_lantern",(x,y,z+1.03),(.23,.23,.34),gold);light("bridge_light",(x,y,z+1.1),"FFC46B",45,.4)
+# Batched organic foliage: irregular overlapping lobes, not separate spheres.
+def foliage(n,lobes,mats):
+    vs=[];fs=[];mi=[]
+    for (x,y,z),(rx,ry,rz),idx,phase in lobes:
+        base=len(vs); sides=9; rings=5
+        vs.append((x,y,z-rz))
+        for j in range(1,rings):
+            a=-pi/2+pi*j/rings
+            for k in range(sides):
+                b=2*pi*k/sides
+                w=1+.105*sin(3*b+phase+j*.7)+.055*cos(5*b-phase)
+                vs.append((x+rx*cos(a)*cos(b)*w,y+ry*cos(a)*sin(b)*w,z+rz*sin(a)))
+        top=len(vs);vs.append((x,y,z+rz))
+        for k in range(sides):
+            fs.append((base,base+1+(k+1)%sides,base+1+k));mi.append(idx)
+        for j in range(rings-2):
+            for k in range(sides):
+                a=base+1+j*sides+k;b=base+1+j*sides+(k+1)%sides
+                fs.append((a,b,b+sides,a+sides));mi.append(idx)
+        a=base+1+(rings-2)*sides
+        for k in range(sides):
+            fs.append((a+k,a+(k+1)%sides,top));mi.append(idx)
+    o=mesh(n,vs,fs,mats[0])
+    for m in mats[1:]:o.data.materials.append(m)
+    for p,i in zip(o.data.polygons,mi):
+        p.material_index=i;p.use_smooth=True
+    return o
+
 def sakura(ok):
     x,y=5.35,4.8
-    trunk=[(x,y,0),(x-.12,y,1.4),(x+.15,y+.06,2.9),(x-.1,y+.18,4.35),(x+.38,y+.22,5.3)]
-    for i in range(4):rod("sakura_trunk",trunk[i],trunk[i+1],.48-i*.075,wood,.42-i*.08)
-    tips=[]
-    for j in range(10):
-        a=2*pi*j/10+.3;start=trunk[2+(j%2)]
-        mid=(x+1.45*cos(a),y+1.25*sin(a),4.2+(j%3)*.4)
-        end=(x+2.65*cos(a),y+2.3*sin(a),5.25+(j%3)*.42)
-        rod("sakura_branch",start,mid,.19,wood,.12);rod("sakura_branch",mid,end,.12,wood,.035);tips.append(end)
-        for off in (-.48,.48):
-            e=(end[0]+.6*cos(a+off),end[1]+.6*sin(a+off),end[2]+.62)
-            rod("sakura_twig",mid,e,.05,wood,.018);tips.append(e)
-    if ok:
-        for i,(a,b,c) in enumerate(tips):
-            if i%7 in (2,5): continue
-            ico("sakura_bloom",(a,b,c),(.72+.09*(i%3),.70,.53),pink[i%4],3)
-        for i,(dx,dy,dz) in enumerate([(-.8,.3,5.8),(.45,-.6,6.0),(1.1,.7,6.1)]):
-            ico("sakura_crown",(x+dx,y+dy,dz),(.82,.71,.56),pink[i%4],3)
+    rng=random.Random(290)
+    trunk=[(x,y,0),(x-.20,y+.12,1.35),(x+.12,y-.04,2.65),(x-.36,y+.24,3.75),(x+.20,y+.30,4.65)]
+    for i in range(4):rod("sakura_trunk",trunk[i],trunk[i+1],.40-i*.067,wood,.34-i*.07)
+    lobes=[]
+    for j in range(9):
+        a=j*2*pi/9+rng.uniform(-.23,.23)
+        start=trunk[1+j%3]
+        radius=rng.uniform(1.55,2.75)
+        if sin(a)>.35:radius*=.75
+        mid=(x+radius*.55*cos(a),y+radius*.47*sin(a),3.45+rng.uniform(-.25,.75))
+        tip=(x+radius*cos(a),y+radius*.84*sin(a),4.65+rng.uniform(-.55,.70))
+        rod("sakura_branch",start,mid,.16,wood,.095)
+        rod("sakura_branch",mid,tip,.095,wood,.032)
+        for q in range(4):
+            b=a+(q-1.5)*.37
+            end=(tip[0]+.69*cos(b),tip[1]+.58*sin(b),tip[2]+rng.uniform(.05,.78))
+            rod("sakura_twig",mid,end,.042,wood,.012)
+            for k in range(5):
+                ang=rng.random()*2*pi; rr=rng.uniform(.06,.42)
+                p=(end[0]+rr*cos(ang),end[1]+rr*sin(ang),end[2]+rng.uniform(-.22,.32))
+                z=rng.uniform(.18,.32)
+                lobes.append((p,(z*rng.uniform(1.2,1.9),z*1.15,z*.78),rng.randrange(4),rng.random()*6))
+        for k in range(13):
+            p=(tip[0]+rng.uniform(-.60,.60),tip[1]+rng.uniform(-.52,.52),tip[2]+rng.uniform(-.26,.42))
+            z=rng.uniform(.24,.43)
+            lobes.append((p,(z*1.3,z,z*.82),rng.randrange(4),rng.random()*6))
+    if ok:foliage("sakura_layered_blossoms",lobes,pink)
     else:
-        for j in range(15):
-            a=random.random()*2*pi;r=random.uniform(.6,2.6)
+        for j in range(18):
+            a=rng.random()*2*pi;r=rng.uniform(.6,2.6)
             ico("sakura_dead_leaf",(x+r*cos(a),y+r*sin(a),.06),(.16,.1,.04),decay,1)
+
 def toro(ok):
     x,y=6.95,-10.15
     before=set(C.objects)
@@ -299,6 +338,10 @@ def teahouse(ok):
         if ok or j not in (2,3,5):
             cube("teahouse_paper",(xx,y-1.92,1.9),(.61,.1,2.65),paper if ok else decay)
         rod("teahouse_screen_frame",(xx-.33,y-1.99,.52),(xx-.33,y-1.99,3.3),.047,wood)
+        if ok or j not in (2,3,5):
+            for zz in (1.12,1.70,2.28,2.86):
+                rod("teahouse_shoji_lattice",(xx-.32,y-2.0,zz),(xx+.32,y-2.0,zz),.028,wood)
+            rod("teahouse_shoji_lattice",(xx,y-2.0,.60),(xx,y-2.0,3.2),.025,wood)
     for a in (-2.44,2.44):cube("teahouse_side",(x+a,y,1.9),(.12,3.7,2.65),decay if not ok else paper)
     cube("teahouse_back",(x,y+1.94,1.9),(4.9,.14,2.65),wood)
     # Curved Japanese roof with extended eaves and lifted corners.
@@ -323,6 +366,10 @@ def teahouse(ok):
             z=3.56+.40*(abs(xx-x)/3.45)**5
             rod("teahouse_eave",(xx,y+side*3,z),(xx+6.9/16,y+side*3,3.56+.40*(abs(xx+6.9/16-x)/3.45)**5),.085,wood)
     rod("teahouse_ridge",(x-3.4,y,4.52),(x+3.4,y,4.52),.15,roof)
+    cube("teahouse_veranda",(x,y-2.24,.49),(4.8,.53,.18),wood if ok else decay,bev=.035)
+    cube("teahouse_lintel",(x,y-1.98,3.36),(5.04,.18,.18),wood)
+    for j in range(3):
+        cube("teahouse_entry_step",(x-1.45,y-2.60-.22*j,.36-.13*j),(1.18,.32,.14),wood if ok else decay,bev=.025)
     if ok:light("teahouse_light",(x,y-1.6,2.1),"FFC46B",360,1.4)
 for C,ok in [(dec,False),(rest,True)]:
     random.seed(100)
@@ -333,7 +380,7 @@ C=common
 # Grade the terrain while keeping objects upright.
 from mathutils import Matrix
 S=.90
-GRADE=.38
+GRADE=.26
 def original_height(x,y):
     rr=math.sqrt(((x+5)/3.7)**2+((y+10)/4.4)**2)
     t=max(0,min(1,(rr-1)/.5));t=t*t*(3-2*t)
@@ -401,6 +448,100 @@ for coll in (dec,rest):
             x,y,z=o.location;ax,ay=min([ped[i] for i in (0,1,3)],key=lambda q:(x-q[0])**2+(y-q[1])**2)
             o.location=(ax*S+(x-ax)*.91,ay*S+(y-ay)*.91,.48+(z-.48)*.91+height(ax,ay))
             if o.type=='MESH':o.scale*=.91
+# Revision 3: a continuous ground surface, with a reserved interactive core.
+C=common
+for o in list(common.objects):
+    if o.name.startswith("terrain_"):bpy.data.objects.remove(o,do_unlink=True)
+landm=[grass,grass2,mat("sage shaded","52765B"),mat("sage sunward","6C8B62"),mat("blue green","48655D")]
+def landscape_height(x,y):
+    cy=max(-21,min(21,y))
+    h=height(x,cy)
+    outside=max(abs(x)-9.2,abs(y)-18.5,0)
+    t=min(1,outside/5);t=t*t*(3-2*t)
+    return h+t*(1.1*sin(x*.25+y*.16)+.7*cos(x*.33-y*.12)+.45*sin(y*.44+x*.38))
+nx,ny=112,144
+vs=[];fs=[]
+for j in range(ny+1):
+    v=j/ny
+    for i in range(nx+1):
+        x=-27+54*i/nx
+        rear=23.8+2.1*sin(x*.25)+1.3*cos(x*.53)
+        y=-43+(rear+43)*v
+        vs.append((S*x,S*y,landscape_height(x,y)-.015))
+for j in range(ny):
+    for i in range(nx):
+        k=j*(nx+1)+i;fs.append((k,k+1,k+nx+2,k+nx+1))
+land=mesh("terrain_continuous",vs,fs,landm[0])
+for m in landm[1:]:land.data.materials.append(m)
+for p in land.data.polygons:
+    x,y,_=vs[p.vertices[0]]
+    f=.6*sin(x*.7+y*.25)+.4*cos(x*.37-y*.51)+.2*sin(y*1.2)
+    p.material_index=0 if abs(f)<.25 else (2 if f<-.25 else 3)
+    if abs(x)>8.7:p.material_index=4 if f<.4 else 1
+    p.use_smooth=True
+# Replace the regular oval stepping stones with irregular flagstones.
+for o in list(common.objects):
+    if o.name.startswith("path_paving"):bpy.data.objects.remove(o,do_unlink=True)
+rng=random.Random(812)
+for segment in (path_right,path_left):
+    prev=None
+    for i in range(3,len(segment)-3):
+        x,y=segment[i]
+        if prev and math.hypot(x-prev[0],y-prev[1])<.57:continue
+        prev=(x,y)
+        a=Vector(segment[i-1]);b=Vector(segment[i+1]);d=(b-a).normalized();q=Vector((-d.y,d.x))
+        for lane in (-1,1):
+            cx=x+q.x*.36*lane;cy=y+q.y*.36*lane
+            pts=[]
+            for j in range(7):
+                ang=2*pi*j/7;w=rng.uniform(.83,1.15)
+                dx=d.x*.28*cos(ang)*w+q.x*.34*sin(ang)*w
+                dy=d.y*.28*cos(ang)*w+q.y*.34*sin(ang)*w
+                px=cx+dx;py=cy+dy;pts.append((S*px,S*py,height(px,py)+.072))
+            mesh("path_flagstone",pts,[tuple(range(7))],stone if rng.random()<.6 else gravel)
+rng=random.Random(129)
+anchors=[(-5,-10),(5.35,4.8),(0,0),(6.95,-10.15),(-.8,11.35)]
+lobes=[];folm=[grass2,landm[2],landm[3],landm[4]]
+for j in range(215):
+    x=rng.uniform(-14,14);y=rng.uniform(-24,21)
+    if min(math.hypot(x-a,y-b) for a,b in path+stream)<1.38:continue
+    if min(math.hypot(x-a,y-b) for a,b in anchors)<2.8:continue
+    if min(math.hypot(x-a,y-b) for a,b in ped)<1.32:continue
+    if abs(x)<7.8 and -17<y<15 and sin(x*.62+y*.29)+cos(y*.55)<.1:continue
+    size=rng.uniform(.36,.90) if abs(x)<9.4 else rng.uniform(.65,1.4)
+    for k in range(rng.randrange(3,6)):
+        px=x+rng.uniform(-.55,.55)*size;py=y+rng.uniform(-.55,.55)*size
+        h=landscape_height(px,py)
+        lobes.append(((S*px,S*py,h+size*.22),(size*rng.uniform(.45,.84),size*rng.uniform(.46,.84),size*rng.uniform(.28,.59)),rng.randrange(4),rng.random()*6))
+foliage("landscape_organic_plantings",lobes,folm)
+# Layered silhouettes at the edge, same background in both states.
+pine=[mat("pine deep","254B46"),mat("pine middle","315A50"),mat("pine tip","41665A")]
+lobes=[]
+for x,y,ht in [(-11,-12,3.8),(11,-15,4.0),(-11,5,4.4),(11,7,4.8),(-9.7,17,4.0),(10.5,18,4.6),(-4,22,3.1),(2,22,3.5),(6,22,4.0),(-13,20,5.0),(14,21,5.3)]:
+    X,Y=S*x,S*y;z=landscape_height(x,y)
+    rod("landscape_tree_trunk",(X,Y,z),(X+.18,Y,z+ht),.14,wood,.05)
+    for tier in range(5):
+        t=tier/5;rad=(1-t)*ht*.32+.16
+        for k in range(6):
+            a=2*pi*k/6+tier*.63
+            lobes.append(((X+rad*.48*cos(a),Y+rad*.48*sin(a),z+ht*(.30+.13*tier)),(rad*.7,rad*.63,ht*.16),min(2,tier//2),a))
+foliage("landscape_forest",lobes,pine)
+# Define the channel visually without changing its course.
+for C,ok in [(dec,False),(rest,True)]:
+    rng=random.Random(77)
+    bankmat=stone if ok else decay
+    for i in range(5,len(stream)-9,9):
+        x,y=stream[i]
+        if abs(y)<1.35 or y<-7.5:continue
+        a=Vector(stream[i-1]);b=Vector(stream[i+1]);d=(b-a).normalized();q=Vector((-d.y,d.x))
+        for sign in (-1,1):
+            px=x+q.x*sign*rng.uniform(.69,.94);py=y+q.y*sign*.79
+            if min(math.hypot(px-a,py-b) for a,b in path)<.9:continue
+            ico("pond_natural_bank",(px*S,py*S,landscape_height(px,py)+.12),(.24+rng.random()*.17,.28+rng.random()*.16,.15+rng.random()*.15),bankmat,1)
+        if not ok:
+            px=x+q.x*rng.uniform(-.45,.45);py=y+q.y*rng.uniform(-.45,.45)
+            ico("pond_exposed_silt_stone",(S*px,S*py,stream_height(py)+.10),(.15,.23,.10),bankmat,1)
+C=common
 from bpy_extras.object_utils import world_to_camera_view
 def projected_bounds(objects):
     pts=[world_to_camera_view(sc,cam,o.matrix_world@v.co) for o in objects if o.type=='MESH' for v in o.data.vertices]
@@ -444,5 +585,5 @@ for st,ok in [('decayed',False),('restored',True)]:
     sc.render.filepath=str(ROOT/(st+'_line.png'));bpy.ops.render.render(write_still=True)
     sc.render.use_freestyle=False;vl.material_override=None;bg.inputs[0].default_value=old
 state(True);sc.render.engine=eevee_engine
-(ROOT/'manifest.json').write_text(json.dumps({'blender':bpy.app.version_string,'size':[sc.render.resolution_x,sc.render.resolution_y],'camera_angle':35,'ortho_scale':camdata.ortho_scale,'states':['decayed','restored'],'mask_ids':ids,'anchors':{'pond':[-4.5,-9],'sakura':[4.815,4.32],'bridge':[0,0],'toro':[6.255,-9.135],'teahouse':[-.72,10.215]},'pedestals':[(x*S,y*S) for x,y in ped],'terrain_bounds':terrain_bounds,'ui_zones':{'top':.12,'bottom':.20},'notes':'Gate 1 revision 2: bridge abutments, continuous stream and spring, shared component toro. No generated or retouched beauty passes.'},indent=2))
+(ROOT/'manifest.json').write_text(json.dumps({'blender':bpy.app.version_string,'size':[sc.render.resolution_x,sc.render.resolution_y],'camera_angle':35,'ortho_scale':camdata.ortho_scale,'states':['decayed','restored'],'mask_ids':ids,'anchors':{'pond':[-4.5,-9],'sakura':[4.815,4.32],'bridge':[0,0],'toro':[6.255,-9.135],'teahouse':[-.72,10.215]},'pedestals':[(x*S,y*S) for x,y in ped],'terrain_bounds':terrain_bounds,'ui_zones':{'top':.12,'bottom':.20},'notes':'Gate 1 revision 3: continuous landscape, irregular flagstones, layered Sakura crown, natural banks and refined shoji. Original XY anchors and 35-degree shared camera. Actual Blender beauty, no generated images.'},indent=2))
 print('SAKURA_GATE1_COMPLETE',flush=True)
