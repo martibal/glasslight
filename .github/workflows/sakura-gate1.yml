@@ -1,4 +1,4 @@
-name: Sakura Garden Gate 1
+name: Sakura Garden Gate 1 final revision
 on:
   push:
     branches: [art/blender-production]
