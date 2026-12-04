@@ -1,4 +1,4 @@
-name: Sakura Garden Gate 1 final revision
+name: Sakura Garden Gate 1 revision 2 - Blender provenance
 on:
   push:
     branches: [art/blender-production]
@@ -67,7 +67,7 @@ jobs:
           shutil.copy('tools/blender/build_garden.py',p/'build_garden.py')
           PY
           cd renders
-          sha256sum *.png *.blend *.py *.jpg *.html *.json > SHA256SUMS.txt
+          sha256sum *.png *.blend *.py *.jpg *.html *.json *.log > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
