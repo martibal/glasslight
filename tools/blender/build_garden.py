@@ -30,10 +30,10 @@ def mat(n,h,rough=.85,em=0):
     b.inputs['Emission Color'].default_value=m.diffuse_color; b.inputs['Emission Strength'].default_value=em
     return m
 grass=mat("sage","5E8A5A"); grass2=mat("moss","41665A"); earth=mat("earth","61504E"); clay=mat("clay","8A6B60")
-stone=mat("stone","A39B90"); gravel=mat("path","BBAA9B"); dark=mat("shadow","2A2F55")
+stone=mat("stone","B4ACA0"); gravel=mat("path","C4B3A0"); pedestal=mat("pale limestone","D5C8B6"); dark=mat("shadow","2A2F55")
 wood=mat("aged wood","57474B"); decay=mat("decay","8A8078"); red=mat("lacquer","A34C43")
 water=mat("water","467F93",.3); water2=mat("ripples","9DC8C4",.4); dry=mat("dry silt","A38C78")
-pink=[mat("petals"+str(i),h) for i,h in enumerate(["E8A0B4","C479A1","F2B9C1","B9759F"])]
+pink=[mat("petals"+str(i),h) for i,h in enumerate(["E8A0B4","D894A2","F3B6BD","DFA2AD"])]
 gold=mat("lantern","FFC46B",.5,2.0); paper=mat("paper","F0BD82",.8,.6); roof=mat("roof","34435C")
 def put(o,n,m=None):
     o.name=n
@@ -91,11 +91,13 @@ for j,m in enumerate([earth,clay,grass2]):
     mesh("terrain_band"+str(j),rings[j]+rings[j+1],[(i,(i+1)%N,(i+1)%N+N,i+N) for i in range(N)],m)
 mesh("terrain_top",rings[-1]+[(0,0,0)],[(i,(i+1)%N,N) for i in range(N)],grass)
 # S path and logical single stream: from rear source through bridge to pond.
-path=sample([(1.2,-18),(2.8,-12),(5,-6),(4.5,-2),(1.6,0),(-2,0),(-5,3),(-4,8),(-1,11),(0,13)])
-stream=sample([(-5.5,16),(-4,11),(-2,6),(-.4,2),(-.4,-2),(-2.4,-6),(-5,-10)])
+path=sample([(1.2,-18),(2.8,-12),(4.8,-6),(4.5,-2),(2.85,0),(-2.85,0),(-5.2,3),(-6.2,7),(-5.5,10),(-2.3,11.3),(0,11.4)])
+stream=sample([(3.6,16),(2.9,12),(1.0,8),(0,4),(0,0),(-.7,-3),(-2.8,-6),(-5,-10)])
 strip("path_s_curve",path,1.6,.035,gravel)
 for i in range(0,len(path),4):
-    x,y=path[i];ico("path_paving",(x,y,.055),(.63,.25,.045),stone,1)
+    x,y=path[i]
+    if abs(y)<1.2 and abs(x)<3.1: continue
+    ico("path_paving",(x,y,.062),(.59,.28,.032),stone,2)
 for i,(x,y) in enumerate([(7,-14),(-8,-3),(7,10),(-7,14),(8,16),(-6,-16)]):
     for j in range(3):
         ico("rock_group",(x+random.uniform(-.8,.8),y+random.uniform(-.6,.6),.24),(.4+random.random()*.4,.4+random.random()*.4,.3+random.random()*.4),stone)
@@ -104,12 +106,12 @@ for i in range(50):
     if min(math.hypot(x-a,y-b) for a,b in path+stream)<1.5: continue
     ico("grass_mound",(x,y,.05),(.5,.8,.12),grass2,1)
 # eight trophy pedestals, with examples on three only in restored state.
-ped=[(-.2,-16),(4.1,-12),(6.7,-7),(6.1,-2),(-3.3,-1.9),(-6.6,3),(-5.7,8),(2.2,11)]
+ped=[(-.8,-12.5),(4.0,-11.7),(6.9,-6.5),(6.3,-1.7),(-3.4,-2.1),(-7.4,3.3),(-7.4,8),(-3.6,12.4)]
 for i,(x,y) in enumerate(ped):
-    cyl("pedestal_%02d"%i,(x,y,.19),.66,.38,stone,8)
-    cyl("pedestal_cap_%02d"%i,(x,y,.42),.79,.13,gravel,8)
+    cyl("pedestal_%02d"%i,(x,y,.20),.66,.40,pedestal,32)
+    cyl("pedestal_cap_%02d"%i,(x,y,.44),.78,.08,pedestal,32)
 def trophy(x,y,i):
-    z=.49
+    z=.48
     cube("trophy_base",(x,y,z+.13),(.72,.72,.26),wood,bev=.05)
     cube("trophy_glass",(x,y,z+.82),(.58,.58,1.14),gold,bev=.06)
     for a in (-.34,.34):
@@ -120,18 +122,34 @@ def trophy(x,y,i):
 def sun(n,ang,power,col):
     d=bpy.data.lights.new(n,'SUN');d.energy=power;d.color=rgb(col)
     o=bpy.data.objects.new(n,d);C.objects.link(o);o.rotation_euler=ang
-sun("moon",(math.radians(28),math.radians(-35),math.radians(-30)),2,"9FB0E0")
-sun("soft_fill",(math.radians(48),math.radians(25),math.radians(170)),.65,"E89A7A")
-world=bpy.data.worlds.new("Blue hour");sc.world=world;world.use_nodes=True;world.node_tree.nodes['Background'].inputs[0].default_value=(*rgb("1B2147"),1);world.node_tree.nodes['Background'].inputs[1].default_value=.65
-# Background mountain silhouettes are actual meshes beyond island, shared.
-for k,(yy,base,col) in enumerate([(26,4,dark),(22,2,roof)]):
-    vs=[(-30,yy,-8)]
-    for j in range(25):
-        x=-30+j*2.5;vs.append((x,yy,base+2*sin(j*.63+k)+1.2*cos(j*1.7)))
-    vs.append((30,yy,-8));mesh("mountain_silhouette"+str(k),vs,[tuple(range(len(vs)))],col)
+sun("moon",(math.radians(28),math.radians(-35),math.radians(-30)),3.2,"DCE1F4")
+sun("soft_fill",(math.radians(48),math.radians(25),math.radians(170)),1.15,"F1C1A7")
+world=bpy.data.worlds.new("Blue hour");sc.world=world;world.use_nodes=True;world.node_tree.nodes['Background'].inputs[0].default_value=(*rgb("1B2147"),1);world.node_tree.nodes['Background'].inputs[1].default_value=.85
+# Same 35-degree orthographic camera, fitted to raised island.
 camdata=bpy.data.cameras.new("Garden camera");cam=bpy.data.objects.new("Garden camera",camdata);common.objects.link(cam)
-target=Vector((0,0,1.6));cam.location=target+Vector((0,-math.cos(math.radians(35))*65,math.sin(math.radians(35))*65))
-cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler();camdata.type='ORTHO';camdata.ortho_scale=47.8;sc.camera=cam
+target=Vector((0,0,-.6));cam.location=target+Vector((0,-math.cos(math.radians(35))*65,math.sin(math.radians(35))*65))
+cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler();camdata.type='ORTHO';camdata.ortho_scale=40.6;sc.camera=cam
+up=Vector((0,sin(math.radians(35)),cos(math.radians(35))))
+forward=(target-cam.location).normalized()
+def bgpoint(x,y,d): return tuple(target+forward*d+Vector((x,0,0))+up*y)
+def gradmat(name,stops):
+    m=bpy.data.materials.new(name);m.use_nodes=True;t=m.node_tree;t.nodes.clear()
+    out=t.nodes.new('ShaderNodeOutputMaterial');em=t.nodes.new('ShaderNodeEmission');tex=t.nodes.new('ShaderNodeTexCoord');sep=t.nodes.new('ShaderNodeSeparateXYZ');r=t.nodes.new('ShaderNodeValToRGB')
+    t.links.new(tex.outputs['Generated'],sep.inputs[0]);t.links.new(sep.outputs['Z'],r.inputs[0])
+    ramp=r.color_ramp;ramp.interpolation='LINEAR'
+    # Set endpoints first, then interior stops (avoids changing element ordering).
+    ramp.elements[0].color=(*rgb(stops[0][1]),1);ramp.elements[1].color=(*rgb(stops[-1][1]),1)
+    for p,h in stops[1:-1]: ramp.elements.new(p).color=(*rgb(h),1)
+    t.links.new(r.outputs[0],em.inputs[0]);t.links.new(em.outputs[0],out.inputs[0]);return m
+sky=gradmat("Sky continuous",[(0,"656789"),(.43,"E89A7A"),(1,"1B2147")])
+mesh("backdrop_sky",[bgpoint(x,y,52) for x,y in [(-25,-25),(25,-25),(25,25),(-25,25)]],[(0,1,2,3)],sky)
+for k,(d,base,stops) in enumerate([(46,9,[(0,"656789"),(.65,"8E92AF"),(1,"A9B5CD")]),(41,5,[(0,"656789"),(.55,"68708E"),(1,"596584")])]):
+    vs=[bgpoint(-25,-25,d)]
+    for j in range(51):
+        x=-25+j; y=base+1.2*sin(j*.31+k)+.7*sin(j*.76+1.6*k)+.3*cos(j*1.31)
+        vs.append(bgpoint(x,y,d))
+    vs.append(bgpoint(25,-25,d))
+    mesh("backdrop_mountain_"+str(k),vs,[tuple(range(len(vs)))],gradmat("mountain haze "+str(k),stops))
 # Both states use exactly the same anchors.
 def pond_shape(n,z,m):
     vs=[(-5,-10,z)]
@@ -139,7 +157,17 @@ def pond_shape(n,z,m):
         a=2*pi*i/64;w=1+.08*sin(3*a);vs.append((-5+3.4*cos(a)*w,-10+4.0*sin(a)*w,z))
     return mesh(n,vs,[(0,i+1,(i+1)%64+1) for i in range(64)],m)
 def pond(ok):
-    strip("pond_stream",stream,1.65,.06,water if ok else dry)
+    strip("pond_stream",stream,1.3,.08,water if ok else dry)
+    for j in range(9):
+        a=2*pi*j/9
+        ico("pond_source_rock",(3.6+1.02*cos(a),16+.7*sin(a),.35+.25*(j%3)),(.55,.54,.45+.25*(j%3)),stone if ok else decay,2)
+    for j in range(3):
+        cube("pond_source_ledge",(3.6-.1*j,16-.42*j,.83-.24*j),(1.1,.52,.18),stone if ok else decay,bev=.06)
+    if ok:
+        for j in range(3):
+            cube("pond_cascade",(3.6-.1*j,15.78-.42*j,.62-.24*j),(.72,.12,.46),water2,rot=(.18,0,0),bev=.035)
+        for j in range(6):
+            ico("pond_foam",(3.24+.13*j,14.87,.15),(.13,.16,.05),water2,2)
     pond_shape("pond_basin",.07,water if ok else dry)
     for i in range(15):
         a=2*pi*i/15;ico("pond_bank",(-5+3.5*cos(a),-10+4.15*sin(a),.12),(.38,.44,.27),stone if ok else decay,1)
@@ -172,7 +200,7 @@ def bridge(ok):
             if ok and j in (2,14):
                 cube("bridge_lantern",(x,y,z+1.03),(.23,.23,.34),gold);light("bridge_light",(x,y,z+1.1),"FFC46B",45,.4)
 def sakura(ok):
-    x,y=5.7,5.2
+    x,y=5.35,4.8
     trunk=[(x,y,0),(x-.12,y,1.4),(x+.15,y+.06,2.9),(x-.1,y+.18,4.35),(x+.38,y+.22,5.3)]
     for i in range(4):rod("sakura_trunk",trunk[i],trunk[i+1],.48-i*.075,wood,.42-i*.08)
     tips=[]
@@ -185,14 +213,17 @@ def sakura(ok):
             e=(end[0]+.6*cos(a+off),end[1]+.6*sin(a+off),end[2]+.62)
             rod("sakura_twig",mid,e,.05,wood,.018);tips.append(e)
     if ok:
-        for i,(a,b,c) in enumerate(tips):ico("sakura_bloom",(a,b,c),(.95,.88,.68),pink[i%4],2)
-        ico("sakura_crown",(x,y,6.1),(1.7,1.5,1.0),pink[0],2)
+        for i,(a,b,c) in enumerate(tips):
+            if i%7 in (2,5): continue
+            ico("sakura_bloom",(a,b,c),(.72+.09*(i%3),.70,.53),pink[i%4],3)
+        for i,(dx,dy,dz) in enumerate([(-.8,.3,5.8),(.45,-.6,6.0),(1.1,.7,6.1)]):
+            ico("sakura_crown",(x+dx,y+dy,dz),(.82,.71,.56),pink[i%4],3)
     else:
         for j in range(15):
             a=random.random()*2*pi;r=random.uniform(.6,2.6)
             ico("sakura_dead_leaf",(x+r*cos(a),y+r*sin(a),.06),(.16,.1,.04),decay,1)
 def toro(ok):
-    x,y=-7.4,-14.7
+    x,y=6.45,-10.15
     # Shared anchor; decayed pieces lie beside broken footing.
     cyl("toro_foot",(x,y,.17),.56,.34,stone if ok else decay,8)
     if ok:
@@ -205,8 +236,8 @@ def toro(ok):
         cube("toro_fallen_body",(x+1.02,y+.8,.4),(.78,.72,.68),decay,rot=(.4,0,.65),bev=.04)
         ico("toro_moss",(x+.9,y+.7,.72),(.37,.3,.12),grass2)
 def teahouse(ok):
-    x,y=0,13
-    cube("teahouse_base",(x,y,.24),(5.6,4.8,.48),stone,bev=.08)
+    x,y=0,12.2
+    cube("teahouse_base",(x,y,-.18),(5.6,4.8,1.36),stone,bev=.08)
     for a in (-2.4,2.4):
         for b in (-1.9,1.9):rod("teahouse_post",(x+a,y+b,.48),(x+a,y+b,3.45),.13,wood)
     for j in range(7):
@@ -216,12 +247,28 @@ def teahouse(ok):
         rod("teahouse_screen_frame",(xx-.33,y-1.99,.52),(xx-.33,y-1.99,3.3),.047,wood)
     for a in (-2.44,2.44):cube("teahouse_side",(x+a,y,1.9),(.12,3.7,2.65),decay if not ok else paper)
     cube("teahouse_back",(x,y+1.94,1.9),(4.9,.14,2.65),wood)
+    # Curved Japanese roof with extended eaves and lifted corners.
     for side in (-1,1):
-        for j in range(12):
-            xx=x-2.85+j*.52
-            if not ok and side==-1 and j in (4,5,6,7):continue
-            cube("teahouse_roof_tile",(xx,y+side*1.23,3.65),(.55,2.86,.20),roof if ok else decay,rot=(-side*.36,0,0),bev=.04)
-    rod("teahouse_ridge",(x-3.08,y,4.19),(x+3.08,y,4.19),.13,roof)
+        for j in range(16):
+            if not ok and side==-1 and j in (5,6,7,8):continue
+            x0=x-3.45+j*6.9/16;x1=x-3.45+(j+1)*6.9/16
+            vs=[]
+            for zz in (0,-.15):
+                for xx in (x0,x1):
+                    for k in range(9):
+                        u=k/8;yy=y+side*3.0*u
+                        z=4.48-1.35*u+.43*u**5+.40*(abs(xx-x)/3.45)**5*u**3+zz
+                        vs.append((xx,yy,z))
+            fs=[]
+            for k in range(8):
+                fs.extend([(k,k+1,k+10,k+9),(18+k,27+k,28+k,19+k),(k,18+k,19+k,k+1),(9+k,10+k,28+k,27+k)])
+            fs.extend([(0,9,27,18),(8,26,35,17)])
+            mesh("teahouse_roof_tile",vs,fs,roof if ok else decay)
+        for j in range(16):
+            xx=x-3.45+j*6.9/16
+            z=3.56+.40*(abs(xx-x)/3.45)**5
+            rod("teahouse_eave",(xx,y+side*3,z),(xx+6.9/16,y+side*3,3.56+.40*(abs(xx+6.9/16-x)/3.45)**5),.085,wood)
+    rod("teahouse_ridge",(x-3.4,y,4.52),(x+3.4,y,4.52),.15,roof)
     if ok:light("teahouse_light",(x,y-1.6,2.1),"FFC46B",360,1.4)
 for C,ok in [(dec,False),(rest,True)]:
     random.seed(100)
@@ -229,6 +276,59 @@ for C,ok in [(dec,False),(rest,True)]:
     if ok:
         for i in (0,1,3):trophy(*ped[i],i)
 C=common
+# Grade the terrain while keeping objects upright.
+from mathutils import Matrix
+S=.90
+GRADE=.38
+def height(x,y):
+    rr=math.sqrt(((x+5)/3.7)**2+((y+10)/4.4)**2)
+    t=max(0,min(1,(rr-1)/.5));t=t*t*(3-2*t)
+    return GRADE*(-10+(y+10)*t)*S
+def grade_mesh(o,basin=False):
+    for v in o.data.vertices:
+        x,y,z=v.co
+        v.co=(S*x,S*y,z+(height(-5,-10) if basin else height(x,y)))
+def grade_obj(o,anchor=None):
+    x,y,z=o.location
+    ax,ay=anchor or (x,y)
+    o.location=(x*S,y*S,z+height(ax,ay))
+def affine_group(coll,prefix,anchor,scale=1,angle=0):
+    cx,cy=anchor
+    T=Matrix.Translation(Vector((cx*S,cy*S,height(cx,cy)))) @ Matrix.Rotation(math.radians(angle),4,'Z') @ Matrix.Diagonal((scale,scale,scale,1)) @ Matrix.Translation(Vector((-cx,-cy,0)))
+    for o in coll.objects:
+        if o.name.startswith(prefix):o.matrix_world=T@o.matrix_world
+top=bpy.data.objects.get("terrain_top")
+if top:
+    verts=[];faces=[];R=40
+    for j in range(R+1):
+        for x,y,z in rings[-1]:verts.append((x*j/R,y*j/R,0))
+    for j in range(R):
+        for i in range(N):
+            a=j*N+i;b=j*N+(i+1)%N;c=(j+1)*N+(i+1)%N;d=(j+1)*N+i
+            faces.append((a,d,c,b))
+    top.data.clear_geometry();top.data.from_pydata(verts,[],faces);top.data.update()
+bpy.context.view_layer.update()
+for o in common.objects:
+    if o.name.startswith(('terrain_','path_s_curve')):grade_mesh(o)
+    elif o.name.startswith(('path_paving','rock_group','grass_mound','pedestal_')):grade_obj(o)
+for coll in (dec,rest):
+    affine_group(coll,'sakura_',(5.35,4.8))
+    affine_group(coll,'toro_',(6.45,-10.15),1.8,90)
+    affine_group(coll,'teahouse_',(0,12.2),1,18)
+    affine_group(coll,'bridge_',(0,0))
+    for o in coll.objects:
+        if o.name.startswith('pond_stream'):grade_mesh(o)
+        elif o.name.startswith('pond_basin'):grade_mesh(o,True)
+        elif o.name.startswith(('pond_source','pond_cascade','pond_foam','pond_ripple')):grade_obj(o)
+        elif o.name.startswith('pond_'):grade_obj(o,(-5,-10))
+        elif o.name.startswith('trophy_'):
+            x,y,z=o.location;ax,ay=min([ped[i] for i in (0,1,3)],key=lambda q:(x-q[0])**2+(y-q[1])**2)
+            o.location=(ax*S+(x-ax)*.91,ay*S+(y-ay)*.91,.48+(z-.48)*.91+height(ax,ay))
+            if o.type=='MESH':o.scale*=.91
+from bpy_extras.object_utils import world_to_camera_view
+def projected_bounds(objects):
+    pts=[world_to_camera_view(sc,cam,o.matrix_world@v.co) for o in objects if o.type=='MESH' for v in o.data.vertices]
+    return [min(p.x for p in pts),min(p.y for p in pts),max(p.x for p in pts),max(p.y for p in pts)]
 sc.render.engine='BLENDER_EEVEE_NEXT' if (4,2,0)<=bpy.app.version<(5,0,0) else 'BLENDER_EEVEE'
 eevee_engine=sc.render.engine
 sc.cycles.samples=4
@@ -237,6 +337,9 @@ if hasattr(sc,'eevee') and hasattr(sc.eevee,'taa_render_samples'):sc.eevee.taa_r
 sc.render.resolution_x=2580 if os.getenv("GLASSLIGHT_FINAL")=="1" else 1290
 sc.render.resolution_y=5600 if os.getenv("GLASSLIGHT_FINAL")=="1" else 2796
 sc.render.resolution_percentage=100;sc.render.image_settings.file_format='PNG'
+bpy.context.view_layer.update()
+terrain_bounds=projected_bounds([o for o in common.objects if o.name.startswith('terrain_')])
+print('TERRAIN_BOUNDS',terrain_bounds,flush=True)
 sc.view_settings.view_transform='Standard';sc.view_settings.look='None'
 vl=sc.view_layers[0];vl.use_pass_z=True;vl.use_pass_object_index=True
 def state(ok):
@@ -265,5 +368,5 @@ for st,ok in [('decayed',False),('restored',True)]:
     sc.render.filepath=str(ROOT/(st+'_line.png'));bpy.ops.render.render(write_still=True)
     sc.render.use_freestyle=False;vl.material_override=None;bg.inputs[0].default_value=old
 state(True);sc.render.engine=eevee_engine
-(ROOT/'manifest.json').write_text(json.dumps({'blender':bpy.app.version_string,'size':[sc.render.resolution_x,sc.render.resolution_y],'camera_angle':35,'ortho_scale':camdata.ortho_scale,'states':['decayed','restored'],'mask_ids':ids,'anchors':{'pond':[-5,-10],'sakura':[5.7,5.2],'bridge':[0,0],'toro':[-7.4,-14.7],'teahouse':[0,13]},'pedestals':ped,'notes':'Composition skeleton only. Three sample trophies, not player progress. Flat ground; no final art.'},indent=2))
+(ROOT/'manifest.json').write_text(json.dumps({'blender':bpy.app.version_string,'size':[sc.render.resolution_x,sc.render.resolution_y],'camera_angle':35,'ortho_scale':camdata.ortho_scale,'states':['decayed','restored'],'mask_ids':ids,'anchors':{'pond':[-4.5,-9],'sakura':[4.815,4.32],'bridge':[0,0],'toro':[5.805,-9.135],'teahouse':[0,10.98]},'pedestals':[(x*S,y*S) for x,y in ped],'terrain_bounds':terrain_bounds,'ui_zones':{'top':.12,'bottom':.20},'notes':'Gate 1 revision. Three sample trophies, sloped terrain, no final art.'},indent=2))
 print('SAKURA_GATE1_COMPLETE',flush=True)
