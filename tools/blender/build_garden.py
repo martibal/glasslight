@@ -229,7 +229,10 @@ for C,ok in [(dec,False),(rest,True)]:
     if ok:
         for i in (0,1,3):trophy(*ped[i],i)
 C=common
-sc.render.engine='BLENDER_EEVEE_NEXT' if bpy.app.version>=(4,2,0) else 'BLENDER_EEVEE'
+sc.render.engine='BLENDER_EEVEE_NEXT' if (4,2,0)<=bpy.app.version<(5,0,0) else 'BLENDER_EEVEE'
+eevee_engine=sc.render.engine
+sc.cycles.samples=4
+sc.cycles.use_denoising=False
 if hasattr(sc,'eevee') and hasattr(sc.eevee,'taa_render_samples'):sc.eevee.taa_render_samples=16
 sc.render.resolution_x=2580 if os.getenv("GLASSLIGHT_FINAL")=="1" else 1290
 sc.render.resolution_y=5600 if os.getenv("GLASSLIGHT_FINAL")=="1" else 2796
@@ -251,15 +254,16 @@ def nodes_for(st):
         n=t.nodes.new('CompositorNodeIDMask');n.index=i;n.use_antialiasing=True;t.links.new(src.outputs['IndexOB'],n.inputs[0]);file.file_slots.new(st+'_id_'+key);t.links.new(n.outputs[0],file.inputs[-1])
 white=mat('line white','FFFFFF',1,1)
 for st,ok in [('decayed',False),('restored',True)]:
-    state(ok);nodes_for(st);sc.render.filepath=str(ROOT/(st+'_beauty.png'));bpy.ops.render.render(write_still=True)
+    state(ok);sc.render.engine=eevee_engine;sc.use_nodes=False;sc.render.filepath=str(ROOT/(st+'_beauty.png'));bpy.ops.render.render(write_still=True)
+    sc.render.engine='CYCLES';sc.cycles.samples=1;nodes_for(st);bpy.ops.render.render(write_still=False)
     for name in [st+'_depth']+[st+'_id_'+k for k in ids]:
         matches=sorted(ROOT.glob(name+'*.png'))
         if not matches:raise RuntimeError('Missing compositor output '+name)
         matches[-1].replace(ROOT/(name+'.png'))
-    sc.use_nodes=False;sc.render.use_freestyle=True;vl.material_override=white
+    sc.use_nodes=False;sc.render.engine='CYCLES';sc.cycles.samples=1;sc.render.use_freestyle=True;vl.material_override=white
     bg=world.node_tree.nodes['Background'];old=tuple(bg.inputs[0].default_value);bg.inputs[0].default_value=(1,1,1,1)
     sc.render.filepath=str(ROOT/(st+'_line.png'));bpy.ops.render.render(write_still=True)
     sc.render.use_freestyle=False;vl.material_override=None;bg.inputs[0].default_value=old
-state(True)
+state(True);sc.render.engine=eevee_engine
 (ROOT/'manifest.json').write_text(json.dumps({'blender':bpy.app.version_string,'size':[sc.render.resolution_x,sc.render.resolution_y],'camera_angle':35,'ortho_scale':camdata.ortho_scale,'states':['decayed','restored'],'mask_ids':ids,'anchors':{'pond':[-5,-10],'sakura':[5.7,5.2],'bridge':[0,0],'toro':[-7.4,-14.7],'teahouse':[0,13]},'pedestals':ped,'notes':'Composition skeleton only. Three sample trophies, not player progress. Flat ground; no final art.'},indent=2))
 print('SAKURA_GATE1_COMPLETE',flush=True)
