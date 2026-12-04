@@ -91,14 +91,14 @@ for j,m in enumerate([earth,clay,grass2]):
     mesh("terrain_band"+str(j),rings[j]+rings[j+1],[(i,(i+1)%N,(i+1)%N+N,i+N) for i in range(N)],m)
 mesh("terrain_top",rings[-1]+[(0,0,0)],[(i,(i+1)%N,N) for i in range(N)],grass)
 # S path and logical single stream: from rear source through bridge to pond.
-path=sample([(1.2,-18),(2.8,-12),(4.8,-6),(4.5,-2),(2.85,0),(-2.85,0),(-5.2,3),(-6.2,7),(-5.5,10),(-2.3,11.3),(0,11.4)])
-stream=sample([(3.6,16),(2.9,12),(1.0,8),(0,4),(0,0),(-.7,-3),(-2.8,-6),(-5,-10)])
+path=sample([(1.2,-18),(2.8,-12),(4.8,-6),(4.5,-2),(2.85,0),(-2.85,0),(-5.2,3),(-6.2,7),(-5.5,9.4),(-3.5,10.3),(-2.2,10.5)])
+stream=sample([(5.7,14.7),(4.9,12),(2.3,8),(0,4),(0,0),(-.7,-3),(-2.8,-6),(-5,-10)])
 strip("path_s_curve",path,1.6,.035,gravel)
 for i in range(0,len(path),4):
     x,y=path[i]
     if abs(y)<1.2 and abs(x)<3.1: continue
     ico("path_paving",(x,y,.062),(.59,.28,.032),stone,2)
-for i,(x,y) in enumerate([(7,-14),(-8,-3),(7,10),(-7,14),(8,16),(-6,-16)]):
+for i,(x,y) in enumerate([(7,-14),(-8,-3),(7,9),(-7,13),(6.6,15),(-6,-15)]):
     for j in range(3):
         ico("rock_group",(x+random.uniform(-.8,.8),y+random.uniform(-.6,.6),.24),(.4+random.random()*.4,.4+random.random()*.4,.3+random.random()*.4),stone)
 for i in range(50):
@@ -106,7 +106,7 @@ for i in range(50):
     if min(math.hypot(x-a,y-b) for a,b in path+stream)<1.5: continue
     ico("grass_mound",(x,y,.05),(.5,.8,.12),grass2,1)
 # eight trophy pedestals, with examples on three only in restored state.
-ped=[(-.8,-12.5),(4.0,-11.7),(6.9,-6.5),(6.3,-1.7),(-3.4,-2.1),(-7.4,3.3),(-7.4,8),(-3.6,12.4)]
+ped=[(-.8,-12.5),(4.0,-11.7),(6.9,-6.5),(6.3,-1.7),(-3.4,-2.1),(-7.4,3.3),(-7.4,8),(-4.7,12.4)]
 for i,(x,y) in enumerate(ped):
     cyl("pedestal_%02d"%i,(x,y,.20),.66,.40,pedestal,32)
     cyl("pedestal_cap_%02d"%i,(x,y,.44),.78,.08,pedestal,32)
@@ -127,8 +127,8 @@ sun("soft_fill",(math.radians(48),math.radians(25),math.radians(170)),1.15,"F1C1
 world=bpy.data.worlds.new("Blue hour");sc.world=world;world.use_nodes=True;world.node_tree.nodes['Background'].inputs[0].default_value=(*rgb("1B2147"),1);world.node_tree.nodes['Background'].inputs[1].default_value=.85
 # Same 35-degree orthographic camera, fitted to raised island.
 camdata=bpy.data.cameras.new("Garden camera");cam=bpy.data.objects.new("Garden camera",camdata);common.objects.link(cam)
-target=Vector((0,0,-.6));cam.location=target+Vector((0,-math.cos(math.radians(35))*65,math.sin(math.radians(35))*65))
-cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler();camdata.type='ORTHO';camdata.ortho_scale=40.6;sc.camera=cam
+target=Vector((0,0,-.15));cam.location=target+Vector((0,-math.cos(math.radians(35))*65,math.sin(math.radians(35))*65))
+cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler();camdata.type='ORTHO';camdata.ortho_scale=40.1;sc.camera=cam
 up=Vector((0,sin(math.radians(35)),cos(math.radians(35))))
 forward=(target-cam.location).normalized()
 def bgpoint(x,y,d): return tuple(target+forward*d+Vector((x,0,0))+up*y)
@@ -142,8 +142,8 @@ def gradmat(name,stops):
     for p,h in stops[1:-1]: ramp.elements.new(p).color=(*rgb(h),1)
     t.links.new(r.outputs[0],em.inputs[0]);t.links.new(em.outputs[0],out.inputs[0]);return m
 sky=gradmat("Sky continuous",[(0,"656789"),(.43,"E89A7A"),(1,"1B2147")])
-mesh("backdrop_sky",[bgpoint(x,y,52) for x,y in [(-25,-25),(25,-25),(25,25),(-25,25)]],[(0,1,2,3)],sky)
-for k,(d,base,stops) in enumerate([(46,9,[(0,"656789"),(.65,"8E92AF"),(1,"A9B5CD")]),(41,5,[(0,"656789"),(.55,"68708E"),(1,"596584")])]):
+mesh("backdrop_sky",[bgpoint(x,y,52) for x,y in [(-25,-20.1),(25,-20.1),(25,20.1),(-25,20.1)]],[(0,1,2,3)],sky)
+for k,(d,base,stops) in enumerate([(46,14,[(0,"656789"),(.65,"9098B1"),(1,"9CAAC8")]),(41,10,[(0,"656789"),(.55,"747B98"),(1,"697A9B")])]):
     vs=[bgpoint(-25,-25,d)]
     for j in range(51):
         x=-25+j; y=base+1.2*sin(j*.31+k)+.7*sin(j*.76+1.6*k)+.3*cos(j*1.31)
@@ -160,14 +160,14 @@ def pond(ok):
     strip("pond_stream",stream,1.3,.08,water if ok else dry)
     for j in range(9):
         a=2*pi*j/9
-        ico("pond_source_rock",(3.6+1.02*cos(a),16+.7*sin(a),.35+.25*(j%3)),(.55,.54,.45+.25*(j%3)),stone if ok else decay,2)
+        ico("pond_source_rock",(5.7+1.02*cos(a),14.7+.7*sin(a),.35+.25*(j%3)),(.55,.54,.45+.25*(j%3)),stone if ok else decay,2)
     for j in range(3):
-        cube("pond_source_ledge",(3.6-.1*j,16-.42*j,.83-.24*j),(1.1,.52,.18),stone if ok else decay,bev=.06)
+        cube("pond_source_ledge",(5.7-.1*j,14.7-.42*j,.83-.24*j),(1.1,.52,.18),stone if ok else decay,bev=.06)
     if ok:
         for j in range(3):
-            cube("pond_cascade",(3.6-.1*j,15.78-.42*j,.62-.24*j),(.72,.12,.46),water2,rot=(.18,0,0),bev=.035)
+            cube("pond_cascade",(5.7-.1*j,14.48-.42*j,.62-.24*j),(.83,.15,.50),water2,rot=(.18,0,0),bev=.035)
         for j in range(6):
-            ico("pond_foam",(3.24+.13*j,14.87,.15),(.13,.16,.05),water2,2)
+            ico("pond_foam",(5.34+.13*j,13.57,.15),(.13,.16,.05),water2,2)
     pond_shape("pond_basin",.07,water if ok else dry)
     for i in range(15):
         a=2*pi*i/15;ico("pond_bank",(-5+3.5*cos(a),-10+4.15*sin(a),.12),(.38,.44,.27),stone if ok else decay,1)
@@ -223,7 +223,7 @@ def sakura(ok):
             a=random.random()*2*pi;r=random.uniform(.6,2.6)
             ico("sakura_dead_leaf",(x+r*cos(a),y+r*sin(a),.06),(.16,.1,.04),decay,1)
 def toro(ok):
-    x,y=6.45,-10.15
+    x,y=6.95,-10.15
     # Shared anchor; decayed pieces lie beside broken footing.
     cyl("toro_foot",(x,y,.17),.56,.34,stone if ok else decay,8)
     if ok:
@@ -232,11 +232,11 @@ def toro(ok):
         bpy.ops.mesh.primitive_cone_add(vertices=4,radius1=.82,radius2=.12,depth=.5,location=(x,y,2.45),rotation=(0,0,pi/4));put(bpy.context.object,"toro_roof",stone)
         light("toro_light",(x,y-.3,1.86),"FFC46B",150,.7)
     else:
-        rod("toro_fallen_stem",(x,y,.25),(x+.85,y+.58,.32),.23,decay)
-        cube("toro_fallen_body",(x+1.02,y+.8,.4),(.78,.72,.68),decay,rot=(.4,0,.65),bev=.04)
-        ico("toro_moss",(x+.9,y+.7,.72),(.37,.3,.12),grass2)
+        rod("toro_fallen_stem",(x,y,.25),(x+.08,y+1.02,.32),.23,decay)
+        cube("toro_fallen_body",(x+.12,y+1.27,.4),(.78,.72,.68),decay,rot=(.4,0,.65),bev=.04)
+        ico("toro_moss",(x+.10,y+1.22,.72),(.37,.3,.12),grass2)
 def teahouse(ok):
-    x,y=0,12.2
+    x,y=-.8,11.35
     cube("teahouse_base",(x,y,-.18),(5.6,4.8,1.36),stone,bev=.08)
     for a in (-2.4,2.4):
         for b in (-1.9,1.9):rod("teahouse_post",(x+a,y+b,.48),(x+a,y+b,3.45),.13,wood)
@@ -307,14 +307,15 @@ if top:
             a=j*N+i;b=j*N+(i+1)%N;c=(j+1)*N+(i+1)%N;d=(j+1)*N+i
             faces.append((a,d,c,b))
     top.data.clear_geometry();top.data.from_pydata(verts,[],faces);top.data.update()
+    for poly in top.data.polygons: poly.use_smooth=True
 bpy.context.view_layer.update()
 for o in common.objects:
     if o.name.startswith(('terrain_','path_s_curve')):grade_mesh(o)
     elif o.name.startswith(('path_paving','rock_group','grass_mound','pedestal_')):grade_obj(o)
 for coll in (dec,rest):
     affine_group(coll,'sakura_',(5.35,4.8))
-    affine_group(coll,'toro_',(6.45,-10.15),1.8,90)
-    affine_group(coll,'teahouse_',(0,12.2),1,18)
+    affine_group(coll,'toro_',(6.95,-10.15),1.8,0)
+    affine_group(coll,'teahouse_',(-.8,11.35),1,18)
     affine_group(coll,'bridge_',(0,0))
     for o in coll.objects:
         if o.name.startswith('pond_stream'):grade_mesh(o)
@@ -368,5 +369,5 @@ for st,ok in [('decayed',False),('restored',True)]:
     sc.render.filepath=str(ROOT/(st+'_line.png'));bpy.ops.render.render(write_still=True)
     sc.render.use_freestyle=False;vl.material_override=None;bg.inputs[0].default_value=old
 state(True);sc.render.engine=eevee_engine
-(ROOT/'manifest.json').write_text(json.dumps({'blender':bpy.app.version_string,'size':[sc.render.resolution_x,sc.render.resolution_y],'camera_angle':35,'ortho_scale':camdata.ortho_scale,'states':['decayed','restored'],'mask_ids':ids,'anchors':{'pond':[-4.5,-9],'sakura':[4.815,4.32],'bridge':[0,0],'toro':[5.805,-9.135],'teahouse':[0,10.98]},'pedestals':[(x*S,y*S) for x,y in ped],'terrain_bounds':terrain_bounds,'ui_zones':{'top':.12,'bottom':.20},'notes':'Gate 1 revision. Three sample trophies, sloped terrain, no final art.'},indent=2))
+(ROOT/'manifest.json').write_text(json.dumps({'blender':bpy.app.version_string,'size':[sc.render.resolution_x,sc.render.resolution_y],'camera_angle':35,'ortho_scale':camdata.ortho_scale,'states':['decayed','restored'],'mask_ids':ids,'anchors':{'pond':[-4.5,-9],'sakura':[4.815,4.32],'bridge':[0,0],'toro':[6.255,-9.135],'teahouse':[-.72,10.215]},'pedestals':[(x*S,y*S) for x,y in ped],'terrain_bounds':terrain_bounds,'ui_zones':{'top':.12,'bottom':.20},'notes':'Gate 1 revision. Three sample trophies, sloped terrain, no final art.'},indent=2))
 print('SAKURA_GATE1_COMPLETE',flush=True)
