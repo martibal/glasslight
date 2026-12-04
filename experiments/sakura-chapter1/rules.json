@@ -1,0 +1,188 @@
+{
+  "enabledByDefault": false,
+  "flag": "SAKURA_CHAPTER1",
+  "source": {
+    "build": "Glasslight180.html",
+    "sha256": "f893fcb4e5f5f8e61ddfac10c31aed84532c687f63ff6f30247cddeb13fc7411",
+    "repoBase": "d710d37275bc4bc00e054c7e00e7ff58b4a86e8e",
+    "runtimeIntegrated": false
+  },
+  "chapter": 1,
+  "boards": [
+    {
+      "number": 1,
+      "id": "GL140-01",
+      "size": 4,
+      "difficulty": 2,
+      "steps": 9
+    },
+    {
+      "number": 2,
+      "id": "GL140-02",
+      "size": 4,
+      "difficulty": 2,
+      "steps": 10
+    },
+    {
+      "number": 3,
+      "id": "GL140-03",
+      "size": 4,
+      "difficulty": 2,
+      "steps": 10
+    },
+    {
+      "number": 4,
+      "id": "GL140-04",
+      "size": 5,
+      "difficulty": 2,
+      "steps": 16
+    },
+    {
+      "number": 5,
+      "id": "GL140-05",
+      "size": 5,
+      "difficulty": 2,
+      "steps": 16
+    },
+    {
+      "number": 6,
+      "id": "GL140-06",
+      "size": 4,
+      "difficulty": 2,
+      "steps": 10
+    },
+    {
+      "number": 7,
+      "id": "GL140-07",
+      "size": 5,
+      "difficulty": 2,
+      "steps": 14
+    },
+    {
+      "number": 8,
+      "id": "GL140-08",
+      "size": 5,
+      "difficulty": 2,
+      "steps": 13
+    },
+    {
+      "number": 9,
+      "id": "GL140-09",
+      "size": 5,
+      "difficulty": 2,
+      "steps": 16
+    },
+    {
+      "number": 10,
+      "id": "GL140-10",
+      "size": 5,
+      "difficulty": 2,
+      "steps": 13
+    },
+    {
+      "number": 11,
+      "id": "GL140-11",
+      "size": 6,
+      "difficulty": 3,
+      "steps": 20
+    },
+    {
+      "number": 12,
+      "id": "GL140-12",
+      "size": 6,
+      "difficulty": 3,
+      "steps": 15
+    }
+  ],
+  "objectOrder": [
+    "sakura",
+    "water",
+    "bridge",
+    "toro",
+    "teahouse"
+  ],
+  "prices": [
+    10,
+    40,
+    70,
+    100,
+    130
+  ],
+  "pedestalCount": 7,
+  "masteryBase": [
+    [
+      10,
+      0,
+      0
+    ],
+    [
+      20,
+      1,
+      0
+    ],
+    [
+      35,
+      3,
+      0
+    ],
+    [
+      60,
+      5,
+      1
+    ]
+  ],
+  "legacyHubTariffs": {
+    "160": {
+      "bridge": [
+        40,
+        140,
+        320,
+        0
+      ],
+      "water": [
+        50,
+        170,
+        390,
+        0
+      ],
+      "tree": [
+        60,
+        200,
+        450,
+        0
+      ]
+    },
+    "170-180": {
+      "bridge": [
+        40,
+        140,
+        650,
+        650
+      ],
+      "water": [
+        50,
+        170,
+        800,
+        850
+      ],
+      "tree": [
+        60,
+        200,
+        950,
+        1000
+      ]
+    }
+  },
+  "telemetry": [
+    "board_started",
+    "board_completed",
+    "gold_replay_started",
+    "gold_first_earned",
+    "garden_entered",
+    "restoration_committed",
+    "trophy_reserved",
+    "trophy_presented",
+    "session_started",
+    "session_ended"
+  ]
+}
