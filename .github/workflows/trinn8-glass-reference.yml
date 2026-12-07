@@ -1,0 +1,38 @@
+name: Glasslight Trinn 8A Cycles references
+on:
+  push:
+    branches: [art/trinn8-blender-runtime]
+    paths:
+      - art/trinn8/render_reference.py
+      - .github/workflows/trinn8-glass-reference.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [current, minus10, minus20]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install verified Blender
+        run: python -m pip install --no-cache-dir bpy==4.5.1
+      - name: Render 1600 x 1600 physical glass
+        run: python art/trinn8/render_reference.py ${{ matrix.variant }}
+      - name: Validate and checksum
+        run: |
+          ls -lh output
+          cd output
+          sha256sum *.png *.blend *.json > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Glasslight-8A-${{ matrix.variant }}
+          path: output/
+          if-no-files-found: error
+          retention-days: 14
