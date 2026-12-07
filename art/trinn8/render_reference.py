@@ -146,7 +146,7 @@ m=bpy.data.materials.new('Internal warm radial light');m.use_nodes=True
 n=m.node_tree.nodes;n.clear();l=m.node_tree.links
 o=n.new('ShaderNodeOutputMaterial');mix=n.new('ShaderNodeMixShader');tr=n.new('ShaderNodeBsdfTransparent');em=n.new('ShaderNodeEmission')
 em.inputs[0].default_value=(1,.79,.46,1);em.inputs[1].default_value=2.4
-tex=n.new('ShaderNodeTexCoord');dist=n.new('ShaderNodeVectorMath');dist.operation='DISTANCE';l.new(tex.outputs['Generated'],dist.inputs[0]);dist.inputs[1].default_value=(.5,.5,0)
+tex=n.new('ShaderNodeTexCoord');dist=n.new('ShaderNodeVectorMath');dist.operation='DISTANCE';l.new(tex.outputs['UV'],dist.inputs[0]);dist.inputs[1].default_value=(.5,.5,0)
 ramp=n.new('ShaderNodeValToRGB');ramp.color_ramp.interpolation='EASE';ramp.color_ramp.elements[0].position=.10;ramp.color_ramp.elements[0].color=(1,1,1,1);ramp.color_ramp.elements[1].position=.49;ramp.color_ramp.elements[1].color=(0,0,0,1)
 l.new(dist.outputs['Value'],ramp.inputs[0]);l.new(ramp.outputs[0],mix.inputs[0]);l.new(tr.outputs[0],mix.inputs[1]);l.new(em.outputs[0],mix.inputs[2]);l.new(mix.outputs[0],o.inputs[0])
 bpy.ops.mesh.primitive_plane_add(size=.86,location=(pitch,2*pitch,-.045));bpy.context.object.name='Internal light beneath tile';bpy.context.object.data.materials.append(m)
