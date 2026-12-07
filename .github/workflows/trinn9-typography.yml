@@ -1,0 +1,35 @@
+name: Glasslight Trinn 9 offline typography
+on:
+  push:
+    branches: [art/trinn8-blender-runtime]
+    paths: [.github/workflows/trinn9-typography.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fonts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'fonttools[woff]' brotli
+      - name: Fetch and subset OFL typefaces
+        run: |
+          set -eu
+          mkdir -p fonts
+          base=https://raw.githubusercontent.com/google/fonts/4662aa00aa3cbe69de11428b65ead922c2ab9683
+          curl -fSL --retry 2 "$base/ofl/nunito/Nunito%5Bwght%5D.ttf" -o nunito.ttf
+          curl -fSL --retry 2 "$base/ofl/inter/Inter%5Bopsz,wght%5D.ttf" -o inter.ttf
+          curl -fSL "$base/ofl/nunito/OFL.txt" -o fonts/Nunito-OFL.txt
+          curl -fSL "$base/ofl/inter/OFL.txt" -o fonts/Inter-OFL.txt
+          pyftsubset nunito.ttf --flavor=woff2 --output-file=fonts/Nunito.woff2 --unicodes='U+0000-00FF,U+0100-017F,U+2000-206F,U+20A0-20CF,U+2190-21FF,U+2212,U+25A0-25FF' --layout-features='*'
+          pyftsubset inter.ttf --flavor=woff2 --output-file=fonts/Inter.woff2 --unicodes='U+0000-00FF,U+0100-017F,U+2000-206F,U+20A0-20CF,U+2190-21FF,U+2212,U+25A0-25FF' --layout-features='*'
+          cd fonts
+          sha256sum *.woff2 *OFL.txt > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glasslight-menu-typography
+          path: fonts/
+          retention-days: 1
