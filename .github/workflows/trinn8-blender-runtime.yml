@@ -1,0 +1,62 @@
+name: Blender Python runtime smoke
+on:
+  push:
+    branches:
+      - art/trinn8-blender-runtime
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cycles-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Blender 4.5 LTS Python
+        run: python -m pip install --no-cache-dir bpy==4.5.1
+      - name: Verify CPU Cycles renderer
+        shell: bash
+        run: |
+          python - <<'PY'
+          import bpy, pathlib, struct
+          from mathutils import Vector
+          print("BLENDER_VERSION", bpy.app.version_string, flush=True)
+          bpy.ops.wm.read_factory_settings(use_empty=True)
+          s = bpy.context.scene
+          s.render.engine = 'CYCLES'
+          s.cycles.device = 'CPU'
+          s.cycles.samples = 8
+          s.render.resolution_x = s.render.resolution_y = 64
+          s.render.resolution_percentage = 100
+          s.world = bpy.data.worlds.new('SmokeWorld')
+          s.world.use_nodes = True
+          bpy.ops.mesh.primitive_uv_sphere_add(radius=1)
+          mat = bpy.data.materials.new('PhysicalGlass')
+          mat.use_nodes = True
+          p = mat.node_tree.nodes.get('Principled BSDF')
+          p.inputs['Transmission Weight'].default_value = 0.85
+          p.inputs['Roughness'].default_value = 0.06
+          p.inputs['IOR'].default_value = 1.5
+          bpy.context.object.data.materials.append(mat)
+          bpy.ops.object.camera_add(location=(3,-5,3))
+          cam = bpy.context.object
+          cam.rotation_euler = (-cam.location).to_track_quat('-Z','Y').to_euler()
+          s.camera = cam
+          bpy.ops.object.light_add(type='AREA', location=(-3,-2,4))
+          lamp = bpy.context.object
+          lamp.rotation_euler = (-lamp.location).to_track_quat('-Z','Y').to_euler()
+          lamp.data.energy = 650
+          lamp.data.shape = 'RECTANGLE'
+          lamp.data.size = 3
+          lamp.data.size_y = 2
+          path = pathlib.Path.cwd() / 'cycles-smoke.png'
+          s.render.image_settings.file_format = 'PNG'
+          s.render.filepath = str(path)
+          bpy.ops.render.render(write_still=True)
+          data = path.read_bytes()
+          assert data[:8] == b'\x89PNG\r\n\x1a\n'
+          assert struct.unpack('>II',data[16:24]) == (64,64)
+          print('CYCLES_SMOKE_PASS', len(data), 'bytes', flush=True)
+          PY
