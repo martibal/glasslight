@@ -1,0 +1,7 @@
+{
+  "appId": "[DIN APP-ID, f.eks. no.dittfirma.glasslight]",
+  "appName": "Glasslight",
+  "webDir": "www",
+  "server": {"hostname":"glasslight.local", "androidScheme":"https", "cleartext":false, "allowNavigation":[]},
+  "android": {"allowMixedContent":false, "webContentsDebuggingEnabled":false, "loggingBehavior":"none", "backgroundColor":"#0E1430"}
+}

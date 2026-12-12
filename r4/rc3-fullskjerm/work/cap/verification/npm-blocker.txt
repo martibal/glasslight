@@ -1,0 +1,1 @@
+npm view @capacitor/android@8.0.0 version: EAI_AGAIN registry.npmjs.org; native platform and package-lock unavailable locally.

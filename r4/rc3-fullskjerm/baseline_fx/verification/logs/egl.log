@@ -1,0 +1,15 @@
+EGL 1 5 GL OpenGL ES 3.2 Mesa 25.0.7-2 llvmpipe (LLVM 19.1.7, 256 bits)
+PASS old preview + new preview, FXAA, game volume, compose GLSL compiled/linked
+original [{'mode': 'original', 'low': False, 'software_ms_median': 24.19, 'resolution': '300x360'}, {'mode': 'original', 'low': True, 'software_ms_median': 13.79, 'resolution': '300x360'}]
+J01 [{'mode': 'J01', 'low': False, 'software_ms_median': 26.01, 'resolution': '300x360'}, {'mode': 'J01', 'low': True, 'software_ms_median': 14.3, 'resolution': '300x360'}]
+J02 [{'mode': 'J02', 'low': False, 'software_ms_median': 20.21, 'resolution': '300x360'}, {'mode': 'J02', 'low': True, 'software_ms_median': 11.39, 'resolution': '300x360'}]
+J03 [{'mode': 'J03', 'low': False, 'software_ms_median': 24.22, 'resolution': '300x360'}, {'mode': 'J03', 'low': True, 'software_ms_median': 15.48, 'resolution': '300x360'}]
+J04 [{'mode': 'J04', 'low': False, 'software_ms_median': 29.97, 'resolution': '300x360'}, {'mode': 'J04', 'low': True, 'software_ms_median': 14.5, 'resolution': '300x360'}]
+J07 [{'mode': 'J07', 'low': False, 'software_ms_median': 25.05, 'resolution': '300x360'}, {'mode': 'J07', 'low': True, 'software_ms_median': 12.68, 'resolution': '300x360'}]
+PASS game shader depth-input draw
+original game probe [{'mode': 'original', 'low': False, 'software_ms_median': 20.98, 'resolution': '360x768'}, {'mode': 'original', 'low': True, 'software_ms_median': 4.85, 'resolution': '230x500'}]
+J01 game probe [{'mode': 'J01', 'low': False, 'software_ms_median': 24.07, 'resolution': '360x768'}, {'mode': 'J01', 'low': True, 'software_ms_median': 4.61, 'resolution': '230x500'}]
+J02 game probe [{'mode': 'J02', 'low': False, 'software_ms_median': 19.88, 'resolution': '360x768'}, {'mode': 'J02', 'low': True, 'software_ms_median': 4.88, 'resolution': '230x500'}]
+J03 game probe [{'mode': 'J03', 'low': False, 'software_ms_median': 25.57, 'resolution': '360x768'}, {'mode': 'J03', 'low': True, 'software_ms_median': 6.05, 'resolution': '230x500'}]
+J04 game probe [{'mode': 'J04', 'low': False, 'software_ms_median': 26.73, 'resolution': '360x768'}, {'mode': 'J04', 'low': True, 'software_ms_median': 5.52, 'resolution': '230x500'}]
+J07 game probe [{'mode': 'J07', 'low': False, 'software_ms_median': 18.63, 'resolution': '360x768'}, {'mode': 'J07', 'low': True, 'software_ms_median': 4.73, 'resolution': '230x500'}]

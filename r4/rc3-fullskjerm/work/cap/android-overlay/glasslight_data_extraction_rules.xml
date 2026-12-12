@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data-extraction-rules>
+  <cloud-backup>
+    <include domain="file" path="glasslight-slots-v1/glasslight.phase13.test.v1" />
+    <include domain="file" path="glasslight-slots-v1/glasslight.phase13.test.v1.mirror" />
+    <include domain="file" path="glasslight-slots-v1/glasslight.phase13.test.v1.previous" />
+    <include domain="file" path="glasslight-slots-v1/glasslight.master.lab115.v1" />
+    <include domain="file" path="glasslight-slots-v1/glasslight.master.lab115.v1.previous" />
+    <include domain="file" path="glasslight-slots-v1/glasslight.experience.v1" />
+    <include domain="file" path="glasslight-slots-v1/glasslight.phase13.test.daily.v1" />
+    <include domain="file" path="glasslight-slots-v1/initialized-v1" />
+  </cloud-backup>
+  <device-transfer>
+    <include domain="file" path="glasslight-slots-v1/glasslight.phase13.test.v1" />
+    <include domain="file" path="glasslight-slots-v1/glasslight.phase13.test.v1.mirror" />
+    <include domain="file" path="glasslight-slots-v1/glasslight.phase13.test.v1.previous" />
+    <include domain="file" path="glasslight-slots-v1/glasslight.master.lab115.v1" />
+    <include domain="file" path="glasslight-slots-v1/glasslight.master.lab115.v1.previous" />
+    <include domain="file" path="glasslight-slots-v1/glasslight.experience.v1" />
+    <include domain="file" path="glasslight-slots-v1/glasslight.phase13.test.daily.v1" />
+    <include domain="file" path="glasslight-slots-v1/initialized-v1" />
+  </device-transfer>
+</data-extraction-rules>

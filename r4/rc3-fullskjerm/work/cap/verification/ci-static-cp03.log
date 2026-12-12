@@ -1,0 +1,1 @@
+PASS YAML parse and bash -n for every inline run step; explicit ID gate and manifest checks; no actual runner execution.

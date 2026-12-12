@@ -1,0 +1,18 @@
+PASS 17/17 protected files byte-identical to RC3-FX
+.github/workflows/android.yml
+android-overlay/GlasslightAudio.java
+android-overlay/GlasslightFiles.java
+android-overlay/MainActivity.java
+android-overlay/NativeSlots.java
+android-overlay/README.md
+android-overlay/SlotDirectory.java
+android-overlay/glasslight_backup_rules.xml
+android-overlay/glasslight_data_extraction_rules.xml
+android-overlay/glasslight_icon.xml
+android-overlay/native-runtime.js
+android-overlay/native-store.js
+capacitor.config.json
+package.json
+release.json
+scripts/prepare_android.py
+scripts/test_overlay.py

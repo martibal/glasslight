@@ -1,0 +1,1 @@
+const PRODUCTION=true;const GLP36_PLAYER=true;const GL_P32_NB=Object.freeze({store:'Lumen og hint',packs:'300–500 lumen',profile:'Lagring og innstillinger',preview:'Forhåndsvisning av rutemateriale. Ingen fremdrift lagres.',loading:'Laster forhåndsvisning …',balance:'Saldo: ',atmosphere:'Eksklusiv atmosfære'});

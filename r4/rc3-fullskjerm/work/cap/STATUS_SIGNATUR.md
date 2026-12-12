@@ -1,0 +1,1 @@
+Nyeste kandidat: RC3 Signaturer. Historiske logger under verification/rc3 og tidligere FX er baselinehistorikk, ikke denne leveransens testbevis. Se verification/signatur og START_HER_SIGNATUR.md. Ingen skybygg.

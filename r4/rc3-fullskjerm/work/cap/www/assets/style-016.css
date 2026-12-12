@@ -1,0 +1,80 @@
+/* Glasslight · designsystem 2.1 · felles tokens */
+:root {
+ --gl-bg-start:#0E1430; --gl-bg-end:#1B2147; --gl-background:linear-gradient(160deg,var(--gl-bg-start),var(--gl-bg-end));
+ --gl-text:#F4F1EA; --gl-text-secondary:rgb(244 241 234 / 72%); --gl-text-muted:rgb(244 241 234 / 48%);
+ --gl-surface:rgb(255 255 255 / 8%); --gl-surface-blur:20px; --gl-surface-saturation:120%; --gl-edge-top:rgb(255 255 255 / 10%); --gl-shadow:0 8px 24px rgba(10,6,30,0.40);
+ --gl-gold-start:#FFD27A; --gl-gold-end:#E9A23B; --gl-gold:linear-gradient(180deg,var(--gl-gold-start),var(--gl-gold-end)); --gl-on-gold:#31230F;
+ --gl-success:#6EE7A8; --gl-error:#FF7A7A; --gl-info:#8FB8FF;
+ --gl-font-title:Nunito,Inter,system-ui,sans-serif; --gl-font-body:Inter,system-ui,sans-serif; --gl-font-logo:Georgia,serif;
+ --gl-screen-title:800 32px/38px var(--gl-font-title); --gl-section-title:800 22px/28px var(--gl-font-title); --gl-card-title:800 18px/24px var(--gl-font-title); --gl-body:500 16px/22px var(--gl-font-body); --gl-label:600 14px/18px var(--gl-font-body); --gl-small:600 12px/16px var(--gl-font-body);
+ --gl-space-1:4px; --gl-space-2:8px; --gl-space-3:12px; --gl-space-4:16px; --gl-space-6:24px; --gl-space-8:32px; --gl-space-12:48px;
+ --gl-radius-button:12px; --gl-radius-card:20px; --gl-radius-sheet:28px; --gl-touch:48px; --gl-icon:24px; --gl-node:56px;
+ --gl-nav-height:72px; --gl-safe-bottom:env(safe-area-inset-bottom,0px); --gl-content-bottom:calc(var(--gl-nav-height) + var(--gl-safe-bottom) + 16px);
+ --gl-press-scale:.96; --gl-press-duration:80ms; --gl-press-darken:.96; --gl-disabled-opacity:.38; --gl-focus:rgb(255 210 122 / 40%);
+ --gl-fast:120ms; --gl-standard:220ms; --gl-slow:400ms; --gl-ease:cubic-bezier(.2,0,0,1); --gl-spring-stiffness:300; --gl-spring-damping:28;
+ --gl-haptic-light:10; --gl-haptic-medium:20; --gl-haptic-win:15 40 15; --gl-haptic-error:30;
+}
+@media(prefers-reduced-motion:reduce){:root{--gl-press-scale:1;--gl-fast:0ms;--gl-standard:0ms;--gl-slow:0ms;--gl-press-darken:1}}
+/* Punkt 4: strictly scoped to the existing game screen. */
+body:has(#game35:not([hidden])) #ambient36{filter:brightness(.40) blur(4px)!important;transform:scale(1.02)!important}
+body:has(#game35:not([hidden])){background:#0e1430;overflow:hidden}
+#game35:not([hidden]){display:flex!important;flex-direction:column;gap:8px;height:100dvh;max-height:100dvh;width:100%;max-width:590px;margin:0 auto;padding:env(safe-area-inset-top,0px) 16px calc(env(safe-area-inset-bottom,0px) + 8px);font:500 16px/22px var(--gl-font-body);color:var(--gl-text);overflow:hidden;box-sizing:border-box}
+#game35[hidden]{display:none!important}
+#game35 .gameNav35{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;gap:4px;height:64px;min-height:64px;flex:none;margin:0;text-shadow:none!important}
+#game35 .gameNav35>div{text-shadow:none!important;min-width:0}
+#game35 #gameLevel35{font:800 20px/24px var(--gl-font-title);color:var(--gl-text);letter-spacing:0}
+#game35 #gameChapter35{font:600 13px/16px var(--gl-font-body);color:var(--gl-text-secondary);margin-top:2px;text-wrap:balance}
+#game35 .p4icon{width:24px;height:24px;display:block;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0}
+#game35 button.p4btn,#game35 #homeBtn35{font:600 14px/18px var(--gl-font-body);color:var(--gl-text);background:var(--gl-surface);border:0;border-radius:12px;box-shadow:inset 0 1px var(--gl-edge-top),var(--gl-shadow);min-height:48px;min-width:48px;padding:8px;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform 80ms var(--gl-ease),filter 80ms var(--gl-ease);backdrop-filter:blur(20px) saturate(120%)}
+#game35 #homeBtn35{width:48px;height:48px}
+#game35 #attemptClock{font:700 15px/20px var(--gl-font-body);font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:100px;background:var(--gl-surface);box-shadow:inset 0 1px var(--gl-edge-top);color:var(--gl-text);text-shadow:none;white-space:nowrap}
+#game35 #inputModes,#game35>.progress,#game35>.attempt,#game35 #rewardBar45,#game35 #reset,#game35 #notice,#game35 #win,#game35 #actions,#game35 #gameRules35,#game35 #gameSky36,#game35 #stageSlot35{display:none!important}
+#game35 .p4status{height:32px;min-height:32px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex:none;font:600 13px/18px var(--gl-font-body);color:var(--gl-text);font-variant-numeric:tabular-nums}
+#game35 .p4medals{display:flex;gap:8px;align-items:center}
+#game35 .p4medals i{display:block;width:10px;height:10px;border-radius:50%;background:var(--metal);box-shadow:inset 0 1px 1px #fff3;transition:opacity 220ms var(--gl-ease)}
+#game35 .p4medals i[data-off=true]{opacity:.22;box-shadow:none}
+#game35 #stage{flex:1 1 0!important;width:100%!important;min-height:0!important;max-height:none!important;height:auto!important;aspect-ratio:auto!important;margin:0!important;background:transparent!important;border:0!important;overflow:hidden}
+#game35 #stage canvas{max-width:100%;max-height:100%}
+#game35 #faceControls{flex:none;margin:0!important;font-family:var(--gl-font-body)}
+#game35 #faceControls>div:first-child{color:var(--gl-text-secondary)!important;text-shadow:none!important}
+#game35 #faceTabs button{font:600 12px/16px var(--gl-font-body);min-height:48px!important;border-radius:12px;color:var(--gl-text);background:var(--gl-surface);border:1px solid #fff2;box-shadow:none}
+#game35 #faceTabs button[aria-pressed=true]{border-color:var(--gl-gold-start);color:var(--gl-gold-start)}
+#game35 #p4toolbar{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px;gap:0;border-radius:20px;min-height:72px;background:linear-gradient(#ffffff0f,#ffffff0f),#0e1430b3;box-shadow:inset 0 1px var(--gl-edge-top),var(--gl-shadow);backdrop-filter:blur(20px) saturate(120%)}
+#game35 #p4toolbar button{background:transparent;box-shadow:none;border:0;min-width:0;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:600 12px/16px var(--gl-font-body);color:var(--gl-text-secondary);border-radius:12px;padding:4px;position:relative}
+#game35 #p4toolbar button[aria-pressed=true]{color:var(--gl-gold-start)}
+#game35 #p4toolbar button .p4dot{width:4px;height:4px;position:absolute;bottom:2px;border-radius:50%;background:var(--gl-gold-start)}
+#game35 .p4hintcount{display:inline-flex;min-width:16px;align-items:center;justify-content:center;font-size:11px;line-height:16px;padding:0 4px;border-radius:100px;background:#ffffff18;color:var(--gl-text)}
+#game35 button.p4btn:active,#game35 #homeBtn35:active,#game35 #p4toolbar button:active{transform:scale(.96);filter:brightness(.96);box-shadow:none}
+#game35 button.p4btn:disabled,#game35 #p4toolbar button:disabled{opacity:.38;pointer-events:none;box-shadow:none}
+#game35 button:focus-visible{outline:2px solid var(--gl-focus)!important;outline-offset:2px}
+#game35 #p4more{position:fixed;inset:0;z-index:60;display:flex;justify-content:center;align-items:flex-end;background:#07081a80}
+#game35 #p4more[hidden]{display:none!important}
+#game35 .p4sheet{width:min(100%,590px);max-height:calc(100dvh - env(safe-area-inset-top,0px));overflow:auto;border-radius:28px 28px 0 0;padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 16px);background:linear-gradient(#ffffff14,#ffffff14),#0e1430eb;backdrop-filter:blur(20px) saturate(120%);box-shadow:inset 0 1px var(--gl-edge-top),var(--gl-shadow)}
+#game35 .p4handle,#game35 .p4sheet h2{touch-action:none} #game35 .p4sheet{overscroll-behavior-y:contain} #game35 .p4handle{width:36px;height:4px;margin:0 auto 12px;border-radius:4px;background:#ffffff45}
+#game35 .p4sheet h2{font:800 22px/28px var(--gl-font-title);margin:0 0 12px;color:var(--gl-text);text-align:center}
+#game35 .p4sheet button.p4btn{width:100%;justify-content:flex-start;margin:8px 0;box-shadow:inset 0 1px var(--gl-edge-top)}
+#game35 .p4sheet button.p4btn:last-child{margin-bottom:0}
+#game35 #guide32,#game35 #lesson32,#game35 #practice34{flex:none;max-height:min(30dvh,250px);overflow:auto;margin:0;padding:12px;border:0;border-radius:20px;background:#19203af5;box-shadow:inset 0 1px var(--gl-edge-top),var(--gl-shadow);font:var(--gl-label);color:var(--gl-text)}
+#game35 #guide32 h3,#game35 #lesson32 h3,#game35 #practice34 h3{font:800 18px/24px var(--gl-font-title);color:var(--gl-text)}
+#game35 #guide32 p,#game35 #lesson32 p,#game35 #practice34 p{font:600 13px/18px var(--gl-font-body);color:var(--gl-text-secondary);margin:4px 0}
+#game35 #guide32 button,#game35 #lesson32 button,#game35 #practice34 button{font:600 12px/16px var(--gl-font-body);min-height:48px;border-radius:12px;color:var(--gl-text);background:var(--gl-surface);border:0;box-shadow:none}
+#game35 #completedNext35{flex:none;font:700 16px/22px var(--gl-font-body);min-height:48px;border:0;border-radius:12px;background:var(--gl-gold);color:var(--gl-on-gold);margin:0}
+/* Existing full-screen celebration layout, timing and shaders are not modified. */
+ #game35 #stage{overflow:visible!important;background:transparent!important;z-index:40!important;}
+#game35 #glMainCanvas{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;background:transparent!important;}body.celebrating #game35 #glMainCanvas{pointer-events:none!important;}
+#game35 #stage canvas[hidden]{display:none!important;}
+body.celebrating #game35 #stage::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at var(--s4-glow-x,50%) var(--s4-glow-y,50%),rgba(255,200,116,.30) 0%,rgba(255,174,81,.13) 30%,rgba(255,179,104,.035) 65%,transparent 100%);opacity:var(--s4-glow,0);}
+#game35 .gameNav35,#game35 .p4status,#game35 #faceControls,#game35 #p4toolbar,#game35 #completedNext35,#game35 #guide32,#game35 #lesson32,#game35 #practice34{position:relative;z-index:41;}body.celebrating #game35 .gameNav35,body.celebrating #game35 #faceControls{pointer-events:none;}
+
+#game35 #resultCard{font-family:var(--gl-font-body);background:linear-gradient(#ffffff14,#ffffff14),#0e1430ed;backdrop-filter:blur(20px) saturate(120%);border:0;box-shadow:var(--gl-shadow),inset 0 1px var(--gl-edge-top);border-radius:28px;padding:20px;color:var(--gl-text)}
+#game35 #resultTitle{font:800 26px/32px var(--gl-font-title);text-shadow:none;color:var(--gl-text)}
+#game35 #resultSubtitle{font:600 14px/20px var(--gl-font-body);letter-spacing:0;color:var(--gl-text-secondary);text-transform:none}
+#game35 #resultCard .stars{color:var(--gl-text-secondary);text-shadow:none;letter-spacing:4px}
+#game35 #resultCard .resultStats b{font:700 22px/28px var(--gl-font-body);color:var(--gl-text);font-variant-numeric:tabular-nums}
+#game35 #resultCard .resultStats span{font:600 12px/16px var(--gl-font-body);color:var(--gl-text-secondary);letter-spacing:0;text-transform:none}
+#game35 #resultCard button{min-height:48px;font:600 14px/18px var(--gl-font-body);border:0;border-radius:12px;background:var(--gl-surface);color:var(--gl-text);box-shadow:none}
+#game35 #resultCard #nextBoard26{background:var(--gl-gold);color:var(--gl-on-gold);font-weight:700}
+#game35 #resultCard #resultEconomy45{font:600 14px/20px var(--gl-font-body);color:var(--gl-text)}
+#game35 #resultCard #resultRule45{font:600 12px/16px var(--gl-font-body);color:var(--gl-text-secondary)}
+#game35 #p4targets{font:600 12px/18px var(--gl-font-body);color:var(--gl-text-secondary);margin:8px 0;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){#game35 button:active{transform:none!important;transition:none!important}}

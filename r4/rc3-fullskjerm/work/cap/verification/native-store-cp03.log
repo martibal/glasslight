@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: same-origin seed preserves raw primary, mirror, previous, legacy and daily
+ok 1 - same-origin seed preserves raw primary, mirror, previous, legacy and daily
+  ---
+  duration_ms: 2.561651
+  type: 'test'
+  ...
+# Subtest: restart reads native data, never overwrites from stale WebView cache
+ok 2 - restart reads native data, never overwrites from stale WebView cache
+  ---
+  duration_ms: 1.331743
+  type: 'test'
+  ...
+# Subtest: partial seed fails closed and retries identical bytes
+ok 3 - partial seed fails closed and retries identical bytes
+  ---
+  duration_ms: 2.263332
+  type: 'test'
+  ...
+# Subtest: conflicting unfinished seed is rejected
+ok 4 - conflicting unfinished seed is rejected
+  ---
+  duration_ms: 0.704349
+  type: 'test'
+  ...
+# Subtest: missing bridge never falls back to browser storage
+ok 5 - missing bridge never falls back to browser storage
+  ---
+  duration_ms: 0.61164
+  type: 'test'
+  ...
+# Subtest: write/removal failure throws synchronously, prior data remains
+ok 6 - write/removal failure throws synchronously, prior data remains
+  ---
+  duration_ms: 0.561964
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 56.04953

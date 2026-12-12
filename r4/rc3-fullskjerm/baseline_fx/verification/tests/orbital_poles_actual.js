@@ -1,0 +1,1 @@
+function updateOrbitalPoles(){if(!board.orbital)return;const cols=selectedIds().map(id=>cells[id].col%board.rows);const target=glCP22IsSphere()?2:1;root.userData.orbitalBridges.forEach((g,i)=>g.visible=cols.filter(x=>x===i).length>=target);}

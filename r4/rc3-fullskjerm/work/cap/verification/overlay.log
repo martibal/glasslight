@@ -1,0 +1,2 @@
+PASS Android overlay: com.glasslight.game 1 0.1.0-qa native slots, local SAF export, back/haptics/audio lifecycle, offline manifest; requires actual Gradle and WebView verification
+PASS synthetic template integration: actual web assets, manifest/style overlay, native scripts, JS syntax; not Android compilation

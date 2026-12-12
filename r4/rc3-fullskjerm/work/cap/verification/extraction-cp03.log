@@ -1,0 +1,10 @@
+PASS CP03 GL34 keys (nb/en) and local favicon
+{
+  "baseline_sha256": "b56118119f4b89a259f86f5874576b491da981aab4e34afe1954f9fad388814e",
+  "occurrences": 137,
+  "files": 139,
+  "total_bytes": 76076239,
+  "max_bytes": 31062870,
+  "html_bytes": 441228
+}
+PASS regenerated www 139/139 files byte-identical; manifest identical

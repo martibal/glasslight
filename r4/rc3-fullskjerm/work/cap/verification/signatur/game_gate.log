@@ -1,0 +1,57 @@
+production PASS 360 campaign, 90 daily, 11 identical RC3-FX structures
+production PASS 18 JS syntax
+test PASS 360 campaign, 90 daily, 11 identical RC3-FX structures
+test PASS 20 JS syntax
+PASS [33m1[39m production next forward within same chapter
+PASS [33m2[39m production skip solved boards then forward
+PASS [33m3[39m production next open chapter
+PASS [33m4[39m production wrap only if forward locked
+PASS [33m5[39m production do not return inaccessible forward board
+PASS [33m6[39m production explicit anchor wins over lastBoard
+PASS [33m7[39m production family fallback uses most recent normal board reward
+PASS [33m8[39m production exhausted family
+PASS [33m9[39m production fresh profile
+PASS [33m10[39m production result handler uses solved anchor
+PASS [33m11[39m production home/family label uses same forward chapter
+PASS [33m12[39m production daily, archive, master result unchanged
+PASS [33m13[39m production pointer down before completion cannot skip
+PASS [33m14[39m production first 999ms ignored even if released after deadline
+PASS [33m15[39m production exact 1000ms boundary, no skip until pointerup
+PASS [33m16[39m production drag 10.01px and return cannot skip
+PASS [33m17[39m production exactly 10px accepted
+PASS [33m18[39m production release outside 10px fails without move event
+PASS [33m19[39m production cancelled touch cannot skip
+PASS [33m20[39m production new pointer while old finger down cannot skip
+PASS [33m21[39m production two-finger touch invalidates both
+PASS [33m22[39m production new celebration cannot be skipped by old pointer
+PASS [33m23[39m production settled celebration cannot be skipped; pointerup swallowed
+PASS [33m24[39m production explicit skip not intercepted during first 1000ms
+PASS [33m25[39m production right-click never skips
+PASS [33m26[39m production pointerup without new pointerdown never skips
+PASS [33m27[39m test next forward within same chapter
+PASS [33m28[39m test skip solved boards then forward
+PASS [33m29[39m test next open chapter
+PASS [33m30[39m test wrap only if forward locked
+PASS [33m31[39m test do not return inaccessible forward board
+PASS [33m32[39m test explicit anchor wins over lastBoard
+PASS [33m33[39m test family fallback uses most recent normal board reward
+PASS [33m34[39m test exhausted family
+PASS [33m35[39m test fresh profile
+PASS [33m36[39m test result handler uses solved anchor
+PASS [33m37[39m test home/family label uses same forward chapter
+PASS [33m38[39m test daily, archive, master result unchanged
+PASS [33m39[39m test pointer down before completion cannot skip
+PASS [33m40[39m test first 999ms ignored even if released after deadline
+PASS [33m41[39m test exact 1000ms boundary, no skip until pointerup
+PASS [33m42[39m test drag 10.01px and return cannot skip
+PASS [33m43[39m test exactly 10px accepted
+PASS [33m44[39m test release outside 10px fails without move event
+PASS [33m45[39m test cancelled touch cannot skip
+PASS [33m46[39m test new pointer while old finger down cannot skip
+PASS [33m47[39m test two-finger touch invalidates both
+PASS [33m48[39m test new celebration cannot be skipped by old pointer
+PASS [33m49[39m test settled celebration cannot be skipped; pointerup swallowed
+PASS [33m50[39m test explicit skip not intercepted during first 1000ms
+PASS [33m51[39m test right-click never skips
+PASS [33m52[39m test pointerup without new pointerdown never skips
+TOTAL [33m52[39m PASS

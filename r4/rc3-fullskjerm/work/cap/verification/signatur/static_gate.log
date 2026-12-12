@@ -1,0 +1,49 @@
+PARSED Glasslight_R4_RC3_FX_production.html [33m1[39m [33m1366[39m
+PARSED Glasslight_R4_RC3_FX_production.html [33m2[39m [33m3749[39m
+PARSED Glasslight_R4_RC3_FX_production.html [33m3[39m [33m179622[39m
+PARSED Glasslight_R4_RC3_FX_production.html [33m4[39m [33m312[39m
+PARSED Glasslight_R4_RC3_FX_production.html [33m5[39m [33m84462302[39m
+PARSED Glasslight_R4_RC3_FX_production.html [33m6[39m [33m6653030[39m
+PARSED Glasslight_R4_RC3_FX_production.html [33m7[39m [33m32801[39m
+PARSED Glasslight_R4_RC3_FX_production.html [33m8[39m [33m32596[39m
+PARSED Glasslight_R4_RC3_FX_production.html [33m9[39m [33m847[39m
+PARSED Glasslight_R4_RC3_FX_production.html [33m10[39m [33m1751[39m
+PARSED Glasslight_R4_RC3_FX_production.html [33m11[39m [33m17364[39m
+PARSED Glasslight_R4_RC3_FX_production.html [33m12[39m [33m13[39m
+PARSED Glasslight_R4_RC3_FX_production.html [33m13[39m [33m639[39m
+PARSED Glasslight_R4_RC3_FX_production.html [33m14[39m [33m3554[39m
+PARSED Glasslight_R4_RC3_FX_production.html [33m15[39m [33m2417[39m
+PARSED Glasslight_R4_RC3_FX_production.html [33m16[39m [33m963[39m
+PARSED Glasslight_R4_RC3_FX_production.html [33m17[39m [33m13999[39m
+PARSED Glasslight_R4_RC3_FX_production.html [33m18[39m [33m29351[39m
+PARSED Glasslight_R4_RC3_Signatur_production.html [33m1[39m [33m1366[39m
+PARSED Glasslight_R4_RC3_Signatur_production.html [33m2[39m [33m3749[39m
+PARSED Glasslight_R4_RC3_Signatur_production.html [33m3[39m [33m179622[39m
+PARSED Glasslight_R4_RC3_Signatur_production.html [33m4[39m [33m312[39m
+PARSED Glasslight_R4_RC3_Signatur_production.html [33m5[39m [33m84469897[39m
+PARSED Glasslight_R4_RC3_Signatur_production.html [33m6[39m [33m6653030[39m
+PARSED Glasslight_R4_RC3_Signatur_production.html [33m7[39m [33m32801[39m
+PARSED Glasslight_R4_RC3_Signatur_production.html [33m8[39m [33m32596[39m
+PARSED Glasslight_R4_RC3_Signatur_production.html [33m9[39m [33m847[39m
+PARSED Glasslight_R4_RC3_Signatur_production.html [33m10[39m [33m1751[39m
+PARSED Glasslight_R4_RC3_Signatur_production.html [33m11[39m [33m17364[39m
+PARSED Glasslight_R4_RC3_Signatur_production.html [33m12[39m [33m13[39m
+PARSED Glasslight_R4_RC3_Signatur_production.html [33m13[39m [33m639[39m
+PARSED Glasslight_R4_RC3_Signatur_production.html [33m14[39m [33m3554[39m
+PARSED Glasslight_R4_RC3_Signatur_production.html [33m15[39m [33m2417[39m
+PARSED Glasslight_R4_RC3_Signatur_production.html [33m16[39m [33m963[39m
+PARSED Glasslight_R4_RC3_Signatur_production.html [33m17[39m [33m13999[39m
+PARSED Glasslight_R4_RC3_Signatur_production.html [33m18[39m [33m29351[39m
+{
+  "baselineGlobals": 2620,
+  "candidateGlobals": 2624,
+  "removed": [],
+  "added": [
+    "glFXDuration",
+    "glFXGeometry",
+    "glFXPeak",
+    "glFXSelectedMode"
+  ],
+  "referenced": []
+}
+PASS no removed global referenced

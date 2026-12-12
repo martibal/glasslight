@@ -1,0 +1,49 @@
+PARSED Glasslight_R4_RC3_Signatur_production.html 1 1366
+PARSED Glasslight_R4_RC3_Signatur_production.html 2 3749
+PARSED Glasslight_R4_RC3_Signatur_production.html 3 179622
+PARSED Glasslight_R4_RC3_Signatur_production.html 4 312
+PARSED Glasslight_R4_RC3_Signatur_production.html 5 84469897
+PARSED Glasslight_R4_RC3_Signatur_production.html 6 6653030
+PARSED Glasslight_R4_RC3_Signatur_production.html 7 32801
+PARSED Glasslight_R4_RC3_Signatur_production.html 8 32596
+PARSED Glasslight_R4_RC3_Signatur_production.html 9 847
+PARSED Glasslight_R4_RC3_Signatur_production.html 10 1751
+PARSED Glasslight_R4_RC3_Signatur_production.html 11 17364
+PARSED Glasslight_R4_RC3_Signatur_production.html 12 13
+PARSED Glasslight_R4_RC3_Signatur_production.html 13 639
+PARSED Glasslight_R4_RC3_Signatur_production.html 14 3554
+PARSED Glasslight_R4_RC3_Signatur_production.html 15 2417
+PARSED Glasslight_R4_RC3_Signatur_production.html 16 963
+PARSED Glasslight_R4_RC3_Signatur_production.html 17 13999
+PARSED Glasslight_R4_RC3_Signatur_production.html 18 29351
+PARSED Glasslight_R4_RC3_Fullskjerm_production.html 1 1366
+PARSED Glasslight_R4_RC3_Fullskjerm_production.html 2 3749
+PARSED Glasslight_R4_RC3_Fullskjerm_production.html 3 179622
+PARSED Glasslight_R4_RC3_Fullskjerm_production.html 4 312
+PARSED Glasslight_R4_RC3_Fullskjerm_production.html 5 84483099
+PARSED Glasslight_R4_RC3_Fullskjerm_production.html 6 6653030
+PARSED Glasslight_R4_RC3_Fullskjerm_production.html 7 32801
+PARSED Glasslight_R4_RC3_Fullskjerm_production.html 8 32596
+PARSED Glasslight_R4_RC3_Fullskjerm_production.html 9 847
+PARSED Glasslight_R4_RC3_Fullskjerm_production.html 10 1751
+PARSED Glasslight_R4_RC3_Fullskjerm_production.html 11 17364
+PARSED Glasslight_R4_RC3_Fullskjerm_production.html 12 13
+PARSED Glasslight_R4_RC3_Fullskjerm_production.html 13 639
+PARSED Glasslight_R4_RC3_Fullskjerm_production.html 14 3554
+PARSED Glasslight_R4_RC3_Fullskjerm_production.html 15 2417
+PARSED Glasslight_R4_RC3_Fullskjerm_production.html 16 963
+PARSED Glasslight_R4_RC3_Fullskjerm_production.html 17 13999
+PARSED Glasslight_R4_RC3_Fullskjerm_production.html 18 29351
+{
+  "baselineGlobals": 2624,
+  "candidateGlobals": 2628,
+  "removed": [],
+  "added": [
+    "glFXGlassClock",
+    "glFXSchedule",
+    "glFXSmooth",
+    "glFXTimeline"
+  ],
+  "referenced": []
+}
+PASS no removed global referenced

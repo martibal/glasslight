@@ -1,0 +1,24 @@
+PASS script 000.js assets/script-047.js
+PASS script 001.js assets/script-048.js
+PASS script 002.js assets/script-053.js
+PASS script 003.js assets/script-054.js
+DOM BEFORE MAIN error home35 330
+PASS script 004.js assets/data-HINT_MODELS32.js
+PASS script 005.js assets/data-DREAM98.js
+PASS script 006.js assets/data-MUSIC107.js
+PASS script 007.js assets/script-055.js
+PASS script 008.js assets/script-057.js
+PASS script 009.js assets/script-059.js
+PASS script 010.js assets/script-061.js
+PASS script 011.js assets/script-064.js
+PASS script 012.js assets/script-066.js
+PASS script 013.js assets/script-068.js
+PASS script 014.js assets/script-070.js
+PASS script 015.js assets/script-071.js
+PASS script 016.js assets/script-075.js
+PASS script 017.js assets/script-078.js
+PASS script 018.js assets/script-082.js
+PASS script 019.js assets/script-083.js
+PASS script 020.js assets/script-084.js
+STATE {"G13":"object","GL27_DATA":"object","BOARD_LIBRARY":"object","GL34":"object","GLPlayfeelSettings":"object","gl12Icon":"function","glCP13FamilyBase":"function","glR4ArtRenderer":"function","ready35":true,"screen35":"home","audioReady":true,"lang":"en","homeVisible":true,"graphicsError":false,"boards":1380}
+PASS startup 21 scripts en-GB no console.error; timers/RAF not executed 0 scheduled

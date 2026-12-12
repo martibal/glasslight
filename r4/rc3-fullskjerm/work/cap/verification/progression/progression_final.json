@@ -1,0 +1,153 @@
+{
+  "summary": [
+    {
+      "family": 0,
+      "before": 100,
+      "after": 100,
+      "largest_two": [
+        64,
+        100
+      ],
+      "last_board": "final51_classic_10_1_5104_031",
+      "chapter_before": 10,
+      "chapter_after": 10
+    },
+    {
+      "family": 1,
+      "before": 100,
+      "after": 100,
+      "largest_two": [
+        64,
+        100
+      ],
+      "last_board": "A2_final51_shaped_10_1_5108_035",
+      "chapter_before": 8,
+      "chapter_after": 8
+    },
+    {
+      "family": 2,
+      "before": 400,
+      "after": 648,
+      "largest_two": [
+        648,
+        800
+      ],
+      "last_board": "bank43_independent_048",
+      "chapter_before": 7,
+      "chapter_after": 7
+    },
+    {
+      "family": 3,
+      "before": 36,
+      "after": 200,
+      "largest_two": [
+        200,
+        288
+      ],
+      "last_board": "A2_geo40_cylinder_10_1_02",
+      "chapter_before": 4,
+      "chapter_after": 3
+    },
+    {
+      "family": 4,
+      "before": 288,
+      "after": 288,
+      "largest_two": [
+        256,
+        288
+      ],
+      "last_board": "bank42_linked_022",
+      "chapter_before": 7,
+      "chapter_after": 7
+    },
+    {
+      "family": 5,
+      "before": 75,
+      "after": 216,
+      "largest_two": [
+        216,
+        256
+      ],
+      "last_board": "bank42_shared_045",
+      "chapter_before": 4,
+      "chapter_after": 3
+    },
+    {
+      "family": 6,
+      "before": 384,
+      "after": 384,
+      "largest_two": [
+        294,
+        384
+      ],
+      "last_board": "final51_mixhard_cube_8_6_5201_012",
+      "chapter_before": 5,
+      "chapter_after": 5
+    },
+    {
+      "family": 7,
+      "before": 288,
+      "after": 288,
+      "largest_two": [
+        200,
+        288
+      ],
+      "last_board": "final51_hard_sphere_12_5174_003",
+      "chapter_before": 9,
+      "chapter_after": 9
+    }
+  ],
+  "removed": {
+    "3": "cal39_cylinder_003",
+    "5": "bank42_shared_003"
+  },
+  "unchanged_exceptions": [
+    {
+      "rule": "A4_tech_cap",
+      "chapter": 1,
+      "position": 9,
+      "board": "bank41_classic_009",
+      "detail": "T5"
+    },
+    {
+      "rule": "A4_tech_cap",
+      "chapter": 1,
+      "position": 10,
+      "board": "bank43_classic_007",
+      "detail": "T5"
+    },
+    {
+      "rule": "A4_size_intro_order",
+      "chapter": 3,
+      "position": 1,
+      "board": "bank42_shared_036",
+      "detail": ""
+    },
+    {
+      "rule": "A4_variant_run",
+      "chapter": 3,
+      "position": 4,
+      "board": "A2_bank43_cube_010",
+      "detail": "cubeShared"
+    },
+    {
+      "rule": "A4_variant_run",
+      "chapter": 7,
+      "position": 4,
+      "board": "bank41_cube_032",
+      "detail": "cubeLoops"
+    }
+  ],
+  "hashes": {
+    "production": {
+      "before": "2687d08dfe3d91a31743f7db3680bc1f15f5737fa5f9c383eb84cfa32ffa28d1",
+      "after": "b56118119f4b89a259f86f5874576b491da981aab4e34afe1954f9fad388814e"
+    },
+    "test": {
+      "before": "ba3dc0997e35dd900c70bd8eef8dd244c49f51d95ba6a12aff7068d9e48ced52",
+      "after": "f4280f175080e756c9c31e83b4013afe0d9c58b9e00248f6ba93235eda970ca8"
+    }
+  },
+  "chapters": 141,
+  "boards": 1382
+}

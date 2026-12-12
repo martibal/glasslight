@@ -1,0 +1,30 @@
+PASS script 000.js glP35Preferences
+PASS script 001.js glP34LocaleCore
+PASS script 002.js glCP13Quota
+PASS script 003.js glP32Config
+DOM BEFORE MAIN error home35 329
+DOM ON ERROR error home35 366
+FAIL script 004.js inline-4 inline-4:4909
+shapeQA.switchBoard=switchBoard;
+^
+
+ReferenceError: shapeQA is not defined
+    at inline-4:4909:1
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at /mnt/data/rc2work/startup_gate.cjs:33:848
+    at Object.<anonymous> (/mnt/data/rc2work/startup_gate.cjs:35:1139)
+    at Module._compile (node:internal/modules/cjs/loader:1730:14)
+    at Object..js (node:internal/modules/cjs/loader:1895:10)
+STARTUP GATE FAIL inline-4:4909
+shapeQA.switchBoard=switchBoard;
+^
+
+ReferenceError: shapeQA is not defined
+    at inline-4:4909:1
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at /mnt/data/rc2work/startup_gate.cjs:33:848
+    at Object.<anonymous> (/mnt/data/rc2work/startup_gate.cjs:35:1139)
+    at Module._compile (node:internal/modules/cjs/loader:1730:14)
+    at Object..js (node:internal/modules/cjs/loader:1895:10)

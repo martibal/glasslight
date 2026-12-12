@@ -1,0 +1,21 @@
+/* CP25: reuse the existing cards, typography and navigation bar. */
+#home35 .a4-journey{display:none!important}
+#browse35 .glCP25VariantCard{min-height:140px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:16px;position:relative;width:100%}
+.glCP25SmallTag{font-size:12px;opacity:.86;align-self:flex-start}
+.glCP25FamilyCard{display:grid;gap:5px;margin:10px 0;padding:8px;border:1px solid #ffffff19;border-radius:14px}
+.glCP25FamilyCard .customTile115{display:grid;grid-template-columns:64px minmax(0,1fr);gap:6px;text-align:left;min-height:88px;position:relative}
+.glCP25FamilyCard .gl12FamilyArt{grid-column:1;grid-row:1/4;width:64px;max-width:100%;height:64px;overflow:hidden}
+.glCP25FamilyCard .customIcon115,.glCP25FamilyCard .customArrow115{display:none}
+.glCP25FamilyCard strong,.glCP25FamilyCard small{grid-column:2;white-space:normal;overflow-wrap:anywhere}
+.glCP25ProgressText{font-size:13px;margin:4px 0}
+.glCP25New{position:relative}
+.glCP25New::after{content:'';display:block;position:absolute;top:5px;right:6px;width:7px;height:7px;border-radius:50%;background:#f2c477;pointer-events:none}
+.glCP25DailyTwo,.glCP25HomeExtra{margin-block:8px;padding:12px;display:grid;gap:6px;white-space:normal}
+#gl12Wallet[role=button]{cursor:pointer;min-height:44px}
+#glCP25Profile{grid-column:4;grid-row:1;min-width:40px;min-height:44px;padding:4px}
+#browse35 .nav35:has(#glCP25Profile:not([hidden])){grid-template-columns:92px minmax(0,1fr) max-content 40px!important;gap:3px!important}
+#game35 #gameLevel35{white-space:normal!important;text-wrap:wrap!important;overflow-wrap:anywhere}
+#game35 #gameChapter35{white-space:normal!important;text-wrap:wrap!important}
+.glCP25UnlockCelebration{color:#f2c477;font-weight:600;text-align:center;margin:0 0 8px;animation:glCP25Soft 600ms ease-out}
+@keyframes glCP25Soft{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.glCP25UnlockCelebration{animation:none}}

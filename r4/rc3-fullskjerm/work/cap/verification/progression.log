@@ -1,0 +1,99 @@
+[
+  {
+    "family": 0,
+    "before": 100,
+    "after": 100,
+    "largest_two": [
+      64,
+      100
+    ],
+    "last_board": "final51_classic_10_1_5104_031",
+    "chapter_before": 10,
+    "chapter_after": 10
+  },
+  {
+    "family": 1,
+    "before": 100,
+    "after": 100,
+    "largest_two": [
+      64,
+      100
+    ],
+    "last_board": "A2_final51_shaped_10_1_5108_035",
+    "chapter_before": 8,
+    "chapter_after": 8
+  },
+  {
+    "family": 2,
+    "before": 400,
+    "after": 648,
+    "largest_two": [
+      648,
+      800
+    ],
+    "last_board": "bank43_independent_048",
+    "chapter_before": 7,
+    "chapter_after": 7
+  },
+  {
+    "family": 3,
+    "before": 36,
+    "after": 200,
+    "largest_two": [
+      200,
+      288
+    ],
+    "last_board": "A2_geo40_cylinder_10_1_02",
+    "chapter_before": 4,
+    "chapter_after": 3
+  },
+  {
+    "family": 4,
+    "before": 288,
+    "after": 288,
+    "largest_two": [
+      256,
+      288
+    ],
+    "last_board": "bank42_linked_022",
+    "chapter_before": 7,
+    "chapter_after": 7
+  },
+  {
+    "family": 5,
+    "before": 75,
+    "after": 216,
+    "largest_two": [
+      216,
+      256
+    ],
+    "last_board": "bank42_shared_045",
+    "chapter_before": 4,
+    "chapter_after": 3
+  },
+  {
+    "family": 6,
+    "before": 384,
+    "after": 384,
+    "largest_two": [
+      294,
+      384
+    ],
+    "last_board": "final51_mixhard_cube_8_6_5201_012",
+    "chapter_before": 5,
+    "chapter_after": 5
+  },
+  {
+    "family": 7,
+    "before": 288,
+    "after": 288,
+    "largest_two": [
+      200,
+      288
+    ],
+    "last_board": "final51_hard_sphere_12_5174_003",
+    "chapter_before": 9,
+    "chapter_after": 9
+  }
+]
+PASS: five unchanged exceptions, both HTMLs byte-reversible; syntax checked

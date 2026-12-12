@@ -1,0 +1,3 @@
+
+const glP34SettingsBase=settings35;
+settings35=function(...a){const r=glP34SettingsBase(...a),c=$('#browseContent35'),d=GL34.resources[GL34.language].language,section=node35('section','gl15fSettings glDGrouped'),row=node35('div','glDQuality glP37Language');section.append(node35('h3','',d.heading));row.setAttribute('role','group');row.setAttribute('aria-label',d.heading);for(const p of ['system','nb','en']){const b=node35('button','chapter35',d[p]);b.type='button';b.setAttribute('aria-pressed',String(p===GL34.preference));b.onclick=()=>{if(GL34.set(p))settings35();};row.append(b);}section.append(row);c.prepend(section);return r;};

@@ -1,0 +1,25 @@
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+EGL 1 5 GL OpenGL ES 3.2 Mesa 25.0.7-2 llvmpipe (LLVM 19.1.7, 256 bits)
+PASS old preview + new preview, FXAA, game volume, compose GLSL compiled/linked
+original [{'mode': 'original', 'low': False, 'software_ms_median': 29.95, 'resolution': '300x360'}, {'mode': 'original', 'low': True, 'software_ms_median': 43.32, 'resolution': '300x360'}]
+J01 [{'mode': 'J01', 'low': False, 'software_ms_median': 35.96, 'resolution': '300x360'}, {'mode': 'J01', 'low': True, 'software_ms_median': 19.98, 'resolution': '300x360'}]
+J02 [{'mode': 'J02', 'low': False, 'software_ms_median': 39.5, 'resolution': '300x360'}, {'mode': 'J02', 'low': True, 'software_ms_median': 15.78, 'resolution': '300x360'}]
+J03 [{'mode': 'J03', 'low': False, 'software_ms_median': 33.93, 'resolution': '300x360'}, {'mode': 'J03', 'low': True, 'software_ms_median': 16.91, 'resolution': '300x360'}]
+J04 [{'mode': 'J04', 'low': False, 'software_ms_median': 34.18, 'resolution': '300x360'}, {'mode': 'J04', 'low': True, 'software_ms_median': 21.07, 'resolution': '300x360'}]
+J07 [{'mode': 'J07', 'low': False, 'software_ms_median': 30.12, 'resolution': '300x360'}, {'mode': 'J07', 'low': True, 'software_ms_median': 16.84, 'resolution': '300x360'}]
+PASS game shader depth-input draw
+original game probe [{'mode': 'original', 'low': False, 'software_ms_median': 18.81, 'resolution': '360x768'}, {'mode': 'original', 'low': True, 'software_ms_median': 4.53, 'resolution': '230x500'}]
+J01 game probe [{'mode': 'J01', 'low': False, 'software_ms_median': 30.6, 'resolution': '360x768'}, {'mode': 'J01', 'low': True, 'software_ms_median': 7.11, 'resolution': '230x500'}]
+J02 game probe [{'mode': 'J02', 'low': False, 'software_ms_median': 28.02, 'resolution': '360x768'}, {'mode': 'J02', 'low': True, 'software_ms_median': 6.26, 'resolution': '230x500'}]
+J03 game probe [{'mode': 'J03', 'low': False, 'software_ms_median': 28.44, 'resolution': '360x768'}, {'mode': 'J03', 'low': True, 'software_ms_median': 7.13, 'resolution': '230x500'}]
+J04 game probe [{'mode': 'J04', 'low': False, 'software_ms_median': 24.82, 'resolution': '360x768'}, {'mode': 'J04', 'low': True, 'software_ms_median': 5.55, 'resolution': '230x500'}]
+J07 game probe [{'mode': 'J07', 'low': False, 'software_ms_median': 26.07, 'resolution': '360x768'}, {'mode': 'J07', 'low': True, 'software_ms_median': 6.56, 'resolution': '230x500'}]

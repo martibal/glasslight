@@ -1,0 +1,15 @@
+node_modules/
+android/
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*.b64
+*.base64
+.env*
+local.properties
+out/
+
+__pycache__/
+*.pyc

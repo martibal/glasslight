@@ -1,0 +1,11 @@
+PASS Android overlay: no.qa.fixture 1 0.1.0-qa native slots, local SAF export, back/haptics/audio lifecycle, offline manifest; requires actual Gradle and WebView verification
+PASS actual GL34/native export: nb failure
+PASS actual GL34/native export: nb cancel
+PASS actual GL34/native export: nb success
+PASS actual GL34/native export: nb pending
+PASS actual GL34/native export: en failure
+PASS actual GL34/native export: en cancel
+PASS actual GL34/native export: en success
+PASS actual GL34/native export: en pending
+PASS 8 native-export language/handler tests (simulated native bridge)
+PASS synthetic template integration: actual web assets, manifest/style overlay, native scripts, JS syntax; not Android compilation

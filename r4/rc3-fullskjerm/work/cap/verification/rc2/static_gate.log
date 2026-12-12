@@ -1,0 +1,131 @@
+PARSED Glasslight_R4_CP26_A2_production.html 1 1366
+PARSED Glasslight_R4_CP26_A2_production.html 2 3763
+PARSED Glasslight_R4_CP26_A2_production.html 3 179622
+PARSED Glasslight_R4_CP26_A2_production.html 4 312
+PARSED Glasslight_R4_CP26_A2_production.html 5 84489715
+PARSED Glasslight_R4_CP26_A2_production.html 6 6653356
+PARSED Glasslight_R4_CP26_A2_production.html 7 33530
+PARSED Glasslight_R4_CP26_A2_production.html 8 33505
+PARSED Glasslight_R4_CP26_A2_production.html 9 847
+PARSED Glasslight_R4_CP26_A2_production.html 10 1751
+PARSED Glasslight_R4_CP26_A2_production.html 11 17361
+PARSED Glasslight_R4_CP26_A2_production.html 12 13
+PARSED Glasslight_R4_CP26_A2_production.html 13 639
+PARSED Glasslight_R4_CP26_A2_production.html 14 3661
+PARSED Glasslight_R4_CP26_A2_production.html 15 2417
+PARSED Glasslight_R4_CP26_A2_production.html 16 963
+PARSED Glasslight_R4_CP26_A2_production.html 17 13999
+PARSED Glasslight_R4_CP26_A2_production.html 18 27294
+PARSED Glasslight_R4_RC2_production.html 1 1366
+PARSED Glasslight_R4_RC2_production.html 2 3749
+PARSED Glasslight_R4_RC2_production.html 3 179622
+PARSED Glasslight_R4_RC2_production.html 4 312
+PARSED Glasslight_R4_RC2_production.html 5 84451142
+PARSED Glasslight_R4_RC2_production.html 6 6653030
+PARSED Glasslight_R4_RC2_production.html 7 32801
+PARSED Glasslight_R4_RC2_production.html 8 32596
+PARSED Glasslight_R4_RC2_production.html 9 847
+PARSED Glasslight_R4_RC2_production.html 10 1751
+PARSED Glasslight_R4_RC2_production.html 11 17364
+PARSED Glasslight_R4_RC2_production.html 12 13
+PARSED Glasslight_R4_RC2_production.html 13 639
+PARSED Glasslight_R4_RC2_production.html 14 3554
+PARSED Glasslight_R4_RC2_production.html 15 2417
+PARSED Glasslight_R4_RC2_production.html 16 963
+PARSED Glasslight_R4_RC2_production.html 17 13999
+PARSED Glasslight_R4_RC2_production.html 18 29351
+{
+  "baselineGlobals": 2696,
+  "candidateGlobals": 2610,
+  "removed": [
+    "GLEQA",
+    "GLHintQA",
+    "GLInputQA",
+    "GLIntroQA",
+    "GLP35QA",
+    "GLPlayfeelQA",
+    "a1AtmosQA",
+    "a4QA",
+    "a5QA",
+    "a5ReviewQA",
+    "a6MedalQA",
+    "a6QA",
+    "ambientQA36",
+    "atelierQA54",
+    "calibrationQA38",
+    "celebrationQA",
+    "challengeQA46",
+    "contourQA75",
+    "crossQA",
+    "dreamQA99",
+    "experienceQA35",
+    "extinguishAtelierQA62",
+    "faceAtelierQA58",
+    "finaleAtelierQA60",
+    "frameQA103",
+    "geometry28QA",
+    "gl10Dev",
+    "gl10QA",
+    "gl11DevBase",
+    "gl11Export",
+    "gl11FeedbackBase",
+    "gl11FeedbackPanel",
+    "gl11FeedbackResult",
+    "gl11QA",
+    "gl12QA",
+    "gl15fQA",
+    "gl16QA",
+    "gl17QA",
+    "gl19QA",
+    "gl20QA",
+    "gl27QA",
+    "gl27Settings",
+    "gl30QA",
+    "gl31QA",
+    "gl32QA",
+    "gl33QA",
+    "gl8QA",
+    "gl8SettingsBase",
+    "glDCompletionQA",
+    "glP36Profile",
+    "guidanceQA",
+    "hollowQA",
+    "innerQA101",
+    "invalidAtelierQA66",
+    "journeyQA",
+    "lanternQA",
+    "lighthouseQA",
+    "linkQA",
+    "lumensQA117",
+    "markingAtelierQA64",
+    "masteryQA34",
+    "materialQA71",
+    "medalQA45",
+    "musicQA107",
+    "numberingQA52",
+    "occupancyQA",
+    "orbitalQA",
+    "p4QA",
+    "p5QA",
+    "p5RevQA",
+    "progressionQA",
+    "responseQA",
+    "s2QA",
+    "s3QA",
+    "s45QA",
+    "s4QA",
+    "s4RegressionQA",
+    "s4rQA",
+    "sectorAtelierQA56",
+    "sectorQA",
+    "shapeQA",
+    "shapeQA73",
+    "sharedQA",
+    "topologyQA",
+    "uxPoint1QA",
+    "visualAtelierQA67"
+  ],
+  "added": [],
+  "referenced": []
+}
+PASS no removed global referenced

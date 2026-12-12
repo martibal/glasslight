@@ -1,0 +1,15 @@
+EGL 1 5 GL OpenGL ES 3.2 Mesa 25.0.7-2 llvmpipe (LLVM 19.1.7, 256 bits)
+PASS all six GLSL programs compile/link
+Original actual preview final delta coverage >=8/255 99.06
+Original room at peak {'coverage_8_255': 100.0, 'coverage_16_255': 100.0, 'edge_min_pct': 100.0, 'mean_luma': 0.2252, 'white_clip_pct': 0.0}
+Lyskatedral actual preview final delta coverage >=8/255 100.0
+Lyskatedral room at peak {'coverage_8_255': 100.0, 'coverage_16_255': 100.0, 'edge_min_pct': 100.0, 'mean_luma': 0.2402, 'white_clip_pct': 0.0}
+Safirekko actual preview final delta coverage >=8/255 100.0
+Safirekko room at peak {'coverage_8_255': 100.0, 'coverage_16_255': 97.941, 'edge_min_pct': 100.0, 'mean_luma': 0.1738, 'white_clip_pct': 0.0}
+Prismeblomst actual preview final delta coverage >=8/255 99.72
+Prismeblomst room at peak {'coverage_8_255': 100.0, 'coverage_16_255': 99.952, 'edge_min_pct': 100.0, 'mean_luma': 0.205, 'white_clip_pct': 0.0}
+Nordlysslor actual preview final delta coverage >=8/255 99.99
+Nordlysslor room at peak {'coverage_8_255': 100.0, 'coverage_16_255': 100.0, 'edge_min_pct': 100.0, 'mean_luma': 0.1868, 'white_clip_pct': 0.0}
+Solkrone actual preview final delta coverage >=8/255 100.0
+Solkrone room at peak {'coverage_8_255': 100.0, 'coverage_16_255': 100.0, 'edge_min_pct': 100.0, 'mean_luma': 0.2591, 'white_clip_pct': 0.0}
+PASS metrics and still sheets

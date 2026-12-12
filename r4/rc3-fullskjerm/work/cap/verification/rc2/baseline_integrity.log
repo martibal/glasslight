@@ -1,0 +1,21 @@
+PASS supplied RC1 www reconstructs exact RC1 standalone 24d3e7fb7342658d6f4e1a99411e74073b74143371f5703cd50955928fc146ac
+PASS protected files unchanged 17
+.github/workflows/android.yml
+android-overlay/GlasslightAudio.java
+android-overlay/GlasslightFiles.java
+android-overlay/MainActivity.java
+android-overlay/NativeSlots.java
+android-overlay/README.md
+android-overlay/SlotDirectory.java
+android-overlay/glasslight_backup_rules.xml
+android-overlay/glasslight_data_extraction_rules.xml
+android-overlay/glasslight_icon.xml
+android-overlay/native-runtime.js
+android-overlay/native-store.js
+capacitor.config.json
+scripts/pack_rc1.py
+scripts/sign_android.sh
+scripts/validate_app_id.py
+scripts/verify_web.py
+Glasslight_R4_RC1_Capacitor.zip cf2af03aabd3375a3ad8b9ce32d97710e83c79bbd601d2ae7f48d93e02da272b
+Glasslight_R4_Sjekkpunkt_26_DEL_A2_ARBEIDSKOPI.zip 4dd2a1d21435869788741da1524240a9c4bcc5b62122de393a40412b2ab1615b

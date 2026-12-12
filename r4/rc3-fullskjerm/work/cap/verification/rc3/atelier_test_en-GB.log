@@ -1,0 +1,26 @@
+PASS script 000.js glP35Preferences
+PASS script 001.js glP34LocaleCore
+PASS script 002.js glCP13Quota
+PASS script 003.js glP32Config
+DOM BEFORE MAIN error home35 329
+APP warn THREE.WebGLRenderer: EXT_color_buffer_float extension not supported.
+APP warn THREE.WebGLRenderer: Unable to use linear filtering with floating point textures. OES_texture_float_linear not supported on this device.
+PASS script 004.js inline-4
+PASS script 005.js gl-steps-b-c
+PASS script 006.js gl-D-module
+PASS script 007.js gl-E-module
+PASS script 008.js glP32Finalize
+PASS script 009.js glP32BPresentation
+PASS script 010.js glP33Module
+PASS script 011.js glP34PriorityPresentation
+PASS script 012.js glP34LocaleSettings
+PASS script 013.js glP35AccessModule
+PASS script 014.js glP36LifecycleModule
+PASS script 015.js glP36TestOnly
+PASS script 016.js glP37HomeNavigationModule
+PASS script 017.js glR4CP10Calibration
+PASS script 018.js glCP13Runtime
+PASS script 019.js glCP25Menu
+STATE {"G13":"object","GL27_DATA":"object","BOARD_LIBRARY":"object","GL34":"object","GLPlayfeelSettings":"object","gl12Icon":"function","glCP13FamilyBase":"function","glR4ArtRenderer":"function","ready35":true,"screen35":"home","audioReady":true,"lang":"en","homeVisible":true,"graphicsError":false,"boards":1380}
+PASS startup 20 scripts en-GB no console.error; timers/RAF not executed 0 scheduled
+PASS Atelier actual callbacks {"appearance":"Appearance","catalog":["Tile material","Region colours","Completion","Atmosphere"],"results":["Tile material","Region colours","Completion","Atmosphere"],"back":true,"sound":true,"home":true}

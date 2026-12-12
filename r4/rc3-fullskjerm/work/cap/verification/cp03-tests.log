@@ -1,0 +1,13 @@
+PASS fresh install stays uninitialized
+PASS legacy complete atomic directory move
+PASS repeat migration preserves revision
+PASS initialized restored target takes precedence; old data untouched
+PASS conflict fails closed; neither directory changed
+PASS rename failure preserves legacy
+PASS empty destination safely replaced
+PASS invalid destination fails closed
+PASS partial seed preserved without fabricating readiness
+PASS 9 migration filesystem tests
+PASS 3 explicit allowlists; 8 stable paths each; no staging/cache; migration invoked before readiness
+PASS placeholder and 6 invalid IDs rejected; concrete ID accepted; CI validates before install
+PASS GL34 failure keys for both languages; local ICO link

@@ -1,0 +1,57 @@
+production PASS 360 campaign, 90 daily, 11 identical Signature structures
+production PASS 18 JS syntax
+test PASS 360 campaign, 90 daily, 11 identical Signature structures
+test PASS 20 JS syntax
+PASS 1 production next forward within same chapter
+PASS 2 production skip solved boards then forward
+PASS 3 production next open chapter
+PASS 4 production wrap only if forward locked
+PASS 5 production do not return inaccessible forward board
+PASS 6 production explicit anchor wins over lastBoard
+PASS 7 production family fallback uses most recent normal board reward
+PASS 8 production exhausted family
+PASS 9 production fresh profile
+PASS 10 production result handler uses solved anchor
+PASS 11 production home/family label uses same forward chapter
+PASS 12 production daily, archive, master result unchanged
+PASS 13 production pointer down before completion cannot skip
+PASS 14 production first 999ms ignored even if released after deadline
+PASS 15 production exact 1000ms boundary, no skip until pointerup
+PASS 16 production drag 10.01px and return cannot skip
+PASS 17 production exactly 10px accepted
+PASS 18 production release outside 10px fails without move event
+PASS 19 production cancelled touch cannot skip
+PASS 20 production new pointer while old finger down cannot skip
+PASS 21 production two-finger touch invalidates both
+PASS 22 production new celebration cannot be skipped by old pointer
+PASS 23 production settled celebration cannot be skipped; pointerup swallowed
+PASS 24 production explicit skip not intercepted during first 1000ms
+PASS 25 production right-click never skips
+PASS 26 production pointerup without new pointerdown never skips
+PASS 27 test next forward within same chapter
+PASS 28 test skip solved boards then forward
+PASS 29 test next open chapter
+PASS 30 test wrap only if forward locked
+PASS 31 test do not return inaccessible forward board
+PASS 32 test explicit anchor wins over lastBoard
+PASS 33 test family fallback uses most recent normal board reward
+PASS 34 test exhausted family
+PASS 35 test fresh profile
+PASS 36 test result handler uses solved anchor
+PASS 37 test home/family label uses same forward chapter
+PASS 38 test daily, archive, master result unchanged
+PASS 39 test pointer down before completion cannot skip
+PASS 40 test first 999ms ignored even if released after deadline
+PASS 41 test exact 1000ms boundary, no skip until pointerup
+PASS 42 test drag 10.01px and return cannot skip
+PASS 43 test exactly 10px accepted
+PASS 44 test release outside 10px fails without move event
+PASS 45 test cancelled touch cannot skip
+PASS 46 test new pointer while old finger down cannot skip
+PASS 47 test two-finger touch invalidates both
+PASS 48 test new celebration cannot be skipped by old pointer
+PASS 49 test settled celebration cannot be skipped; pointerup swallowed
+PASS 50 test explicit skip not intercepted during first 1000ms
+PASS 51 test right-click never skips
+PASS 52 test pointerup without new pointerdown never skips
+TOTAL 52 PASS

@@ -1,0 +1,1 @@
+PASS: actual JDK jarsigner signed and verified a temporary sample ZIP; certificate fingerprint parser agrees with DER SHA-256. Not an actual AAB; APK signing tools unavailable. Temporary test key destroyed, no key included.

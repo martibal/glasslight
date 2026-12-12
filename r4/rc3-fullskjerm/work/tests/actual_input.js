@@ -1,0 +1,6 @@
+function snapshot(){return {ids:selectedIds(),marks:[...manual],seq:gl5NextUndoSeq()};}
+function pressIdsDiffer(a,b){return a.length!==b.length||a.some(x=>!b.includes(x))}
+function choose(c,defer=false){if(!c||c.missing||celebration||!popup.hidden||finishLatched)return false;const reason=invalidReason(c);if(reason){if(!defer)reject(c);return false;}startAttempt();response.pointerDown(c);return true;}
+function commit(c){if(!c||c.missing)return false;const before=selectedIds();if(response.pointerUp(c)){history.push({ids:before,marks:[...manual],seq:gl5NextUndoSeq()});const after=selectedIds();if(pressIdsDiffer(before,after))lightPresses++;if(!before.includes(c.id)&&after.includes(c.id))sound('on');else if(before.includes(c.id)&&!after.includes(c.id))sound('off');info();sectorTransition(c,before);checkCompletion(c.id);return true;}return false;}
+function toggleManual(c){if(!c||c.missing||celebration||!popup.hidden||finishLatched||selectedIds().includes(c.id))return false;startAttempt();history.push(snapshot());if(manual.has(c.id))manual.delete(c.id);else manual.add(c.id);c.manualAt=performance.now();haptic(10);sound(manual.has(c.id)?'mark':'unmark');dirty=true;info();return true;}
+function clearHint32(){hintState32=null;$('#guide32').hidden=true;$('#hintCanvas32').hidden=true;dirty=true;}

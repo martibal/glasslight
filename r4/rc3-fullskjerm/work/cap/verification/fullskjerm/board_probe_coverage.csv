@@ -1,0 +1,13 @@
+board_id,board,effect,emitted_luma_8_coverage_pct,edge_min_pct,final_max_rgb_delta_8_pct,white_clip_pct
+R4k2_classic_9_1aa7cfc715a79c58,Klassisk9x9,Original,100.0,100.0,99.913,0.0
+R4k2_classic_9_1aa7cfc715a79c58,Klassisk9x9,Lyskatedral,100.0,100.0,100.0,0.0
+R4k2_classic_9_1aa7cfc715a79c58,Klassisk9x9,Safirekko,100.0,100.0,99.819,0.0
+R4k2_classic_9_1aa7cfc715a79c58,Klassisk9x9,Prismeblomst,100.0,100.0,99.998,0.0
+R4k2_classic_9_1aa7cfc715a79c58,Klassisk9x9,Nordlysslor,100.0,100.0,100.0,0.0
+R4k2_classic_9_1aa7cfc715a79c58,Klassisk9x9,Solkrone,100.0,100.0,99.658,0.0
+quad,Lanterne,Original,100.0,100.0,99.995,0.0
+quad,Lanterne,Lyskatedral,100.0,100.0,99.999,0.0
+quad,Lanterne,Safirekko,100.0,100.0,99.254,0.0
+quad,Lanterne,Prismeblomst,100.0,100.0,100.0,0.0
+quad,Lanterne,Nordlysslor,100.0,100.0,100.0,0.0
+quad,Lanterne,Solkrone,100.0,100.0,99.996,0.0

@@ -1,0 +1,2 @@
+PASS CP02 www baseline verified against delivered project ZIP: 138 files
+PASS all 137 pre-existing www asset files byte-identical; index.html reversible by removing exactly 4 GL34 values and icon link; only favicon.ico added

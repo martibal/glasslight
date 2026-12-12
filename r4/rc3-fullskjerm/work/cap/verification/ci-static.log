@@ -1,0 +1,1 @@
+PASS workflow YAML parse, two jobs, one secrets-scoped step, no secrets in build job; shell syntax checked. Not a real GitHub Actions run.

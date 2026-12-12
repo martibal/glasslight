@@ -1,0 +1,7 @@
+function gl5UndoOrder(h){return Number.isSafeInteger(h?.seq)&&h.seq>0?h.seq:0;}
+
+function gl5UndoFace(stacks,current){let best=-1,seq=0;for(let i=0;i<stacks.length;i++){const x=gl5UndoOrder(stacks[i]?.at(-1));if(x>seq){seq=x;best=i;}}return best>=0?best:stacks[current]?.length?current:stacks.findIndex(x=>x?.length);}
+
+function restore(ids){s4Restoring++;try{clearSectorEffects();clearInvalid();if(!Array.isArray(ids)){manual.clear();for(const id of ids.marks)manual.add(id);ids=ids.ids;}for(const id of ids)manual.delete(id);response.clear();const t=performance.now();for(const id of ids){response.pointerDown(cells[id],t);response.pointerUp(cells[id],t+1);}dirty=true;info();}finally{s4Restoring--;}}
+
+$('#undo').onclick=()=>{if(finishLatched||celebration||!popup.hidden)return;closeCelebration();let previousFace=activeFace;if(lantern){captureFace(lantern.faces[activeFace]);const target=gl5UndoFace(lantern.faces.map(f=>f.history),activeFace);if(target<0)return;if(target!==activeFace&&!focusFace(target))return;}if(!history.length)return;const prev=history.at(-1),ids=Array.isArray(prev)?prev:prev.ids;if(lantern&&(glCP24IsCube()?!glCP24UndoValid(prev):ids.some(id=>crossSources(cells[id]).length))){tell('Eldre angrehistorikk: fjern motstridende lys på en annen side først.');if(activeFace!==previousFace)focusFace(previousFace);return;}if(pressIdsDiffer(selectedIds(),ids)){startAttempt();lightPresses++;}restore(history.pop());if(lantern)captureFace(lantern.faces[activeFace]);finishLatched=completedAll();persist35();};

@@ -1,0 +1,17 @@
+function glCP10CreateTiming(store,metrics,clock=()=>new Date().toISOString()){
+ const KEY='glasslight.r4.cp10.timing.v2',OLD='glasslight.r4.cp09.timing.v1';let rows=[],issues=[],available=true;const seen=new WeakSet();
+ const valid=r=>r&&typeof r.id==='string'&&Number.isFinite(r.actualSeconds)&&r.actualSeconds>=0&&Number.isInteger(r.hints)&&r.hints>=0;
+ const issue=(id,reason,detail='')=>{issues.push({id,reason,detail,at:clock()});};
+ try{const v=JSON.parse(store.getItem(KEY)||'null');if(v){if(!Array.isArray(v.rows)||!Array.isArray(v.issues))throw Error('invalid stored log');rows=v.rows.filter(valid);issues=v.issues.filter(x=>x&&typeof x.reason==='string');}else{const old=JSON.parse(store.getItem(OLD)||'[]');if(!Array.isArray(old))throw Error('invalid CP09 log');rows=old.filter(valid).map(r=>({...r,source:'CP09 legacy',replay:null}));}}catch(e){available=false;issue('','lagringsfeil','read: '+String(e.message||e));}
+ function save(id){try{store.setItem(KEY,JSON.stringify({rows,issues}));available=true;}catch(e){available=false;issue(id,'lagringsfeil','write: '+String(e.message||e));}}
+ function note(id,reason,detail=''){issue(id,reason,detail);save(id);}
+ function record(id,a,ctx={}){
+  const m=metrics[id];const reasons=[];if(!m)reasons.push('ikke i metrikk');if(ctx.fixture)reasons.push('fixture');if(a?.preview||ctx.preview)reasons.push('preview');if(ctx.animationReplay||a?.replayed45)reasons.push('replayed45');if(!['normal','calibration'].includes(ctx.mode))reasons.push('mode≠normal: '+ctx.mode);if(!a||!Number.isFinite(a.time)||a.time<=0)reasons.push('ugyldig tid');if(!a||!Number.isInteger(a.hints)||a.hints<0)reasons.push('ugyldige hint');
+  if(a&&typeof a==='object'&&seen.has(a)){if(ctx.animationReplay||a.replayed45)note(id,'replayed45','replayed celebration; not a new attempt');return false;}
+  if(a&&typeof a==='object')seen.add(a);
+  if(reasons.length){for(const r of reasons)issue(id,r);save(id);return false;}
+  rows.push({id,...m,actualSeconds:a.time/1000,hints:a.hints,hintUsed:a.hints>0,replay:!!ctx.prior||rows.some(r=>r.id===id),mode:ctx.mode,completedAt:clock(),source:'CP10'});save(id);return true;
+ }
+ function text(){const lines=['Glasslight R4 CP10 | timing / diagnostic report','measurements: '+rows.length+' | diagnostic events: '+issues.length+' | storage: '+(available?'OK':'UNAVAILABLE — copy before closing'),'board_id\tlabel\tlevel\tchapter\tposition\treal_bottlenecks\tdeep_bottlenecks\tlongest_no_T1_T2\tinitial_free\tactual_seconds\thints_used\thint_flag\treplay\tmode\tcompleted_at\tsource'];for(const r of rows){const m=metrics[r.id]||{};lines.push([r.id,m.label||'',m.level||'',m.chapter??r.chapter??'',m.position??r.position??'',m.real??'',m.deep??'',m.longest??'',m.startFree??'',r.actualSeconds.toFixed(3),r.hints,r.hints>0,r.replay??'unknown',r.mode||'normal',r.completedAt||'',r.source||''].join('\t'));}lines.push('','DIAGNOSTICS','board_id\treason\tdetail\tat');for(const x of issues)lines.push([x.id,x.reason,x.detail,x.at].map(v=>String(v??'').replace(/[\t\r\n]/g,' ')).join('\t'));return lines.join('\n')+'\n';}
+ return Object.freeze({record,note,text,count:()=>rows.length,issueCount:()=>issues.length,available:()=>available,hasSeen:a=>!!a&&typeof a==='object'&&seen.has(a)});
+}

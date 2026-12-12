@@ -1,0 +1,1 @@
+async function gl27Next(){const m=gl27Mode,k=boardKey;if(m==='normal'||m==='pack')await gl27Ad('inter');if(['daily','archive','daily2','archive2'].includes(m))return gl12Daily();if(m==='master')return gl27Master();if(m==='pack')return gl27Pack(G13.packFor(k));const e=gl27E(),f=G13.at.get(k)?.c.family??e.lastFamily,n=G13.next(e,f,k);return n?gl27Enter(n):levels35(f);}

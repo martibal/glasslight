@@ -1,0 +1,18 @@
+PASS 17 unchanged files relative to RC2
+android-overlay/MainActivity.java
+android-overlay/NativeSlots.java
+android-overlay/glasslight_data_extraction_rules.xml
+android-overlay/native-runtime.js
+android-overlay/native-store.js
+android-overlay/glasslight_icon.xml
+android-overlay/GlasslightFiles.java
+android-overlay/README.md
+android-overlay/glasslight_backup_rules.xml
+android-overlay/SlotDirectory.java
+android-overlay/GlasslightAudio.java
+.github/workflows/android.yml
+capacitor.config.json
+scripts/sign_android.sh
+scripts/validate_app_id.py
+scripts/pack_rc1.py
+scripts/verify_web.py

@@ -1,0 +1,5 @@
+/* A only: one equal-width row for all 1–6 side selectors, no carousel spacers. */
+#game35 #faceControls:has(#faceTabs.glP36CompactFaces){box-sizing:border-box;width:100%!important;min-width:0!important;max-width:100%!important;align-self:stretch;}
+#game35 #faceControls #faceTabs.glP36CompactFaces{box-sizing:border-box;display:flex!important;flex-flow:row nowrap!important;justify-content:flex-start!important;align-items:stretch;gap:2px!important;padding:0 3px!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:44px!important;height:auto!important;overflow:visible!important;touch-action:auto;}
+#game35 #faceControls #faceTabs.glP36CompactFaces::before,#game35 #faceControls #faceTabs.glP36CompactFaces::after{content:none!important;display:none!important;}
+#game35 #faceControls #faceTabs.glP36CompactFaces>button{box-sizing:border-box;flex:1 1 0!important;min-width:0!important;width:0!important;max-width:none!important;min-height:44px!important;height:auto!important;padding-inline:2px!important;white-space:nowrap!important;}

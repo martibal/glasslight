@@ -1,0 +1,14 @@
+if(process.argv.includes('--board-probe')){
+ const result=vm.runInContext(`(()=>{const out=[];const old=save35,oldWrite=write35;save35=JSON.parse(JSON.stringify(old));write35=()=>{};gl10FinaleAuditActive=true;
+ try{const k9=GL27_DATA.boards.find(b=>b.family===0&&b.rows===9&&b.columns===9&&BOARD_LIBRARY[b.id]?.shape==='flat'&&!BOARD_LIBRARY[b.id].wrap)?.id;
+ for(const key of [k9,'quad']){if(!key)throw Error('no classic 9x9');delete save35.attempts[key];openGame35(key);if(boardKey!==key)throw Error('board not loaded '+key+' '+boardKey);
+  if(lantern){for(const f of lantern.faces){loadFace(f);manual.clear();restore(expectedIds());response.update(performance.now()+1000);captureFace(f);}activeFace=0;loadFace(lantern.faces[0]);s2Ensure();s2.q.copy(s2Pose(0,false));s2.anim=null;s2ApplyCamera(performance.now());}else{restore(expectedIds());response.update(performance.now()+1000);}
+  scene.updateMatrixWorld(true);const v={};const geo=glFXGeometry(v,new P());const meshes=[],all=lantern?lantern.faces.flatMap(f=>f.cells):cells;
+  for(const c of all){if(c.missing)continue;const o=c.mesh,g=o.geometry;if(!g?.attributes?.position)throw Error('missing actual cell geometry');o.updateWorldMatrix(true,false);const pos=g.attributes.position,normal=g.attributes.normal,index=g.index;
+   meshes.push({cell:c.id,region:c.region,tint:[c.tint.r,c.tint.g,c.tint.b],matrix:o.matrixWorld.elements.slice(),pos:Array.from(pos.array),normal:normal?Array.from(normal.array):[],index:index?Array.from(index.array):null});}
+  out.push({key,N,faces:lantern?.faces.length||1,cellCount:meshes.length,geometry:{center:geo.center.toArray(),scale:geo.scale,floor:geo.floor,top:geo.top,colors:geo.colors},meshes});
+ }
+ return JSON.stringify(out);
+ }finally{write35=oldWrite;save35=old;gl10FinaleAuditActive=false;}
+ })()`,context,{timeout:30000});fs.writeFileSync('board_probe_geometry.json',result);console.log('PASS export real meshes',JSON.parse(result).map(x=>[x.key,x.N,x.faces,x.cellCount]));
+}

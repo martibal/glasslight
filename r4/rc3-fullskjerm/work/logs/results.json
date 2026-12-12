@@ -1,0 +1,15 @@
+{
+  "pack": 0,
+  "extract_test": 0,
+  "extract_prod": 0,
+  "extract_www": 0,
+  "static_gate": 0,
+  "game_gate": 0,
+  "verify_web": 0,
+  "startup_prod_nb-NO": 0,
+  "startup_prod_en-GB": 0,
+  "startup_test_nb-NO": 0,
+  "startup_test_en-GB": 0,
+  "startup_www_nb-NO": 0,
+  "startup_www_en-GB": 0
+}

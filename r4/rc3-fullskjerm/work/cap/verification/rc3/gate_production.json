@@ -1,0 +1,427 @@
+{
+  "status": "PASS",
+  "rolloutComplete": true,
+  "targetTwoLightFamilies": 5,
+  "integratedTwoLightFamilies": 5,
+  "familyStatus": {
+    "classic": "complete_two_light",
+    "form": "complete_two_light",
+    "lantern": "complete_one_light_only",
+    "cylinder": "complete_two_light",
+    "linked": "complete_one_light_only",
+    "shared": "complete_one_light_only",
+    "cube": "complete_two_light",
+    "sphere": "complete_two_light"
+  },
+  "chapters": [
+    {
+      "family": "classic",
+      "chapter": 1,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "classic",
+      "chapter": 2,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "classic",
+      "chapter": 3,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "classic",
+      "chapter": 4,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "classic",
+      "chapter": 5,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "classic",
+      "chapter": 6,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "classic",
+      "chapter": 7,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "cube",
+      "chapter": 1,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "cube",
+      "chapter": 2,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "cube",
+      "chapter": 3,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "cube",
+      "chapter": 4,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "cube",
+      "chapter": 5,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "cube",
+      "chapter": 6,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "cylinder",
+      "chapter": 1,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "cylinder",
+      "chapter": 2,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "cylinder",
+      "chapter": 3,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "cylinder",
+      "chapter": 4,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "cylinder",
+      "chapter": 5,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "cylinder",
+      "chapter": 6,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "cylinder",
+      "chapter": 7,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "cylinder",
+      "chapter": 8,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "form",
+      "chapter": 1,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "form",
+      "chapter": 2,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "form",
+      "chapter": 3,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "form",
+      "chapter": 4,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "form",
+      "chapter": 5,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "form",
+      "chapter": 6,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "form",
+      "chapter": 7,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "sphere",
+      "chapter": 1,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "sphere",
+      "chapter": 2,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "sphere",
+      "chapter": 3,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "sphere",
+      "chapter": 4,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "sphere",
+      "chapter": 5,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "sphere",
+      "chapter": 6,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "sphere",
+      "chapter": 7,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    },
+    {
+      "family": "sphere",
+      "chapter": 8,
+      "boards": 10,
+      "unique": 10,
+      "holes": 0
+    }
+  ],
+  "physicalSymmetry": {
+    "cylinder": [
+      {
+        "chapter": 1,
+        "classes": 10,
+        "max_repeat": 1,
+        "adjacent_repeats": 0
+      },
+      {
+        "chapter": 2,
+        "classes": 10,
+        "max_repeat": 1,
+        "adjacent_repeats": 0
+      },
+      {
+        "chapter": 3,
+        "classes": 10,
+        "max_repeat": 1,
+        "adjacent_repeats": 0
+      },
+      {
+        "chapter": 4,
+        "classes": 10,
+        "max_repeat": 1,
+        "adjacent_repeats": 0
+      },
+      {
+        "chapter": 5,
+        "classes": 10,
+        "max_repeat": 1,
+        "adjacent_repeats": 0
+      },
+      {
+        "chapter": 6,
+        "classes": 8,
+        "max_repeat": 2,
+        "adjacent_repeats": 0
+      },
+      {
+        "chapter": 7,
+        "classes": 8,
+        "max_repeat": 2,
+        "adjacent_repeats": 0
+      },
+      {
+        "chapter": 8,
+        "classes": 8,
+        "max_repeat": 2,
+        "adjacent_repeats": 0
+      }
+    ],
+    "cube": [
+      {
+        "chapter": 1,
+        "classes": 10,
+        "max_repeat": 1,
+        "adjacent_repeats": 0
+      },
+      {
+        "chapter": 2,
+        "classes": 10,
+        "max_repeat": 1,
+        "adjacent_repeats": 0
+      },
+      {
+        "chapter": 3,
+        "classes": 10,
+        "max_repeat": 1,
+        "adjacent_repeats": 0
+      },
+      {
+        "chapter": 4,
+        "classes": 10,
+        "max_repeat": 1,
+        "adjacent_repeats": 0
+      },
+      {
+        "chapter": 5,
+        "classes": 10,
+        "max_repeat": 1,
+        "adjacent_repeats": 0
+      },
+      {
+        "chapter": 6,
+        "classes": 10,
+        "max_repeat": 1,
+        "adjacent_repeats": 0
+      }
+    ],
+    "sphere": [
+      {
+        "chapter": 1,
+        "classes": 10,
+        "max_repeat": 1,
+        "adjacent_repeats": 0
+      },
+      {
+        "chapter": 2,
+        "classes": 9,
+        "max_repeat": 2,
+        "adjacent_repeats": 0
+      },
+      {
+        "chapter": 3,
+        "classes": 8,
+        "max_repeat": 2,
+        "adjacent_repeats": 0
+      },
+      {
+        "chapter": 4,
+        "classes": 9,
+        "max_repeat": 2,
+        "adjacent_repeats": 0
+      },
+      {
+        "chapter": 5,
+        "classes": 8,
+        "max_repeat": 2,
+        "adjacent_repeats": 0
+      },
+      {
+        "chapter": 6,
+        "classes": 8,
+        "max_repeat": 2,
+        "adjacent_repeats": 0
+      },
+      {
+        "chapter": 7,
+        "classes": 7,
+        "max_repeat": 2,
+        "adjacent_repeats": 0
+      },
+      {
+        "chapter": 8,
+        "classes": 7,
+        "max_repeat": 2,
+        "adjacent_repeats": 0
+      }
+    ]
+  },
+  "activeBoards": 360,
+  "uniqueDisplayedSolutions": 360,
+  "dailyTwo": 90,
+  "CP26StructuresEqual": [
+    "GL27_DATA",
+    "BOARD_LIBRARY",
+    "LANTERN_LIBRARY",
+    "HINT_MODELS32",
+    "PRESS_REWARDS",
+    "REWARDS45",
+    "REWARDS_LEGACY51",
+    "CALIBRATION38",
+    "PROGRESSION31",
+    "GLCP13_SPECS",
+    "GL11_DATA"
+  ],
+  "sourceSHA256": "3ee513304dae8a34f242183b69c82ef98d74dcac0a990f4f4a67303c5751b82e"
+}

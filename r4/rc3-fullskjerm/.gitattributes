@@ -1,0 +1,5 @@
+* -text
+*.html -diff
+*.png -diff
+*.jpg -diff
+*.ico -diff

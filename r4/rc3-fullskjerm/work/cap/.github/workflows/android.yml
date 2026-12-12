@@ -1,0 +1,154 @@
+name: Glasslight Android — signed QA build
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_app_id:
+        description: 'Confirm final Android application ID (must equal capacitor.config.json)'
+        required: true
+        type: string
+        default: '[DIN APP-ID, f.eks. no.dittfirma.glasslight]'
+      version_code:
+        description: 'Android versionCode, increment for each uploaded build'
+        required: true
+        type: string
+        default: '1'
+      version_name:
+        description: 'Visible version name'
+        required: true
+        type: string
+        default: '0.1.0-qa'
+      sign_release:
+        description: 'Sign using repository secrets (unchecked = build-only verification)'
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: glasslight-android-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Validate identity and web resources
+        env:
+          EXPECTED_APP_ID: ${{ inputs.confirm_app_id }}
+          GL_VERSION_CODE: ${{ inputs.version_code }}
+          GL_VERSION_NAME: ${{ inputs.version_name }}
+        run: |
+          python3 scripts/validate_app_id.py "$EXPECTED_APP_ID"
+          python3 - <<'PY'
+          import json,os,re
+          c=json.load(open('capacitor.config.json'))
+          assert c['appId']==os.environ['EXPECTED_APP_ID'], 'Application ID not confirmed'
+          assert re.fullmatch(r'[1-9][0-9]{0,8}',os.environ['GL_VERSION_CODE'])
+          assert re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+(?:-[A-Za-z0-9.-]+)?',os.environ['GL_VERSION_NAME'])
+          assert c['webDir']=='www' and not c['server'].get('url') and not c['server'].get('allowNavigation')
+          PY
+          python3 scripts/verify_web.py
+          python3 scripts/test_cp03.py
+          python3 scripts/test_overlay.py
+          node --test scripts/native-store.test.cjs
+      - name: Resolve dependencies (first run), then use the lockfile
+        run: |
+          if [[ ! -f package-lock.json ]]; then npm install --package-lock-only --ignore-scripts --no-audit --no-fund; fi
+          npm ci --no-audit --no-fund
+          npm ls --depth=0
+      - name: Install Android SDK 36
+        run: |
+          sdkmanager 'platforms;android-36' 'build-tools;36.0.0' 'platform-tools'
+      - name: Generate official Capacitor Android platform and apply Glasslight overlay
+        env:
+          GL_VERSION_CODE: ${{ inputs.version_code }}
+          GL_VERSION_NAME: ${{ inputs.version_name }}
+        run: |
+          npx --no-install cap add android
+          npx --no-install cap sync android
+          python3 scripts/prepare_android.py
+          find android/app/src/main/assets/public -name '*.js' -print0 | xargs -0 -n 1 node --check
+          grep -E 'compileSdkVersion|targetSdkVersion|minSdkVersion' android/variables.gradle
+      - name: Compile unsigned release APK and AAB
+        working-directory: android
+        run: bash gradlew --no-daemon :app:assembleRelease :app:bundleRelease
+      - name: Verify build outputs and offline permission
+        env:
+          VERSION_CODE: ${{ inputs.version_code }}
+          VERSION_NAME: ${{ inputs.version_name }}
+          APP_ID: ${{ inputs.confirm_app_id }}
+        run: |
+          set -euo pipefail
+          mkdir -p unsigned
+          cp android/app/build/outputs/apk/release/app-release-unsigned.apk unsigned/app-unsigned.apk
+          cp android/app/build/outputs/bundle/release/app-release.aab unsigned/app-unsigned.aab
+          cp package-lock.json unsigned/
+          AAPT="$ANDROID_HOME/build-tools/36.0.0/aapt"
+          "$AAPT" dump permissions unsigned/app-unsigned.apk > unsigned/APK-permissions.txt
+          if grep -q 'android.permission.INTERNET' unsigned/APK-permissions.txt; then echo 'INTERNET permission forbidden'; exit 1; fi
+          "$AAPT" dump xmltree unsigned/app-unsigned.apk AndroidManifest.xml > unsigned/APK-manifest.txt
+          grep -E 'android:allowBackup.*(0xffffffff|true)' unsigned/APK-manifest.txt
+          grep -F 'android:fullBackupContent' unsigned/APK-manifest.txt
+          grep -F 'android:dataExtractionRules' unsigned/APK-manifest.txt
+          "$AAPT" dump badging unsigned/app-unsigned.apk > unsigned/APK-badging.txt
+          grep -F "package: name='$APP_ID' versionCode='$VERSION_CODE' versionName='$VERSION_NAME'" unsigned/APK-badging.txt
+          grep -F "targetSdkVersion:'36'" unsigned/APK-badging.txt
+          printf 'Commit: %s\nApp ID: %s\nVersion code: %s\nVersion name: %s\n' "$GITHUB_SHA" "$APP_ID" "$VERSION_CODE" "$VERSION_NAME" > unsigned/build-info.txt
+          (cd unsigned; sha256sum app-unsigned.apk app-unsigned.aab > SHA256SUMS)
+          mkdir -p unsigned/build-notices
+          for pkg in core android cli app haptics; do
+            find "node_modules/@capacitor/$pkg" -maxdepth 1 -iname 'LICENSE*' -type f -exec cp '{}' "unsigned/build-notices/capacitor-$pkg.txt" \;
+          done
+      - uses: actions/upload-artifact@v6
+        with:
+          name: glasslight-unsigned-and-build-evidence
+          path: unsigned/
+          retention-days: 7
+          if-no-files-found: error
+          compression-level: 0
+  sign:
+    if: inputs.sign_release && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Android signing tools
+        run: sdkmanager 'build-tools;36.0.0'
+      - uses: actions/download-artifact@v7
+        with:
+          name: glasslight-unsigned-and-build-evidence
+          path: unsigned
+      - name: Check artifact integrity
+        run: cd unsigned && sha256sum -c SHA256SUMS
+      - name: Sign APK and AAB; validate both certificates
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: bash scripts/sign_android.sh unsigned release
+      - uses: actions/upload-artifact@v6
+        with:
+          name: glasslight-signed-android-${{ inputs.version_code }}
+          path: release/
+          retention-days: 14
+          if-no-files-found: error
+          compression-level: 0

@@ -1,0 +1,20 @@
+const assert=require('node:assert/strict'),{G13,GLP36Purchase}=require('./economy_fixture_CP10.cjs'),{create}=require('./two_access.js'),cfg=require('./access_config_CP12.json');
+const A=create(G13,GLP36Purchase,cfg),fresh=(n=1000)=>G13.fresh('2026-12-11',n),ready=f=>f===0;let count=0;
+function test(label,f){f();console.log('PASS '+label);count++;}
+test('price equals two actual chapter prices',()=>assert.equal(A.price,320));
+test('fresh profile locked all eight',()=>{const e=fresh();for(let f=0;f<8;f++)assert.equal(A.access(e,f),false)});
+test('chapter 3 partial not enough',()=>{const e=fresh(),c=G13.C.get('0:3');c.keys.slice(0,-1).forEach(k=>e.ranks[k]=3);assert(!A.access(e,0));assert.deepEqual(A.progress(e,0),{completed:c.keys.length-1,total:c.keys.length})});
+test('chapter 3 completed natural access without mutation',()=>{for(let f=0;f<8;f++){const e=fresh();G13.C.get(f+':3').keys.forEach(k=>e.ranks[k]=1);const before=JSON.stringify(e);assert(A.access(e,f));assert.equal(A.buy(e,f,()=>{throw Error('must not write')},()=>true),'unchanged');assert.equal(JSON.stringify(e),before);assert(!A.access(e,(f+1)%8))}});
+test('legacy CP07 Classic chapter 3 completed no new payout',()=>{const e=fresh();cfg.historicalClassicChapter3.forEach(k=>e.ranks[k]=1);const before=JSON.stringify(e);assert(A.access(e,0));assert.equal(A.buy(e,0,()=>false,ready),'unchanged');assert.equal(JSON.stringify(e),before)});
+test('exact balance and idempotent transaction',()=>{const e=fresh(320);let writes=0;assert.equal(A.buy(e,0,()=>{writes++;return true},ready),'committed');assert.equal(e.balance,0);assert.equal(e.tx.length,1);assert.equal(e.tx[0].amount,-320);assert(A.valid(e));assert(A.access(e,0));assert.equal(A.buy(e,0,()=>{writes++;return true},ready),'unchanged');assert.equal(writes,1)});
+test('insufficient lumen',()=>{const e=fresh(319),before=JSON.stringify(e);assert.equal(A.buy(e,0,()=>true,ready),'unchanged');assert.equal(JSON.stringify(e),before)});
+test('write failure rollback exact including nested identity',()=>{const e=fresh(),tx=e.tx,ent=e.entitlements,before=JSON.stringify(e);assert.equal(A.buy(e,0,()=>false,ready),'failed');assert.equal(JSON.stringify(e),before);assert.equal(e.tx,tx);assert.equal(e.entitlements,ent);assert(!A.access(e,0))});
+test('exception rollback',()=>{const e=fresh(),before=JSON.stringify(e);assert.equal(A.buy(e,0,()=>{throw Error('disk')},ready),'failed');assert.equal(JSON.stringify(e),before)});
+test('retry after failure',()=>{const e=fresh();A.buy(e,0,()=>false,ready);assert.equal(A.buy(e,0,()=>true,ready),'committed');assert.equal(e.tx.length,1);assert.equal(e.balance,680)});
+test('unbuilt family cannot be charged',()=>{const e=fresh();assert.equal(A.buy(e,1,()=>true,ready),'unchanged');assert.equal(e.tx.length,0)});
+test('invalid family rejected',()=>{const e=fresh();for(const f of [-1,8,'0',NaN])assert.equal(A.buy(e,f,()=>true,()=>true),'unchanged')});
+test('separate family entitlements',()=>{const e=fresh();A.buy(e,0,()=>true,()=>true);assert(!A.access(e,1));A.buy(e,1,()=>true,()=>true);assert(A.access(e,0)&&A.access(e,1));assert.equal(e.balance,360)});
+test('round-trip through actual G13 normalize',()=>{const e=fresh();A.buy(e,0,()=>true,ready);const x=G13.normalize(JSON.parse(JSON.stringify(e)));assert(A.valid(x)&&A.access(x,0));assert.equal(x.balance,680);assert.deepEqual(x.tx,e.tx)});
+test('reject forged entitlement',()=>{const e=fresh();e.entitlements['two:0']=true;assert(!A.valid(e));assert(!A.access(e,0))});
+test('reject missing flag, wrong price, wrong kind and duplicate',()=>{for(const damage of [e=>delete e.entitlements['two:0'],e=>e.tx[0].amount=-1,e=>e.tx[0].kind='chapter',e=>e.tx.push({...e.tx[0]}),e=>e.tx[0].detail='00']){const e=fresh();A.buy(e,0,()=>true,ready);damage(e);assert(!A.valid(e))}});
+console.log(`${count}/${count} component tests`);

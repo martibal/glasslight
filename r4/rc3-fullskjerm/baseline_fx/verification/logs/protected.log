@@ -1,0 +1,16 @@
+.github/workflows/android.yml
+android-overlay/GlasslightAudio.java
+android-overlay/GlasslightFiles.java
+android-overlay/MainActivity.java
+android-overlay/NativeSlots.java
+android-overlay/README.md
+android-overlay/SlotDirectory.java
+android-overlay/glasslight_backup_rules.xml
+android-overlay/glasslight_data_extraction_rules.xml
+android-overlay/glasslight_icon.xml
+android-overlay/native-runtime.js
+android-overlay/native-store.js
+capacitor.config.json
+scripts/sign_android.sh
+scripts/validate_app_id.py
+PASS 15/15 byte-identical against attached RC2

@@ -1,0 +1,26 @@
+START pack
+DONE pack 0
+START extract_test
+DONE extract_test 0
+START extract_prod
+DONE extract_prod 0
+START extract_www
+DONE extract_www 0
+START static_gate
+DONE static_gate 0
+START game_gate
+DONE game_gate 0
+START verify_web
+DONE verify_web 0
+START startup_prod_nb-NO
+DONE startup_prod_nb-NO 0
+START startup_prod_en-GB
+DONE startup_prod_en-GB 0
+START startup_test_nb-NO
+DONE startup_test_nb-NO 0
+START startup_test_en-GB
+DONE startup_test_en-GB 0
+START startup_www_nb-NO
+DONE startup_www_nb-NO 0
+START startup_www_en-GB
+DONE startup_www_en-GB 0

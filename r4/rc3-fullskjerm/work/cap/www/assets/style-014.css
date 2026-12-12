@@ -1,0 +1,22 @@
+
+/* Scope all new presentation rules to the approved home screen. */
+html:has(body.reviewHomeA4:not(.a1Baseline)){color-scheme:dark}
+body.reviewHomeA4{background:linear-gradient(180deg,#0E1430,#1B2147)!important;}
+body.reviewHomeA4 #ambient36{filter:brightness(.85)!important;transform:none!important;}
+
+body.reviewHomeA4 #ambient36 #skyStars36{display:block!important;}
+body.reviewHomeA4 #ambient36.dream98 #skyStars36{display:none!important;}
+#home35 .a4-veil{background:linear-gradient(180deg,transparent 0%,rgba(7,8,26,0.0000) 45.0%,rgba(7,8,26,0.0071) 46.5%,rgba(7,8,26,0.0268) 48.0%,rgba(7,8,26,0.0567) 49.5%,rgba(7,8,26,0.0944) 51.0%,rgba(7,8,26,0.1375) 52.5%,rgba(7,8,26,0.1836) 54.0%,rgba(7,8,26,0.2303) 55.5%,rgba(7,8,26,0.2752) 57.0%,rgba(7,8,26,0.3159) 58.5%,rgba(7,8,26,0.3500) 60.0%,rgba(7,8,26,0.3500) 60.0%,rgba(7,8,26,0.3908) 62.0%,rgba(7,8,26,0.4325) 64.0%,rgba(7,8,26,0.4743) 66.0%,rgba(7,8,26,0.5154) 68.0%,rgba(7,8,26,0.5550) 70.0%,rgba(7,8,26,0.5922) 72.0%,rgba(7,8,26,0.6261) 74.0%,rgba(7,8,26,0.6559) 76.0%,rgba(7,8,26,0.6808) 78.0%,rgba(7,8,26,0.7000) 80.0%,rgba(7,8,26,0.7000) 80.0%,rgba(7,8,26,0.7158) 82.0%,rgba(7,8,26,0.7309) 84.0%,rgba(7,8,26,0.7451) 86.0%,rgba(7,8,26,0.7582) 88.0%,rgba(7,8,26,0.7700) 90.0%,rgba(7,8,26,0.7802) 92.0%,rgba(7,8,26,0.7885) 94.0%,rgba(7,8,26,0.7947) 96.0%,rgba(7,8,26,0.7986) 98.0%,rgba(7,8,26,0.8000) 100.0%)!important;}
+#home35 .a4-veil:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 28%,rgb(var(--a1-light,25 117 135) / .15),transparent 55%),radial-gradient(ellipse at 50% 42%,transparent 42%,rgba(7,8,26,.40) 100%);pointer-events:none;}
+#home35 .a4-veil:after{content:"";position:absolute;inset:0;opacity:.02;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");pointer-events:none;}
+#home35 #a1Dust{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;}
+#home35 .a4-nav{background:linear-gradient(rgb(255 255 255 / .06),rgb(255 255 255 / .06)),rgb(14 20 48 / .70)!important;backdrop-filter:blur(20px) saturate(120%);-webkit-backdrop-filter:blur(20px) saturate(120%);}
+/* Local contrast scrims: no size/position changes to any element. */
+#home35 .a4-top{position:relative;isolation:isolate;background:transparent!important;}
+#home35 .a4-top:before{content:"";position:absolute;inset:0 0 -36px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(7,8,26,.87),rgba(7,8,26,.70) 45%,rgba(7,8,26,.22) 77%,transparent);}
+/* Smooth contrast layer behind the interface, never over the button. */
+#home35 .a4-screen[data-light=true] .a4-veil{background:linear-gradient(180deg,transparent 31%,rgba(7,8,26,.13) 36%,rgba(7,8,26,.47) 41%,rgba(7,8,26,.72) 47%,rgba(7,8,26,.74) 52%,rgba(7,8,26,.48) 62%,rgba(7,8,26,.18) 76%,transparent 95%),linear-gradient(180deg,transparent 0%,rgba(7,8,26,0.0000) 45.0%,rgba(7,8,26,0.0071) 46.5%,rgba(7,8,26,0.0268) 48.0%,rgba(7,8,26,0.0567) 49.5%,rgba(7,8,26,0.0944) 51.0%,rgba(7,8,26,0.1375) 52.5%,rgba(7,8,26,0.1836) 54.0%,rgba(7,8,26,0.2303) 55.5%,rgba(7,8,26,0.2752) 57.0%,rgba(7,8,26,0.3159) 58.5%,rgba(7,8,26,0.3500) 60.0%,rgba(7,8,26,0.3500) 60.0%,rgba(7,8,26,0.3908) 62.0%,rgba(7,8,26,0.4325) 64.0%,rgba(7,8,26,0.4743) 66.0%,rgba(7,8,26,0.5154) 68.0%,rgba(7,8,26,0.5550) 70.0%,rgba(7,8,26,0.5922) 72.0%,rgba(7,8,26,0.6261) 74.0%,rgba(7,8,26,0.6559) 76.0%,rgba(7,8,26,0.6808) 78.0%,rgba(7,8,26,0.7000) 80.0%,rgba(7,8,26,0.7000) 80.0%,rgba(7,8,26,0.7158) 82.0%,rgba(7,8,26,0.7309) 84.0%,rgba(7,8,26,0.7451) 86.0%,rgba(7,8,26,0.7582) 88.0%,rgba(7,8,26,0.7700) 90.0%,rgba(7,8,26,0.7802) 92.0%,rgba(7,8,26,0.7885) 94.0%,rgba(7,8,26,0.7947) 96.0%,rgba(7,8,26,0.7986) 98.0%,rgba(7,8,26,0.8000) 100.0%)!important;}
+#home35 .a4-screen[data-light=true] .a4-daily{background:linear-gradient(rgb(255 255 255 / .08),rgb(255 255 255 / .08)),rgb(14 20 48 / .60)!important;backdrop-filter:blur(20px) saturate(120%);}
+#home35 .a4-screen[data-light=true] .a4-hero-meta p,#home35 .a4-screen[data-light=true] .a4-journey,#home35 .a4-screen[data-light=true] .a4-daily :is(.a4-daytag,.a4-details,.a4-reward,.a4-streak){color:#F4F1EA;}
+#home35 .a4-nav button:not(.a4-active){color:#e1e7ee;}
+@media(prefers-reduced-motion:reduce){#home35 #a1Dust{display:none}}

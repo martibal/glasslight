@@ -1,0 +1,26 @@
+
+
+#game35 #faceControls.a5segments #faceTabs{height:40px;display:flex!important;flex-wrap:nowrap!important;gap:2px!important;padding:0 3px;background:linear-gradient(#ffffff0f,#ffffff0f),#0e1430b3;border-radius:12px;box-shadow:inset 0 1px var(--gl-edge-top);overflow:visible}
+#game35 #faceControls.a5segments #faceTabs button{position:relative;min-width:0;min-height:40px!important;height:40px!important;padding:0 5px 5px!important;border:0!important;border-radius:9px;background:none!important;box-shadow:none!important;color:var(--gl-text-secondary);font:700 14px/20px var(--gl-font-body);flex:1 1 0!important}
+#game35 #faceControls.a5segments #faceTabs button::before,#game35 #faceControls.a5segments #faceTabs button::after{content:"";position:absolute;bottom:5px;left:8px;height:3px;border-radius:3px;pointer-events:none}
+#game35 #faceControls.a5segments #faceTabs button::before{right:8px;background:#ffffff20}
+#game35 #faceControls.a5segments #faceTabs button::after{width:calc(100% - 16px);background:#f4f1eab8;transform:scaleX(var(--side-progress-ratio,0));transform-origin:left}
+#game35 #faceControls.a5segments #faceTabs button[aria-pressed=true]{color:var(--gl-gold-start)!important;background:#ffffff09!important}
+#game35 #faceControls.a5segments #faceTabs button[aria-pressed=true]::after{background:var(--gl-gold-start)}
+#game35 #faceControls.a5segments #faceTabs button[data-done=true]{color:var(--gl-success)!important}
+#game35 #faceControls.a5segments #faceTabs button[data-done=true]::after{background:var(--gl-success)}
+#game35 #p4Regions{white-space:nowrap;font-size:clamp(11px,3.3vw,13px)}
+#game35 #a5hintSheet{position:fixed;inset:0;z-index:61;display:flex;align-items:flex-end;justify-content:center;background:#07081a80}
+#game35 #a5hintSheet[hidden]{display:none!important}
+#game35 #a5hintSheet p{font:600 13px/18px var(--gl-font-body);color:var(--gl-text-secondary);margin:8px 0 12px}
+#game35 #resultCard #resultMedal45:empty{display:none!important}
+#game35 #a5medals{display:flex;justify-content:center;gap:22px;margin:0 auto 8px}
+#game35 #a5medals[hidden]{display:none!important}
+#game35 .a5medal{width:64px;position:relative;display:grid;justify-items:center;gap:4px;color:var(--gl-text-secondary);font:600 12px/16px var(--gl-font-body);opacity:.30;overflow:hidden}
+#game35 .a5medal[data-earned=true]{opacity:1}
+#game35 .a5medal.a5pop svg{animation:a5Pop 180ms var(--gl-ease) both}
+#game35 .a5medal.a5shine::after{content:"";position:absolute;top:0;left:0;width:18px;height:48px;background:linear-gradient(90deg,transparent,#fff9,transparent);transform:skewX(-24deg);animation:a5Shine 220ms ease-out both;pointer-events:none}
+@keyframes a5Pop{0%{transform:scale(.6)}65%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes a5Shine{from{left:-30px}to{left:80px}}
+#game35 #resultCard #nextBoard26:not(:disabled){opacity:1!important;filter:none!important;background:var(--gl-gold)!important}
+@media(prefers-reduced-motion:reduce){#game35 .a5medal svg,#game35 .a5medal::after{animation:none!important}}

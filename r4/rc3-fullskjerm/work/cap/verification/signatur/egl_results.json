@@ -1,0 +1,152 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "scope": "shader-only software, not browser or device",
+  "preview": [
+    {
+      "mode": "original",
+      "low": false,
+      "software_ms_median": 29.95,
+      "resolution": "300x360"
+    },
+    {
+      "mode": "original",
+      "low": true,
+      "software_ms_median": 43.32,
+      "resolution": "300x360"
+    },
+    {
+      "mode": "J01",
+      "low": false,
+      "software_ms_median": 35.96,
+      "resolution": "300x360"
+    },
+    {
+      "mode": "J01",
+      "low": true,
+      "software_ms_median": 19.98,
+      "resolution": "300x360"
+    },
+    {
+      "mode": "J02",
+      "low": false,
+      "software_ms_median": 39.5,
+      "resolution": "300x360"
+    },
+    {
+      "mode": "J02",
+      "low": true,
+      "software_ms_median": 15.78,
+      "resolution": "300x360"
+    },
+    {
+      "mode": "J03",
+      "low": false,
+      "software_ms_median": 33.93,
+      "resolution": "300x360"
+    },
+    {
+      "mode": "J03",
+      "low": true,
+      "software_ms_median": 16.91,
+      "resolution": "300x360"
+    },
+    {
+      "mode": "J04",
+      "low": false,
+      "software_ms_median": 34.18,
+      "resolution": "300x360"
+    },
+    {
+      "mode": "J04",
+      "low": true,
+      "software_ms_median": 21.07,
+      "resolution": "300x360"
+    },
+    {
+      "mode": "J07",
+      "low": false,
+      "software_ms_median": 30.12,
+      "resolution": "300x360"
+    },
+    {
+      "mode": "J07",
+      "low": true,
+      "software_ms_median": 16.84,
+      "resolution": "300x360"
+    }
+  ],
+  "game_volume_only": [
+    {
+      "mode": "original",
+      "low": false,
+      "software_ms_median": 18.81,
+      "resolution": "360x768"
+    },
+    {
+      "mode": "original",
+      "low": true,
+      "software_ms_median": 4.53,
+      "resolution": "230x500"
+    },
+    {
+      "mode": "J01",
+      "low": false,
+      "software_ms_median": 30.6,
+      "resolution": "360x768"
+    },
+    {
+      "mode": "J01",
+      "low": true,
+      "software_ms_median": 7.11,
+      "resolution": "230x500"
+    },
+    {
+      "mode": "J02",
+      "low": false,
+      "software_ms_median": 28.02,
+      "resolution": "360x768"
+    },
+    {
+      "mode": "J02",
+      "low": true,
+      "software_ms_median": 6.26,
+      "resolution": "230x500"
+    },
+    {
+      "mode": "J03",
+      "low": false,
+      "software_ms_median": 28.44,
+      "resolution": "360x768"
+    },
+    {
+      "mode": "J03",
+      "low": true,
+      "software_ms_median": 7.13,
+      "resolution": "230x500"
+    },
+    {
+      "mode": "J04",
+      "low": false,
+      "software_ms_median": 24.82,
+      "resolution": "360x768"
+    },
+    {
+      "mode": "J04",
+      "low": true,
+      "software_ms_median": 5.55,
+      "resolution": "230x500"
+    },
+    {
+      "mode": "J07",
+      "low": false,
+      "software_ms_median": 26.07,
+      "resolution": "360x768"
+    },
+    {
+      "mode": "J07",
+      "low": true,
+      "software_ms_median": 6.56,
+      "resolution": "230x500"
+    }
+  ]
+}

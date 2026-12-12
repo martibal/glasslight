@@ -1,0 +1,331 @@
+PASS 1 production partition: 1740 free boards, 60 pack boards, unchanged daily/master and geometry metadata
+PASS 2 production 16200 reward comparisons unchanged
+PASS 3 production star gate / max for every new chapter
+PASS 4 production same date cycle for 1740 days plus past archive dates
+PASS 5 production rev0 family 0 stars: snapshot, backup round-trip and storage
+PASS 6 production rev0 family 0 purchase: snapshot, backup round-trip and storage
+PASS 7 production rev0 family 0 mixed: snapshot, backup round-trip and storage
+PASS 8 production rev0 family 0 all-in-one: snapshot, backup round-trip and storage
+PASS 9 production rev0 family 0 fully-purchased: snapshot, backup round-trip and storage
+PASS 10 production rev0 family 0 fully-completed: snapshot, backup round-trip and storage
+PASS 11 production rev0 family 1 stars: snapshot, backup round-trip and storage
+PASS 12 production rev0 family 1 purchase: snapshot, backup round-trip and storage
+PASS 13 production rev0 family 1 mixed: snapshot, backup round-trip and storage
+PASS 14 production rev0 family 1 all-in-one: snapshot, backup round-trip and storage
+PASS 15 production rev0 family 1 fully-purchased: snapshot, backup round-trip and storage
+PASS 16 production rev0 family 1 fully-completed: snapshot, backup round-trip and storage
+PASS 17 production rev0 family 2 stars: snapshot, backup round-trip and storage
+PASS 18 production rev0 family 2 purchase: snapshot, backup round-trip and storage
+PASS 19 production rev0 family 2 mixed: snapshot, backup round-trip and storage
+PASS 20 production rev0 family 2 all-in-one: snapshot, backup round-trip and storage
+PASS 21 production rev0 family 2 fully-purchased: snapshot, backup round-trip and storage
+PASS 22 production rev0 family 2 fully-completed: snapshot, backup round-trip and storage
+PASS 23 production rev0 family 3 stars: snapshot, backup round-trip and storage
+PASS 24 production rev0 family 3 purchase: snapshot, backup round-trip and storage
+PASS 25 production rev0 family 3 mixed: snapshot, backup round-trip and storage
+PASS 26 production rev0 family 3 all-in-one: snapshot, backup round-trip and storage
+PASS 27 production rev0 family 3 fully-purchased: snapshot, backup round-trip and storage
+PASS 28 production rev0 family 3 fully-completed: snapshot, backup round-trip and storage
+PASS 29 production rev0 family 4 stars: snapshot, backup round-trip and storage
+PASS 30 production rev0 family 4 purchase: snapshot, backup round-trip and storage
+PASS 31 production rev0 family 4 mixed: snapshot, backup round-trip and storage
+PASS 32 production rev0 family 4 all-in-one: snapshot, backup round-trip and storage
+PASS 33 production rev0 family 4 fully-purchased: snapshot, backup round-trip and storage
+PASS 34 production rev0 family 4 fully-completed: snapshot, backup round-trip and storage
+PASS 35 production rev0 family 5 stars: snapshot, backup round-trip and storage
+PASS 36 production rev0 family 5 purchase: snapshot, backup round-trip and storage
+PASS 37 production rev0 family 5 mixed: snapshot, backup round-trip and storage
+PASS 38 production rev0 family 5 all-in-one: snapshot, backup round-trip and storage
+PASS 39 production rev0 family 5 fully-purchased: snapshot, backup round-trip and storage
+PASS 40 production rev0 family 5 fully-completed: snapshot, backup round-trip and storage
+PASS 41 production rev0 family 6 stars: snapshot, backup round-trip and storage
+PASS 42 production rev0 family 6 purchase: snapshot, backup round-trip and storage
+PASS 43 production rev0 family 6 mixed: snapshot, backup round-trip and storage
+PASS 44 production rev0 family 6 all-in-one: snapshot, backup round-trip and storage
+PASS 45 production rev0 family 6 fully-purchased: snapshot, backup round-trip and storage
+PASS 46 production rev0 family 6 fully-completed: snapshot, backup round-trip and storage
+PASS 47 production rev0 family 7 stars: snapshot, backup round-trip and storage
+PASS 48 production rev0 family 7 purchase: snapshot, backup round-trip and storage
+PASS 49 production rev0 family 7 mixed: snapshot, backup round-trip and storage
+PASS 50 production rev0 family 7 all-in-one: snapshot, backup round-trip and storage
+PASS 51 production rev0 family 7 fully-purchased: snapshot, backup round-trip and storage
+PASS 52 production rev0 family 7 fully-completed: snapshot, backup round-trip and storage
+PASS 53 production rev1 family 0 stars: snapshot, backup round-trip and storage
+PASS 54 production rev1 family 0 purchase: snapshot, backup round-trip and storage
+PASS 55 production rev1 family 0 mixed: snapshot, backup round-trip and storage
+PASS 56 production rev1 family 0 all-in-one: snapshot, backup round-trip and storage
+PASS 57 production rev1 family 0 fully-purchased: snapshot, backup round-trip and storage
+PASS 58 production rev1 family 0 fully-completed: snapshot, backup round-trip and storage
+PASS 59 production rev1 family 1 stars: snapshot, backup round-trip and storage
+PASS 60 production rev1 family 1 purchase: snapshot, backup round-trip and storage
+PASS 61 production rev1 family 1 mixed: snapshot, backup round-trip and storage
+PASS 62 production rev1 family 1 all-in-one: snapshot, backup round-trip and storage
+PASS 63 production rev1 family 1 fully-purchased: snapshot, backup round-trip and storage
+PASS 64 production rev1 family 1 fully-completed: snapshot, backup round-trip and storage
+PASS 65 production rev1 family 2 stars: snapshot, backup round-trip and storage
+PASS 66 production rev1 family 2 purchase: snapshot, backup round-trip and storage
+PASS 67 production rev1 family 2 mixed: snapshot, backup round-trip and storage
+PASS 68 production rev1 family 2 all-in-one: snapshot, backup round-trip and storage
+PASS 69 production rev1 family 2 fully-purchased: snapshot, backup round-trip and storage
+PASS 70 production rev1 family 2 fully-completed: snapshot, backup round-trip and storage
+PASS 71 production rev1 family 3 stars: snapshot, backup round-trip and storage
+PASS 72 production rev1 family 3 purchase: snapshot, backup round-trip and storage
+PASS 73 production rev1 family 3 mixed: snapshot, backup round-trip and storage
+PASS 74 production rev1 family 3 all-in-one: snapshot, backup round-trip and storage
+PASS 75 production rev1 family 3 fully-purchased: snapshot, backup round-trip and storage
+PASS 76 production rev1 family 3 fully-completed: snapshot, backup round-trip and storage
+PASS 77 production rev1 family 4 stars: snapshot, backup round-trip and storage
+PASS 78 production rev1 family 4 purchase: snapshot, backup round-trip and storage
+PASS 79 production rev1 family 4 mixed: snapshot, backup round-trip and storage
+PASS 80 production rev1 family 4 all-in-one: snapshot, backup round-trip and storage
+PASS 81 production rev1 family 4 fully-purchased: snapshot, backup round-trip and storage
+PASS 82 production rev1 family 4 fully-completed: snapshot, backup round-trip and storage
+PASS 83 production rev1 family 5 stars: snapshot, backup round-trip and storage
+PASS 84 production rev1 family 5 purchase: snapshot, backup round-trip and storage
+PASS 85 production rev1 family 5 mixed: snapshot, backup round-trip and storage
+PASS 86 production rev1 family 5 all-in-one: snapshot, backup round-trip and storage
+PASS 87 production rev1 family 5 fully-purchased: snapshot, backup round-trip and storage
+PASS 88 production rev1 family 5 fully-completed: snapshot, backup round-trip and storage
+PASS 89 production rev1 family 6 stars: snapshot, backup round-trip and storage
+PASS 90 production rev1 family 6 purchase: snapshot, backup round-trip and storage
+PASS 91 production rev1 family 6 mixed: snapshot, backup round-trip and storage
+PASS 92 production rev1 family 6 all-in-one: snapshot, backup round-trip and storage
+PASS 93 production rev1 family 6 fully-purchased: snapshot, backup round-trip and storage
+PASS 94 production rev1 family 6 fully-completed: snapshot, backup round-trip and storage
+PASS 95 production rev1 family 7 stars: snapshot, backup round-trip and storage
+PASS 96 production rev1 family 7 purchase: snapshot, backup round-trip and storage
+PASS 97 production rev1 family 7 mixed: snapshot, backup round-trip and storage
+PASS 98 production rev1 family 7 all-in-one: snapshot, backup round-trip and storage
+PASS 99 production rev1 family 7 fully-purchased: snapshot, backup round-trip and storage
+PASS 100 production rev1 family 7 fully-completed: snapshot, backup round-trip and storage
+PASS 101 production rev2 family 0 stars: snapshot, backup round-trip and storage
+PASS 102 production rev2 family 0 purchase: snapshot, backup round-trip and storage
+PASS 103 production rev2 family 0 mixed: snapshot, backup round-trip and storage
+PASS 104 production rev2 family 0 all-in-one: snapshot, backup round-trip and storage
+PASS 105 production rev2 family 0 fully-purchased: snapshot, backup round-trip and storage
+PASS 106 production rev2 family 0 fully-completed: snapshot, backup round-trip and storage
+PASS 107 production rev2 family 1 stars: snapshot, backup round-trip and storage
+PASS 108 production rev2 family 1 purchase: snapshot, backup round-trip and storage
+PASS 109 production rev2 family 1 mixed: snapshot, backup round-trip and storage
+PASS 110 production rev2 family 1 all-in-one: snapshot, backup round-trip and storage
+PASS 111 production rev2 family 1 fully-purchased: snapshot, backup round-trip and storage
+PASS 112 production rev2 family 1 fully-completed: snapshot, backup round-trip and storage
+PASS 113 production rev2 family 2 stars: snapshot, backup round-trip and storage
+PASS 114 production rev2 family 2 purchase: snapshot, backup round-trip and storage
+PASS 115 production rev2 family 2 mixed: snapshot, backup round-trip and storage
+PASS 116 production rev2 family 2 all-in-one: snapshot, backup round-trip and storage
+PASS 117 production rev2 family 2 fully-purchased: snapshot, backup round-trip and storage
+PASS 118 production rev2 family 2 fully-completed: snapshot, backup round-trip and storage
+PASS 119 production rev2 family 3 stars: snapshot, backup round-trip and storage
+PASS 120 production rev2 family 3 purchase: snapshot, backup round-trip and storage
+PASS 121 production rev2 family 3 mixed: snapshot, backup round-trip and storage
+PASS 122 production rev2 family 3 all-in-one: snapshot, backup round-trip and storage
+PASS 123 production rev2 family 3 fully-purchased: snapshot, backup round-trip and storage
+PASS 124 production rev2 family 3 fully-completed: snapshot, backup round-trip and storage
+PASS 125 production rev2 family 4 stars: snapshot, backup round-trip and storage
+PASS 126 production rev2 family 4 purchase: snapshot, backup round-trip and storage
+PASS 127 production rev2 family 4 mixed: snapshot, backup round-trip and storage
+PASS 128 production rev2 family 4 all-in-one: snapshot, backup round-trip and storage
+PASS 129 production rev2 family 4 fully-purchased: snapshot, backup round-trip and storage
+PASS 130 production rev2 family 4 fully-completed: snapshot, backup round-trip and storage
+PASS 131 production rev2 family 5 stars: snapshot, backup round-trip and storage
+PASS 132 production rev2 family 5 purchase: snapshot, backup round-trip and storage
+PASS 133 production rev2 family 5 mixed: snapshot, backup round-trip and storage
+PASS 134 production rev2 family 5 all-in-one: snapshot, backup round-trip and storage
+PASS 135 production rev2 family 5 fully-purchased: snapshot, backup round-trip and storage
+PASS 136 production rev2 family 5 fully-completed: snapshot, backup round-trip and storage
+PASS 137 production rev2 family 6 stars: snapshot, backup round-trip and storage
+PASS 138 production rev2 family 6 purchase: snapshot, backup round-trip and storage
+PASS 139 production rev2 family 6 mixed: snapshot, backup round-trip and storage
+PASS 140 production rev2 family 6 all-in-one: snapshot, backup round-trip and storage
+PASS 141 production rev2 family 6 fully-purchased: snapshot, backup round-trip and storage
+PASS 142 production rev2 family 6 fully-completed: snapshot, backup round-trip and storage
+PASS 143 production rev2 family 7 stars: snapshot, backup round-trip and storage
+PASS 144 production rev2 family 7 purchase: snapshot, backup round-trip and storage
+PASS 145 production rev2 family 7 mixed: snapshot, backup round-trip and storage
+PASS 146 production rev2 family 7 all-in-one: snapshot, backup round-trip and storage
+PASS 147 production rev2 family 7 fully-purchased: snapshot, backup round-trip and storage
+PASS 148 production rev2 family 7 fully-completed: snapshot, backup round-trip and storage
+PASS 149 production family 0 no regrouped milestone payout
+PASS 150 production family 1 no regrouped milestone payout
+PASS 151 production family 2 no regrouped milestone payout
+PASS 152 production family 3 no regrouped milestone payout
+PASS 153 production family 4 no regrouped milestone payout
+PASS 154 production family 5 no regrouped milestone payout
+PASS 155 production family 6 no regrouped milestone payout
+PASS 156 production family 7 no regrouped milestone payout
+PASS 157 production family 0 moved medals excluded from chapter stars, daily + archive retained
+PASS 158 production family 1 moved medals excluded from chapter stars, daily + archive retained
+PASS 159 production family 2 moved medals excluded from chapter stars, daily + archive retained
+PASS 160 production family 3 moved medals excluded from chapter stars, daily + archive retained
+PASS 161 production family 4 moved medals excluded from chapter stars, daily + archive retained
+PASS 162 production family 5 moved medals excluded from chapter stars, daily + archive retained
+PASS 163 production family 6 moved medals excluded from chapter stars, daily + archive retained
+PASS 164 production family 7 moved medals excluded from chapter stars, daily + archive retained
+PASS 165 production fresh profile no payment / no extra opens
+PASS 166 test partition: 1740 free boards, 60 pack boards, unchanged daily/master and geometry metadata
+PASS 167 test 16200 reward comparisons unchanged
+PASS 168 test star gate / max for every new chapter
+PASS 169 test same date cycle for 1740 days plus past archive dates
+PASS 170 test rev0 family 0 stars: snapshot, backup round-trip and storage
+PASS 171 test rev0 family 0 purchase: snapshot, backup round-trip and storage
+PASS 172 test rev0 family 0 mixed: snapshot, backup round-trip and storage
+PASS 173 test rev0 family 0 all-in-one: snapshot, backup round-trip and storage
+PASS 174 test rev0 family 0 fully-purchased: snapshot, backup round-trip and storage
+PASS 175 test rev0 family 0 fully-completed: snapshot, backup round-trip and storage
+PASS 176 test rev0 family 1 stars: snapshot, backup round-trip and storage
+PASS 177 test rev0 family 1 purchase: snapshot, backup round-trip and storage
+PASS 178 test rev0 family 1 mixed: snapshot, backup round-trip and storage
+PASS 179 test rev0 family 1 all-in-one: snapshot, backup round-trip and storage
+PASS 180 test rev0 family 1 fully-purchased: snapshot, backup round-trip and storage
+PASS 181 test rev0 family 1 fully-completed: snapshot, backup round-trip and storage
+PASS 182 test rev0 family 2 stars: snapshot, backup round-trip and storage
+PASS 183 test rev0 family 2 purchase: snapshot, backup round-trip and storage
+PASS 184 test rev0 family 2 mixed: snapshot, backup round-trip and storage
+PASS 185 test rev0 family 2 all-in-one: snapshot, backup round-trip and storage
+PASS 186 test rev0 family 2 fully-purchased: snapshot, backup round-trip and storage
+PASS 187 test rev0 family 2 fully-completed: snapshot, backup round-trip and storage
+PASS 188 test rev0 family 3 stars: snapshot, backup round-trip and storage
+PASS 189 test rev0 family 3 purchase: snapshot, backup round-trip and storage
+PASS 190 test rev0 family 3 mixed: snapshot, backup round-trip and storage
+PASS 191 test rev0 family 3 all-in-one: snapshot, backup round-trip and storage
+PASS 192 test rev0 family 3 fully-purchased: snapshot, backup round-trip and storage
+PASS 193 test rev0 family 3 fully-completed: snapshot, backup round-trip and storage
+PASS 194 test rev0 family 4 stars: snapshot, backup round-trip and storage
+PASS 195 test rev0 family 4 purchase: snapshot, backup round-trip and storage
+PASS 196 test rev0 family 4 mixed: snapshot, backup round-trip and storage
+PASS 197 test rev0 family 4 all-in-one: snapshot, backup round-trip and storage
+PASS 198 test rev0 family 4 fully-purchased: snapshot, backup round-trip and storage
+PASS 199 test rev0 family 4 fully-completed: snapshot, backup round-trip and storage
+PASS 200 test rev0 family 5 stars: snapshot, backup round-trip and storage
+PASS 201 test rev0 family 5 purchase: snapshot, backup round-trip and storage
+PASS 202 test rev0 family 5 mixed: snapshot, backup round-trip and storage
+PASS 203 test rev0 family 5 all-in-one: snapshot, backup round-trip and storage
+PASS 204 test rev0 family 5 fully-purchased: snapshot, backup round-trip and storage
+PASS 205 test rev0 family 5 fully-completed: snapshot, backup round-trip and storage
+PASS 206 test rev0 family 6 stars: snapshot, backup round-trip and storage
+PASS 207 test rev0 family 6 purchase: snapshot, backup round-trip and storage
+PASS 208 test rev0 family 6 mixed: snapshot, backup round-trip and storage
+PASS 209 test rev0 family 6 all-in-one: snapshot, backup round-trip and storage
+PASS 210 test rev0 family 6 fully-purchased: snapshot, backup round-trip and storage
+PASS 211 test rev0 family 6 fully-completed: snapshot, backup round-trip and storage
+PASS 212 test rev0 family 7 stars: snapshot, backup round-trip and storage
+PASS 213 test rev0 family 7 purchase: snapshot, backup round-trip and storage
+PASS 214 test rev0 family 7 mixed: snapshot, backup round-trip and storage
+PASS 215 test rev0 family 7 all-in-one: snapshot, backup round-trip and storage
+PASS 216 test rev0 family 7 fully-purchased: snapshot, backup round-trip and storage
+PASS 217 test rev0 family 7 fully-completed: snapshot, backup round-trip and storage
+PASS 218 test rev1 family 0 stars: snapshot, backup round-trip and storage
+PASS 219 test rev1 family 0 purchase: snapshot, backup round-trip and storage
+PASS 220 test rev1 family 0 mixed: snapshot, backup round-trip and storage
+PASS 221 test rev1 family 0 all-in-one: snapshot, backup round-trip and storage
+PASS 222 test rev1 family 0 fully-purchased: snapshot, backup round-trip and storage
+PASS 223 test rev1 family 0 fully-completed: snapshot, backup round-trip and storage
+PASS 224 test rev1 family 1 stars: snapshot, backup round-trip and storage
+PASS 225 test rev1 family 1 purchase: snapshot, backup round-trip and storage
+PASS 226 test rev1 family 1 mixed: snapshot, backup round-trip and storage
+PASS 227 test rev1 family 1 all-in-one: snapshot, backup round-trip and storage
+PASS 228 test rev1 family 1 fully-purchased: snapshot, backup round-trip and storage
+PASS 229 test rev1 family 1 fully-completed: snapshot, backup round-trip and storage
+PASS 230 test rev1 family 2 stars: snapshot, backup round-trip and storage
+PASS 231 test rev1 family 2 purchase: snapshot, backup round-trip and storage
+PASS 232 test rev1 family 2 mixed: snapshot, backup round-trip and storage
+PASS 233 test rev1 family 2 all-in-one: snapshot, backup round-trip and storage
+PASS 234 test rev1 family 2 fully-purchased: snapshot, backup round-trip and storage
+PASS 235 test rev1 family 2 fully-completed: snapshot, backup round-trip and storage
+PASS 236 test rev1 family 3 stars: snapshot, backup round-trip and storage
+PASS 237 test rev1 family 3 purchase: snapshot, backup round-trip and storage
+PASS 238 test rev1 family 3 mixed: snapshot, backup round-trip and storage
+PASS 239 test rev1 family 3 all-in-one: snapshot, backup round-trip and storage
+PASS 240 test rev1 family 3 fully-purchased: snapshot, backup round-trip and storage
+PASS 241 test rev1 family 3 fully-completed: snapshot, backup round-trip and storage
+PASS 242 test rev1 family 4 stars: snapshot, backup round-trip and storage
+PASS 243 test rev1 family 4 purchase: snapshot, backup round-trip and storage
+PASS 244 test rev1 family 4 mixed: snapshot, backup round-trip and storage
+PASS 245 test rev1 family 4 all-in-one: snapshot, backup round-trip and storage
+PASS 246 test rev1 family 4 fully-purchased: snapshot, backup round-trip and storage
+PASS 247 test rev1 family 4 fully-completed: snapshot, backup round-trip and storage
+PASS 248 test rev1 family 5 stars: snapshot, backup round-trip and storage
+PASS 249 test rev1 family 5 purchase: snapshot, backup round-trip and storage
+PASS 250 test rev1 family 5 mixed: snapshot, backup round-trip and storage
+PASS 251 test rev1 family 5 all-in-one: snapshot, backup round-trip and storage
+PASS 252 test rev1 family 5 fully-purchased: snapshot, backup round-trip and storage
+PASS 253 test rev1 family 5 fully-completed: snapshot, backup round-trip and storage
+PASS 254 test rev1 family 6 stars: snapshot, backup round-trip and storage
+PASS 255 test rev1 family 6 purchase: snapshot, backup round-trip and storage
+PASS 256 test rev1 family 6 mixed: snapshot, backup round-trip and storage
+PASS 257 test rev1 family 6 all-in-one: snapshot, backup round-trip and storage
+PASS 258 test rev1 family 6 fully-purchased: snapshot, backup round-trip and storage
+PASS 259 test rev1 family 6 fully-completed: snapshot, backup round-trip and storage
+PASS 260 test rev1 family 7 stars: snapshot, backup round-trip and storage
+PASS 261 test rev1 family 7 purchase: snapshot, backup round-trip and storage
+PASS 262 test rev1 family 7 mixed: snapshot, backup round-trip and storage
+PASS 263 test rev1 family 7 all-in-one: snapshot, backup round-trip and storage
+PASS 264 test rev1 family 7 fully-purchased: snapshot, backup round-trip and storage
+PASS 265 test rev1 family 7 fully-completed: snapshot, backup round-trip and storage
+PASS 266 test rev2 family 0 stars: snapshot, backup round-trip and storage
+PASS 267 test rev2 family 0 purchase: snapshot, backup round-trip and storage
+PASS 268 test rev2 family 0 mixed: snapshot, backup round-trip and storage
+PASS 269 test rev2 family 0 all-in-one: snapshot, backup round-trip and storage
+PASS 270 test rev2 family 0 fully-purchased: snapshot, backup round-trip and storage
+PASS 271 test rev2 family 0 fully-completed: snapshot, backup round-trip and storage
+PASS 272 test rev2 family 1 stars: snapshot, backup round-trip and storage
+PASS 273 test rev2 family 1 purchase: snapshot, backup round-trip and storage
+PASS 274 test rev2 family 1 mixed: snapshot, backup round-trip and storage
+PASS 275 test rev2 family 1 all-in-one: snapshot, backup round-trip and storage
+PASS 276 test rev2 family 1 fully-purchased: snapshot, backup round-trip and storage
+PASS 277 test rev2 family 1 fully-completed: snapshot, backup round-trip and storage
+PASS 278 test rev2 family 2 stars: snapshot, backup round-trip and storage
+PASS 279 test rev2 family 2 purchase: snapshot, backup round-trip and storage
+PASS 280 test rev2 family 2 mixed: snapshot, backup round-trip and storage
+PASS 281 test rev2 family 2 all-in-one: snapshot, backup round-trip and storage
+PASS 282 test rev2 family 2 fully-purchased: snapshot, backup round-trip and storage
+PASS 283 test rev2 family 2 fully-completed: snapshot, backup round-trip and storage
+PASS 284 test rev2 family 3 stars: snapshot, backup round-trip and storage
+PASS 285 test rev2 family 3 purchase: snapshot, backup round-trip and storage
+PASS 286 test rev2 family 3 mixed: snapshot, backup round-trip and storage
+PASS 287 test rev2 family 3 all-in-one: snapshot, backup round-trip and storage
+PASS 288 test rev2 family 3 fully-purchased: snapshot, backup round-trip and storage
+PASS 289 test rev2 family 3 fully-completed: snapshot, backup round-trip and storage
+PASS 290 test rev2 family 4 stars: snapshot, backup round-trip and storage
+PASS 291 test rev2 family 4 purchase: snapshot, backup round-trip and storage
+PASS 292 test rev2 family 4 mixed: snapshot, backup round-trip and storage
+PASS 293 test rev2 family 4 all-in-one: snapshot, backup round-trip and storage
+PASS 294 test rev2 family 4 fully-purchased: snapshot, backup round-trip and storage
+PASS 295 test rev2 family 4 fully-completed: snapshot, backup round-trip and storage
+PASS 296 test rev2 family 5 stars: snapshot, backup round-trip and storage
+PASS 297 test rev2 family 5 purchase: snapshot, backup round-trip and storage
+PASS 298 test rev2 family 5 mixed: snapshot, backup round-trip and storage
+PASS 299 test rev2 family 5 all-in-one: snapshot, backup round-trip and storage
+PASS 300 test rev2 family 5 fully-purchased: snapshot, backup round-trip and storage
+PASS 301 test rev2 family 5 fully-completed: snapshot, backup round-trip and storage
+PASS 302 test rev2 family 6 stars: snapshot, backup round-trip and storage
+PASS 303 test rev2 family 6 purchase: snapshot, backup round-trip and storage
+PASS 304 test rev2 family 6 mixed: snapshot, backup round-trip and storage
+PASS 305 test rev2 family 6 all-in-one: snapshot, backup round-trip and storage
+PASS 306 test rev2 family 6 fully-purchased: snapshot, backup round-trip and storage
+PASS 307 test rev2 family 6 fully-completed: snapshot, backup round-trip and storage
+PASS 308 test rev2 family 7 stars: snapshot, backup round-trip and storage
+PASS 309 test rev2 family 7 purchase: snapshot, backup round-trip and storage
+PASS 310 test rev2 family 7 mixed: snapshot, backup round-trip and storage
+PASS 311 test rev2 family 7 all-in-one: snapshot, backup round-trip and storage
+PASS 312 test rev2 family 7 fully-purchased: snapshot, backup round-trip and storage
+PASS 313 test rev2 family 7 fully-completed: snapshot, backup round-trip and storage
+PASS 314 test family 0 no regrouped milestone payout
+PASS 315 test family 1 no regrouped milestone payout
+PASS 316 test family 2 no regrouped milestone payout
+PASS 317 test family 3 no regrouped milestone payout
+PASS 318 test family 4 no regrouped milestone payout
+PASS 319 test family 5 no regrouped milestone payout
+PASS 320 test family 6 no regrouped milestone payout
+PASS 321 test family 7 no regrouped milestone payout
+PASS 322 test family 0 moved medals excluded from chapter stars, daily + archive retained
+PASS 323 test family 1 moved medals excluded from chapter stars, daily + archive retained
+PASS 324 test family 2 moved medals excluded from chapter stars, daily + archive retained
+PASS 325 test family 3 moved medals excluded from chapter stars, daily + archive retained
+PASS 326 test family 4 moved medals excluded from chapter stars, daily + archive retained
+PASS 327 test family 5 moved medals excluded from chapter stars, daily + archive retained
+PASS 328 test family 6 moved medals excluded from chapter stars, daily + archive retained
+PASS 329 test family 7 moved medals excluded from chapter stars, daily + archive retained
+PASS 330 test fresh profile no payment / no extra opens
+TOTAL 330 PASS

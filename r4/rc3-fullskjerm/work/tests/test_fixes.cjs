@@ -1,0 +1,32 @@
+'use strict';const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');const data=JSON.parse(fs.readFileSync('data.json'));let n=0;async function test(label,fn){await fn();console.log('PASS',++n,label)}
+(async()=>{for(const mode of ['production','test']){const c=vm.createContext({PRODUCTION:mode==='production',GLP36_PLAYER:mode==='production',D:data,console});const engine=fs.readFileSync(mode+'_engine.js','utf8'),tap=fs.readFileSync(mode+'_tap.js','utf8'),next=fs.readFileSync(mode+'_next.js','utf8'),journey=fs.readFileSync(mode+'_journey.js','utf8');vm.runInContext(`const GL27_DATA=D;${engine}\n${tap}\nthis.G=G13;this.gate=glR4TapGate;`,c);const G=c.G,cs=G.D.chapters.filter(c=>c.family===3),k=(ch,p)=>cs[ch-1].keys[p-1],e=()=>G.fresh('2026-12-10'),open=(p,limit)=>{for(let i=1;i<=limit;i++)p.unlocked['3:'+i]=true;return p},act=(i,x=0,y=0,button=0,pointerType='touch')=>({pointerId:i,clientX:x,clientY:y,button,pointerType});
+ await test(mode+' next forward within same chapter',()=>{const p=open(e(),4);p.ranks[k(4,2)]=3;p.lastBoard=k(4,2);assert.equal(G.next(p,3),k(4,3));assert.equal(G.activeChapter(p,3).chapter,4);});
+ await test(mode+' skip solved boards then forward',()=>{const p=open(e(),5);p.ranks[k(4,2)]=3;p.ranks[k(4,3)]=2;p.ranks[k(4,4)]=1;p.lastBoard=k(4,2);assert.equal(G.next(p,3),k(4,5));});
+ await test(mode+' next open chapter',()=>{const p=open(e(),5);p.ranks[k(4,10)]=3;p.lastBoard=k(4,10);assert.equal(G.next(p,3),k(5,1));});
+ await test(mode+' wrap only if forward locked',()=>{const p=open(e(),4);p.ranks[k(4,10)]=3;p.lastBoard=k(4,10);assert.equal(G.next(p,3),k(1,1));});
+ await test(mode+' do not return inaccessible forward board',()=>{const p=open(e(),4);p.lastBoard=k(4,1);assert.equal(G.next(p,3),k(1,1));p.played[k(4,5)]=true;assert.equal(G.next(p,3),k(4,5));});
+ await test(mode+' explicit anchor wins over lastBoard',()=>{const p=open(e(),5);p.ranks[k(4,2)]=3;p.lastBoard=k(1,1);assert.equal(G.next(p,3,k(4,2)),k(4,3));});
+ await test(mode+' family fallback uses most recent normal board reward',()=>{const p=open(e(),5);p.lastBoard=G.D.chapters[0].keys[0];G.settle(p,k(4,2),3,'normal');G.settle(p,k(2,2),3,'daily');assert.equal(G.next(p,3),k(4,3));});
+ await test(mode+' exhausted family',()=>{const p=open(e(),cs.length);for(const ch of cs)for(const k of ch.keys)p.ranks[k]=3;assert.equal(G.next(p,3),null);});
+ await test(mode+' fresh profile',()=>assert.equal(G.next(e(),3),k(1,1)));
+ // invoke actual result handler and getJourneyState using the real economy engine and simulated host.
+ vm.runInContext(`let boardKey=null,gl27Mode='normal',profile,got=null;const gl27E=()=>profile,gl27Ad=async()=>{},gl27Enter=k=>got=k,levels35=f=>got='family:'+f,gl12Daily=()=>got='daily',gl27Master=()=>got='master',gl27Pack=()=>got='pack',gl11Family=k=>'family',gl16Label=k=>'size',gl27ChTitle=c=>'Chapter '+c.chapter,gl27Names=Array(8).fill('family'),GL34={t:k=>k};let getJourneyState;${journey}\n${next}\nthis.resultTest=async (p,k,m)=>{profile=p;boardKey=k;gl27Mode=m;got=null;await gl27Next();return got;};this.journeyTest=(p,k=null)=>{profile=p;gl27Mode='normal';return getJourneyState(k)};`,c);
+ await test(mode+' result handler uses solved anchor',async()=>{const p=open(e(),4);p.lastFamily=3;p.lastBoard=k(1,1);p.ranks[k(4,2)]=3;assert.equal(await c.resultTest(p,k(4,2),'normal'),k(4,3));});
+ await test(mode+' home/family label uses same forward chapter',()=>{const p=open(e(),4);p.lastFamily=3;p.lastBoard=k(4,2);p.ranks[k(4,2)]=3;const j=c.journeyTest(p);assert.equal(j.nextKey,k(4,3));assert.equal(j.label,'Chapter 4');});
+ await test(mode+' daily, archive, master result unchanged',async()=>{const p=e();assert.equal(await c.resultTest(p,k(1,1),'daily'),'daily');assert.equal(await c.resultTest(p,k(1,1),'archive'),'daily');assert.equal(await c.resultTest(p,k(1,1),'master'),'master');});
+ const v={start:1000,gl33Settled:false},t=c.gate;
+ await test(mode+' pointer down before completion cannot skip',()=>{const g=t();g.begin(act(1),null,900);assert.equal(g.end(act(1),v,2100).skip,false);});
+ await test(mode+' first 999ms ignored even if released after deadline',()=>{const g=t();assert(g.begin(act(1),v,1999));assert.equal(g.end(act(1),v,2300).skip,false);});
+ await test(mode+' exact 1000ms boundary, no skip until pointerup',()=>{const g=t();assert(g.begin(act(1),v,2000));assert(g.move(act(1,5,0)));assert.equal(g.end(act(1,6,0),v,2300).skip,true);});
+ await test(mode+' drag 10.01px and return cannot skip',()=>{const g=t();g.begin(act(1),v,2100);g.move(act(1,10.01));assert.equal(g.end(act(1),v,2400).skip,false);});
+ await test(mode+' exactly 10px accepted',()=>{const g=t();g.begin(act(1),v,2100);assert.equal(g.end(act(1,6,8),v,2200).skip,true);});
+ await test(mode+' release outside 10px fails without move event',()=>{const g=t();g.begin(act(1),v,2100);assert.equal(g.end(act(1,11),v,2400).skip,false);});
+ await test(mode+' cancelled touch cannot skip',()=>{const g=t();g.begin(act(1),v,2100);assert.equal(g.end(act(1),v,2400,true).skip,false);assert.equal(g.end(act(1),v,2401).skip,false);});
+ await test(mode+' new pointer while old finger down cannot skip',()=>{const g=t();g.begin(act(1),null,900);g.begin(act(2),v,2100);assert.equal(g.end(act(2),v,2400).skip,false);g.end(act(1),v,2401);g.begin(act(3),v,2500);assert.equal(g.end(act(3),v,2600).skip,true);});
+ await test(mode+' two-finger touch invalidates both',()=>{const g=t();g.begin(act(1),v,2100);g.begin(act(2),v,2200);assert.equal(g.end(act(1),v,2400).skip,false);assert.equal(g.end(act(2),v,2401).skip,false);});
+ await test(mode+' new celebration cannot be skipped by old pointer',()=>{const g=t();g.begin(act(1),v,2100);assert.equal(g.end(act(1),{start:3000},4100).skip,false);});
+ await test(mode+' settled celebration cannot be skipped; pointerup swallowed',()=>{const g=t();let q={...v};g.begin(act(1),q,2100);q.gl33Settled=true;const r=g.end(act(1),q,4800);assert(r.block&&!r.skip);});
+ await test(mode+' explicit skip not intercepted during first 1000ms',()=>{const g=t();assert.equal(g.begin(act(1),v,1100,true),false);assert.equal(g.end(act(1),v,1200).block,false);});
+ await test(mode+' right-click never skips',()=>{const g=t();g.begin(act(1,0,0,2,'mouse'),v,2100);assert.equal(g.end(act(1),v,2400).skip,false);});
+ await test(mode+' pointerup without new pointerdown never skips',()=>{const g=t();assert.equal(g.end(act(1),v,2400).skip,false);});
+ }console.log('TOTAL',n,'PASS');})().catch(e=>{console.error(e);process.exitCode=1});

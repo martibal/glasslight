@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/mnt/data/p38cp03/project/scripts/validate_app_id.py", line 14, in <module>
+    app=validate(cfg['appId'])
+  File "/mnt/data/p38cp03/project/scripts/validate_app_id.py", line 9, in validate
+    raise ValueError('Replace the appId placeholder with your chosen final application ID (at least three lowercase segments).')
+ValueError: Replace the appId placeholder with your chosen final application ID (at least three lowercase segments).

@@ -1,0 +1,6 @@
+function glR4TapGate(){const down=new Map();return {
+ begin(e,v,now,explicit=false){const pending=!!v&&!v.gl33Settled;if(down.has(e.pointerId)){const old=down.get(e.pointerId);old.eligible=false;return pending&&!explicit;}const other=down.size>0;for(const r of down.values())r.eligible=false;down.set(e.pointerId,{v:pending?v:null,x:e.clientX,y:e.clientY,blocked:pending&&!explicit,eligible:pending&&!explicit&&!other&&now-v.start>=1000&&(e.pointerType!=='mouse'||e.button===0)});return pending&&!explicit;},
+ move(e){const r=down.get(e.pointerId);if(!r)return false;if(Math.hypot(e.clientX-r.x,e.clientY-r.y)>10)r.eligible=false;for(const q of e.getCoalescedEvents?.()||[])if(Math.hypot(q.clientX-r.x,q.clientY-r.y)>10)r.eligible=false;return r.blocked;},
+ end(e,v,now,cancel=false){const r=down.get(e.pointerId);if(!r)return {block:false,skip:false};this.move(e);down.delete(e.pointerId);return {block:r.blocked,skip:!cancel&&r.eligible&&r.v===v&&!v?.gl33Settled&&now-v.start>=1000};},
+ clear(){down.clear();}
+};}
