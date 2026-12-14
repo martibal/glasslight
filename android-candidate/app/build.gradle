@@ -6,8 +6,8 @@ android {
         applicationId 'com.glasslight.candidate'
         minSdk 23
         targetSdk 35
-        versionCode 1
-        versionName 'R4-optical-v2'
+        versionCode 2
+        versionName 'R4-optical-v2-economy3'
     }
     sourceSets { main { assets.srcDir layout.buildDirectory.dir('generated/glasslightAssets') } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
@@ -15,10 +15,16 @@ android {
 dependencies { implementation 'androidx.webkit:webkit:1.12.1' }
 def snapshot = rootProject.file('../r4/optical-celebrations-v2')
 def assetsDir = layout.buildDirectory.dir('generated/glasslightAssets')
-tasks.register('prepareGlasslight', Exec) {
+def economy = rootProject.file('economy')
+tasks.register('prepareGlasslight') {
     inputs.dir(snapshot)
+    inputs.dir(economy)
     outputs.file(assetsDir.map { it.file('index.html') })
-    doFirst { assetsDir.get().asFile.mkdirs() }
-    commandLine 'python3', new File(snapshot, 'rebuild.py').absolutePath, assetsDir.get().file('index.html').asFile.absolutePath
+    doLast {
+        assetsDir.get().asFile.mkdirs()
+        def base = layout.buildDirectory.file('verified-optical-v2.html').get().asFile
+        exec { commandLine 'python3', new File(snapshot, 'rebuild.py').absolutePath, base.absolutePath }
+        exec { commandLine 'python3', new File(economy, 'apply_v3.py').absolutePath, base.absolutePath, assetsDir.get().file('index.html').asFile.absolutePath }
+    }
 }
 tasks.named('preBuild').configure { dependsOn 'prepareGlasslight' }
