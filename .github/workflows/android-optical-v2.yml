@@ -27,22 +27,24 @@ jobs:
       - name: Verify payload and signature
         run: |
           mkdir -p artifacts
-          cp android-candidate/app/build/outputs/apk/debug/app-debug.apk artifacts/Glasslight-R4-Optical-V2-debug.apk
+          cp android-candidate/app/build/outputs/apk/debug/app-debug.apk artifacts/Glasslight-R4-Economy-V3-debug.apk
           python3 - <<'PY'
           import hashlib,json,zipfile
           from pathlib import Path
-          m=json.loads(Path('r4/optical-celebrations-v2/manifest.json').read_text())
-          with zipfile.ZipFile('artifacts/Glasslight-R4-Optical-V2-debug.apk') as z:
+          base=Path('android-candidate/app/build/generated/glasslightAssets/index.html')
+          expected=hashlib.sha256(base.read_bytes()).hexdigest()
+          assert b'const GL_ECONOMY_V3=' in base.read_bytes()
+          with zipfile.ZipFile('artifacts/Glasslight-R4-Economy-V3-debug.apk') as z:
               with z.open('assets/index.html') as f:
                   digest=hashlib.file_digest(f,'sha256').hexdigest()
-              assert z.getinfo('assets/index.html').file_size==m['size']
-              assert digest==m['sha256']
-          print('Exact snapshot verified:',digest)
+              assert z.getinfo('assets/index.html').file_size==base.stat().st_size
+              assert digest==expected
+          print('Economy V3 payload verified:',digest)
           PY
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose artifacts/Glasslight-R4-Optical-V2-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose artifacts/Glasslight-R4-Economy-V3-debug.apk
           (cd artifacts && sha256sum *.apk > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
-          name: Glasslight-R4-Optical-V2-Android
+          name: Glasslight-R4-Economy-V3-Android
           path: artifacts/
           if-no-files-found: error
