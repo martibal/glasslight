@@ -1,0 +1,56 @@
+{
+  "version": "3.0-closed-test",
+  "baselineSHA256": "8c39ede1ff71502da7da2845058b4641fb3f8f9dcb2bdb4d72402aee724aed00",
+  "twoUnlock": 200,
+  "archive": 15,
+  "earlyFloor": [
+    0,
+    5,
+    8,
+    10
+  ],
+  "midMultiplier": 1.2,
+  "dailyTwoGold": 30,
+  "perLight": 1.3,
+  "geometry": {
+    "0": 1,
+    "1": 1.1,
+    "3": 1.15,
+    "6": 1.4,
+    "7": 1.25
+  },
+  "prices": {
+    "P01": 40,
+    "J01": 70
+  },
+  "milestones": {
+    "intro": 30,
+    "five": 20,
+    "ten": 30
+  },
+  "futureAssets": [
+    {
+      "category": "material",
+      "price": 400
+    },
+    {
+      "category": "completion",
+      "price": 450
+    },
+    {
+      "category": "prestige",
+      "price": 1500,
+      "gold": 50
+    },
+    {
+      "category": "prestige",
+      "price": 2200,
+      "perfectChapters": 10
+    },
+    {
+      "category": "prestige",
+      "price": 3000,
+      "twoLightGold": 25
+    }
+  ]
+}
