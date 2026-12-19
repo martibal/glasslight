@@ -1,0 +1,10 @@
+
+#ring31.cp40Playing nav{grid-template-columns:1fr 2fr 1fr;gap:3px;padding:5px;min-height:72px;max-height:78px;box-sizing:border-box}
+#ring31.cp40Playing nav button{height:64px;min-height:0;max-height:64px;padding:5px 2px;gap:4px;box-sizing:border-box}
+#ring31.cp40Playing nav button svg{display:block;width:26px!important;height:26px!important;max-width:26px!important;max-height:26px!important;flex:0 0 26px}
+#ring31.cp40Playing nav button span{font-size:11px;line-height:14px}
+#ring31.cp40Playing header [data-act=zoom]{position:absolute;right:0;bottom:auto;top:0;transform:translateY(0);display:none}
+#ring31.cp40Playing .geoSheet [data-act=zoom]{display:block;position:static}
+#ring31.cp40Playing #r31done:not(:has(button)){display:none}
+#ring31.cp40Playing header h2{font-size:23px;margin:0}
+#ring31.cp40Playing main{gap:6px}

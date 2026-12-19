@@ -1,0 +1,5 @@
+/* P3-6 A/B only: ensure 6 faces fit without wrapping. Retain 44px height/width where available. */
+@media(max-width:360px){
+ html:not([data-gl35-scale]) #game35 .gameNav35,html[data-gl35-scale="1"] #game35 .gameNav35{grid-template-columns:44px minmax(0,1fr) 64px!important;gap:3px!important;}
+ html:not([data-gl35-scale]) #game35 #gameLevel35,html[data-gl35-scale="1"] #game35 #gameLevel35{font-size:16px!important;line-height:20px!important;white-space:nowrap!important;text-wrap:nowrap!important;}
+}

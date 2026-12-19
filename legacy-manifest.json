@@ -1,0 +1,608 @@
+{
+  "source": "Glasslight_CP51_Okonomi.html",
+  "scripts": [
+    {
+      "file": "050-glP35Preferences.js",
+      "bytes": 1366,
+      "sha": "dcd7e686ccfb",
+      "module": false
+    },
+    {
+      "file": "051-glP34LocaleCore.js",
+      "bytes": 3749,
+      "sha": "5c81c896fcab",
+      "module": false
+    },
+    {
+      "file": "061-glCP13Quota.js",
+      "bytes": 179766,
+      "sha": "00e4ab472c01",
+      "module": false
+    },
+    {
+      "file": "062-glP32Config.js",
+      "bytes": 312,
+      "sha": "8a93f6c23076",
+      "module": false
+    },
+    {
+      "file": "063.js",
+      "bytes": 22109642,
+      "sha": "1c46bf6ed936",
+      "module": false
+    },
+    {
+      "file": "065-gl-steps-b-c.js",
+      "bytes": 149490,
+      "sha": "58bffe280a1e",
+      "module": false
+    },
+    {
+      "file": "067-gl-D-module.js",
+      "bytes": 33287,
+      "sha": "f2e4b680aecc",
+      "module": false
+    },
+    {
+      "file": "069-gl-E-module.js",
+      "bytes": 39963,
+      "sha": "18623ab814a5",
+      "module": false
+    },
+    {
+      "file": "072-glP32Finalize.js",
+      "bytes": 847,
+      "sha": "a14ccbf65f6a",
+      "module": false
+    },
+    {
+      "file": "074-glP32BPresentation.js",
+      "bytes": 1837,
+      "sha": "6237fcda2288",
+      "module": false
+    },
+    {
+      "file": "076-glP33Module.js",
+      "bytes": 17599,
+      "sha": "73cfb590ef3c",
+      "module": false
+    },
+    {
+      "file": "078-glP34PriorityPresentation.js",
+      "bytes": 13,
+      "sha": "8cad978b3040",
+      "module": false
+    },
+    {
+      "file": "079-glP34LocaleSettings.js",
+      "bytes": 639,
+      "sha": "2d1a3494f28d",
+      "module": false
+    },
+    {
+      "file": "083-glP35AccessModule.js",
+      "bytes": 3554,
+      "sha": "21bba7a7689c",
+      "module": false
+    },
+    {
+      "file": "086-glP36LifecycleModule.js",
+      "bytes": 2417,
+      "sha": "d247dfda5058",
+      "module": false
+    },
+    {
+      "file": "090-glP37HomeNavigationModule.js",
+      "bytes": 963,
+      "sha": "638cd16349ce",
+      "module": false
+    },
+    {
+      "file": "091-glCP13Runtime.js",
+      "bytes": 13999,
+      "sha": "ced908087cf8",
+      "module": false
+    },
+    {
+      "file": "092-glCP25Menu.js",
+      "bytes": 73917,
+      "sha": "ed08ec35d3ed",
+      "module": false
+    },
+    {
+      "file": "096-atelierDraftModule.js",
+      "bytes": 14744,
+      "sha": "0e3119acd945",
+      "module": false
+    },
+    {
+      "file": "098-glSoundPopupModule.js",
+      "bytes": 7037,
+      "sha": "eafcf0a4df67",
+      "module": false
+    },
+    {
+      "file": "100-glUnifiedNavigationModule.js",
+      "bytes": 3438,
+      "sha": "7235338819f7",
+      "module": false
+    },
+    {
+      "file": "102-glWelcomeV3Module.js",
+      "bytes": 24601,
+      "sha": "f01225039225",
+      "module": false
+    },
+    {
+      "file": "104-glRevealQAFinal.js",
+      "bytes": 121,
+      "sha": "9d980921b11f",
+      "module": false
+    },
+    {
+      "file": "106-cp4Presentation.js",
+      "bytes": 1043,
+      "sha": "6a2416ee85d4",
+      "module": false
+    },
+    {
+      "file": "109-glAtm11.js",
+      "bytes": 17724,
+      "sha": "994025844bf8",
+      "module": false
+    },
+    {
+      "file": "110-glCP08Preview.js",
+      "bytes": 41362,
+      "sha": "70cec16e5d98",
+      "module": false
+    },
+    {
+      "file": "111-glCP07Lysfylling.js",
+      "bytes": 53243,
+      "sha": "aa225158c73c",
+      "module": false
+    },
+    {
+      "file": "112.js",
+      "bytes": 6184,
+      "sha": "10a1ebb09c69",
+      "module": false
+    },
+    {
+      "file": "117.js",
+      "bytes": 702945,
+      "sha": "f70d9eb2fb3c",
+      "module": false
+    },
+    {
+      "file": "123-glGeo46.js",
+      "bytes": 21844,
+      "sha": "ea1cb94dce5c",
+      "module": false
+    },
+    {
+      "file": "127-gl47-result.js",
+      "bytes": 14661,
+      "sha": "1242ec65354e",
+      "module": false
+    },
+    {
+      "file": "129-gl50Nav-js.js",
+      "bytes": 6929,
+      "sha": "98e0062fc98c",
+      "module": false
+    }
+  ],
+  "styles": [
+    {
+      "file": "001.css",
+      "bytes": 12923
+    },
+    {
+      "file": "002.css",
+      "bytes": 812
+    },
+    {
+      "file": "003.css",
+      "bytes": 4647
+    },
+    {
+      "file": "004.css",
+      "bytes": 2112
+    },
+    {
+      "file": "005.css",
+      "bytes": 196
+    },
+    {
+      "file": "006.css",
+      "bytes": 808
+    },
+    {
+      "file": "007.css",
+      "bytes": 217
+    },
+    {
+      "file": "008.css",
+      "bytes": 1350
+    },
+    {
+      "file": "009.css",
+      "bytes": 2904
+    },
+    {
+      "file": "010.css",
+      "bytes": 248
+    },
+    {
+      "file": "011.css",
+      "bytes": 8067
+    },
+    {
+      "file": "012.css",
+      "bytes": 1079
+    },
+    {
+      "file": "013.css",
+      "bytes": 1788
+    },
+    {
+      "file": "014-uxPoint1.css",
+      "bytes": 2032
+    },
+    {
+      "file": "015-uxAtmosphere22R.css",
+      "bytes": 4466
+    },
+    {
+      "file": "016-uxA23Progress.css",
+      "bytes": 412
+    },
+    {
+      "file": "017-p4Scoped.css",
+      "bytes": 11774
+    },
+    {
+      "file": "018-a4Corrections.css",
+      "bytes": 4295
+    },
+    {
+      "file": "019-a5Corrections.css",
+      "bytes": 3033
+    },
+    {
+      "file": "020-a6Corrections.css",
+      "bytes": 785
+    },
+    {
+      "file": "021-a6Corrections.css",
+      "bytes": 399
+    },
+    {
+      "file": "022-s4rResultCSS.css",
+      "bytes": 321
+    },
+    {
+      "file": "023-s4FeelCSS.css",
+      "bytes": 694
+    },
+    {
+      "file": "024-s5TouchCSS.css",
+      "bytes": 162
+    },
+    {
+      "file": "025-crossAccessCSS.css",
+      "bytes": 1103
+    },
+    {
+      "file": "026-pressMedalCSS.css",
+      "bytes": 395
+    },
+    {
+      "file": "027.css",
+      "bytes": 706
+    },
+    {
+      "file": "028.css",
+      "bytes": 142
+    },
+    {
+      "file": "029.css",
+      "bytes": 438
+    },
+    {
+      "file": "030-gl12Fonts.css",
+      "bytes": 298
+    },
+    {
+      "file": "031.css",
+      "bytes": 9742
+    },
+    {
+      "file": "032-gl13ExploreCss.css",
+      "bytes": 410
+    },
+    {
+      "file": "033-gl10css.css",
+      "bytes": 990
+    },
+    {
+      "file": "034-gl11Styles.css",
+      "bytes": 2283
+    },
+    {
+      "file": "035-gl16Dimensions.css",
+      "bytes": 949
+    },
+    {
+      "file": "036.css",
+      "bytes": 705
+    },
+    {
+      "file": "037-gl19Styles.css",
+      "bytes": 2519
+    },
+    {
+      "file": "038-gl23WalletCss.css",
+      "bytes": 684
+    },
+    {
+      "file": "039-gl27Css.css",
+      "bytes": 1045
+    },
+    {
+      "file": "040-gl28Css.css",
+      "bytes": 2100
+    },
+    {
+      "file": "041-gl30Style.css",
+      "bytes": 1316
+    },
+    {
+      "file": "042.css",
+      "bytes": 314
+    },
+    {
+      "file": "043-gl33CompletionCSS.css",
+      "bytes": 2128
+    },
+    {
+      "file": "044-gl15Css.css",
+      "bytes": 1889
+    },
+    {
+      "file": "045-gl15bPackCss.css",
+      "bytes": 794
+    },
+    {
+      "file": "046-gl15fPlayerCSS.css",
+      "bytes": 1258
+    },
+    {
+      "file": "047-glD3SideStatus.css",
+      "bytes": 190
+    },
+    {
+      "file": "048-glD6Style.css",
+      "bytes": 741
+    },
+    {
+      "file": "052-glR4BrightnessCSS.css",
+      "bytes": 1117
+    },
+    {
+      "file": "053-glCP15QAStyle.css",
+      "bytes": 460
+    },
+    {
+      "file": "054-glCP25Style.css",
+      "bytes": 2005
+    },
+    {
+      "file": "055-glCP26A2.css",
+      "bytes": 3725
+    },
+    {
+      "file": "056-glIntroEarlyStyle.css",
+      "bytes": 11522
+    },
+    {
+      "file": "057-glCP17.css",
+      "bytes": 1543
+    },
+    {
+      "file": "058.css",
+      "bytes": 296
+    },
+    {
+      "file": "059.css",
+      "bytes": 2508
+    },
+    {
+      "file": "060.css",
+      "bytes": 245
+    },
+    {
+      "file": "064-gl-intro-c-css.css",
+      "bytes": 3655
+    },
+    {
+      "file": "066-gl-D-style.css",
+      "bytes": 1929
+    },
+    {
+      "file": "068-gl-E-css.css",
+      "bytes": 2118
+    },
+    {
+      "file": "070-glP3ThumbFit.css",
+      "bytes": 165
+    },
+    {
+      "file": "071-glP31Explore.css",
+      "bytes": 776
+    },
+    {
+      "file": "073.css",
+      "bytes": 173
+    },
+    {
+      "file": "075-glP32BCss.css",
+      "bytes": 2460
+    },
+    {
+      "file": "077-glP33Style.css",
+      "bytes": 1286
+    },
+    {
+      "file": "080-glP34NarrowText.css",
+      "bytes": 322
+    },
+    {
+      "file": "081-glP34MasterWrap.css",
+      "bytes": 236
+    },
+    {
+      "file": "082-glP35AccessStyle.css",
+      "bytes": 3747
+    },
+    {
+      "file": "084-glP36QA03.css",
+      "bytes": 503
+    },
+    {
+      "file": "085-glP36QA04.css",
+      "bytes": 1073
+    },
+    {
+      "file": "087-glP37Corrections.css",
+      "bytes": 1576
+    },
+    {
+      "file": "088-glP37Round2Style.css",
+      "bytes": 1923
+    },
+    {
+      "file": "089-glP37HomeNavigation.css",
+      "bytes": 3646
+    },
+    {
+      "file": "093-glUIFoundation.css",
+      "bytes": 50950
+    },
+    {
+      "file": "094-atelierDraftStyle.css",
+      "bytes": 4835
+    },
+    {
+      "file": "095.css",
+      "bytes": 4656
+    },
+    {
+      "file": "097-glSoundPopupStyle.css",
+      "bytes": 3113
+    },
+    {
+      "file": "099-glUnifiedNavigationStyle.css",
+      "bytes": 3817
+    },
+    {
+      "file": "101-gl26OpticalPreview.css",
+      "bytes": 826
+    },
+    {
+      "file": "103-glRevealQACss.css",
+      "bytes": 44
+    },
+    {
+      "file": "105-cp4Style.css",
+      "bytes": 5538
+    },
+    {
+      "file": "107-glCP07Style.css",
+      "bytes": 47
+    },
+    {
+      "file": "108-glAtm11Style.css",
+      "bytes": 592
+    },
+    {
+      "file": "113.css",
+      "bytes": 533
+    },
+    {
+      "file": "114.css",
+      "bytes": 1422
+    },
+    {
+      "file": "115.css",
+      "bytes": 2269
+    },
+    {
+      "file": "116.css",
+      "bytes": 320
+    },
+    {
+      "file": "118-cp40GameLayout.css",
+      "bytes": 1602
+    },
+    {
+      "file": "119-cp41GeoToolbar.css",
+      "bytes": 2448
+    },
+    {
+      "file": "120-cp42GeoFix.css",
+      "bytes": 832
+    },
+    {
+      "file": "121-cp43LayerAlignment.css",
+      "bytes": 644
+    },
+    {
+      "file": "122-cp44Sheet.css",
+      "bytes": 276
+    },
+    {
+      "file": "124-glGeo46css.css",
+      "bytes": 1506
+    },
+    {
+      "file": "125-glGeo46more.css",
+      "bytes": 1583
+    },
+    {
+      "file": "126-gl47-result-css.css",
+      "bytes": 10408
+    },
+    {
+      "file": "128-gl50NavCss.css",
+      "bytes": 1589
+    }
+  ],
+  "data": [
+    {
+      "name": "MUSIC107",
+      "bytes": 12504829,
+      "before": "063"
+    },
+    {
+      "name": "CALIBRATION38",
+      "bytes": 2920496,
+      "before": "063"
+    },
+    {
+      "name": "HINT_MODELS32",
+      "bytes": 23818735,
+      "before": "063"
+    },
+    {
+      "name": "GL_HINT_CERTIFICATES",
+      "bytes": 6503617,
+      "before": "065-gl-steps-b-c"
+    }
+  ],
+  "assets": 104,
+  "economyBefore": "063",
+  "assetBytes": 30735603
+}

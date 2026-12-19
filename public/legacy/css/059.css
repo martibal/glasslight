@@ -1,0 +1,23 @@
+#ring31{position:fixed;inset:0;margin:0 auto;padding:0;border:none;width:100%;height:100dvh;max-width:none;max-height:none;background:radial-gradient(ellipse at 55% 33%,#202b43,#0c1220 64%,#090e17);color:#f8f4e9;overflow:auto;overscroll-behavior:contain;font:15px/1.35 system-ui,sans-serif;touch-action:pan-y}
+#ring31::backdrop{background:#090e17}
+#ring31 *{box-sizing:border-box}
+#ring31 main{margin:auto;max-width:570px;min-height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:8px;text-align:center;padding:calc(8px + env(safe-area-inset-top)) 10px calc(14px + env(safe-area-inset-bottom))}
+#ring31 header,#ring31 footer,#ring31 nav{display:flex;align-items:center;gap:5px;justify-content:space-between}
+#ring31 button:not(#p4more,#p4more *),#glUI2 #u2-main button.r31launch{border:1px solid #a8b9db36;background:#121b2c;color:#e6eaf5;border-radius:13px;font:600 14px system-ui;padding:8px;min-width:43px;min-height:44px;touch-action:manipulation;cursor:pointer}
+#glUI2 #u2-main button.r31launch{position:absolute;z-index:6;left:50%;transform:translateX(-50%);top:calc(var(--u2-top,76px) - 5px);border-radius:24px;padding:5px 18px;color:#eed5a2;font-size:13px;white-space:nowrap}
+#ring31 button:active{transform:scale(.955)}
+#ring31 button[aria-pressed=true]:not(#p4more,#p4more *),#ring31 button.win{color:#171821;background:linear-gradient(145deg,#f7e6be,#cfb481)}
+#ring31 button:disabled{opacity:.45}
+#ring31 h2:not(#p4more,#p4more *){font:normal 31px Georgia,serif;margin:0;letter-spacing:1px}
+#ring31 nav button{flex:1}
+#ring31 section{overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;margin:auto;scrollbar-width:none;aspect-ratio:1;width:min(100%,53dvh);min-width:min(290px,100%);background:transparent}
+#ring31 svg:not(#p4more svg){display:block;width:100%;height:auto;max-width:none;touch-action:pan-x pan-y;user-select:none}
+#ring31 section.zoom svg{width:215%}
+#ring31 p{margin:0 auto;max-width:420px;color:#bfcbe2;line-height:1.42;font-size:14px}
+#ring31 output:not(#p4more,#p4more *){display:block;color:#f1d69d;font-size:15px;min-height:23px}
+#ring31 time{font-variant-numeric:tabular-nums;min-width:50px}
+#ring31 .lit{animation:r31rise .24s ease-out}
+#ring31 .won svg{animation:r31flash 1.45s ease-out}
+@keyframes r31rise{from{opacity:.24}to{opacity:1}}
+@keyframes r31flash{0%,100%{filter:brightness(1)}40%{filter:brightness(1.52) saturate(1.15)}}
+@media(prefers-reduced-motion:reduce){#ring31 *:not(#p4more,#p4more *){animation:none!important}}

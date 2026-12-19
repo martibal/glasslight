@@ -1,0 +1,16 @@
+
+#game35 #p4toolbar{background:#121929;border-radius:19px;box-shadow:inset 0 1px #ffffff14,0 4px 14px #03071438;padding:4px 5px}
+#game35 #p4mode{isolation:isolate;position:relative;background:#090f1cca;box-shadow:inset 0 1px 3px #0008,0 1px #ffffff14;border-radius:16px}
+#game35 #p4mode:before{content:"";position:absolute;inset:3px auto 3px 3px;width:calc(50% - 4px);border-radius:13px;background:linear-gradient(#39342c,#262524);box-shadow:inset 0 1px #fae6ae70,inset 0 0 0 1px #c6a87065,0 2px 5px #0007;transition:transform 155ms cubic-bezier(.2,.78,.3,1);pointer-events:none}
+#game35 #p4mode:has(#p4mark[aria-pressed=true]):before{transform:translateX(calc(100% + 2px))}
+#game35 #p4mode button{position:relative;background:none;box-shadow:none}
+#game35 #p4mode button[aria-pressed=true]{background:none;box-shadow:none;color:#f9dda3}
+#game35 #p4toolbar button:active{transform:none;filter:none}
+#game35 #p4mode button:active{scale:.94}
+#game35 #p4hint:not(:disabled){color:#aab3c6}
+#game35 .p4status{padding-inline:4px;box-sizing:border-box;color:#dae1ed}
+#game35 .p4medals{gap:6px}
+#game35 .p4medals i{width:11px;height:11px;box-shadow:inset 0 1px 1px #fff8,inset 0 -1px 1px #0008,0 1px 2px #0006;transition:opacity .18s,transform .18s}
+#game35 .p4medals i[data-off=true]{transform:scale(.77);opacity:.26}
+@supports not selector(:has(*)){#game35 #p4mode:before{display:none}#game35 #p4mode button[aria-pressed=true]{background:#d5b36b29}}
+@media(prefers-reduced-motion:reduce){#game35 #p4mode:before,#game35 .p4medals i{transition:none}}

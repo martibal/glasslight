@@ -1,0 +1,12 @@
+
+#gl50Nav{position:fixed;z-index:2147482000;top:calc(env(safe-area-inset-top,0px) + 12px);left:calc(env(safe-area-inset-left,0px) + 8px);display:flex;gap:4px;pointer-events:none}
+#gl50Nav[hidden]{display:none!important}
+#gl50Nav button{pointer-events:auto;display:grid!important;place-items:center!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0!important;padding:0!important;border:0!important;border-radius:13px!important;color:#f2f1ec!important;cursor:pointer;
+ background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03)),rgba(12,16,34,.62)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.22),0 4px 14px -6px rgba(0,0,0,.6)!important;-webkit-tap-highlight-color:transparent;transition:transform .12s,background .2s;font:inherit!important;text-shadow:none!important;opacity:1!important;animation:none!important}
+#gl50Nav button:active{transform:scale(.94)}
+#gl50Nav button:focus-visible{outline:2px solid #fff!important;outline-offset:2px}
+#gl50Nav svg{width:22px!important;height:22px!important;display:block!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important;max-width:none!important}
+.gl50spacer{display:inline-block;flex:none;width:68px;height:1px}
+.gl50navHidden{visibility:hidden!important;pointer-events:none!important}
+@media(prefers-reduced-motion:reduce){#gl50Nav button{transition:none}}

@@ -1,0 +1,10 @@
+
+#game35 #p4toolbar{grid-template-columns:minmax(44px,.9fr) minmax(93px,2.2fr) minmax(44px,.9fr) minmax(44px,.9fr);overflow:visible}
+#game35 #p4mode{display:grid;grid-template-columns:repeat(2,minmax(44px,1fr));align-items:stretch;border-radius:14px;background:#ffffff09;box-shadow:inset 0 0 0 1px #ffffff22;padding:2px;gap:1px;min-width:0}
+#game35 #p4mode button{min-width:44px!important;color:rgba(255,255,255,.72);border-radius:11px;padding:2px;min-height:60px;gap:3px}
+#game35 #p4mode button[aria-pressed=true]{background:#d5b36b22;color:var(--gl-gold-start);box-shadow:inset 0 0 0 1px #d5b36b42}
+#game35 #p4mode button[aria-pressed=false] svg circle{fill:none}
+#game35 #p4mode button svg{stroke:currentColor}
+#game35 #p4toolbar #crossTip{position:absolute;bottom:calc(100% + 8px);left:8px;right:8px;padding:10px 14px;border-radius:12px;background:#121a35f5;color:var(--gl-text);font:500 13px/1.4 var(--gl-font-body);box-shadow:0 4px 18px #0005;pointer-events:none;text-align:center;z-index:2}
+#game35 #p4toolbar #crossTip[hidden]{display:none!important}
+#game35 #lessonText32{white-space:pre-line}

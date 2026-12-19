@@ -1,6 +1,7 @@
 node_modules/
 dist/
-playwright-report/
 test-results/
-
-dist-master/
+playwright-report/
+public/legacy/js/economy.js
+*.log
+.DS_Store

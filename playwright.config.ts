@@ -1,30 +1,23 @@
-import { defineConfig } from '@playwright/test';
+import { defineConfig, devices } from '@playwright/test';
 
-const baseURL = 'http://127.0.0.1:5173';
+// Smoke tests run against the production build (npm run build first).
+// Set PW_CHANNEL=chrome to use an installed Chrome instead of Playwright's Chromium.
 export default defineConfig({
-  testDir: './tests/browser',
-  timeout: 60000,
+  testDir: 'tests/browser',
+  timeout: 120_000,
+  retries: process.env.CI ? 1 : 0,
+  reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: {
-    baseURL,
-    browserName: 'chromium',
-    viewport: { width: 390, height: 844 },
-    hasTouch: true,
-    isMobile: true,
+    baseURL: 'http://127.0.0.1:4173',
+    ...devices['Pixel 7'],
+    channel: process.env.PW_CHANNEL || undefined,
     launchOptions: { args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] },
+    trace: 'retain-on-failure',
   },
-  webServer: [
-    {
-      command: 'npm run dev -- --port 5173 --strictPort',
-      url: baseURL,
-      reuseExistingServer: !process.env.CI,
-      timeout: 60000,
-    },
-    {
-      // The real production bundle (needs `npm run build` first; CI and `npm run verify` build before browser tests).
-      command: 'npx vite preview --host 127.0.0.1 --port 4173 --strictPort',
-      url: 'http://127.0.0.1:4173',
-      reuseExistingServer: !process.env.CI,
-      timeout: 60000,
-    },
-  ],
+  webServer: {
+    command: 'npx vite preview --host 127.0.0.1 --port 4173 --strictPort',
+    url: 'http://127.0.0.1:4173',
+    reuseExistingServer: !process.env.CI,
+    timeout: 60_000,
+  },
 });

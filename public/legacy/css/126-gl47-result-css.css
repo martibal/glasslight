@@ -1,0 +1,71 @@
+@font-face{font-family:GLJost;font-weight:400;font-display:swap;src:url(../../media/cf7d38e27152.woff2) format('woff2')}@font-face{font-family:GLJost;font-weight:500;font-display:swap;src:url(../../media/6b8b3a1c504f.woff2) format('woff2')}@font-face{font-family:GLJost;font-weight:600;font-display:swap;src:url(../../media/f4c4800f4da5.woff2) format('woff2')}#resultOverlay.gl47legacy>#resultCard{display:none!important}
+#resultOverlay.gl47legacy{pointer-events:none!important}
+:is(#resultOverlay,#ring31) .gl47sheet.gl49{--ink:#f2f3f7;--ink2:rgba(236,238,246,.74);--ink3:rgba(236,238,246,.5);position:fixed!important;z-index:60!important;left:50%!important;bottom:max(10px,env(safe-area-inset-bottom,0px))!important;top:auto!important;right:auto!important;width:min(calc(100% - 20px),480px)!important;max-width:none!important;max-height:none!important;height:auto!important;box-sizing:border-box!important;overflow:visible!important;margin:0!important;padding:66px 18px 12px!important;display:block!important;border:0!important;border-radius:26px!important;color:var(--ink)!important;font:400 16px/1.35 GLJost,system-ui,sans-serif!important;text-align:center!important;pointer-events:auto!important;aspect-ratio:auto!important;
+ background:linear-gradient(160deg,rgba(95,140,255,.16),rgba(170,90,230,.10) 45%,rgba(240,100,110,.08)),rgba(16,15,44,.94)!important;
+ -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.10),inset 0 -14px 30px -18px rgba(120,150,255,.35),0 20px 50px -20px #000a!important;
+ transform:translate(-50%,calc(100% + 80px));transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+:is(#resultOverlay,#ring31) .gl47sheet.gl49.shown{transform:translate(-50%,0)}
+:is(#resultOverlay,#ring31) .gl47sheet.gl49.collapsed{transform:translate(-50%,calc(100% - 44px))}
+:is(#resultOverlay,#ring31) .gl47sheet.gl49.dragging{transition:none!important;transform:translate(-50%,var(--gl47-drag,0px))}
+.gl49 *{box-sizing:border-box;min-width:0}
+.gl49 :is(.gl49where,.gl49name,.gl49why,.gl49time){display:block!important;visibility:visible!important;margin:0!important;padding:0!important;text-align:center!important;background:none!important;border:0!important;box-shadow:none!important;text-shadow:none!important;animation:none;letter-spacing:0!important;text-transform:none!important}
+:is(#resultOverlay,#ring31) .gl49 button.gl47handle{display:block!important;position:absolute!important;left:0!important;right:0!important;top:0!important;width:100%!important;height:44px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;touch-action:none!important;cursor:grab;z-index:1}
+.gl49 .gl47handle:after{content:none!important}
+.gl49 .gl47content{display:block!important;position:relative;z-index:2}
+.gl49.collapsed .gl47content{opacity:.0;transition:opacity .2s}
+.gl49medal{position:absolute;left:50%;top:-58px;width:116px;height:116px;margin-left:-58px;pointer-events:none;z-index:3}
+.gl49medal svg{width:100%!important;height:100%!important;max-width:none!important;overflow:visible;display:block!important}
+.gl49core{position:absolute;inset:0;transform:scale(.2) rotate(-40deg);opacity:0}
+.gl49.shown .gl49core{animation:gl49in .75s cubic-bezier(.2,1.5,.4,1) .05s forwards,gl49float 4s ease-in-out .9s infinite}
+@keyframes gl49in{to{transform:none;opacity:1}}
+@keyframes gl49float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.gl49ring{position:absolute;inset:8px;border:2px solid var(--mc);opacity:0;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%)}
+.gl49.shown .gl49ring{animation:gl49ring .9s ease-out .3s}
+.gl49.shown .gl49ring.r2{animation-delay:.48s}
+@keyframes gl49ring{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(2.6)}}
+.gl49burst{position:absolute;left:50%;top:50%}
+.gl49burst i{position:absolute;margin:-6px;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);opacity:0}
+.gl49.shown .gl49burst i{animation:gl49frag var(--d,.9s) cubic-bezier(.15,.7,.3,1) var(--w,.3s) forwards}
+@keyframes gl49frag{0%{opacity:1;transform:translate(0,0) scale(.6) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1) rotate(var(--r))}}
+.gl49rise{opacity:0;transform:translateY(14px);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.gl49.shown .gl49rise{opacity:1;transform:none}
+.gl49.shown .d1{transition-delay:.06s}.gl49.shown .d2{transition-delay:.14s}.gl49.shown .d3{transition-delay:.22s}.gl49.shown .d4{transition-delay:.3s}
+.gl49 div.gl49where{font:400 14px/1.3 GLJost,system-ui,sans-serif!important;color:var(--ink3)!important;margin:0 0 4px!important}
+.gl49 div.gl49name{font:500 46px/1.02 GLJost,system-ui,sans-serif!important;margin:4px 0 0!important;letter-spacing:-.01em!important;background:linear-gradient(180deg,#fff 30%,var(--mc))!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.gl49 div.gl49why{font:400 16px/1.35 GLJost,system-ui,sans-serif!important;margin:8px auto 0!important;max-width:310px;color:var(--ink2)!important}
+.gl49scale{position:relative;margin:22px 0 8px;padding-top:30px;text-align:left}
+.gl49segs{display:flex;gap:4px;height:14px}
+.gl49seg{position:relative;display:block;border-radius:7px;overflow:hidden;opacity:.55;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.18);transform-origin:left;transform:scaleX(0);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s,box-shadow .3s}
+.gl49seg::after{content:"";position:absolute;inset:0 0 50% 0;background:linear-gradient(180deg,rgba(255,255,255,.45),transparent)}
+.gl49.shown .gl49seg{transform:none}
+.gl49.shown .gl49seg:nth-child(1){transition-delay:.34s}.gl49.shown .gl49seg:nth-child(2){transition-delay:.42s}.gl49.shown .gl49seg:nth-child(3){transition-delay:.5s}
+.gl49seg.hit{opacity:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 0 0 1px rgba(255,255,255,.3),0 0 14px -2px var(--c)}
+.gl49seg.hit.glow{animation:gl49pulse 1.2s ease-out}
+@keyframes gl49pulse{0%{filter:brightness(2.2)}100%{filter:none}}
+.gl49lbls{display:flex;gap:4px;margin-top:7px;font:400 13px/1.2 GLJost,system-ui,sans-serif;color:var(--ink3)}
+.gl49lbls span{white-space:nowrap;overflow:hidden;text-overflow:clip}.gl49lbls span.hit{color:var(--ink)}
+.gl49you{position:absolute;top:0;left:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;opacity:0;transition:left .8s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.gl49you.in{opacity:1}
+.gl49you b{font:600 14px/1.2 GLJost,system-ui,sans-serif;white-space:nowrap;color:var(--ink)}
+.gl49you i{display:block;width:2px;height:12px;margin-top:2px;background:#fff;border-radius:1px;box-shadow:0 0 6px #fff}
+.gl49lum{margin:14px 0 0;display:flex;justify-content:center;align-items:baseline;gap:6px;font:400 16px GLJost,system-ui,sans-serif;color:var(--ink2)}
+.gl49lum b{font:600 34px/1 GLJost,system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;display:inline-block;text-shadow:0 0 18px rgba(255,255,255,.35)}
+.gl49lum b.pop{animation:gl49pop .5s cubic-bezier(.2,1.8,.4,1)}
+@keyframes gl49pop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+.gl49acts{display:flex;gap:10px;margin-top:16px;align-items:stretch}
+:is(#resultOverlay,#ring31) .gl49 button.gl49key{position:relative!important;flex:1 1 0!important;width:auto!important;min-width:0!important;min-height:56px!important;height:auto!important;margin:0!important;padding:0 6px!important;border:0!important;border-radius:16px!important;background:none!important;box-shadow:none!important;color:var(--ink)!important;font:500 15px/1.1 GLJost,system-ui,sans-serif!important;text-shadow:none!important;letter-spacing:0!important;text-transform:none!important;display:flex!important;align-items:center!important;justify-content:center!important;cursor:pointer;isolation:isolate;-webkit-tap-highlight-color:transparent;opacity:1!important;outline-offset:3px}
+:is(#resultOverlay,#ring31) .gl49 button.gl49key.main{flex:2 1 0!important;font-size:18px!important;font-weight:600!important}
+:is(#resultOverlay,#ring31) .gl49 button.gl49key{background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.035))!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -6px 12px -6px rgba(0,0,0,.35),0 2px 0 rgba(0,0,0,.35)!important}
+:is(#resultOverlay,#ring31) .gl49 button.gl49key.main{background:linear-gradient(180deg,#9ab8ff 0%,#5b88ec 42%,#3e66c4 100%)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.38),inset 0 2px 0 rgba(255,255,255,.55),inset 0 -6px 12px -4px rgba(20,40,110,.45),0 2px 0 #27468f,0 0 22px -6px #5b88ec!important;text-shadow:0 1px 2px rgba(20,40,110,.5)!important}
+.gl49 button.gl49key::before{content:"";position:absolute;left:6%;top:3px;width:55%;height:45%;border-radius:12px 12px 40% 40%;background:radial-gradient(80% 90% at 30% 20%,rgba(255,255,255,.28),transparent 70%);pointer-events:none}
+.gl49 button.gl49key.main::before{background:radial-gradient(80% 90% at 30% 20%,rgba(255,255,255,.55),transparent 70%)}
+.gl49keylbl{position:relative;white-space:nowrap;line-height:1!important;padding:0!important;margin:0!important}
+.gl49 button.gl49key:active{transform:translateY(1px)}
+.gl49 button:focus-visible{outline:2px solid #fff!important}
+.gl49 div.gl49time{font:400 13px/1.3 GLJost,system-ui,sans-serif!important;color:var(--ink3)!important;margin:10px 0 0!important}
+.gl49.quiet .gl49core{opacity:1;transform:none;animation:none!important}
+.gl49.quiet .gl49rise,.gl49.quiet .gl49seg{transition:none!important}
+@media(prefers-reduced-motion:reduce){.gl47sheet.gl49{transition:none!important}}
+@media(max-width:370px){.gl49 div.gl49name{font-size:40px!important}:is(#resultOverlay,#ring31) .gl49 button.gl49key.main{font-size:16px!important}:is(#resultOverlay,#ring31) .gl49 button.gl49key{font-size:14px!important}.gl49lbls{font-size:12px}}
+@media(max-height:620px){:is(#resultOverlay,#ring31) .gl47sheet.gl49{padding-top:52px!important}.gl49medal{width:92px;height:92px;margin-left:-46px;top:-46px}.gl49 div.gl49name{font-size:36px!important}.gl49scale{margin:14px 0 6px}.gl49lum{margin-top:8px}.gl49lum b{font-size:28px}.gl49acts{margin-top:10px}}

@@ -1,0 +1,24 @@
+
+#ring31 section{position:relative;flex-shrink:0}
+#ring31 section canvas{position:absolute;pointer-events:none;top:0;left:0;width:100%;height:auto;max-width:none}
+#ring31 section.zoom canvas{width:215%}
+#ring31 section.mesh37 svg{position:relative}
+#ring31 section.mesh37 svg>rect,#ring31 section.mesh37 svg>circle:first-of-type{fill:transparent}
+#ring31 section.mesh37 [data-cell]>path:first-child{fill:transparent}
+#ring31 section.mesh37 [data-cell]>g:nth-child(2){opacity:0}
+#ring31 section.won canvas{animation:r31flash 1.45s ease-out}
+#ring31 section [data-cell]:active{opacity:.67}
+#ring31 section [data-cell]>path:first-child{stroke:transparent;stroke-width:2.1;pointer-events:all}
+#ring31 .pick36 small{font-size:13px}
+#ring31 .pick36 article button{touch-action:manipulation}
+#ring31 .pick36 article button small{color:#ffe1a1}
+#ring31 #r31done button{min-height:44px;margin:2px}
+#ring31 #r31done:has(button+button){display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+#ring31 #r31done button+button{font-size:13px}
+#ring31 main{padding-inline:6px}
+#ring31 header h2{font-size:clamp(18px,6vw,28px)}
+#ring31 nav button{padding:6px 2px}
+#ring31 header,#ring31 nav,#ring31 .tabs35{gap:3px}
+#ring31 .tabs35 button{min-height:44px}
+#ring31 section.zoom{overscroll-behavior:contain}
+@media(max-height:760px){#ring31 main{gap:3px;padding-block:4px}#ring31 p{font-size:12px}#ring31 section{width:min(100%,46dvh)}}

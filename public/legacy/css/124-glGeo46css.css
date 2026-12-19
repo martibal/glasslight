@@ -1,0 +1,13 @@
+
+#ring31.cp40Playing section.geo46on{overflow:hidden!important;touch-action:none}
+#ring31.cp40Playing section.geo46on>svg{visibility:hidden;pointer-events:none}
+#ring31.cp40Playing section.geo46on>canvas.geo46{position:fixed!important;inset:0!important;left:0!important;top:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;touch-action:none;cursor:pointer;pointer-events:auto!important;z-index:0}
+#ring31.cp40Playing main>:not(section){position:relative;z-index:2}
+#ring31.cp40Playing section.geo46on{z-index:auto;contain:none!important;transform:none!important}
+#ring31.cp40Playing section.geo46on.zoom>svg{width:100%}
+#ring31 .geo46cel{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:0;transition:opacity .6s}
+#ring31 .geo46cel.on{opacity:1}
+#ring31 main{position:relative;z-index:1}
+#ring31,#ring31 section,#ring31 canvas.geo46{-webkit-tap-highlight-color:transparent;tap-highlight-color:transparent;outline:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#ring31 canvas.geo46:focus,#ring31 section:focus{outline:none}
+#ring31 #p4more section.p4sheet{aspect-ratio:auto!important;width:min(100%,590px)!important;height:auto!important;min-height:0!important;margin:11px 0 0!important;flex:none!important;overflow:auto!important;order:0!important;max-height:calc(100dvh - env(safe-area-inset-top,0px))!important;display:flex!important;position:static!important}

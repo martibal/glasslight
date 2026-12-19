@@ -1,0 +1,1 @@
+(()=>{requestHint32=gl27HintMenu=glRevealMenu;gl27TakeHint=glRevealMenu;advanceHint32=()=>{};glRevealToolbarLabel();})();

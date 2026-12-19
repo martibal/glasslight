@@ -1,0 +1,6 @@
+
+#ring31.cp40Playing main{container-type:inline-size}
+#ring31.cp40Playing section{display:block;position:relative;flex:0 1 auto;min-width:0;min-height:0;width:min(100%,53dvh);aspect-ratio:1;height:auto;max-height:none;margin:auto;overflow:auto}
+#ring31.cp40Playing section>svg{display:block;position:relative;width:100%;height:auto;max-width:none;max-height:none;margin:0;aspect-ratio:1}
+#ring31.cp40Playing section>canvas{position:absolute;inset:0 auto auto 0;width:100%;height:auto;max-width:none;max-height:none;margin:0;aspect-ratio:1}
+#ring31.cp40Playing section.zoom>svg,#ring31.cp40Playing section.zoom>canvas{width:215%;max-width:none}
