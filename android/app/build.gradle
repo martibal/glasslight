@@ -50,6 +50,11 @@ android {
         noCompress += ['webp', 'woff2', 'png']
     }
     buildTypes {
+        debug {
+            // The test APK installs next to the Play version instead of replacing it.
+            applicationIdSuffix ".test"
+            versionNameSuffix "-test"
+        }
         release {
             if (keystorePath) signingConfig signingConfigs.release
             minifyEnabled true

@@ -84,6 +84,14 @@ jobs:
           GL_KEY_ALIAS: ${{ secrets.GL_KEY_ALIAS }}
           GL_KEY_PASSWORD: ${{ secrets.GL_KEY_PASSWORD }}
         run: ./gradlew --no-daemon bundleRelease assembleDebug
+      - name: Check the packages
+        run: |
+          AAPT=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2
+          "$AAPT" dump badging android/app/build/outputs/apk/debug/app-debug.apk | grep -E "^package:|targetSdkVersion|uses-permission" | tee -a "$GITHUB_STEP_SUMMARY"
+          unzip -l android/app/build/outputs/apk/debug/app-debug.apk | grep -q "assets/public/index.html"
+          unzip -l android/app/build/outputs/bundle/release/app-release.aab | grep -q "base/assets/public/legacy/js/063.js"
+          for f in $(unzip -Z1 android/app/build/outputs/apk/debug/app-debug.apk | grep '\.dex$'); do unzip -p android/app/build/outputs/apk/debug/app-debug.apk "$f"; done | grep -aq GlasslightBilling
+          echo "packages contain the game and the billing plugin"
       - name: Report
         run: |
           ls -la android/app/build/outputs/bundle/release android/app/build/outputs/apk/debug
