@@ -1,9 +1,11 @@
-// Android app shell: hardware back button, splash screen and saving when the app goes away.
+// Android app shell: hardware back button, splash screen, saving when the app goes away,
+// and file export through the share sheet.
 // In a browser this module does nothing.
 
 import { App } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { SplashScreen } from '@capacitor/splash-screen';
+import { installNativeFiles } from './files';
 
 declare function write35(): boolean;
 
@@ -33,6 +35,7 @@ export function goBack(): boolean {
 export async function startShell(): Promise<void> {
   if (!Capacitor.isNativePlatform()) return;
   document.documentElement.classList.add('glNative');
+  installNativeFiles();
   await App.addListener('backButton', () => {
     if (!goBack()) void App.minimizeApp();
   });
