@@ -1,0 +1,26 @@
+
+#browse35:not([hidden]){padding-top:0!important}
+#browse35 .nav35{position:sticky!important;top:0;left:auto;right:auto;width:auto;padding-left:0;padding-right:0;margin:0 0 10px!important;grid-template-columns:48px minmax(0,1fr) max-content!important}
+#browse35 #browseTitle35{font-size:17px;line-height:20px}
+#browse35 .wallet45{display:none!important}
+#browse35 .gl28FamilyHeader{gap:6px;margin-top:0;margin-bottom:9px}
+#browse35 .gl15FamilyIntro{display:flex;align-items:center;gap:9px;min-height:56px}
+#browse35 .gl15FamilyIntro .gl12FamilyArt{flex:0 0 58px;width:58px;height:58px;min-height:0;aspect-ratio:1;margin:0}
+#browse35 .gl15FamilyInfo{display:grid;gap:2px;min-width:0}
+#browse35 .gl15FamilyInfo strong{font-size:15px;line-height:18px}
+#browse35 .gl15FamilyInfo small{font-size:11px;line-height:14px}
+#browse35 .gl28Total{font-size:14px;text-align:left}
+#browse35 .gl28FamilyHeader .gl12Primary{min-height:40px;padding:6px 12px}
+#browse35 .gl28Chapters{gap:8px}
+#browse35 .gl28ChapterRow{border-radius:12px;height:56px;min-height:56px;margin:0!important}
+#browse35 .gl28ChapterRow:has(.gl28Actions){height:auto}
+#browse35 .gl28RowMain{height:54px;min-height:54px;padding:3px 9px;gap:6px;grid-template-columns:16px minmax(0,1fr) 15px}
+#browse35 .gl28RowBody{gap:2px}
+#browse35 .gl28RowTitle strong{font-size:14px}
+#browse35 .gl28Stars{font-size:11px}
+#browse35 .gl28Requirement{font-size:11px;line-height:14px}
+#browse35 .gl28ChapterRow.current{display:block}
+#browse35 .gl28RowContinue{width:auto;min-height:40px;margin:0 8px 0 0;padding:5px 9px;font-size:12px;white-space:nowrap}
+#browse35 .gl28Actions{padding:0 9px 6px 31px;gap:2px}
+#browse35 .gl15StarLink{display:block;min-height:34px;width:100%;text-align:left;padding:4px 0;border:0;background:none;text-decoration:underline;color:#c2cddd;box-shadow:none;margin:0;font-size:11px}
+#browse35 .gl28Unlock{min-height:36px}

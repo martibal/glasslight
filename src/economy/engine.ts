@@ -1,0 +1,102 @@
+// Glasslight economy engine.
+//
+// One rule drives everything: a board pays for the time it takes. A gold solve pays
+// `rate` lumen per minute of the board's time budget, silver and bronze a fixed share of gold.
+// Every price for access (chapters, single boards, archive days) is derived from those rewards,
+// so access always costs a little more than the board pays back. Shop prices are fixed in config.
+//
+// The legacy game reads the same config through window.GLEconomy (public/legacy/js/economy.js,
+// generated from config.json). These functions mirror the legacy formulas one to one, and
+// tests/economy.test.ts checks them against the reward table the game ships with.
+
+import raw from './config.json';
+
+export type Rank = 0 | 1 | 2 | 3; // none, bronze, silver, gold
+export type Mode = 'normal' | 'daily' | 'daily2' | 'archive' | 'archive2' | 'master';
+export type PackKind = 'week' | 'month';
+
+export interface EconomyConfig {
+  version: string;
+  rate: number;
+  ratios: [number, number, number, number];
+  minBoard: number;
+  dailyMultiplier: number;
+  masterMultiplier: number;
+  streakStep: number;
+  streakCap: number;
+  access: number;
+  minAccess: number;
+  archive: number;
+  minArchive: number;
+  freeze: number;
+  reveal: number;
+  twoLights: number;
+  archivePacks: Record<PackKind, { days: number; min: number; factor: number }>;
+  prices: Record<string, number>;
+  products: Record<string, { lumen: number; discover_hints?: number }>;
+  early: [number, number][];
+  packs: Record<string, number>;
+}
+
+export const config = raw as unknown as EconomyConfig;
+if (config.ratios.length !== 4) throw new Error("economy config: ratios must have 4 entries");
+
+/** Round half to even, the rule the shipped reward table was generated with (10.5 -> 10, 6.5 -> 6). */
+export function roundHalfEven(x: number): number {
+  const f = Math.floor(x);
+  const d = x - f;
+  if (Math.abs(d - 0.5) < 1e-9) return f % 2 === 0 ? f : f + 1;
+  return Math.round(x);
+}
+
+/** Rewards [none, bronze, silver, gold] for a board with this time budget in seconds. */
+export function rewardsFor(seconds: number, c: EconomyConfig = config): [number, number, number, number] {
+  const r = roundHalfEven;
+  const gold = Math.max(c.minBoard, r((c.rate * seconds) / 60));
+  return [0, Math.max(c.minBoard, r(gold * c.ratios[1])), Math.max(c.minBoard, r(gold * c.ratios[2])), gold];
+}
+
+export function multiplier(mode: Mode, c: EconomyConfig = config): number {
+  if (mode === 'daily' || mode === 'daily2') return c.dailyMultiplier;
+  if (mode === 'master') return c.masterMultiplier;
+  return 1;
+}
+
+/** What a solve pays, given the board's base reward table. Archive days pay like normal boards. */
+export function payout(rewards: readonly number[], rank: Rank, mode: Mode = 'normal', c: EconomyConfig = config): number {
+  return Math.round((rewards[rank] ?? 0) * multiplier(mode, c));
+}
+
+/** Daily streak bonus for a streak of `days` days. */
+export function streakBonus(days: number, c: EconomyConfig = config): number {
+  return Math.min(c.streakCap, c.streakStep * days);
+}
+
+/** Round to the nearest 5, never below 5. */
+export const round5 = (x: number): number => Math.max(5, Math.round(x / 5) * 5);
+
+/** Price to open one locked board. */
+export function singleAccessPrice(gold: number, c: EconomyConfig = config): number {
+  return Math.max(c.minAccess, round5(c.access * gold));
+}
+
+/** Price to open a set of locked boards at once (a chapter, or what is left of it). */
+export function bundleAccessPrice(golds: readonly number[], c: EconomyConfig = config): number {
+  if (!golds.length) return 0;
+  return Math.max(25, round5(c.access * golds.reduce((s, g) => s + g, 0)));
+}
+
+/** Price to replay one missed daily board from the archive. */
+export function archiveDayPrice(gold: number, c: EconomyConfig = config): number {
+  return Math.max(c.minArchive, round5(c.archive * gold));
+}
+
+/** Price of an archive pack covering these missed days, or null when too few days are missing. */
+export function archivePackPrice(golds: readonly number[], kind: PackKind, c: EconomyConfig = config): number | null {
+  const p = c.archivePacks[kind];
+  if (golds.length < p.min) return null;
+  const days = golds.slice(0, p.days);
+  return round5(p.factor * days.reduce((s, g) => s + archiveDayPrice(g, c), 0));
+}
+
+export const shopTotal = (c: EconomyConfig = config): number => Object.values(c.prices).reduce((s, p) => s + p, 0);

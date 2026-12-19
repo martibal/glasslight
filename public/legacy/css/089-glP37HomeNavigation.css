@@ -1,0 +1,28 @@
+
+/* Two independent 44px controls. Keep the old back element/handler and existing dialog lifecycle. */
+#game35 .gameNav35 .glP37NavPair,#browse35 .nav35 .glP37NavPair{display:flex;align-items:center;gap:4px;justify-content:flex-start;width:92px;min-width:92px;max-width:92px;flex:none;}
+#game35 .gameNav35 .glP37NavPair>button,#browse35 .nav35 .glP37NavPair>button{box-sizing:border-box;flex:0 0 44px;width:44px!important;min-width:44px!important;max-width:44px;height:44px!important;min-height:44px!important;padding:0!important;margin:0!important;display:grid;place-items:center;}
+#browse35 #glP37BrowseHome{border:1px solid #ffffff19;border-radius:12px;background:#ffffff09;color:#f5f3ee;}
+#game35 #glP37GameHome{background:linear-gradient(var(--gl-surface),var(--gl-surface)),#0e1430f5!important;color:var(--gl-text);border:0;box-shadow:inset 0 1px var(--gl-edge-top),var(--gl-shadow);}
+#game35 #glP37GameHome svg,#browse35 #glP37BrowseHome svg{width:24px;height:24px;display:block;}
+#browse35 .nav35,#browse35 .nav35:has(#gl12Wallet:not([hidden])){grid-template-columns:92px minmax(0,1fr) max-content!important;gap:4px!important;}
+#browse35 #browseTitle35{min-width:0;overflow-wrap:anywhere;}
+html #game35 .gameNav35,html:is(:not([data-gl35-scale]),[data-gl35-scale="1"],[data-gl35-scale]) #game35 .gameNav35{grid-template-columns:92px minmax(0,1fr) minmax(64px,max-content)!important;gap:4px!important;}
+#game35 .gameNav35 .glP37NavPair{grid-column:1;grid-row:1;align-self:center;}
+#game35 .gameNav35>div{grid-column:2;grid-row:1;}
+#game35 .gameNav35 #attemptClock{grid-column:3;grid-row:1;align-self:center;}
+/* On narrow screens the title and subtitle use the entire width, not the remaining space between 2 buttons and clock. */
+@media(max-width:480px){
+ html #game35 .gameNav35,html:is(:not([data-gl35-scale]),[data-gl35-scale="1"],[data-gl35-scale]) #game35 .gameNav35{grid-template-columns:92px minmax(0,1fr) minmax(64px,max-content)!important;grid-template-rows:44px auto;align-items:center!important;gap:2px 4px!important;height:auto!important;min-height:0!important;padding-block:0!important;}
+ html #game35 .gameNav35>div,html:is(:not([data-gl35-scale]),[data-gl35-scale="1"],[data-gl35-scale]) #game35 .gameNav35>div{grid-column:1/-1;grid-row:2;position:static!important;height:auto!important;display:flex!important;flex-direction:column;align-items:stretch!important;justify-content:center;min-width:0;}
+ html #game35 .gameNav35 #gameChapter35,html:is(:not([data-gl35-scale]),[data-gl35-scale="1"],[data-gl35-scale]) #game35 .gameNav35 #gameChapter35{position:static!important;inset:auto!important;margin:2px 0 0!important;text-align:center;min-width:0;}
+ html #game35 .gameNav35 #attemptClock,html:is(:not([data-gl35-scale]),[data-gl35-scale="1"],[data-gl35-scale]) #game35 .gameNav35 #attemptClock{margin:0!important;align-self:center!important;}
+ html:is(:not([data-gl35-scale]),[data-gl35-scale="1"]) #game35 #gameLevel35{white-space:nowrap!important;text-wrap:nowrap!important;}
+}
+@media(min-width:481px){#game35 .gameNav35>div{min-width:0;}#game35 .gameNav35 #gameChapter35{white-space:normal!important;}}
+
+/* RC3: full-bleed header backing only; retain grid, safe-area, controls and hit targets. */
+#browse35 .nav35, #game35 .gameNav35 {isolation:isolate;background:transparent!important;box-shadow:none!important;}
+#browse35 .nav35::before {content:"";position:absolute;inset-block:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;pointer-events:none;background:#0e1430;}
+#browse35 .nav35::before {box-shadow:0 4px 16px #080c1980;}
+#game35 .gameNav35::before {content:none!important;display:none!important;}

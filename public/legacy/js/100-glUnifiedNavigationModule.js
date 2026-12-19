@@ -1,0 +1,18 @@
+(()=>{'use strict';
+ const tr=(nb,en)=>GL34.language==='en'?en:nb;
+ const homeSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg>',backSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>';
+ // Reuse the game's own pause, persistence and cleanup route. Never invoke a Back callback for Home.
+ const directHome=()=>{if(gl19PendingDialog)gl19CloseDialog(false);if(gl11Dialog)gl11CloseIntro();if(!p4Sheet.hidden)p4Close();gl27CloseGate();gl19CancelBuy();GLP36Lifecycle.cancelPending(gl27PendingBuy);gl27PendingBuy=null;glA4MenuReturn=null;glA4GameReturn=null;return openHome35();};
+ function soundBack(){const d=document.getElementById('glSoundPopup');if(d?.open){d.querySelector('.gsp-close')?.click();return true;}return false;}
+ const oldBack=gl12BackAction;gl12BackAction=function(...a){if(soundBack())return;return oldBack(...a);};
+ document.addEventListener('click',e=>{const b=e.target.closest?.('[data-gl-direct-home]');if(!b)return;e.preventDefault();e.stopPropagation();directHome();});
+ // Existing shared buttons: explicitly bind current wrappers, which preserve the active chapter on Back.
+ const gameBack=document.getElementById('homeBtn35'),gameHome=document.getElementById('glP37GameHome'),browseHome=document.getElementById('glP37BrowseHome');
+ if(gameBack)gameBack.onclick=()=>gl12BackAction();if(gameHome)gameHome.onclick=directHome;if(browseHome)browseHome.onclick=directHome;
+ const navTargets=[['#p4more .p4sheet',()=>p4Close()],['#gl19Dialog>section',()=>gl19CloseDialog(false)],['.gl11IntroOverlay>.gl11IntroPanel',()=>{if(gl27GateOverlay)gl27CloseGate();else if(gl11Dialog)gl11CloseIntro();}],['#a5hintSheet .p4sheet',el=>{const close=el.querySelector('button[id*="lose"],button[id*="ancel"]');if(close)close.click();else if(typeof gl12BackAction==='function')gl12BackAction();}],['#resultCard',()=>gl12BackAction()]];
+ function setLabels(pair){const b=pair.querySelector('[data-gl-modal-back]'),h=pair.querySelector('[data-gl-direct-home]');if(b){b.setAttribute('aria-label',tr('Tilbake','Back'));b.title=tr('Tilbake','Back');}if(h){h.setAttribute('aria-label',tr('Hjem','Home'));h.title=tr('Hjem','Home');}}
+ function attach(el,back){if(el.querySelector(':scope > .glUnifiedModalNav'))return;const pair=document.createElement('div');pair.className='glUnifiedModalNav';const b=document.createElement('button'),h=document.createElement('button');b.type=h.type='button';b.setAttribute('data-gl-modal-back','');h.setAttribute('data-gl-direct-home','');b.innerHTML=backSvg;h.innerHTML=homeSvg;b.onclick=()=>back(el);pair.append(b,h);setLabels(pair);el.prepend(pair);}
+ function sync(){for(const [q,back] of navTargets)for(const el of document.querySelectorAll(q))attach(el,back);}
+ sync();new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches?.('.gl11IntroOverlay,#p4more,#gl19Dialog,#a5hintSheet,#resultCard')||n.querySelector?.('.gl11IntroOverlay,#p4more,#gl19Dialog,#a5hintSheet,#resultCard')))))sync();}).observe(document.body,{childList:true,subtree:true});
+ document.addEventListener('gl34language',()=>{for(const el of document.querySelectorAll('.glUnifiedModalNav'))setLabels(el);});
+})();

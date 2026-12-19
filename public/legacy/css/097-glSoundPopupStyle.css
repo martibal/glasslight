@@ -1,0 +1,19 @@
+
+#glSoundPopup{position:fixed;inset:0;margin:auto;width:min(calc(100% - 24px),560px);max-width:none;height:min(calc(100dvh - 32px),900px);max-height:none;padding:0;border:1px solid #ffffff24;border-radius:12px;background:#121d2c;color:#F0EDE6;box-shadow:none;overflow:hidden;box-sizing:border-box;font:14px/1.35 system-ui,sans-serif}
+#glSoundPopup::backdrop{background:rgba(5,10,18,.72)}
+#glSoundPopup[open]{display:flex;flex-direction:column}
+#glSoundPopup .gsp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid #ffffff1f;flex:none}
+#glSoundPopup h2{margin:0;font:500 25px/1.2 Fraunces,Georgia,serif;color:#F0EDE6;letter-spacing:0;text-shadow:none}
+#glSoundPopup button{box-shadow:none!important;text-shadow:none!important;transform:none!important;margin:0!important;min-width:0;cursor:pointer;font:600 13px/1.2 system-ui,sans-serif;box-sizing:border-box}
+#glSoundPopup .gsp-close,#glSoundPopup .gsp-play{width:44px;height:44px;min-height:44px;flex:none;padding:0!important;display:grid;place-items:center;background:transparent!important;color:#D9C398!important;border:1px solid #ffffff20!important;border-radius:6px}
+#glSoundPopup .gsp-close{font-size:25px!important;border:0!important;color:#F0EDE6!important}
+#glSoundPopup .gsp-info{flex:none;padding:9px 14px;border-bottom:1px solid #ffffff13;display:flex;gap:8px;align-items:center;justify-content:space-between;color:#A2ADBD;font-size:12px;min-height:40px}
+#glSoundPopup .gsp-info span:first-child{min-width:0;overflow-wrap:anywhere}#glSoundPopup .gsp-balance{white-space:nowrap;color:#D9C398}
+#glSoundPopup .gsp-list{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;flex:1;min-height:0;padding:0 12px 12px;scrollbar-width:thin;scrollbar-color:#526174 transparent}
+#glSoundPopup .gsp-row{display:grid;grid-template-columns:44px minmax(0,1fr) 106px;align-items:center;gap:9px;min-height:66px;padding:9px 0;border-bottom:1px solid #ffffff1b}
+#glSoundPopup .gsp-name{font-size:14px;font-weight:600;color:#F0EDE6;overflow-wrap:anywhere}#glSoundPopup .gsp-detail{font-size:11px;color:#A2ADBD;margin-top:3px}#glSoundPopup .gsp-action{height:44px;min-height:44px;width:106px;padding:4px!important;border-radius:6px;border:1px solid transparent!important;color:#121822!important;background:#D9C398!important;white-space:normal;overflow-wrap:anywhere}
+#glSoundPopup .gsp-action.gsp-active{background:#D9C39824!important;border-color:#D9C39880!important;color:#F0EDE6!important;opacity:1!important;cursor:default}
+#glSoundPopup .gsp-action:disabled:not(.gsp-active){opacity:.45!important;cursor:default}#glSoundPopup .gsp-play:disabled{opacity:.3!important;cursor:default}
+#glSoundPopup .gsp-play svg{width:17px;height:17px;pointer-events:none}#glSoundPopup .gsp-row[data-active="true"] .gsp-name{color:#D9C398}
+#glSoundPopup button:focus-visible{outline:2px solid #E6C16E;outline-offset:2px}
+@media(max-width:330px){#glSoundPopup .gsp-row{grid-template-columns:40px minmax(0,1fr) 92px;gap:6px}#glSoundPopup .gsp-action{width:92px;font-size:12px}#glSoundPopup .gsp-play{width:40px}}

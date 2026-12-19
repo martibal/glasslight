@@ -1,20 +1,18 @@
-import {defineConfig, type Plugin} from 'vite';
-import {viteSingleFile} from 'vite-plugin-singlefile';
+import { readFileSync } from 'node:fs';
+import { defineConfig } from 'vite';
 
-/** Developer-only markup and styles live between master:start / master:end markers. */
-export const MASTER_BLOCKS = [/<!-- master:start -->[\s\S]*?<!-- master:end -->/g, /\/\* master:start \*\/[\s\S]*?\/\* master:end \*\//g];
-export function stripMasterBlocks(text: string): string { return MASTER_BLOCKS.reduce((t, re) => t.replace(re, ''), text); }
+const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string };
 
-/** Production builds (every mode except "master") must not ship the Master Edition or stats UI. */
-function stripDeveloperUi(): Plugin {
-  let active = false;
-  return {
-    name: 'glasslight-strip-developer-ui',
-    enforce: 'pre',
-    configResolved(config) { active = config.command === 'build' && config.mode !== 'master'; },
-    transformIndexHtml: {order: 'pre', handler: html => (active ? stripMasterBlocks(html) : html)},
-    transform(code, id) { return active && id.endsWith('.css') ? stripMasterBlocks(code) : null; },
-  };
-}
-
-export default defineConfig({base: './', plugins: [stripDeveloperUi(), viteSingleFile()], build: {target: 'es2022', assetsInlineLimit: 100000000}});
+export default defineConfig({
+  // Relative URLs, so the build also runs from a file path or inside an Android WebView.
+  base: './',
+  define: { __APP_VERSION__: JSON.stringify(pkg.version) },
+  build: {
+    target: 'es2022',
+    // The legacy scripts in public/ are copied as they are. Only src/ is bundled.
+    assetsInlineLimit: 0,
+    chunkSizeWarningLimit: 2000,
+  },
+  server: { port: 5173 },
+  preview: { port: 4173 },
+});

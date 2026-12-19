@@ -1,0 +1,14 @@
+
+/* A: match the established Colours selection, including a non-colour cue. Scope to Settings. */
+#browse35 #browseContent35 .gl15fSettings :is(.gl35Options,.glDQuality,.gl15fSegments)>button[aria-pressed]{position:relative;box-sizing:border-box;padding-inline-end:30px!important;min-height:44px!important;white-space:normal!important;}
+#browse35 #browseContent35 .gl15fSettings :is(.gl35Options,.glDQuality,.gl15fSegments)>button[aria-pressed="true"]{background:#f4c66d!important;color:#292317!important;border:1px solid #ffdfa0!important;box-shadow:none!important;}
+#browse35 #browseContent35 .gl15fSettings :is(.gl35Options,.glDQuality,.gl15fSegments)>button[aria-pressed="true"]::after{content:"✓";position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);color:currentColor;font-weight:800;pointer-events:none;}
+/* B: 13 CSS px at 100%, scaled by the existing accessibility preference; no shrink-to-fit. */
+html #game35 .gameNav35 #gameChapter35{font-size:max(13px,var(--gl35-chapter-font,13px))!important;line-height:1.22!important;display:block;white-space:normal!important;text-wrap:wrap!important;overflow-wrap:normal!important;}
+html:is(:not([data-gl35-scale]),[data-gl35-scale="1"]) #game35 .gameNav35 #gameChapter35{white-space:nowrap!important;text-wrap:nowrap!important;}
+@media(max-width:420px){
+ html:is(:not([data-gl35-scale]),[data-gl35-scale="1"]) #game35 .gameNav35{position:relative;align-items:start;}
+ html:is(:not([data-gl35-scale]),[data-gl35-scale="1"]) #game35 .gameNav35>div{position:static!important;height:48px;display:flex;flex-direction:column;justify-content:center;align-items:center;}
+ html:is(:not([data-gl35-scale]),[data-gl35-scale="1"]) #game35 .gameNav35 #attemptClock{align-self:start;margin-top:4px;}
+ html:is(:not([data-gl35-scale]),[data-gl35-scale="1"]) #game35 .gameNav35 #gameChapter35{position:absolute;left:0;right:0;bottom:0;margin:0;text-align:center;}
+}

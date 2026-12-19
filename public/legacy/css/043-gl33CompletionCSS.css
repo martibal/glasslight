@@ -1,0 +1,16 @@
+
+body.celebrating #game35 #resultOverlay:not([hidden]){pointer-events:none!important;z-index:49!important}
+body.celebrating #game35 #resultCard,body.celebrating #game35 #resultCard .a4resultHandle{pointer-events:auto!important}
+body.celebrating #game35 :is(.gameNav35,#faceControls,#guide32,#lesson32,#practice34){opacity:0!important;pointer-events:none!important;transition:opacity 200ms ease;}
+body.celebrating.gl33-inspecting #game35 #glMainCanvas{pointer-events:auto!important;touch-action:none!important;}
+body.celebrating #gl30Bench{top:105px;bottom:auto;}
+body.celebrating #gl30Bench button:not(:nth-last-child(-n+2)){display:none;}
+body.celebrating #game35 #resultCard{pointer-events:auto;animation:a4ResultIn var(--gl33-slide,1200ms) var(--gl-ease) both!important;touch-action:pan-y;}
+body.celebrating #game35 #resultCard.gl33-settled{animation:none!important;transform:translateY(0);transition:transform 220ms var(--gl-ease)}
+body.celebrating #game35 #resultCard.gl33-collapsed{transform:translateY(calc(100% - 64px - env(safe-area-inset-bottom,0px)))!important;overflow:hidden!important}
+body.celebrating #game35 #resultCard.gl33-dragging{transition:none!important;transform:translateY(var(--gl33-drag,0px))!important;}
+#game35 #resultCard .a4resultHandle{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:44px;min-height:44px;padding:0;margin:0 0 4px;border:0;background:transparent;color:var(--gl-text-secondary);font:500 12px/16px var(--gl-font-body);touch-action:none;cursor:grab;box-shadow:none;}
+#game35 #resultCard .a4resultHandle::before{content:"";width:36px;height:4px;border-radius:4px;background:#ffffff68;}
+#game35 #resultCard .secondary{grid-template-columns:1.4fr 1fr!important;}
+#game35 #resultCard .secondary #nextBoard26{order:-1;background:linear-gradient(180deg,#FFD27A,#E9A23B)!important;color:#31230F!important;}
+@media(prefers-reduced-motion:reduce){body.celebrating #game35 #resultCard{animation:a4ResultFade var(--gl33-slide,1200ms) linear both!important;}body.celebrating #game35 #resultCard.gl33-settled{animation:none!important;transition:none!important;}}

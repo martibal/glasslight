@@ -1,0 +1,9 @@
+
+#browse35 .gl15bPackIntro{display:block}
+#browse35 .gl15cMaster small{white-space:nowrap;overflow-wrap:normal;font-size:11px;letter-spacing:0}html[lang=en] #browse35 .gl15cMaster small{white-space:normal;overflow-wrap:anywhere}
+#browse35 .gl15bPackImage{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:9px;background:radial-gradient(ellipse,#31465d88,#121c2b00 70%)}
+#browse35 .gl15bPackIntro small{line-height:1.4}
+#browse35 .gl15bPackCard .gl12Primary:disabled{opacity:.45}
+#browse35 .gl15bExamples{display:grid;gap:10px;margin:10px 0 16px}
+#browse35 .gl15bExamples figure{margin:0;padding:9px;border:1px solid #ffffff25;border-radius:12px;background:#1c2941b8}
+#browse35 .gl15bExamples figcaption{padding:6px 0 2px;text-align:center;color:#dce3ee;font-size:12px}

@@ -1,0 +1,30 @@
+
+/* A4: only the requested home fit, back control and completion presentation. */
+#home35 .a4-main{padding-bottom:calc(var(--nav-height) + var(--safe-bottom) + 16px)!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:none;min-height:0!important}
+#home35 .a4-main::-webkit-scrollbar{display:none}
+#home35 #hero35{height:min(38dvh,var(--a4-fit-hero,38dvh))!important;min-height:0!important}
+#game35 #homeBtn35,#game35 #homeBtn35:hover,#game35 #homeBtn35:focus,#game35 #homeBtn35[aria-pressed=true]{background:linear-gradient(var(--gl-surface),var(--gl-surface)),#0e1430f5!important;border:0!important;color:var(--gl-text)!important;box-shadow:inset 0 1px var(--gl-edge-top),var(--gl-shadow)!important}
+#game35 #homeBtn35:active{background:linear-gradient(var(--gl-surface),var(--gl-surface)),#0e1430f5!important;filter:brightness(.96);box-shadow:none!important}
+#game35 #homeBtn35:disabled{opacity:.38;pointer-events:none;box-shadow:none!important}
+#game35 #p4toolbar,#game35 .p4status,#game35 #completedNext35{transition:opacity 200ms var(--gl-ease),transform 200ms var(--gl-ease)}
+body.celebrating #game35 #p4toolbar,body.celebrating #game35 #completedNext35{opacity:0;transform:translateY(6px);pointer-events:none!important}
+body.celebrating #game35 .p4status{opacity:0;transform:translateY(-4px);pointer-events:none!important}
+@media(prefers-reduced-motion:reduce){#game35 #p4toolbar,#game35 .p4status,#game35 #completedNext35{transition:none!important;transform:none!important}}
+#game35 #resultOverlay[hidden],#game35 #skipCelebration[hidden]{display:none!important}
+body.celebrating #game35 #resultOverlay:not([hidden]){position:fixed!important;inset:0!important;z-index:49!important;display:flex!important;align-items:flex-end!important;justify-content:center!important;padding:0!important;background:transparent!important;overflow:hidden!important}
+#game35 #resultCard{max-width:590px!important;width:100%!important;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 16px)!important;overflow:auto!important;box-sizing:border-box;border-radius:28px 28px 0 0!important;padding:12px 20px calc(16px + env(safe-area-inset-bottom,0px))!important;background:linear-gradient(#ffffff14,#ffffff14),#0e1430ed!important;box-shadow:var(--gl-shadow),inset 0 1px var(--gl-edge-top)!important;animation:a4ResultIn 400ms var(--gl-ease) both!important}
+@keyframes a4ResultIn{from{transform:translateY(100%)}to{transform:translateY(0)}}
+#game35 #resultCard .a4resultHandle{width:36px;height:4px;margin:0 auto 12px;border-radius:4px;background:#ffffff45}
+#game35 #resultCard .stars,#game35 #resultCard #playAgain,#game35 #resultCard #replayCelebration,#game35 #resultCard #inspectBoard,#game35 #resultCard #resultRule45,#game35 #resultCard #resultMastery34,#game35 #resultCard .resultStats>div:nth-child(n+2){display:none!important}
+#game35 #resultCard .resultStats{grid-template-columns:1fr;border:0;margin:12px 0;padding:0}
+#game35 #resultCard #resultTitle{font:800 26px/32px var(--gl-font-title);margin:0 0 4px}
+#game35 #resultCard #resultSubtitle{margin:0 0 8px}
+#game35 #resultCard #resultEconomy45{padding:0;margin:8px 0;background:none;border:0}
+#game35 #resultCard #resultAward45{margin:8px 0;color:var(--gl-text)}
+#game35 #resultCard #p4targets{white-space:pre-line;text-align:center;margin:12px 0;color:var(--gl-text-secondary)}
+#game35 #resultCard .secondary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 0}
+#game35 #resultCard .secondary #nextBoard26,#game35 #resultCard .secondary #p4resHome{min-height:48px!important;width:100%!important;margin:0!important;font:700 16px/22px var(--gl-font-body);border-radius:12px}
+#game35 #resultCard .secondary #nextBoard26[hidden]{display:none!important}
+body.celebrating #game35 #skipCelebration:not([hidden]){min-height:48px!important;border:0;border-radius:12px;color:var(--gl-text);background:linear-gradient(#ffffff14,#ffffff14),#0e1430db;font:600 14px/18px var(--gl-font-body)!important;box-shadow:var(--gl-shadow);right:16px!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
+@media(prefers-reduced-motion:reduce){#game35 #resultCard{animation:a4ResultFade 120ms linear both!important}#game35 .p4status{transition:none}}
+@keyframes a4ResultFade{from{opacity:0}to{opacity:1}}

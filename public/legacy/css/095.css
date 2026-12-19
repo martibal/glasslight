@@ -1,0 +1,29 @@
+#atelierDraft #adHero{min-height:72px;grid-template: minmax(0,1fr)/minmax(0,1fr);isolation:isolate}
+#atelierDraft #adHero canvas.adInteractive{touch-action:none!important;cursor:grab}#atelierDraft #adHero canvas.adInteractive:active{cursor:grabbing}
+#atelierDraft #adTools{display:flex;flex:none;min-height:44px;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;color:#A2ADBD;font-size:12px}#atelierDraft #adTools button{min-height:32px;min-width:34px;color:#D9C398;padding:0 8px}#atelierDraft #adTools span{width:100%;text-align:center;font-size:11px}#atelierDraft #adTools:has(span){gap:0 9px}#atelierDraft #adLabel{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;touch-action:pan-y}#atelierDraft #adLabel button{font:32px/1 Georgia,serif;color:#D9C398}#atelierDraft #adLabel button:disabled{opacity:.22}#atelierDraft #adLabel h2{font-size:clamp(21px,6.7vw,32px);overflow-wrap:anywhere}
+#atelierDraft #adDock{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x;position:relative;gap:10px}#atelierDraft #adDock::-webkit-scrollbar{display:none}#atelierDraft #adDock button{flex:0 0 72px;min-height:76px;line-height:1.1}#atelierDraft #adDock button span:last-child{max-width:100%;overflow-wrap:anywhere}#atelierDraft #adDock .adSwatch{height:42px;width:58px;display:flex;overflow:hidden;border:1px solid #ffffff24;border-radius:3px}#atelierDraft .adSwatch i{flex:1;min-width:0}#atelierDraft .adFinaleThumb{font:26px Georgia,serif;height:42px;display:grid;place-items:center;color:#A2ADBD}#atelierDraft #adDock button.on .adFinaleThumb{color:#D9C398}#atelierDraft #adDock img.adDarkThumb{visibility:visible;background:#09101b;border:1px solid #ffffff20}#atelierDraft #adHero .adSky{width:auto!important;height:100%!important;max-width:100%!important;max-height:100%;aspect-ratio:9/16;margin:0;border-radius:0;grid-area:1/1}#atelierDraft #adHero .adSky img[hidden]{display:none!important}#atelierDraft #adHero .adLoading{z-index:2}
+@media(max-height:620px){#atelierDraft #adTools{min-height:32px;gap:0 4px}#atelierDraft #adTools button{min-height:27px}#atelierDraft #adDock button{min-height:55px;flex-basis:62px}#atelierDraft #adDock .adSwatch,#atelierDraft .adFinaleThumb{height:32px}#atelierDraft #adDock .adSwatch{width:44px}#atelierDraft #adLabel h2{font-size:23px}}
+
+/* Atelier thumbnail alignment: reserve label space below a fixed visual row. */
+#atelierDraft #adDock{align-items:stretch}
+#atelierDraft #adDock button{justify-content:flex-start;align-self:stretch;height:auto}
+#atelierDraft #adDock button>img,#atelierDraft #adDock button>.adSwatch,#atelierDraft #adDock button>.adFinaleThumb{flex:none}
+#atelierDraft #adDock button>span:last-child{display:block;flex:none;min-height:2.2em;line-height:1.1;text-align:center;align-self:stretch}
+/* Dedicate the reclaimed vertical space to the object, keeping controls outside its canvas. */
+#atelierDraft:is([data-kind=material],[data-kind=palette]) #adMain{padding:3px 12px 5px;gap:4px}
+#atelierDraft #adHero:has(.adInteractive){display:block;width:min(100%,590px);flex:1 1 0;min-height:90px}
+#atelierDraft #adHero canvas.adInteractive{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:fill!important}
+#atelierDraft:is([data-kind=material],[data-kind=palette]) #adHeader{min-height:50px;padding-block:3px}
+#atelierDraft:is([data-kind=material],[data-kind=palette]) #adTools{min-height:38px;gap:0 4px;flex-wrap:nowrap;width:100%}
+#atelierDraft:is([data-kind=material],[data-kind=palette]) #adTools button{min-height:38px;min-width:40px;padding-inline:5px}
+#atelierDraft:is([data-kind=material],[data-kind=palette]) #adTools span{width:auto;max-width:47%;text-align:left;line-height:1.2;margin-left:6px}
+#atelierDraft:is([data-kind=material],[data-kind=palette]) #adLabel{min-height:49px}
+#atelierDraft:is([data-kind=material],[data-kind=palette]) #adStatus{margin-top:1px}
+#atelierDraft:is([data-kind=material],[data-kind=palette]) #adAction{min-height:46px;gap:2px}
+#atelierDraft:is([data-kind=material],[data-kind=palette]) #adAction button{height:46px;min-height:46px}
+#atelierDraft #adAction small:empty{display:none}
+#atelierDraft:is([data-kind=material],[data-kind=palette]) #adDock{padding:5px 8px 6px;gap:3px}
+#atelierDraft[data-kind=material] #adDock button{flex:1 0 59px;min-height:64px;padding-bottom:6px}
+#atelierDraft[data-kind=material] #adDock button>span:last-child{min-height:1.2em}
+#atelierDraft[data-kind=material] #adDock img{width:min(12vw,51px);height:min(12vw,51px)}
+@media(max-height:595px){#atelierDraft #adTools span{display:none}}

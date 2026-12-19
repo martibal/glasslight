@@ -1,0 +1,9 @@
+
+#a6Outline{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+#game35 #guide32 .guideButtons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#game35 #guide32 .guideButtons button{white-space:nowrap;min-width:0;width:100%;padding:8px 4px;flex:none;min-height:48px}
+@media(max-width:300px){#game35 #guide32 .guideButtons{grid-template-columns:1fr}}
+#game35 #a5hintSheet .p4sheet{padding:12px 24px calc(env(safe-area-inset-bottom,0px) + 24px)}
+#game35 #a5hintSheet .p4handle{margin:0 auto 16px}
+#game35 #a5hintSheet h2{text-align:left}
+#game35 #resultCard #nextBoard26:not(:disabled){opacity:1!important;filter:none!important;background:linear-gradient(180deg,#FFD27A,#E9A23B)!important;color:#31230F!important;box-shadow:none!important}

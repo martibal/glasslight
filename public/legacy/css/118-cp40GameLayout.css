@@ -1,0 +1,14 @@
+
+#ring31.cp40Playing main{max-width:590px;min-height:100dvh;justify-content:flex-start;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px))}
+#ring31.cp40Playing header{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:44px auto minmax(0,1fr) 44px;gap:6px;background:none;margin:0;text-align:center}
+#ring31.cp40Playing header h2{font:600 clamp(14px,4vw,19px) system-ui;letter-spacing:0;color:#f0eee8}
+#ring31.cp40Playing header time,#ring31.cp40Playing .tabs35{display:none!important}
+#ring31.cp40Playing header button{border:0;background:#ffffff09;color:#e7e9ef;border-radius:10px}
+#ring31.cp40Playing section{order:2;width:min(100%,53dvh);margin:0 auto;min-width:0}
+#ring31.cp40Playing header{order:0}#ring31.cp40Playing p{order:1;font:12px/1.4 system-ui;color:#aab4c4}
+#ring31.cp40Playing footer{order:3;margin:0;gap:8px}#ring31.cp40Playing footer span{font:600 13px system-ui;color:#dce1e9}
+#ring31.cp40Playing nav{order:4;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#ring31.cp40Playing nav button{grid-column:span 2;min-width:0;border-radius:10px;font:600 13px system-ui;background:#151e2c;border:1px solid #ffffff20}
+#ring31.cp40Playing nav [data-act=light],#ring31.cp40Playing nav [data-act=cross]{grid-column:span 3;grid-row:1}
+#ring31.cp40Playing nav button[aria-pressed=true]{background:#d9c49a;color:#20232b;border-color:#d9c49a}
+#ring31.cp40Playing output:not(#p4more,#p4more *){order:5;font:12px system-ui;color:#b6c0d0}#ring31.cp40Playing #r31done{order:6}#ring31.cp40Playing .lab38{order:7}
