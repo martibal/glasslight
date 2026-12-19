@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
@@ -43,4 +43,58 @@ jobs:
         with:
           name: glasslight-single-file
           path: dist/Glasslight.html
+          retention-days: 14
+
+  android:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GL_VERSION_CODE: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - uses: android-actions/setup-android@v3
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap sync android
+      - name: Upload key
+        env:
+          GL_KEYSTORE_B64: ${{ secrets.GL_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$GL_KEYSTORE_B64" ]; then
+            echo "$GL_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+            echo "GL_KEYSTORE=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+          else
+            echo "::notice::No upload key in the repository secrets. The release bundle is built unsigned."
+          fi
+      - name: Build bundle and test APK
+        working-directory: android
+        env:
+          GL_KEYSTORE_PASSWORD: ${{ secrets.GL_KEYSTORE_PASSWORD }}
+          GL_KEY_ALIAS: ${{ secrets.GL_KEY_ALIAS }}
+          GL_KEY_PASSWORD: ${{ secrets.GL_KEY_PASSWORD }}
+        run: ./gradlew --no-daemon bundleRelease assembleDebug
+      - name: Report
+        run: |
+          ls -la android/app/build/outputs/bundle/release android/app/build/outputs/apk/debug
+          echo "### Android build ${GL_VERSION_CODE}" >> "$GITHUB_STEP_SUMMARY"
+          du -h android/app/build/outputs/bundle/release/*.aab android/app/build/outputs/apk/debug/*.apk >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glasslight-aab-${{ github.run_number }}
+          path: android/app/build/outputs/bundle/release/*.aab
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glasslight-test-apk-${{ github.run_number }}
+          path: android/app/build/outputs/apk/debug/*.apk
           retention-days: 14

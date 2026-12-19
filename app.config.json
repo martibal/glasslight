@@ -1,0 +1,10 @@
+{
+  "_comment": "App identity. appId can never change after the first upload to Play. com.example is refused by Play on purpose, so a build cannot go out before the real ID is set. Change it here, then run npm run android:identity.",
+  "appId": "com.example.glasslight",
+  "appName": "Glasslight",
+  "versionName": "0.51.0",
+  "versionCode": 1,
+  "developer": "Martin (enkeltmannsforetak)",
+  "contactEmail": "kontakt@example.com",
+  "privacyUrl": "https://martibal.github.io/glasslight/privacy/"
+}
