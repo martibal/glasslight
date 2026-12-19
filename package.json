@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Glasslight, a calm 3D logic puzzle of glass lanterns.",
   "engines": {
-    "node": ">=22.12"
+    "node": ">=24"
   },
   "scripts": {
     "economy": "node scripts/gen-economy.mjs",
@@ -21,13 +21,25 @@
     "test": "vitest run",
     "test:browser": "playwright test",
     "check:legacy": "node scripts/legacy/check.mjs",
+    "android": "npm run build && cap sync android",
+    "android:open": "cap open android",
     "verify": "npm run check:legacy && npm run typecheck && npm test && npm run build && npm run test:browser"
   },
   "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "9.2.0",
     "@playwright/test": "1.65.1",
     "@types/node": "22.13.10",
     "typescript": "5.7.3",
     "vite": "6.4.6",
     "vitest": "4.1.12"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/app": "9.0.2",
+    "@capacitor/core": "9.2.0",
+    "@capacitor/filesystem": "9.0.0",
+    "@capacitor/share": "9.0.2",
+    "@capacitor/splash-screen": "9.0.2"
   }
 }

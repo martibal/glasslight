@@ -6,7 +6,7 @@ This branch of history starts at build **CP51**. The earlier Lanterns 0.5.0 code
 
 ## Getting started
 
-Node 22.12 or newer.
+Node 24 or newer (Capacitor 9 requires it).
 
 ```sh
 npm install
@@ -24,8 +24,9 @@ The first time, run `npx playwright install chromium` for the browser tests.
 | `npm run test:browser` | Playwright smoke tests against the build |
 | `npm run verify` | Everything CI runs: layout check, typecheck, tests, build, browser tests |
 | `npm run import -- <file.html>` | Re-import a single-file build into the repository layout |
+| `npm run android` | Build and copy the game into the Android project (`android/`) |
 
-CI runs `verify` on every push and pull request and uploads `Glasslight.html` as a build artifact, ready to copy to a phone.
+CI runs `verify` on every push and pull request and uploads `Glasslight.html`, the Play bundle (AAB) and a test APK as build artifacts.
 
 ## Layout
 
@@ -49,3 +50,5 @@ docs/                      architecture, economy and working notes
 - `docs/architecture.md`: how the legacy layer and the new code fit together, and the extraction roadmap
 - `docs/economy.md`: the economy rules, the numbers and the invariants the tests guard
 - `docs/workflow.md`: how builds move between review rounds and the repository
+- `docs/play/`: Play Store release checklist, store texts, app content answers and graphics
+- `app.config.json`: app name, app ID and version for the Android app
