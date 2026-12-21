@@ -2,6 +2,9 @@
    Layers come from tools/splash (see tools/splash/README.md). Everything moves with opacity and
    transform only, so the compositor keeps it smooth while the game scripts load. */
 html body #glIntroSplash{position:fixed;inset:0;display:block;margin:0;padding:0;background:#070b16;overflow:hidden;z-index:2147483647;transition:opacity .6s ease}
+/* Nothing moves until every layer is decoded (splash.js adds .gs-go), so the first frames do not stutter. */
+#glIntroSplash:not(.gs-go) *,#glIntroSplash:not(.gs-go) *::after{animation-play-state:paused!important}
+#glIntroSplash .gs-tiles.gs-done{display:none}
 html body #glIntroSplash.gs-out{opacity:0;pointer-events:none}
 #glIntroSplash .gs-stage{position:absolute;left:50%;top:50%;width:max(100vw,calc(100dvh * 1080 / 2340));aspect-ratio:1080/2340;transform:translate(-50%,-50%);animation:gsIn .7s ease-out both}
 #glIntroSplash .gs-stage img{position:absolute;display:block;max-width:none;user-select:none;-webkit-user-drag:none}

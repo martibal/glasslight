@@ -91,7 +91,7 @@ for i, t in enumerate(tiles):
 top_y = min(min(p[1] for p in t['pts']) for t in tiles)
 cx = sum(t['cx'] for t in tiles) / len(tiles)
 embers = []
-for i in range(36):
+for i in range(24):
     near = rnd.random() < 0.15
     size = (rnd.uniform(0.9, 1.6) if not near else rnd.uniform(2.6, 4.0))
     embers.append(
