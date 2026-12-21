@@ -86,3 +86,25 @@ test('music and sound effects load from files and decode', async ({ page }) => {
   expect(r.fetched).toBe(r.tracks);
   expect(r.inline).toBe(0);
 });
+
+test('hint models load after start and on demand', async ({ page }) => {
+  await page.goto('./');
+  await page.waitForFunction(() => (window as any).GLBuild, null, { timeout: 90_000 });
+  const r = await page.evaluate(async () => {
+    const g = (name: string) => new Function('return ' + name)();
+    const models = g('HINT_MODELS32') as Record<string, any>;
+    const keys = Object.keys(models);
+    // First read may happen before the background fetch finishes; it must still return data.
+    const first = g('model32')(keys[0]);
+    await (window as any).glHintModelsWarm();
+    const last = g('model32')(keys[keys.length - 1]);
+    return {
+      boards: keys.length,
+      first: [first.groups.length > 0, Object.keys(first.conflicts).length === first.size * first.faces, typeof first.full],
+      last: [last.groups.length > 0, typeof last.groups[0].mask],
+    };
+  });
+  expect(r.boards).toBeGreaterThan(2000);
+  expect(r.first).toEqual([true, true, 'bigint']);
+  expect(r.last).toEqual([true, 'bigint']);
+});

@@ -18,6 +18,7 @@ const read = (p) => readFileSync(p, 'utf8');
 
 function literalOf(file, name) {
   const s = read(file).trim();
+  if (s.startsWith('/* split by scripts/legacy/optimize.mjs */')) return null; // already split (step 6)
   const head = 'const ' + name + '=';
   if (!s.startsWith(head)) throw new Error(file + ' does not start with ' + head);
   if (s.startsWith(head + 'JSON.parse(')) return null; // already optimised
@@ -221,4 +222,49 @@ function literalEnd(s, start) {
     console.log('images: ' + renames.size + ' large WebP files re-encoded at quality 90');
   }
   writeFileSync(doneFile, JSON.stringify([...done].sort(), null, 1) + '\n');
+}
+
+// 6. HINT_MODELS32 (26 MB) is split. The small fields every board needs at once (full, size,
+//    cols, faces) stay in HINT_MODELS32.js. The heavy groups and conflicts masks move to
+//    hint-models-heavy.json, fetched after the page has loaded. Each entry has getters for groups
+//    and conflicts: if a board needs them before the fetch is done, they are read at once with a
+//    synchronous request, so every caller still gets its data at the moment it asks.
+//    The single-file build inlines the JSON as window.GL_HINT_HEAVY (assemble.mjs).
+{
+  const file = join(dataDir, 'HINT_MODELS32.js');
+  const s = read(file);
+  const marker = '/* split by scripts/legacy/optimize.mjs */';
+  if (!s.includes(marker)) {
+    const m = s.match(/^const HINT_MODELS32=JSON\.parse\('([\s\S]*)'\);\s*$/);
+    if (!m) throw new Error('HINT_MODELS32.js has an unexpected shape; update scripts/legacy/optimize.mjs');
+    const text = m[1].replace(/\\u([0-9a-f]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
+    const models = JSON.parse(text);
+    const light = {}, heavy = {};
+    for (const [k, v] of Object.entries(models)) {
+      const keys = Object.keys(v).sort().join(',');
+      if (keys !== 'cols,conflicts,faces,full,groups,size') throw new Error('HINT_MODELS32.' + k + ' has fields ' + keys);
+      light[k] = [v.full, v.size, v.cols, v.faces];
+      heavy[k] = [v.groups, v.conflicts];
+    }
+    writeFileSync(join(dataDir, 'hint-models-heavy.json'), JSON.stringify(heavy));
+    const code = `${marker}
+const HINT_MODELS32=(()=>{
+ const URL_='legacy/data/hint-models-heavy.json';
+ let heavy=window.GL_HINT_HEAVY||null,pending=null;
+ const take=h=>{heavy=heavy||h;return heavy;};
+ const now=()=>{if(heavy)return heavy;const x=new XMLHttpRequest();x.open('GET',URL_,false);x.send();if(x.status&&x.status!==200)throw new Error('hint models: '+x.status);return take(JSON.parse(x.responseText));};
+ const warm=()=>heavy?Promise.resolve(heavy):pending||(pending=fetch(URL_).then(r=>{if(!r.ok)throw new Error('hint models: '+r.status);return r.json();}).then(take).catch(e=>{pending=null;console.warn(e);}));
+ const light=${jsonString(light)};
+ const out={};
+ for(const k in light){const [full,size,cols,faces]=light[k],e={full,size,cols,faces};
+  for(const [f,i] of [['groups',0],['conflicts',1]])Object.defineProperty(e,f,{enumerable:true,configurable:true,get(){const v=now()[k][i];Object.defineProperty(e,f,{value:v,enumerable:true,writable:true,configurable:true});return v;}});
+  out[k]=e;}
+ Object.defineProperty(window,'glHintModelsWarm',{value:warm});
+ if(!heavy)addEventListener('load',()=>(window.requestIdleCallback||setTimeout)(()=>warm(),{timeout:2000}),{once:true});
+ return out;
+})();
+`;
+    writeFileSync(file, code);
+    console.log('data: HINT_MODELS32 split into ' + (code.length / 1e3).toFixed(0) + ' kB + hint-models-heavy.json');
+  }
 }

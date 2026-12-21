@@ -5,7 +5,7 @@
 //   npm run single            -> dist/Glasslight.html
 //
 // Classic scripts and styles are inlined in place and every media file becomes a data URI again.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const [dir = 'dist', out = join(dir, 'Glasslight.html')] = process.argv.slice(2);
@@ -25,6 +25,14 @@ html = html.replace(/<script([^>]*?) src="(\.?\/?(?:legacy|assets)\/[^"]+)"([^>]
   return '<script' + a + b + '>' + media(code) + '</script>';
 });
 html = html.replace(/<link rel="stylesheet"([^>]*?) href="(\.?\/?(?:legacy|assets)\/[^"]+)"([^>]*)>/g, (_, a, url, b) => '<style' + (a + b).replace(/\s?crossorigin/, '') + '>' + media(read(url)) + '</style>');
+// The heavy hint data is fetched at run time in the normal build. A single file cannot fetch it,
+// so it goes inline as window.GL_HINT_HEAVY, which HINT_MODELS32.js reads first.
+const heavyFile = join(dir, 'legacy/data/hint-models-heavy.json');
+if (existsSync(heavyFile)) {
+  const tag = /<script[^>]*>(?=\/\* split by scripts\/legacy\/optimize\.mjs \*\/)/;
+  if (!tag.test(html)) throw new Error('HINT_MODELS32 script not found in ' + dir + '/index.html');
+  html = html.replace(tag, (t) => '<script>window.GL_HINT_HEAVY=' + readFileSync(heavyFile, 'utf8') + ';</script>' + t);
+}
 html = media(html);
 writeFileSync(out, html);
 console.log(out + ' ' + (html.length / 1e6).toFixed(1) + ' MB');
