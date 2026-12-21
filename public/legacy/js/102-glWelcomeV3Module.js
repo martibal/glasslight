@@ -119,6 +119,6 @@ window.glIntroRulesForHelp=f=>({one:tr(...rules[f]),two:two[f]?tr(...two[f]):nul
 window.glIntroReplay=()=>{firstLaunch=false;welcome();};
 let resetTimer=0;
 window.glIntroReset=(status)=>{flags().familyIntroSeen={};flags().twoLightIntroSeen={};flags().ruleVariantSeen={};write35();clearTimeout(resetTimer);if(status){status.style.top=(document.querySelector('#browse35 .nav35')?.getBoundingClientRect().bottom||64)+8+'px';status.textContent=tr('Familieintroene vises igjen neste gang du starter en familie.','Family introductions will show again the next time you start a family.');resetTimer=setTimeout(()=>{status.textContent='';},2000);}};
-function startup(){const splash=document.getElementById('glIntroSplash');if(!ready35){splash.append(el('p','wvSplashError',tr('Grafikken kunne ikke startes.','Graphics could not start.')));return;}firstLaunch=!flags().tutorialDone;if(firstLaunch){welcome();}else if(screen35!=='home')openHome35();requestAnimationFrame(()=>{splash.hidden=true;});}
+function startup(){const splash=document.getElementById('glIntroSplash');if(!ready35){splash.append(el('p','wvSplashError',tr('Grafikken kunne ikke startes.','Graphics could not start.')));return;}firstLaunch=!flags().tutorialDone;if(firstLaunch){welcome();}else if(screen35!=='home')openHome35();requestAnimationFrame(()=>{if(window.glSplash)window.glSplash.finish();else splash.hidden=true;});}
 startup();
 })();

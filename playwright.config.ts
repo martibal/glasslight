@@ -13,6 +13,9 @@ export default defineConfig({
     channel: process.env.PW_CHANNEL || undefined,
     launchOptions: { args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] },
     trace: 'retain-on-failure',
+    // CI runners have no GPU, so the start screen's aurora and embers are drawn in software and
+    // compete with the game for CPU. The tests run with reduced motion, which keeps those still.
+    reducedMotion: 'reduce',
   },
   webServer: {
     command: 'npx vite preview --host 127.0.0.1 --port 4173 --strictPort',
