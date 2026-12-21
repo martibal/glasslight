@@ -110,5 +110,5 @@ Foreløpig vurdering: 2 og 3 sammen gir mest følelse av fremgang for minst risi
 
 - Hva de store øyeblikkene (kapittel ferdig, familie ferdig) skal gi, og hvilken rolle lumen og Atelier skal ha i denne modellen.
 - Om lanterner med fire uavhengige sider skal gi flere stjerner fordi de er mer arbeid, selv om de ikke er vanskeligere.
-- Hvor mange kapitler hvert nivå i en familie skal ha når brettene deles inn etter fargeområder, og hva som skjer med brett som ikke får plass.
+- Hvordan brettene i en familie fordeles på kapitler når vanskeligheten regnes ut fra fargeområdene, og hva som skjer med brett som ikke får plass.
 - Hvilken idé for menyen som velges.
