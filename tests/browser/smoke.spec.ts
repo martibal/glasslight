@@ -108,3 +108,16 @@ test('hint models load after start and on demand', async ({ page }) => {
   expect(r.first).toEqual([true, true, 'bigint']);
   expect(r.last).toEqual([true, 'bigint']);
 });
+
+test('the start screen shows the lantern and hands over to the game', async ({ page }) => {
+  const missing: string[] = [];
+  page.on('response', (r) => {
+    if (r.status() >= 400 && r.url().includes('/splash')) missing.push(r.status() + ' ' + r.url());
+  });
+  await page.goto('./');
+  await expect(page.locator('#glIntroSplash .gs-tiles img')).toHaveCount(60);
+  await page.waitForFunction(() => (window as any).GLBuild, null, { timeout: 90_000 });
+  await page.waitForFunction(() => (document.getElementById('glIntroSplash') as HTMLElement | null)?.hidden === true, null, { timeout: 20_000 });
+  expect(await page.evaluate(() => typeof (window as any).glSplash?.finish)).toBe('function');
+  expect(missing).toEqual([]);
+});

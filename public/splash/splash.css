@@ -1,0 +1,26 @@
+/* Start screen: the glass lantern lighting up over the aurora.
+   Layers come from tools/splash (see tools/splash/README.md). Everything moves with opacity and
+   transform only, so the compositor keeps it smooth while the game scripts load. */
+html body #glIntroSplash{position:fixed;inset:0;display:block;margin:0;padding:0;background:#070b16;overflow:hidden;z-index:2147483647;transition:opacity .6s ease}
+html body #glIntroSplash.gs-out{opacity:0;pointer-events:none}
+#glIntroSplash .gs-stage{position:absolute;left:50%;top:50%;width:max(100vw,calc(100dvh * 1080 / 2340));aspect-ratio:1080/2340;transform:translate(-50%,-50%);animation:gsIn .7s ease-out both}
+#glIntroSplash .gs-stage img{position:absolute;display:block;max-width:none;user-select:none;-webkit-user-drag:none}
+#glIntroSplash .gs-l{inset:0;width:100%;height:100%}
+#glIntroSplash .gs-add{mix-blend-mode:plus-lighter}
+#glIntroSplash .gs-a1{animation:gsAur1 7s ease-in-out infinite alternate}
+#glIntroSplash .gs-a2{animation:gsAur2 9s ease-in-out -3s infinite alternate}
+#glIntroSplash .gs-tiles img{opacity:0;animation:gsTile .45s cubic-bezier(.2,.7,.3,1) var(--d) both}
+#glIntroSplash .gs-full{opacity:0;animation:gsFull .8s ease-in-out 3.6s both}
+#glIntroSplash .gs-embers{position:absolute;inset:0;animation:gsIn 1.2s ease-out 1.1s both}
+#glIntroSplash .gs-embers i{position:absolute;aspect-ratio:1;margin:-.8% 0 0 -.8%;border-radius:50%;opacity:0;background:radial-gradient(circle,rgba(255,220,160,1) 0,rgba(255,156,64,.55) 28%,rgba(255,120,40,0) 70%);mix-blend-mode:plus-lighter;animation:gsEmber var(--t) linear var(--d) infinite}
+#glIntroSplash .gs-cap{position:absolute;left:0;right:0;bottom:calc(10% + env(safe-area-inset-bottom,0px));margin:0;text-align:center;font:500 16px/1.3 GLMenuInter,system-ui,sans-serif;letter-spacing:.06em;color:#eadcbc;text-shadow:0 1px 12px rgba(0,0,0,.6);animation:gsIn .8s ease-out .5s both,gsBreathe 2.8s ease-in-out 1.3s infinite}
+#glIntroSplash .gs-cap::after{content:'';display:block;width:34px;height:1px;margin:14px auto 0;background:linear-gradient(90deg,transparent,#d8b878,transparent)}
+#glIntroSplash .wvSplashError{position:absolute;left:24px;right:24px;bottom:calc(4% + env(safe-area-inset-bottom,0px));margin:0;text-align:center;font:500 15px/1.4 GLMenuInter,system-ui,sans-serif;color:#eadcbc}
+@keyframes gsIn{from{opacity:0}to{opacity:1}}
+@keyframes gsAur1{from{opacity:.5;transform:translateX(-.8%)}to{opacity:.85;transform:translateX(.8%)}}
+@keyframes gsAur2{from{opacity:0;transform:translateX(.6%) scaleX(1.012)}to{opacity:.22;transform:translateX(-.9%) scaleX(1.012)}}
+@keyframes gsTile{0%{opacity:0}60%{opacity:1}100%{opacity:1}}
+@keyframes gsFull{from{opacity:0}to{opacity:1}}
+@keyframes gsBreathe{0%,100%{opacity:1}50%{opacity:.78}}
+@keyframes gsEmber{0%{opacity:0;transform:translate(0,0)}15%{opacity:var(--a)}55%{transform:translate(var(--dx),calc(var(--rise) * -.55))}85%{opacity:calc(var(--a) * .7)}100%{opacity:0;transform:translate(calc(var(--dx) * .3),calc(var(--rise) * -1))}}
+@media (prefers-reduced-motion:reduce){#glIntroSplash .gs-a1,#glIntroSplash .gs-a2,#glIntroSplash .gs-embers{animation:none;opacity:0}#glIntroSplash .gs-a1{opacity:.75}}

@@ -268,3 +268,31 @@ const HINT_MODELS32=(()=>{
     console.log('data: HINT_MODELS32 split into ' + (code.length / 1e3).toFixed(0) + ' kB + hint-models-heavy.json');
   }
 }
+
+// 7. Start screen: the lantern scene from tools/splash replaces the text-only splash. The markup
+//    lives in tools/splash/markup.html (written by tools/splash/make-layers.py), the styles and
+//    controller in public/splash/. The game calls window.glSplash.finish() when it is ready.
+{
+  const index = join(root, 'index.html');
+  let html = read(index);
+  const markup = read(join(root, 'tools/splash/markup.html')).trim();
+  const block = '<!--splash:start-->' + markup + '<!--splash:end--><script src="/splash/splash.js"></script>';
+  const old = '<div id="glIntroSplash" role="img" aria-label="Glasslight"><div class="wvLogo">Glasslight</div></div>';
+  const marked = /<!--splash:start-->[\s\S]*?<!--splash:end--><script src="\/splash\/splash.js"><\/script>/;
+  if (marked.test(html)) html = html.replace(marked, () => block);
+  else if (html.includes(old)) html = html.replace(old, () => block);
+  else throw new Error('index.html: start screen not found; update scripts/legacy/optimize.mjs');
+  const css = '<link rel="stylesheet" href="/splash/splash.css">';
+  if (!html.includes(css)) {
+    const first = html.indexOf('<link rel="stylesheet"');
+    if (first < 0) throw new Error('index.html: no stylesheet to put the splash styles before');
+    html = html.slice(0, first) + css + html.slice(first);
+  }
+  writeFileSync(index, html);
+  const f = join(root, 'public/legacy/js/102-glWelcomeV3Module.js');
+  const s = read(f);
+  const hide = 'requestAnimationFrame(()=>{splash.hidden=true;});';
+  const finish = 'requestAnimationFrame(()=>{if(window.glSplash)window.glSplash.finish();else splash.hidden=true;});';
+  if (s.includes(hide)) writeFileSync(f, s.replace(hide, finish));
+  else if (!s.includes(finish)) throw new Error('102-glWelcomeV3Module.js: splash hide not found; update scripts/legacy/optimize.mjs');
+}
