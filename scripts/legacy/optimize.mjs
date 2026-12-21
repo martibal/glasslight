@@ -296,3 +296,39 @@ const HINT_MODELS32=(()=>{
   if (s.includes(hide)) writeFileSync(f, s.replace(hide, finish));
   else if (!s.includes(finish)) throw new Error('102-glWelcomeV3Module.js: splash hide not found; update scripts/legacy/optimize.mjs');
 }
+
+// 8. Economy formulas: the legacy reward and price formulas call the engine in src/economy
+//    (bundled into economy.js as GLEconomy.engine), so the numbers the game uses are computed by
+//    the code the tests check. The reward table itself (awards27) stays in the legacy data.
+{
+  const f = join(root, 'public/legacy/js/063.js');
+  let s = read(f);
+  const swaps = [
+    [
+      "const reward=(k,r,mode='normal')=>Math.round((awards27[k]?.[r]||0)*(['daily','daily2'].includes(mode)?GLEconomy.dailyMultiplier:mode==='master'?GLEconomy.masterMultiplier:1));",
+      "const reward=(k,r,mode='normal')=>GLEconomy.engine.payout(awards27[k]||[],r,mode);",
+    ],
+    ['const price21k=k=>Math.max(GLEconomy.minAccess,r5e(GLEconomy.access*reward(k,3)));', 'const price21k=k=>GLEconomy.engine.singleAccessPrice(reward(k,3));'],
+    [
+      'const bundle21=keys=>keys.length?Math.max(25,r5e(GLEconomy.access*keys.reduce((s,k)=>s+reward(k,3),0))):0;',
+      'const bundle21=keys=>GLEconomy.engine.bundleAccessPrice(keys.map(k=>reward(k,3)));',
+    ],
+    ['const archivePrice=k=>Math.max(GLEconomy.minArchive,r5e(GLEconomy.archive*reward(k,3)));', 'const archivePrice=k=>GLEconomy.engine.archiveDayPrice(reward(k,3));'],
+    [
+      'price:r5e(cfg.factor*days.reduce((s,d)=>s+archivePrice(archiveKey(mode,d)),0))',
+      'price:GLEconomy.engine.archivePackTotal(days.map(d=>archivePrice(archiveKey(mode,d))),kind)',
+    ],
+    ['Math.min(GLEconomy.streakCap,GLEconomy.streakStep*streak(e,d))', 'GLEconomy.engine.streakBonus(streak(e,d))'],
+  ];
+  let changed = 0;
+  for (const [from, to] of swaps) {
+    if (s.includes(from)) {
+      s = s.replace(from, () => to);
+      changed++;
+    } else if (!s.includes(to)) throw new Error('063.js: economy formula not found: ' + from.slice(0, 60));
+  }
+  if (changed) {
+    writeFileSync(f, s);
+    console.log('economy: ' + changed + ' legacy formulas now call GLEconomy.engine');
+  }
+}

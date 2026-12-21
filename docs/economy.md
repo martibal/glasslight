@@ -1,6 +1,6 @@
 # Economy (E1)
 
-Source of truth: `src/economy/config.json`. The engine is `src/economy/engine.ts`; the legacy game reads the same config as `window.GLEconomy`.
+Source of truth: `src/economy/config.json`. The formulas are in `src/economy/engine.ts`. `scripts/gen-economy.mjs` bundles both into `public/legacy/js/economy.js` as `window.GLEconomy`, with the formulas under `GLEconomy.engine`. The legacy game computes rewards, access prices, archive prices, archive packs and the streak bonus through `GLEconomy.engine`, so there is one implementation, and it is the one the tests check. Only the per-board reward table (`awards27`) still lives in the legacy data. `scripts/legacy/optimize.mjs` (step 8) keeps the legacy code wired to the engine after an import.
 
 ## Rules
 

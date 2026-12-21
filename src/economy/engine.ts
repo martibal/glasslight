@@ -91,12 +91,16 @@ export function archiveDayPrice(gold: number, c: EconomyConfig = config): number
   return Math.max(c.minArchive, round5(c.archive * gold));
 }
 
+/** Price of an archive pack from the day prices of the days it covers. */
+export function archivePackTotal(dayPrices: readonly number[], kind: PackKind, c: EconomyConfig = config): number {
+  return round5(c.archivePacks[kind].factor * dayPrices.reduce((s, p) => s + p, 0));
+}
+
 /** Price of an archive pack covering these missed days, or null when too few days are missing. */
 export function archivePackPrice(golds: readonly number[], kind: PackKind, c: EconomyConfig = config): number | null {
   const p = c.archivePacks[kind];
   if (golds.length < p.min) return null;
-  const days = golds.slice(0, p.days);
-  return round5(p.factor * days.reduce((s, g) => s + archiveDayPrice(g, c), 0));
+  return archivePackTotal(golds.slice(0, p.days).map((g) => archiveDayPrice(g, c)), kind, c);
 }
 
 export const shopTotal = (c: EconomyConfig = config): number => Object.values(c.prices).reduce((s, p) => s + p, 0);
