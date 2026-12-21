@@ -143,4 +143,4 @@ Alle 720 brett løses. Korrelasjonen med den lagrede vanskeligheten er 0,49–0,
 - **De gamle familiene har et stup etter første kapittel.** Kapittel 1 løses med form. Deretter krever de fleste brett flere antakelser, og mellomtrinnene er nesten tomme (10–20 brett per familie).
 - **De nye geometriene krever aldri antakelser i To lys.** De løses med form, reservasjon og telling, og stiger jevnt og slakt. Logisk er de de letteste To lys-brettene, selv om geometrien er krevende.
 - **Små regioner sier lite om vanskeligheten i To lys** (korrelasjon −0,18 til 0,39). Den positive korrelasjonen fra første analyse var et utslag av feil stige.
-- **Kontroll:** telling over tre grupper ble prøvd på 30 tilfeldige Klassisk- og Formbrett-brett. 25 av 30 krevde fortsatt forsøk, så funnet står. Telling med 2×2-blokker er ikke modellert.
+- **Kontroll:** telling over tre grupper ble prøvd på 30 tilfeldige Klassisk- og Formbrett-brett. 23 av 30 krevde fortsatt forsøk, så funnet står. Telling med 2×2-blokker er ikke modellert.
