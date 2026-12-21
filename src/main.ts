@@ -7,6 +7,7 @@ import { startPlayBilling } from './billing/play';
 import { config } from './economy/engine';
 import { startShell } from './native/shell';
 import { startLumenIntro } from './onboarding/lumenIntro';
+import { startReceipt } from './result/receipt';
 
 declare global {
   interface Window {
@@ -27,3 +28,4 @@ try {
 } catch (e) {
   console.error('Glasslight lumen intro', e);
 }
+startReceipt();

@@ -332,3 +332,43 @@ const HINT_MODELS32=(()=>{
     console.log('economy: ' + changed + ' legacy formulas now call GLEconomy.engine');
   }
 }
+
+// 9. Result receipt: the result sheet shows what the board paid and each bonus on its own line
+//    (src/result/receipt.ts). G13.settle reports its bonuses as structured `awards`, and the
+//    sheet asks window.GLReceipt to draw the lumen part.
+{
+  const patch = (file, swaps) => {
+    const f = join(root, 'public/legacy/js', file);
+    let s = read(f);
+    let changed = 0;
+    for (const [from, to] of swaps) {
+      if (s.includes(from)) {
+        s = s.replace(from, () => to);
+        changed++;
+      } else if (!s.includes(to)) throw new Error(file + ': receipt hook not found: ' + from.slice(0, 60));
+    }
+    if (changed) writeFileSync(f, s);
+    return changed;
+  };
+  const a = patch('063.js', [
+    ['let earn=0,bonus=0,events=[],adId=null;', 'let earn=0,bonus=0,events=[],awards=[],adId=null;'],
+    [
+      "if(book(e,'daily:'+d,n,'streak')){bonus+=n;events.push('Rekke · +'+n);}",
+      "if(book(e,'daily:'+d,n,'streak')){bonus+=n;events.push('Rekke · +'+n);awards.push({kind:'streak',id:'daily:'+d,n,days:streak(e,d)});}",
+    ],
+    [
+      "if(book(e,id,n,'milestone',label)){bonus+=n;events.push(label+' · +'+n);}",
+      "if(book(e,id,n,'milestone',label)){bonus+=n;events.push(label+' · +'+n);awards.push({kind:id.split(':')[0],id,n,label});}",
+    ],
+    ['return {earned:earn+bonus,baseEarned:earn,bonus,events,adId,previous:old};}', 'return {earned:earn+bonus,baseEarned:earn,bonus,events,awards,adId,previous:old};}'],
+  ]);
+  const b = patch('127-gl47-result.js', [
+    [' let counter=null;\n if(d.earned){', ' let counter=null;\n const receipt=window.GLReceipt?.build?.(data,d);if(receipt)content.append(receipt.el);\n else if(d.earned){'],
+    ['quiet?go():later(go,1000);}\n return a;', 'quiet?go():later(go,1000);}\n if(receipt)later(()=>receipt.play(quiet,buzz49),1000);\n return a;'],
+    [
+      "noUpgrade:['daily','daily2','archive','archive2'].includes(x.mode),earned},{",
+      "noUpgrade:['daily','daily2','archive','archive2'].includes(x.mode),earned,base:s.replayed45?0:(x.baseEarned??earned),awards:s.replayed45?[]:(x.awards||[]),mode:x.mode},{",
+    ],
+  ]);
+  if (a + b) console.log('receipt: ' + (a + b) + ' hooks in the result sheet');
+}

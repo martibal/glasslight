@@ -7254,13 +7254,13 @@ const G13=(()=>{
  }
  const daily23=mode==='daily'||mode==='daily2',record23=mode==='daily'?e.daily[d]:e.daily2[d];
  if(daily23&&(d!==e.lastDay||record23||(mode==='daily'&&D.daily[((dayNumber(d)-dayNumber('2026-12-08'))%D.daily.length+D.daily.length)%D.daily.length]!==k)))return {earned:0,baseEarned:0,bonus:0,events:[],adId:null,previous:record23?.rank||0};
- const old=daily23?0:e.ranks[k]||0,ctx=daily23?null:at.get(k),wasOpen=ctx?D.chapters.filter(c=>c.family===ctx.c.family).filter(c=>open(e,c)).map(c=>c.chapter):[];let earn=0,bonus=0,events=[],adId=null;if(!daily23)e.played[k]=true;
+ const old=daily23?0:e.ranks[k]||0,ctx=daily23?null:at.get(k),wasOpen=ctx?D.chapters.filter(c=>c.family===ctx.c.family).filter(c=>open(e,c)).map(c=>c.chapter):[];let earn=0,bonus=0,events=[],awards=[],adId=null;if(!daily23)e.played[k]=true;
   if(r>old){earn=reward(k,r,mode)-reward(k,old,mode);if(!daily23)e.ranks[k]=r;const id=daily23?'award23:'+mode+':'+d:'board:'+k+':'+r;if(book(e,id,earn,'board',mode)){adId=id;e.results[id]={amount:earn,day:e.lastDay,doubled:false};}else earn=0;}
-  if(['daily','daily2'].includes(mode)&&d===e.lastDay){const h=mode==='daily'?e.daily:e.daily2,had=!!e.daily[d]||!!e.daily2?.[d];if(!h[d]){h[d]={key:k,rank:r};if(!had){const n=GLEconomy.engine.streakBonus(streak(e,d));if(book(e,'daily:'+d,n,'streak')){bonus+=n;events.push('Rekke · +'+n);}}}else if(mode==='daily2'&&r>h[d].rank)h[d].rank=r;}
-  for(const [id,n,label] of milestones(e)){if(!e.milestones[id]){e.milestones[id]=true;if(book(e,id,n,'milestone',label)){bonus+=n;events.push(label+' · +'+n);}}}
+  if(['daily','daily2'].includes(mode)&&d===e.lastDay){const h=mode==='daily'?e.daily:e.daily2,had=!!e.daily[d]||!!e.daily2?.[d];if(!h[d]){h[d]={key:k,rank:r};if(!had){const n=GLEconomy.engine.streakBonus(streak(e,d));if(book(e,'daily:'+d,n,'streak')){bonus+=n;events.push('Rekke · +'+n);awards.push({kind:'streak',id:'daily:'+d,n,days:streak(e,d)});}}}else if(mode==='daily2'&&r>h[d].rank)h[d].rank=r;}
+  for(const [id,n,label] of milestones(e)){if(!e.milestones[id]){e.milestones[id]=true;if(book(e,id,n,'milestone',label)){bonus+=n;events.push(label+' · +'+n);awards.push({kind:id.split(':')[0],id,n,label});}}}
   if(ctx){for(const c of D.chapters.filter(c=>c.family===ctx.c.family))if(!wasOpen.includes(c.chapter)&&open(e,c))events.push('Kapittel '+c.chapter+' er åpent!');}
   if(!GLP36_PLAYER&&!e.starterAt&&countChapters(e)>=2){e.starterAt=Date.now();events.push('Startpakken er tilgjengelig i butikken');}
-  return {earned:earn+bonus,baseEarned:earn,bonus,events,adId,previous:old};}
+  return {earned:earn+bonus,baseEarned:earn,bonus,events,awards,adId,previous:old};}
  function unlock(e,c){if(!canUnlock(e,c))return false;const id=c.family+':'+c.chapter;if(!spend(e,unlockPrice(c),'chapter',id,'unlock:'+id))return false;e.unlocked[id]=true;return true;}
  function packBuy(e,p){if(ownedPack(e,p.id)||!spend(e,p.price,'pack',p.id,'pack:'+p.id))return false;e.entitlements[p.id]=true;return true;}
  function hint(e,step){if(![1,2,3].includes(step))return false;if(e.freeHints>0){e.freeHints--;return true;}if(step===1){if(e.freeDay!==e.lastDay){e.freeDay=e.lastDay;e.freeUsed=false;}if(!e.freeUsed){e.freeUsed=true;return true;}if(e.freeAdHints>0){e.freeAdHints--;return true;}if(e.hintStock>0){e.hintStock--;return true;}}return spend(e,[0,15,30,60][step],'hint',['','Oppdag','Hvorfor','Vis'][step]);}
