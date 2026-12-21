@@ -181,3 +181,44 @@ function literalEnd(s, start) {
     }
   }
 }
+
+// 5. Large background images (1 megapixel and up) are re-encoded as WebP quality 90. The user
+//    compared original, 90 and 85 side by side on a phone and chose 90: no visible difference,
+//    about 40 % smaller. New files get a new content name and every reference is rewritten.
+//    scripts/legacy/recompressed.json lists files that are already done, so a second run never
+//    compresses the same image twice.
+{
+  const { default: sharp } = await import('sharp');
+  const { createHash } = await import('node:crypto');
+  const { readdirSync, unlinkSync, statSync } = await import('node:fs');
+  const mediaDir = join(root, 'public/media');
+  const doneFile = join(root, 'scripts/legacy/recompressed.json');
+  const done = new Set(existsSync(doneFile) ? JSON.parse(read(doneFile)) : []);
+  const renames = new Map();
+  for (const name of readdirSync(mediaDir).sort()) {
+    if (!/^[0-9a-f]{12}\.webp$/.test(name) || done.has(name)) continue;
+    const file = join(mediaDir, name);
+    const meta = await sharp(file).metadata();
+    if (meta.width * meta.height < 1_000_000) continue;
+    const out = await sharp(file).webp({ quality: 90, alphaQuality: 100, effort: 4 }).toBuffer();
+    if (out.length >= statSync(file).size) { done.add(name); continue; }
+    const next = createHash('sha1').update(out.toString('base64')).digest('hex').slice(0, 12) + '.webp';
+    writeFileSync(join(mediaDir, next), out);
+    unlinkSync(file);
+    renames.set(name, next);
+    done.add(next);
+  }
+  if (renames.size) {
+    const files = ['index.html'];
+    for (const d of ['public/legacy/js', 'public/legacy/css', 'public/legacy/data'])
+      for (const f of readdirSync(join(root, d))) files.push(join(d, f));
+    for (const rel of files) {
+      const p = join(root, rel);
+      const s = read(p);
+      const t = s.replace(/media\/([0-9a-f]{12}\.webp)/g, (all, n) => (renames.has(n) ? 'media/' + renames.get(n) : all));
+      if (t !== s) writeFileSync(p, t);
+    }
+    console.log('images: ' + renames.size + ' large WebP files re-encoded at quality 90');
+  }
+  writeFileSync(doneFile, JSON.stringify([...done].sort(), null, 1) + '\n');
+}
