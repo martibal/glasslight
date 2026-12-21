@@ -106,11 +106,11 @@ Beløpene står i neste del, beregnet fra spillertyper hentet fra offentlige dat
 
 ## Tallgrunnlag og foreslåtte beløp (E3)
 
-Uten testere er beløpene beregnet fra tre spillertyper hentet fra offentlige data om daglige puslespill, og kjørt i en simulering over 180 dager. Resultatet: med E3 kan en daglig spiller kjøpe noe etter første brett, eier 12 ting etter en uke, 23 etter en måned og hele butikken etter rundt ni måneder.
+Uten testere er beløpene beregnet fra tre spillertyper hentet fra offentlige data om daglige puslespill, og kjørt i en simulering over 180 dager. Resultatet: med E3 kan en daglig spiller kjøpe noe etter første brett, eier 12 ting etter en uke, 23 etter en måned og 46 av 56 etter et halvt år. Hele butikken (67 665 lumen med prisene under) tar rundt 15 måneder, ikke ni som første versjon av dette dokumentet sa.
 
 ### Spillertypene
 
-Fordelingen er hentet fra Wordle, det best dokumenterte daglige puslespillet: 57 % spiller hver dag, 25 % de fleste dager og 18 % sjeldnere (YouGov). Økten er satt til 5–10 minutter, i tråd med medianen for mobilspill (GameAnalytics).
+Fordelingen er hentet fra Wordle, det best dokumenterte daglige puslespillet: 57 % spiller hver dag, 25 % de fleste dager og 18 % sjeldnere (YouGov). Undersøkelsen gjelder folk som fortsatt spiller Wordle, så simuleringen beskriver spillere som har blitt værende, ikke alle som laster ned spillet. Økten er satt til 5–10 minutter, i tråd med medianen for mobilspill (GameAnalytics).
 
 | Type | Andel | Spiller | Brett per spilledag |
 | --- | --- | --- | --- |
@@ -178,7 +178,7 @@ Prisene i de fem første trinnene ligger nær dagens priser. Det som må endres,
 
 - **1 000 lumen (29 kr):** omtrent en uke med daglig spill. Kjøpet føles som en snarvei, ikke en nødvendighet.
 - **Startpakken (2 000 lumen, 49 kr):** omtrent to uker.
-- **Tidspunkt:** puslespillere kjøper i snitt 1,6 dager etter installasjon (Mistplay), og spillere som har kjøpt én gang slutter langt sjeldnere (Google Play og Kongregate). Startpakken bør derfor vises fra dag 2, ikke før.
+- **Tidspunkt:** puslespillere som kjøper noe, gjør det i snitt 1,6 dager etter installasjon (Mistplay). Tallet gjelder bare dem som faktisk kjøper, og spillere som har kjøpt én gang slutter langt sjeldnere (Google Play og Kongregate). Startpakken bør derfor vises fra dag 2, ikke før.
 
 ### Hvor sikkert er dette
 
