@@ -111,3 +111,36 @@ To lys løses nesten alltid først når spilleren prøver en antakelse. Stigen o
 - **Måler logikk, ikke opplevelse.** Analysen sier ikke hvor vanskelig det er å orientere seg på en kule eller vridd ring.
 - **Stigen er én modell av menneskelig tenkning.** Rekkefølgen og vektene i D kan diskuteres. Resultatene stemmer likevel godt med vanskeligheten som allerede var lagret i spillet.
 - **Lanterner med flere sider** analyseres som ett brett. Arbeidsmengden per side er ikke en del av D.
+
+## To lys med egen stige (22. desember)
+
+`tools/difficulty/analyze2.py` løser de 720 To lys-brettene med teknikker laget for to lys:
+
+| Nivå | Teknikk | Hva det betyr |
+| --- | --- | --- |
+| 1 | Enkeltplass | Som i Ett lys |
+| 2 | Form | Alle måter en gruppe kan romme lysene sine på uten berøring. Ruter i alle måter lyser, ruter i ingen er ute |
+| 3 | Reservasjon | Som i Ett lys |
+| 4 | Telling | To grupper ligger inni to andre med samme antall lys |
+| 5 | Utelukkelse | Et lys ville gitt en gruppe ingen gyldig form |
+| 6 | Kort forsøk | En antakelse gir motsigelse med nivå 1–3 |
+| 7 | Langt forsøk | En antakelse gir motsigelse med nivå 1–5 |
+
+Alle 720 brett løses. Korrelasjonen med den lagrede vanskeligheten er 0,49–0,93.
+
+| Familie | Brett | Bare form | Telling/utelukkelse | 1–2 forsøk | 3–6 forsøk | 7+ forsøk |
+| --- | --- | --- | --- | --- | --- | --- |
+| Klassisk | 135 | 33 | 13 | 20 | 34 | 35 |
+| Formbrett | 125 | 23 | 10 | 15 | 44 | 33 |
+| Sylindre | 80 | 11 | 18 | 10 | 19 | 22 |
+| Kuber | 60 | 11 | 20 | 3 | 7 | 19 |
+| Sfærer | 80 | 10 | 19 | 11 | 17 | 23 |
+| Rosett | 60 | 31 | 29 | 0 | 0 | 0 |
+| Bikube | 60 | 35 | 25 | 0 | 0 | 0 |
+| Möbius | 60 | 36 | 24 | 0 | 0 | 0 |
+| Torus | 60 | 40 | 19 | 1 | 0 | 0 |
+
+- **De gamle familiene har et stup etter første kapittel.** Kapittel 1 løses med form. Deretter krever de fleste brett flere antakelser, og mellomtrinnene er nesten tomme (10–20 brett per familie).
+- **De nye geometriene krever aldri antakelser i To lys.** De løses med form, reservasjon og telling, og stiger jevnt og slakt. Logisk er de de letteste To lys-brettene, selv om geometrien er krevende.
+- **Små regioner sier lite om vanskeligheten i To lys** (korrelasjon −0,18 til 0,39). Den positive korrelasjonen fra første analyse var et utslag av feil stige.
+- **Kontroll:** telling over tre grupper ble prøvd på 30 tilfeldige Klassisk- og Formbrett-brett. 25 av 30 krevde fortsatt forsøk, så funnet står. Telling med 2×2-blokker er ikke modellert.
