@@ -24,3 +24,12 @@ The paths at the top of the scripts point at the working folder they were writte
 - **Motion:** everything animates `opacity` and `transform` only, so it keeps running on the compositor while the game scripts block the main thread.
 - **Native splash:** `public/splash/splash.js` hides the native Android splash as soon as the base image has painted.
 - **Hand-off to the game:** `102-glWelcomeV3Module.js` calls `window.glSplash.finish()` when the game is ready. Lights that are not on yet come on at four times the speed, and then the scene fades to the menu.
+
+## App icon
+
+The icon is the same lantern, from a little higher so the lit inside shows, over the aurora.
+
+1. `python3 tools/splash/icon-render.py 1024 1024 128 lantern.png` renders the lantern on a transparent background.
+2. `python3 tools/splash/icon-compose.py` adds the glow and the sky. It writes `icon-foreground.png`, `icon-background.png`, `icon.png` and `preview.png`, a preview in launcher sizes.
+3. Copy the three icon files to `assets/`.
+4. Run `npx @capacitor/assets generate --android --iconBackgroundColor '#0a0e1a' --splashBackgroundColor '#070b16'`.
