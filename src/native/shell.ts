@@ -17,6 +17,12 @@ const visible = (el: Element | null): el is HTMLElement => {
 
 /** What Android's back gesture does: the same as the on-screen back button, if there is one. */
 export function goBack(): boolean {
+  // A sheet on top of everything closes before the screen underneath goes back.
+  const sheet = document.querySelector<HTMLDialogElement>('dialog#glLumenIntro[open]');
+  if (sheet) {
+    sheet.querySelector<HTMLButtonElement>('.glLiOk')?.click();
+    return true;
+  }
   const nav = document.getElementById('gl50Nav');
   const back = nav && !nav.hidden ? nav.querySelector('button[data-k="back"]') : null;
   if (visible(back) && !(back as HTMLButtonElement).disabled) {

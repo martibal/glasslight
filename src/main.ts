@@ -6,6 +6,7 @@
 import { startPlayBilling } from './billing/play';
 import { config } from './economy/engine';
 import { startShell } from './native/shell';
+import { startLumenIntro } from './onboarding/lumenIntro';
 
 declare global {
   interface Window {
@@ -21,3 +22,8 @@ if (window.GLEconomy?.version !== config.version) {
 
 void startShell().catch((e) => console.error('Glasslight shell', e));
 void startPlayBilling().catch((e) => console.error('Glasslight billing', e));
+try {
+  startLumenIntro();
+} catch (e) {
+  console.error('Glasslight lumen intro', e);
+}
