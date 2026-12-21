@@ -16,7 +16,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "single": "npm run build && node scripts/legacy/assemble.mjs dist dist/Glasslight.html",
-    "import": "node scripts/legacy/split.mjs",
+    "import": "node scripts/legacy/split.mjs && node scripts/legacy/optimize.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:browser": "playwright test",

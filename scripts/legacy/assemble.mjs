@@ -9,13 +9,13 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const [dir = 'dist', out = join(dir, 'Glasslight.html')] = process.argv.slice(2);
-const MIME = { webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', svg: 'image/svg+xml', ttf: 'font/ttf', woff2: 'font/woff2', woff: 'font/woff', mp3: 'audio/mpeg', ogg: 'audio/ogg', wav: 'audio/wav' };
+const MIME = { webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', svg: 'image/svg+xml', ttf: 'font/ttf', woff2: 'font/woff2', woff: 'font/woff', mp3: 'audio/mpeg', ogg: 'audio/ogg', wav: 'audio/wav', opus: 'audio/ogg' };
 const cache = new Map();
 const dataUri = (name) => {
   if (!cache.has(name)) cache.set(name, 'data:' + MIME[name.split('.').pop()] + ';base64,' + readFileSync(join(dir, 'media', name)).toString('base64'));
   return cache.get(name);
 };
-const media = (text) => text.replace(/(?:\.\.\/\.\.\/|\.\/)?media\/([0-9a-f]{12}\.\w+)/g, (_, n) => dataUri(n));
+const media = (text) => text.replace(/(?:\.\.\/\.\.\/|\.\/)?media\/((?:music\/|sfx\/)?[\w-]+\.\w+)/g, (all, n) => (n.includes('/') || /^[0-9a-f]{12}\./.test(n) ? dataUri(n) : all));
 const read = (url) => readFileSync(join(dir, url.replace(/^\.?\//, '')), 'utf8');
 
 let html = readFileSync(join(dir, 'index.html'), 'utf8');

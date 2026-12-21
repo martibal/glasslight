@@ -1,0 +1,183 @@
+#!/usr/bin/env node
+// Startup optimisations applied to the split legacy layer. Runs after split.mjs (npm run import),
+// so a re-imported build gets the same treatment. Every step checks what it expects to find and
+// stops with an error if the legacy code has changed shape.
+//
+// 1. Music: the 15 Opus tracks were base64 text inside MUSIC107 (12.5 MB the browser had to parse
+//    at start). They become real files in public/media/music/, and playMusic107 plays them by URL.
+// 2. Data constants: object literals become JSON.parse('...'). V8 parses JSON text much faster
+//    than the same object as JavaScript, and the values are identical.
+
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+const dataDir = join(root, 'public/legacy/data');
+const read = (p) => readFileSync(p, 'utf8');
+
+function literalOf(file, name) {
+  const s = read(file).trim();
+  const head = 'const ' + name + '=';
+  if (!s.startsWith(head)) throw new Error(file + ' does not start with ' + head);
+  if (s.startsWith(head + 'JSON.parse(')) return null; // already optimised
+  return s.slice(head.length).replace(/;\s*$/, '');
+}
+
+// The JSON text goes in a single-quoted string. JSON itself uses double quotes, so almost nothing
+// needs escaping and V8 can scan the string at full speed.
+function jsonString(value) {
+  const json = JSON.stringify(value).replace(/[\\'\n\r\u2028\u2029]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
+  return "JSON.parse('" + json + "')";
+}
+function asJsonParse(name, value) {
+  return 'const ' + name + '=' + jsonString(value) + ';\n';
+}
+
+// 1. Music
+{
+  const file = join(dataDir, 'MUSIC107.js');
+  const lit = literalOf(file, 'MUSIC107');
+  if (lit) {
+    const tracks = JSON.parse(lit);
+    mkdirSync(join(root, 'public/media/music'), { recursive: true });
+    for (const t of tracks) {
+      if (typeof t.opus !== 'string') throw new Error('MUSIC107 track ' + t.id + ' has no opus data');
+      writeFileSync(join(root, 'public/media/music', t.id + '.opus'), Buffer.from(t.opus, 'base64'));
+      delete t.opus;
+      t.src = 'media/music/' + t.id + '.opus';
+    }
+    writeFileSync(file, asJsonParse('MUSIC107', tracks));
+    console.log('music: ' + tracks.length + ' tracks moved to public/media/music');
+  }
+  const core = join(root, 'public/legacy/js/063.js');
+  const s = read(core);
+  const decode =
+    "const parts=[];for(let i=0;i<a.opus.length;i+=65536){const raw=atob(a.opus.slice(i,i+65536)),bytes=new Uint8Array(raw.length);for(let j=0;j<raw.length;j++)bytes[j]=raw.charCodeAt(j);parts.push(bytes);}musicURL116=URL.createObjectURL(new Blob(parts,{type:'audio/ogg; codecs=opus'}));";
+  const byUrl = 'musicURL116=a.src;/* music is a file in media/music (scripts/legacy/optimize.mjs) */';
+  if (s.includes(decode)) {
+    writeFileSync(core, s.replace(decode, byUrl));
+    console.log('music: playMusic107 now plays by URL');
+  } else if (!s.includes(byUrl)) {
+    throw new Error('playMusic107 has changed; update scripts/legacy/optimize.mjs');
+  }
+}
+
+// 2. Data constants as JSON
+for (const name of ['HINT_MODELS32', 'GL_HINT_CERTIFICATES', 'CALIBRATION38']) {
+  const file = join(dataDir, name + '.js');
+  if (!existsSync(file)) continue;
+  const lit = literalOf(file, name);
+  if (!lit) continue;
+  let value;
+  try {
+    value = JSON.parse(lit);
+  } catch (e) {
+    throw new Error(name + ' is not plain JSON, so it cannot be converted: ' + e.message);
+  }
+  writeFileSync(file, asJsonParse(name, value));
+  console.log('data: ' + name + ' as JSON.parse');
+}
+
+// 3. Sound effects: GL20_SAMPLES held every effect and finale as base64 inside 063.js (about 16 MB
+//    of the 22 MB file). Each sample becomes a file in public/media/sfx/ and gl20Decode fetches it.
+//    The finales were uncompressed WAV; they are encoded to Opus 160 kbit/s, which is transparent
+//    for these recordings and about a tenth of the size.
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+
+function literalEnd(s, start) {
+  // start points at '{'; returns the index after the matching '}' (strings respected).
+  let depth = 0, inStr = false;
+  for (let i = start; i < s.length; i++) {
+    const c = s[i];
+    if (inStr) {
+      if (c === '\\') i++;
+      else if (c === '"') inStr = false;
+    } else if (c === '"') inStr = true;
+    else if (c === '{' || c === '[') depth++;
+    else if (c === '}' || c === ']') {
+      depth--;
+      if (depth === 0) return i + 1;
+    }
+  }
+  throw new Error('unterminated literal at ' + start);
+}
+
+{
+  const core = join(root, 'public/legacy/js/063.js');
+  let s = read(core);
+  const sfxDir = join(root, 'public/media/sfx');
+  const heads = ['const GL20_SAMPLES=', 'Object.assign(GL20_SAMPLES,'];
+  let moved = 0;
+  for (const head of heads) {
+    const at = s.indexOf(head);
+    if (at < 0) throw new Error('063.js: ' + head + ' not found; update scripts/legacy/optimize.mjs');
+    const open = at + head.length;
+    const end = literalEnd(s, open);
+    const samples = JSON.parse(s.slice(open, end));
+    const firstValue = Object.values(samples)[0]?.[0] || '';
+    if (firstValue.startsWith('media/sfx/')) continue; // already optimised
+    mkdirSync(sfxDir, { recursive: true });
+    for (const [id, list] of Object.entries(samples)) {
+      samples[id] = list.map((b64, i) => {
+        const bytes = Buffer.from(b64, 'base64');
+        const kind = bytes.subarray(0, 4).toString('latin1');
+        const name = id + '_' + i;
+        if (kind === 'OggS') {
+          writeFileSync(join(sfxDir, name + '.opus'), bytes);
+        } else if (kind === 'RIFF') {
+          const tmp = mkdtempSync(join(tmpdir(), 'glsfx-'));
+          try {
+            writeFileSync(join(tmp, 'in.wav'), bytes);
+            execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', join(tmp, 'in.wav'), '-c:a', 'libopus', '-b:a', '160k', '-vbr', 'on', join(sfxDir, name + '.opus')]);
+          } finally {
+            rmSync(tmp, { recursive: true, force: true });
+          }
+        } else {
+          throw new Error('GL20 sample ' + name + ' has an unknown format: ' + kind);
+        }
+        moved++;
+        return 'media/sfx/' + name + '.opus';
+      });
+    }
+    s = s.slice(0, open) + JSON.stringify(samples) + s.slice(end);
+  }
+  const decode = 'const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));const p=ctx.decodeAudioData(bytes.buffer).then(';
+  const byUrl = 'const p=fetch(data).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer();}).then(buf=>ctx.decodeAudioData(buf)).then(';
+  if (s.includes(decode)) s = s.replace(decode, byUrl);
+  else if (!s.includes(byUrl)) throw new Error('gl20Decode has changed; update scripts/legacy/optimize.mjs');
+  writeFileSync(core, s);
+  if (moved) console.log('sfx: ' + moved + ' samples moved to public/media/sfx');
+}
+
+// 4. Large data constants inside the code files get the same JSON.parse treatment as step 2,
+//    when the literal is plain JSON. Anything that is not (functions, comments, trailing commas)
+//    is left alone.
+{
+  const files = ['063.js', '117.js', '061-glCP13Quota.js', '065-gl-steps-b-c.js'];
+  for (const f of files) {
+    const file = join(root, 'public/legacy/js', f);
+    if (!existsSync(file)) continue;
+    let s = read(file);
+    const re = /(^|\n)(const|let|var) ([A-Za-z_$][\w$]*)=(?=[[{])/g;
+    const edits = [];
+    let m;
+    while ((m = re.exec(s))) {
+      const open = m.index + m[0].length;
+      const end = literalEnd(s, open);
+      if (end - open < 20000) continue;
+      const lit = s.slice(open, end);
+      if (lit.includes('"__proto__"')) continue; // JSON.parse and literals differ here
+      let value;
+      try { value = JSON.parse(lit); } catch { continue; }
+      edits.push([open, end, jsonString(value), m[3]]);
+    }
+    for (const [open, end, text] of edits.reverse()) s = s.slice(0, open) + text + s.slice(end);
+    if (edits.length) {
+      writeFileSync(file, s);
+      console.log('data: ' + f + ' ' + edits.map((e) => e[3]).reverse().join(', ') + ' as JSON.parse');
+    }
+  }
+}

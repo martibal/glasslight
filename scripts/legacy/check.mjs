@@ -17,6 +17,11 @@ function walk(d) {
       if (/\.(js|css)$/.test(f))
         for (const [, name] of readFileSync(p, 'utf8').matchAll(/media\/([0-9a-f]{12}\.\w+)/g))
           if (!existsSync(join(root, 'public/media', name))) problems.push(relative(root, p) + ' points at missing media/' + name);
+      if (/\.(js|css)$/.test(f))
+        for (const [, name] of readFileSync(p, 'utf8').matchAll(/media\/((?:music|sfx)\/[\w-]+\.opus)/g))
+          if (!existsSync(join(root, 'public/media', name))) problems.push(relative(root, p) + ' points at missing media/' + name);
+      if (/\.js$/.test(f) && /[A-Za-z0-9+/]{65536}/.test(readFileSync(p, 'utf8')))
+        problems.push(relative(root, p) + ' contains a large base64 block; run npm run import again');
       if (/\.(js|css|html)$/.test(f) && /data:[\w.+/-]+;base64,[A-Za-z0-9+/=]{4096}/.test(readFileSync(p, 'utf8')))
         problems.push(relative(root, p) + ' contains a large inline data URI; run npm run import again');
     }

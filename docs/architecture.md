@@ -10,6 +10,10 @@ What changed on the way out of the single file:
 
 - Every embedded image and font (104 files, about 31 MB) is a real file in `public/media/`, named by a hash of its content. Code that pointed at a `data:` URL now points at `media/<hash>.<ext>`.
 - Four data constants larger than 1 MB moved to `public/legacy/data/` and load just before the script that used to hold them: `HINT_MODELS32` (24 MB), `MUSIC107` (12.5 MB), `GL_HINT_CERTIFICATES` (6.5 MB) and `CALIBRATION38` (2.9 MB).
+- `scripts/legacy/optimize.mjs` runs after the split (it is part of `npm run import`) and makes start-up cheaper:
+  - The 11 music tracks and 33 sound effects are files in `public/media/music/` and `public/media/sfx/` instead of base64 text inside the scripts. `playMusic107` plays a track by URL and `gl20Decode` fetches a sample before decoding it. The 12 finale sounds were uncompressed WAV and are now Opus 160 kbit/s.
+  - Large data constants that are plain JSON are written as `JSON.parse('...')`, which V8 reads much faster than the same object as JavaScript. The values are identical.
+  - Each step checks the code it changes and stops with an error if the legacy code has a different shape, so a new import cannot be half-optimised without anyone noticing.
 - `window.GLEconomy` is no longer written in the legacy code. It comes from `src/economy/config.json` through the generated `public/legacy/js/economy.js`.
 - The JSON block `glP34Resources` stays inline in `index.html`, because the code reads it through `textContent`.
 
