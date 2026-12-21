@@ -33,6 +33,15 @@ android {
         }
     }
     signingConfigs {
+        // A fixed key for the test APK, kept in the repository on purpose. Every CI runner would
+        // otherwise make its own debug key, and Android refuses to update an app whose signature
+        // changed ("App not installed"). It signs only the .test build, never a Play release.
+        test {
+            storeFile file('test-debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
         release {
             if (keystorePath) {
                 storeFile file(keystorePath)
@@ -47,13 +56,14 @@ android {
     }
     androidResources {
         // The game's own files are already compressed (webp, woff2, opus); do not compress again.
-        noCompress += ['webp', 'woff2', 'png']
+        noCompress += ['webp', 'woff2', 'png', 'opus']
     }
     buildTypes {
         debug {
             // The test APK installs next to the Play version instead of replacing it.
             applicationIdSuffix ".test"
             versionNameSuffix "-test"
+            signingConfig signingConfigs.test
         }
         release {
             if (keystorePath) signingConfig signingConfigs.release
