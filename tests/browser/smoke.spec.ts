@@ -121,3 +121,30 @@ test('the start screen shows the lantern and hands over to the game', async ({ p
   expect(await page.evaluate(() => typeof (window as any).glSplash?.finish)).toBe('function');
   expect(missing).toEqual([]);
 });
+
+test('the lumen sheet opens once, after the first board that paid lumen', async ({ page }) => {
+  await page.goto('./');
+  await page.waitForFunction(() => (window as any).GLBuild, null, { timeout: 90_000 });
+  await page.waitForFunction(() => (document.getElementById('glIntroSplash') as HTMLElement | null)?.hidden === true, null, { timeout: 20_000 });
+  const leaveResult = () =>
+    page.evaluate(() => {
+      const g = (n: string) => new Function('return ' + n)();
+      const e = g('gl27E')();
+      g('G13').book(e, 'board:test:' + e.tx.length, 35, 'board', 'test');
+      const o = document.getElementById('resultOverlay') as HTMLElement;
+      o.hidden = false;
+      return new Promise((r) => setTimeout(() => {
+        o.hidden = true;
+        r(null);
+      }, 50));
+    });
+  await leaveResult();
+  const sheet = page.locator('dialog#glLumenIntro[open]');
+  await expect(sheet).toBeVisible({ timeout: 5_000 });
+  await expect(sheet.locator('h2')).toHaveText(/lumen/);
+  await sheet.locator('.glLiOk').click();
+  await expect(page.locator('#glLumenIntro')).toHaveCount(0);
+  await leaveResult();
+  await page.waitForTimeout(800);
+  await expect(page.locator('#glLumenIntro')).toHaveCount(0);
+});
