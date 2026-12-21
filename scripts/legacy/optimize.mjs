@@ -1,0 +1,270 @@
+#!/usr/bin/env node
+// Startup optimisations applied to the split legacy layer. Runs after split.mjs (npm run import),
+// so a re-imported build gets the same treatment. Every step checks what it expects to find and
+// stops with an error if the legacy code has changed shape.
+//
+// 1. Music: the 15 Opus tracks were base64 text inside MUSIC107 (12.5 MB the browser had to parse
+//    at start). They become real files in public/media/music/, and playMusic107 plays them by URL.
+// 2. Data constants: object literals become JSON.parse('...'). V8 parses JSON text much faster
+//    than the same object as JavaScript, and the values are identical.
+
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+const dataDir = join(root, 'public/legacy/data');
+const read = (p) => readFileSync(p, 'utf8');
+
+function literalOf(file, name) {
+  const s = read(file).trim();
+  if (s.startsWith('/* split by scripts/legacy/optimize.mjs */')) return null; // already split (step 6)
+  const head = 'const ' + name + '=';
+  if (!s.startsWith(head)) throw new Error(file + ' does not start with ' + head);
+  if (s.startsWith(head + 'JSON.parse(')) return null; // already optimised
+  return s.slice(head.length).replace(/;\s*$/, '');
+}
+
+// The JSON text goes in a single-quoted string. JSON itself uses double quotes, so almost nothing
+// needs escaping and V8 can scan the string at full speed.
+function jsonString(value) {
+  const json = JSON.stringify(value).replace(/[\\'\n\r\u2028\u2029]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
+  return "JSON.parse('" + json + "')";
+}
+function asJsonParse(name, value) {
+  return 'const ' + name + '=' + jsonString(value) + ';\n';
+}
+
+// 1. Music
+{
+  const file = join(dataDir, 'MUSIC107.js');
+  const lit = literalOf(file, 'MUSIC107');
+  if (lit) {
+    const tracks = JSON.parse(lit);
+    mkdirSync(join(root, 'public/media/music'), { recursive: true });
+    for (const t of tracks) {
+      if (typeof t.opus !== 'string') throw new Error('MUSIC107 track ' + t.id + ' has no opus data');
+      writeFileSync(join(root, 'public/media/music', t.id + '.opus'), Buffer.from(t.opus, 'base64'));
+      delete t.opus;
+      t.src = 'media/music/' + t.id + '.opus';
+    }
+    writeFileSync(file, asJsonParse('MUSIC107', tracks));
+    console.log('music: ' + tracks.length + ' tracks moved to public/media/music');
+  }
+  const core = join(root, 'public/legacy/js/063.js');
+  const s = read(core);
+  const decode =
+    "const parts=[];for(let i=0;i<a.opus.length;i+=65536){const raw=atob(a.opus.slice(i,i+65536)),bytes=new Uint8Array(raw.length);for(let j=0;j<raw.length;j++)bytes[j]=raw.charCodeAt(j);parts.push(bytes);}musicURL116=URL.createObjectURL(new Blob(parts,{type:'audio/ogg; codecs=opus'}));";
+  const byUrl = 'musicURL116=a.src;/* music is a file in media/music (scripts/legacy/optimize.mjs) */';
+  if (s.includes(decode)) {
+    writeFileSync(core, s.replace(decode, byUrl));
+    console.log('music: playMusic107 now plays by URL');
+  } else if (!s.includes(byUrl)) {
+    throw new Error('playMusic107 has changed; update scripts/legacy/optimize.mjs');
+  }
+}
+
+// 2. Data constants as JSON
+for (const name of ['HINT_MODELS32', 'GL_HINT_CERTIFICATES', 'CALIBRATION38']) {
+  const file = join(dataDir, name + '.js');
+  if (!existsSync(file)) continue;
+  const lit = literalOf(file, name);
+  if (!lit) continue;
+  let value;
+  try {
+    value = JSON.parse(lit);
+  } catch (e) {
+    throw new Error(name + ' is not plain JSON, so it cannot be converted: ' + e.message);
+  }
+  writeFileSync(file, asJsonParse(name, value));
+  console.log('data: ' + name + ' as JSON.parse');
+}
+
+// 3. Sound effects: GL20_SAMPLES held every effect and finale as base64 inside 063.js (about 16 MB
+//    of the 22 MB file). Each sample becomes a file in public/media/sfx/ and gl20Decode fetches it.
+//    The finales were uncompressed WAV; they are encoded to Opus 160 kbit/s, which is transparent
+//    for these recordings and about a tenth of the size.
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+
+function literalEnd(s, start) {
+  // start points at '{'; returns the index after the matching '}' (strings respected).
+  let depth = 0, inStr = false;
+  for (let i = start; i < s.length; i++) {
+    const c = s[i];
+    if (inStr) {
+      if (c === '\\') i++;
+      else if (c === '"') inStr = false;
+    } else if (c === '"') inStr = true;
+    else if (c === '{' || c === '[') depth++;
+    else if (c === '}' || c === ']') {
+      depth--;
+      if (depth === 0) return i + 1;
+    }
+  }
+  throw new Error('unterminated literal at ' + start);
+}
+
+{
+  const core = join(root, 'public/legacy/js/063.js');
+  let s = read(core);
+  const sfxDir = join(root, 'public/media/sfx');
+  const heads = ['const GL20_SAMPLES=', 'Object.assign(GL20_SAMPLES,'];
+  let moved = 0;
+  for (const head of heads) {
+    const at = s.indexOf(head);
+    if (at < 0) throw new Error('063.js: ' + head + ' not found; update scripts/legacy/optimize.mjs');
+    const open = at + head.length;
+    const end = literalEnd(s, open);
+    const samples = JSON.parse(s.slice(open, end));
+    const firstValue = Object.values(samples)[0]?.[0] || '';
+    if (firstValue.startsWith('media/sfx/')) continue; // already optimised
+    mkdirSync(sfxDir, { recursive: true });
+    for (const [id, list] of Object.entries(samples)) {
+      samples[id] = list.map((b64, i) => {
+        const bytes = Buffer.from(b64, 'base64');
+        const kind = bytes.subarray(0, 4).toString('latin1');
+        const name = id + '_' + i;
+        if (kind === 'OggS') {
+          writeFileSync(join(sfxDir, name + '.opus'), bytes);
+        } else if (kind === 'RIFF') {
+          const tmp = mkdtempSync(join(tmpdir(), 'glsfx-'));
+          try {
+            writeFileSync(join(tmp, 'in.wav'), bytes);
+            execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', join(tmp, 'in.wav'), '-c:a', 'libopus', '-b:a', '160k', '-vbr', 'on', join(sfxDir, name + '.opus')]);
+          } finally {
+            rmSync(tmp, { recursive: true, force: true });
+          }
+        } else {
+          throw new Error('GL20 sample ' + name + ' has an unknown format: ' + kind);
+        }
+        moved++;
+        return 'media/sfx/' + name + '.opus';
+      });
+    }
+    s = s.slice(0, open) + JSON.stringify(samples) + s.slice(end);
+  }
+  const decode = 'const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));const p=ctx.decodeAudioData(bytes.buffer).then(';
+  const byUrl = 'const p=fetch(data).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer();}).then(buf=>ctx.decodeAudioData(buf)).then(';
+  if (s.includes(decode)) s = s.replace(decode, byUrl);
+  else if (!s.includes(byUrl)) throw new Error('gl20Decode has changed; update scripts/legacy/optimize.mjs');
+  writeFileSync(core, s);
+  if (moved) console.log('sfx: ' + moved + ' samples moved to public/media/sfx');
+}
+
+// 4. Large data constants inside the code files get the same JSON.parse treatment as step 2,
+//    when the literal is plain JSON. Anything that is not (functions, comments, trailing commas)
+//    is left alone.
+{
+  const files = ['063.js', '117.js', '061-glCP13Quota.js', '065-gl-steps-b-c.js'];
+  for (const f of files) {
+    const file = join(root, 'public/legacy/js', f);
+    if (!existsSync(file)) continue;
+    let s = read(file);
+    const re = /(^|\n)(const|let|var) ([A-Za-z_$][\w$]*)=(?=[[{])/g;
+    const edits = [];
+    let m;
+    while ((m = re.exec(s))) {
+      const open = m.index + m[0].length;
+      const end = literalEnd(s, open);
+      if (end - open < 20000) continue;
+      const lit = s.slice(open, end);
+      if (lit.includes('"__proto__"')) continue; // JSON.parse and literals differ here
+      let value;
+      try { value = JSON.parse(lit); } catch { continue; }
+      edits.push([open, end, jsonString(value), m[3]]);
+    }
+    for (const [open, end, text] of edits.reverse()) s = s.slice(0, open) + text + s.slice(end);
+    if (edits.length) {
+      writeFileSync(file, s);
+      console.log('data: ' + f + ' ' + edits.map((e) => e[3]).reverse().join(', ') + ' as JSON.parse');
+    }
+  }
+}
+
+// 5. Large background images (1 megapixel and up) are re-encoded as WebP quality 90. The user
+//    compared original, 90 and 85 side by side on a phone and chose 90: no visible difference,
+//    about 40 % smaller. New files get a new content name and every reference is rewritten.
+//    scripts/legacy/recompressed.json lists files that are already done, so a second run never
+//    compresses the same image twice.
+{
+  const { default: sharp } = await import('sharp');
+  const { createHash } = await import('node:crypto');
+  const { readdirSync, unlinkSync, statSync } = await import('node:fs');
+  const mediaDir = join(root, 'public/media');
+  const doneFile = join(root, 'scripts/legacy/recompressed.json');
+  const done = new Set(existsSync(doneFile) ? JSON.parse(read(doneFile)) : []);
+  const renames = new Map();
+  for (const name of readdirSync(mediaDir).sort()) {
+    if (!/^[0-9a-f]{12}\.webp$/.test(name) || done.has(name)) continue;
+    const file = join(mediaDir, name);
+    const meta = await sharp(file).metadata();
+    if (meta.width * meta.height < 1_000_000) continue;
+    const out = await sharp(file).webp({ quality: 90, alphaQuality: 100, effort: 4 }).toBuffer();
+    if (out.length >= statSync(file).size) { done.add(name); continue; }
+    const next = createHash('sha1').update(out.toString('base64')).digest('hex').slice(0, 12) + '.webp';
+    writeFileSync(join(mediaDir, next), out);
+    unlinkSync(file);
+    renames.set(name, next);
+    done.add(next);
+  }
+  if (renames.size) {
+    const files = ['index.html'];
+    for (const d of ['public/legacy/js', 'public/legacy/css', 'public/legacy/data'])
+      for (const f of readdirSync(join(root, d))) files.push(join(d, f));
+    for (const rel of files) {
+      const p = join(root, rel);
+      const s = read(p);
+      const t = s.replace(/media\/([0-9a-f]{12}\.webp)/g, (all, n) => (renames.has(n) ? 'media/' + renames.get(n) : all));
+      if (t !== s) writeFileSync(p, t);
+    }
+    console.log('images: ' + renames.size + ' large WebP files re-encoded at quality 90');
+  }
+  writeFileSync(doneFile, JSON.stringify([...done].sort(), null, 1) + '\n');
+}
+
+// 6. HINT_MODELS32 (26 MB) is split. The small fields every board needs at once (full, size,
+//    cols, faces) stay in HINT_MODELS32.js. The heavy groups and conflicts masks move to
+//    hint-models-heavy.json, fetched after the page has loaded. Each entry has getters for groups
+//    and conflicts: if a board needs them before the fetch is done, they are read at once with a
+//    synchronous request, so every caller still gets its data at the moment it asks.
+//    The single-file build inlines the JSON as window.GL_HINT_HEAVY (assemble.mjs).
+{
+  const file = join(dataDir, 'HINT_MODELS32.js');
+  const s = read(file);
+  const marker = '/* split by scripts/legacy/optimize.mjs */';
+  if (!s.includes(marker)) {
+    const m = s.match(/^const HINT_MODELS32=JSON\.parse\('([\s\S]*)'\);\s*$/);
+    if (!m) throw new Error('HINT_MODELS32.js has an unexpected shape; update scripts/legacy/optimize.mjs');
+    const text = m[1].replace(/\\u([0-9a-f]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
+    const models = JSON.parse(text);
+    const light = {}, heavy = {};
+    for (const [k, v] of Object.entries(models)) {
+      const keys = Object.keys(v).sort().join(',');
+      if (keys !== 'cols,conflicts,faces,full,groups,size') throw new Error('HINT_MODELS32.' + k + ' has fields ' + keys);
+      light[k] = [v.full, v.size, v.cols, v.faces];
+      heavy[k] = [v.groups, v.conflicts];
+    }
+    writeFileSync(join(dataDir, 'hint-models-heavy.json'), JSON.stringify(heavy));
+    const code = `${marker}
+const HINT_MODELS32=(()=>{
+ const URL_='legacy/data/hint-models-heavy.json';
+ let heavy=window.GL_HINT_HEAVY||null,pending=null;
+ const take=h=>{heavy=heavy||h;return heavy;};
+ const now=()=>{if(heavy)return heavy;const x=new XMLHttpRequest();x.open('GET',URL_,false);x.send();if(x.status&&x.status!==200)throw new Error('hint models: '+x.status);return take(JSON.parse(x.responseText));};
+ const warm=()=>heavy?Promise.resolve(heavy):pending||(pending=fetch(URL_).then(r=>{if(!r.ok)throw new Error('hint models: '+r.status);return r.json();}).then(take).catch(e=>{pending=null;console.warn(e);}));
+ const light=${jsonString(light)};
+ const out={};
+ for(const k in light){const [full,size,cols,faces]=light[k],e={full,size,cols,faces};
+  for(const [f,i] of [['groups',0],['conflicts',1]])Object.defineProperty(e,f,{enumerable:true,configurable:true,get(){const v=now()[k][i];Object.defineProperty(e,f,{value:v,enumerable:true,writable:true,configurable:true});return v;}});
+  out[k]=e;}
+ Object.defineProperty(window,'glHintModelsWarm',{value:warm});
+ if(!heavy)addEventListener('load',()=>(window.requestIdleCallback||setTimeout)(()=>warm(),{timeout:2000}),{once:true});
+ return out;
+})();
+`;
+    writeFileSync(file, code);
+    console.log('data: HINT_MODELS32 split into ' + (code.length / 1e3).toFixed(0) + ' kB + hint-models-heavy.json');
+  }
+}

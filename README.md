@@ -34,7 +34,7 @@ CI runs `verify` on every push and pull request and uploads `Glasslight.html`, t
 index.html                 page markup; loads the legacy scripts and styles in their original order
 public/legacy/js/          the game as ordered classic scripts (shared global scope)
 public/legacy/css/         the styles, in cascade order
-public/legacy/data/        large data constants (hint models, music, calibration, certificates)
+public/legacy/data/        large data constants (hint models, music list, calibration, certificates)
 public/media/              images and fonts, named by content hash
 src/                       new typed code; src/main.ts runs after the legacy game has booted
 src/economy/               economy config (single source) and engine
