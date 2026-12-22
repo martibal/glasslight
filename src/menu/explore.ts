@@ -409,6 +409,8 @@ export function openFamily(base: number, v: number, chapter?: number, litNow?: n
     const p = state.panes[i]!;
     const ch = p.chapter;
     const open = fam.rules.open(fam.journey, ch);
+    // a locked chapter opens with lumen together with the locked chapters before it
+    const chain = open ? [] : fam.chapters.filter((c) => c.chapter <= ch.chapter && !fam.rules.open(fam.journey, c));
     let status: string;
     if (p.kind === 'lit') status = T(`Fullført, ${p.stars} av ${p.maxStars} stjerner`, `Completed, ${p.stars} of ${p.maxStars} stars`);
     else if (open) {
@@ -418,7 +420,15 @@ export function openFamily(base: number, v: number, chapter?: number, litNow?: n
         const need = Math.max(0, gate(ch) - p.stars);
         if (need) status += T(`. ${need} til kapittel ${nx.chapter.chapter} åpnes`, `. ${need} until chapter ${nx.chapter.chapter} opens`);
       }
-    } else status = T('Låst. ', 'Locked. ') + gl28Requirement(fam.journey, ch);
+    } else {
+      const ch0 = chain[0]!.chapter;
+      const prev = state.panes[state.panes.findIndex((q) => q.chapter === chain[0]) - 1];
+      const need = prev ? Math.max(0, gate(prev.chapter) - prev.stars) : 0;
+      status =
+        chain.length > 1
+          ? T(`Låst. Kapittel ${ch0} til ${ch.chapter - 1} åpnes først, med stjerner eller lumen.`, `Locked. Chapters ${ch0} to ${ch.chapter - 1} open first, with stars or lumen.`)
+          : T(`Låst. Åpnes med ${need} stjerner til i kapittel ${prev?.chapter.chapter ?? ''}, eller med lumen.`, `Locked. Opens with ${need} more stars in chapter ${prev?.chapter.chapter ?? ''}, or with lumen.`);
+    }
     const h = el('h3', '', T(`Kapittel ${ch.chapter}`, `Chapter ${ch.chapter}`));
     const st = el('p', 'glEx-status' + (open ? '' : ' is-locked'), status);
     const grid = el('div', 'glEx-boards');
@@ -462,10 +472,14 @@ export function openFamily(base: number, v: number, chapter?: number, litNow?: n
       go.textContent = p.solved ? T(`Fortsett med brett ${n}`, `Continue with board ${n}`) : T(`Spill brett ${n}`, `Play board ${n}`);
       go.onclick = () => play(p.nextKey!, ch);
       body.append(go);
-    } else if (!open && base < 16 && G13.canUnlock(fam.journey, ch)) {
+    } else if (!open && base < 16 && chain.length && G13.canUnlock(fam.journey, chain[0]!)) {
+      const price = chain.reduce((n, c) => n + G13.unlockPrice(c), 0);
       const buy = button('glEx-go', '');
-      buy.textContent = T(`Åpne kapitlet for ${G13.unlockPrice(ch)} lumen`, `Open the chapter for ${G13.unlockPrice(ch)} lumen`);
-      buy.onclick = () => void buyChapter(ch);
+      buy.textContent =
+        chain.length > 1
+          ? T(`Åpne kapittel ${chain[0]!.chapter} til ${ch.chapter} for ${price} lumen`, `Open chapters ${chain[0]!.chapter} to ${ch.chapter} for ${price} lumen`)
+          : T(`Åpne kapitlet for ${price} lumen`, `Open the chapter for ${price} lumen`);
+      buy.onclick = () => void buyChapters(chain);
       body.append(buy);
     }
   }
@@ -505,21 +519,25 @@ export function openFamily(base: number, v: number, chapter?: number, litNow?: n
     if (GLP36Purchase.run(e2, () => G13.buy21(e2, ch, k, price), write35) === 'committed') play(k, ch);
   }
 
-  async function buyChapter(ch: Chapter): Promise<void> {
+  async function buyChapters(chain: Chapter[]): Promise<void> {
     const e2 = gl27E();
-    const price = G13.unlockPrice(ch);
+    const last = chain[chain.length - 1]!;
+    const price = chain.reduce((n, c) => n + G13.unlockPrice(c), 0);
     const short = e2.balance < price;
+    const which = chain.length > 1 ? T(`kapittel ${chain[0]!.chapter} til ${last.chapter}`, `chapters ${chain[0]!.chapter} to ${last.chapter}`) : T(`kapittel ${last.chapter}`, `chapter ${last.chapter}`);
     const ok = await gl19Dialog({
-      title: T(`Kapittel ${ch.chapter}`, `Chapter ${ch.chapter}`),
-      text: T(`Åpner kapitlet nå for ${price} lumen. Det gir tilgang, ikke stjerner.`, `Opens the chapter now for ${price} lumen. It gives access, not stars.`) + (short ? T(` Du mangler ${price - e2.balance} lumen.`, ` You need ${price - e2.balance} more lumen.`) : ''),
+      title: T(`Åpne ${which}`, `Open ${which}`),
+      text:
+        T(`Åpner ${which} nå for ${price} lumen. Det gir tilgang, ikke stjerner.`, `Opens ${which} now for ${price} lumen. It gives access, not stars.`) +
+        (short ? T(` Du mangler ${price - e2.balance} lumen.`, ` You need ${price - e2.balance} more lumen.`) : ''),
       info: short,
       primary: short ? 'OK' : T(`Åpne for ${price} lumen`, `Open for ${price} lumen`),
     });
     if (!ok || short) return;
-    if (GLP36Purchase.run(e2, () => G13.unlock(e2, ch), write35) === 'committed') openFamily(base, v, ch.chapter);
+    const status = GLP36Purchase.run(e2, () => chain.every((c) => !!G13.unlock(e2, c)), write35);
+    if (status === 'committed') openFamily(base, v, last.chapter);
   }
 
-  if (base < 16) for (const c of fam.chapters) new Image().src = thumbs(c);
   pick(state.focus);
   if (windowed && litNow !== undefined) showWindow(d, state, fam.name, litNow);
 }

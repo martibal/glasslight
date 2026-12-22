@@ -47,5 +47,15 @@ test('explore: locked board, play, and back from the board', async ({ page }) =>
   await page.evaluate(() => new Function('gl12BackAction()')());
   await expect(page.locator('#glExplore h2')).toHaveText('Klassiske brett', { timeout: 60_000 });
   await expect(page.locator('#glExplore .glEx-chip[aria-selected="true"]')).toHaveText('2');
+
+  // chapter 5 opens with lumen, together with the locked chapters before it
+  await page.evaluate(() => (new Function('return gl27E()')().balance = 100000));
+  await page.locator('#glExplore .glEx-chip').nth(4).click();
+  const buy = page.locator('#glExplore .glEx-go');
+  await expect(buy).toContainText('Åpne kapittel 3 til 5 for');
+  await buy.click();
+  await page.locator('#gl19Primary').click();
+  await expect(page.locator('#glExplore .glEx-chip[aria-selected="true"]')).toHaveText('5', { timeout: 30_000 });
+  await expect(page.locator('#glExplore .glEx-status')).toContainText('0 av 10 brett løst');
   expect(errors).toEqual([]);
 });
