@@ -245,6 +245,35 @@ ringb(inset(ARCH, -0.22), inset(ARCH, 0.03), -0.3, 0.3, 'frameB')
 # plinth the window stands on
 block('plinth', [(-HW - 0.9, Y0 - 0.9), (HW + 0.9, Y0 - 0.9), (HW + 0.9, Y0 - 0.5), (-HW - 0.9, Y0 - 0.5)], brass, -0.9, 0.7, 0.05)
 
+# chapter numerals, etched into each pane: bright on lit glass, faint frost on dark glass
+FONT = bpy.data.fonts.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'nunito600.ttf'))
+SEL = int(os.environ.get('SEL', '0'))
+for k, poly in enumerate(PANES):
+    ch = k + 1
+    A_ = cx_ = cy_ = 0.0
+    for i in range(len(poly)):
+        (x0, y0), (x1, y1) = poly[i], poly[(i + 1) % len(poly)]
+        cr_ = x0 * y1 - x1 * y0; A_ += cr_; cx_ += (x0 + x1) * cr_; cy_ += (y0 + y1) * cr_
+    cx, cy = cx_ / (3 * A_), cy_ / (3 * A_)
+    cx *= 0.9
+    if k >= 12:
+        cy -= 0.2
+    cu = bpy.data.curves.new('num%d' % k, 'FONT'); cu.body = str(ch); cu.font = FONT; cu.size = 0.74
+    cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; cu.extrude = 0.006
+    o = bpy.data.objects.new('num%d' % k, cu); sc.collection.objects.link(o); o.location = (cx, cy, 0.125)
+    nm = bpy.data.materials.new('nm%d' % k); nt = nm.node_tree; nt.nodes.clear()
+    open_ = ch <= LIT + 1
+    e = nt.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = (1, 0.95, 0.88, 1)
+    e.inputs[1].default_value = 3.0 if ch == LIT + 1 else 0.14
+    if ch <= LIT:  # lit glass: the numeral is an etched shadow in the light
+        e.inputs[0].default_value = (0.09, 0.03, 0.06, 1); e.inputs[1].default_value = 1.0
+    tr = nt.nodes.new('ShaderNodeBsdfTransparent'); mx = nt.nodes.new('ShaderNodeMixShader')
+    mx.inputs[0].default_value = 0.8 if open_ else 0.55
+    out = nt.nodes.new('ShaderNodeOutputMaterial')
+    nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(e.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs[0])
+    cu.materials.append(nm); o.visible_shadow = False
+    keep(o)
+
 # stand it up: local XY becomes the vertical plane facing the camera
 S = 0.62
 root = bpy.data.objects.new('root', None); sc.collection.objects.link(root)
