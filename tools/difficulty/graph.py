@@ -3,6 +3,7 @@
 
     python3 tools/difficulty/graph.py cube | /tmp/gen2g ...      # graph for the generator
     python3 tools/difficulty/graph.py score cube < out.jsonl     # adds "result" to each line
+    python3 tools/difficulty/graph.py R4k2_cyl_6_543dea4ac83c350a  # the graph of an existing board
 """
 import json
 import os
@@ -12,12 +13,20 @@ sys.path.insert(0, os.path.dirname(__file__))
 from analyze import Board, ROOT, load_json_parse  # noqa: E402
 
 
+def specs():
+    return load_json_parse(os.path.join(ROOT, 'public/legacy/js/061-glCP13Quota.js'), "const GLCP13_SPECS=JSON.parse('")
+
+
 def cube():
-    S = load_json_parse(os.path.join(ROOT, 'public/legacy/js/061-glCP13Quota.js'), "const GLCP13_SPECS=JSON.parse('")
+    key = next(k for k, v in specs().items() if v.get('topology') == 'globalCube')
+    return of_key(key)
+
+
+def of_key(key):
+    """The graph of an existing board: its fixed groups, conflicts and edge neighbours."""
     H = json.load(open(os.path.join(ROOT, 'public/legacy/data/hint-models-heavy.json')))
-    key = next(k for k, v in S.items() if v.get('topology') == 'globalCube')
     groups, conflicts = H[key]
-    n = 96
+    n = len(conflicts)
     fixed = [int(v, 16) for g, v in groups if g[0] != 'region']
     conf = [int(conflicts[str(i)], 16) & ~(1 << i) for i in range(n)]
     # edge neighbours: touching cells that share a loop
@@ -47,13 +56,14 @@ def board(g, regions):
 
 
 if __name__ == '__main__':
-    graphs = {'cube': cube}
+    def graphs(name):
+        return cube() if name == 'cube' else of_key(name)
     if sys.argv[1] == 'score':
         import analyze3 as A3
-        g = graphs[sys.argv[2]]()
+        g = graphs(sys.argv[2])
         for line in sys.stdin:
             x = json.loads(line)
             x['result'] = A3.solve(board(g, x['regions']))
             print(json.dumps(x), flush=True)
     else:
-        dump(graphs[sys.argv[1]]())
+        dump(graphs(sys.argv[1]))

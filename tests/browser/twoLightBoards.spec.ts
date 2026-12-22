@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 // The generated Klassisk two-light boards (scripts/legacy/two-light-klassisk.json) load in the
 // game with their new layout, and lighting their solution finishes the board.
 type Plan = { family: number; kind: 'flat' | 'cube'; boards: Record<string, { map?: number[]; regions?: number[]; solution: number[] }>; chapters: string[][] };
-const plans = ['two-light-klassisk.json', 'two-light-kuber.json'].map((f) => JSON.parse(readFileSync('scripts/legacy/' + f, 'utf8')) as Plan);
+const plans = ['two-light-klassisk.json', 'two-light-kuber.json', 'two-light-sylindre.json', 'two-light-sfaerer.json'].map((f) => JSON.parse(readFileSync('scripts/legacy/' + f, 'utf8')) as Plan);
 
 test('generated two-light boards play to the end', async ({ page }) => {
   test.setTimeout(240_000);

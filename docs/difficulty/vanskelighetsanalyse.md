@@ -168,3 +168,11 @@ Alle 720 brett løses. Korrelasjonen med den lagrede vanskeligheten er 0,49–0,
 - `tools/difficulty/gen2g.c` lager brett for en vilkårlig brettgraf. `graph.py cube` henter terningens 12 ringer, berøringer og kantnaboer fra spillets egne data. Regionene bygges som i de eksisterende Kuber-brettene: én stor region (minst 52 ruter) og fem små (3–16).
 - 10 genererte brett erstatter 10 av de 20 letteste. Median per kapittel: 1,5 3,0 4,6 6,0 7,1 7,8. Største hopp 1,6 (før 3,2).
 - Samme trinn 12 i `optimize.mjs`, nå for begge familiene, med planen i `scripts/legacy/two-light-kuber.json`.
+
+## Sylindre og Sfærer To lys som slak trapp (22. desember)
+
+- `tools/difficulty/staircase.py` planlegger en familie automatisk: for hver brettstørrelse sammenlignes brettene med en jevn stigning, og trinn uten et brett innen 0,45 får et generert brett. Overskuddsbrett (mest lette) gir nøklene sine. En større størrelse starter 1,5 under der den mindre sluttet, så en ny størrelse er et lite steg tilbake og ikke en ny start.
+- `graph.py <nøkkel>` henter grafen til et eksisterende brett (ringer, kolonnepar, berøringer). Regionene bygges som i de eksisterende brettene for samme størrelse.
+- Sylindre: 16 nye brett. Median 1,5 3,0 4,0 5,0 6,0 5,8 6,3 7,1, største hopp 1,5 (før 1,8). Kapittel 6 er overgangen til 98 ruter.
+- Sfærer: 19 nye brett. Median 1,5 3,0 4,0 5,6 6,5 6,5 7,0 7,7, største hopp 1,6 (før 2,1).
+- Før var rekkefølgen inne i kapitlene tilfeldig: Sylindre kapittel 1 sluttet med 5,3 og 6,0, kapittel 2 med 7,7. Nå stiger hvert kapittel.

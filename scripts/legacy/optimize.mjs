@@ -423,7 +423,7 @@ const HINT_MODELS32=(()=>{
 //     order. Applied once: a board whose map already matches is left alone.
 {
   const { createHash } = await import('node:crypto');
-  for (const planName of ['two-light-klassisk.json', 'two-light-kuber.json']) {
+  for (const planName of ['two-light-klassisk.json', 'two-light-kuber.json', 'two-light-sylindre.json', 'two-light-sfaerer.json']) {
   const plan = JSON.parse(read(join(root, 'scripts/legacy', planName)));
   const cube = plan.kind === 'cube', LIB = cube ? 'LANTERN_LIBRARY' : 'BOARD_LIBRARY', F = plan.family;
   const layoutOf = (b) => (cube ? b.regions : b.map);
@@ -495,9 +495,10 @@ const HINT_MODELS32=(()=>{
         });
         s = setEntry(s, LIB, key, { ...lib, faces, proof: sol, regions: map, solutionIds: sol });
       } else {
-        const n = Math.round(Math.sqrt(map.length));
-        if (!key.startsWith('R4k2_classic_' + n + '_') || !an.startsWith('R4k2_classic_' + n + '_')) throw new Error('size mismatch ' + key);
-        const first = Array.from({ length: n }, (_, r) => sol.find((c) => Math.floor(c / n) === r) % n);
+        // flat, cylinder and sphere boards: n columns, map.length / n rows
+        const n = lib.n, prefix = (k) => k.split('_').slice(0, 3).join('_');
+        if (prefix(key) !== prefix(an) || lib.map.length !== map.length) throw new Error('size mismatch ' + key);
+        const first = Array.from({ length: map.length / n }, (_, r) => sol.find((c) => Math.floor(c / n) === r) % n);
         s = setEntry(s, LIB, key, { ...lib, map, solution: first, solutionIds: sol });
       }
       specs.value[key] = { ...specs.value[key], regions: map, solution: sol };
