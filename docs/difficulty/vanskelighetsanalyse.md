@@ -144,3 +144,13 @@ Alle 720 brett løses. Korrelasjonen med den lagrede vanskeligheten er 0,49–0,
 - **De nye geometriene krever aldri antakelser i To lys.** De løses med form, reservasjon og telling, og stiger jevnt og slakt. Logisk er de de letteste To lys-brettene, selv om geometrien er krevende.
 - **Små regioner sier lite om vanskeligheten i To lys** (korrelasjon −0,18 til 0,39). Den positive korrelasjonen fra første analyse var et utslag av feil stige.
 - **Kontroll:** telling over tre grupper ble prøvd på 30 tilfeldige Klassisk- og Formbrett-brett. 23 av 30 krevde fortsatt forsøk, så funnet står. Telling med 2×2-blokker er ikke modellert.
+
+## To lys med blokkteknikk (22. desember, kveld)
+
+`tools/difficulty/analyze3.py` legger til blokkteknikken som To lys-spillere bruker: to grupper som trenger N lys, og som kan dekkes av N blokker av ruter som alle berører hverandre (2×2 på flate brett). Hver blokk har da nøyaktig ett lys. Resultat i `boards3.json`.
+
+- Teknikken gjør 19 kampanjebrett lettere og senker antall forsøk på mange andre. Hovedbildet står.
+- **Korrigering:** «stup etter kapittel 1» var for grovt. Med bånd (lett: form/reservasjon, midt: telling, blokker, utelukkelse eller 1–2 korte forsøk, tung: 3–6 forsøk, svært tung: 7+) er hoppet størst senere: Klassisk 5→6, Kuber 3→4, Formbrett 4→5. Siste kapittel i Sylindre og Sfærer er nesten bare svært tunge brett.
+- **Omsortering alene fjerner ikke hoppet.** Sortert etter målt vanskelighet blir største hopp mellom kapitler 2,0 i Klassisk og Kuber (før 3,3 og 3,2). Det mangler brett i tung-båndet: Klassisk har 6, Kuber 8.
+- **Ledige brett:** 120 To lys-brett ligger utenfor kapitlene. 90 er Dagens To lys. De 30 andre er lette 8×8-brett.
+- **Nye brett:** en enkel generator (tilfeldige regioner rundt en løsning) ga 0 entydige brett av 20. Nye brett krever en ordentlig generator som justerer regionene til løsningen er entydig.
