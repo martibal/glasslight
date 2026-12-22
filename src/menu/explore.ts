@@ -267,7 +267,42 @@ export function openExplore(v?: number): void {
   draw();
 }
 
-/** One family: its picture, its chapters, and the boards of the chosen chapter. */
+/** Marks on the window's panes: a check on completed chapters, a lock on locked ones. */
+function paneMarks(stage: HTMLElement, state: WindowState): void {
+  const svg = stage.querySelector('svg.glCw-hit');
+  if (!svg) return;
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  g.setAttribute('class', 'glEx-marks');
+  state.panes.forEach((p, i) => {
+    if (p.kind === 'open') return;
+    const poly = L.panes[i]!;
+    let ax = 0,
+      cx = 0,
+      cy = 0;
+    for (let j = 0; j < poly.length; j++) {
+      const [x0, y0] = poly[j]!,
+        [x1, y1] = poly[(j + 1) % poly.length]!;
+      const c = x0! * y1! - x1! * y0!;
+      ax += c;
+      cx += (x0! + x1!) * c;
+      cy += (y0! + y1!) * c;
+    }
+    cx /= 3 * ax;
+    cy /= 3 * ax;
+    const y = cy + 34;
+    const m = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    m.setAttribute('transform', `translate(${cx.toFixed(1)} ${y.toFixed(1)}) scale(1.5)`);
+    m.setAttribute('class', p.kind === 'lit' ? 'glEx-mark-done' : 'glEx-mark-lock');
+    m.innerHTML =
+      p.kind === 'lit'
+        ? '<path d="M-6 0l4 4 8-9" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+        : '<rect x="-5" y="-2" width="10" height="8" rx="1.6" fill="none" stroke-width="1.5"/><path d="M-3 -2v-2.6a3 3 0 0 1 6 0V-2" fill="none" stroke-width="1.5"/>';
+    g.append(m);
+  });
+  svg.insertBefore(g, svg.querySelector('.glCw-pane'));
+}
+
+/** One family: its chapters, large. A chapter opens its boards in a sheet from below. */
 export function openFamily(base: number, v: number, chapter?: number): void {
   const fam = family(base, v);
   const e = gl27E();
@@ -275,54 +310,69 @@ export function openFamily(base: number, v: number, chapter?: number): void {
   const lastC = e.lastBoard ? G13.at.get(e.lastBoard)?.c : undefined;
   const cur = chapter ?? remember.get(key) ?? (lastC && lastC.family === base + 8 * v ? lastC.chapter : null);
   const state: WindowState = windowState(fam.chapters, fam.journey, fam.rules, cur ?? null);
-  let sel = state.focus;
 
   const d = shell();
   d.classList.add('glEx-family');
   const head = el('div', 'glEx-head');
   const back = button('glEx-back', ARROW, T('Tilbake', 'Back'));
-  back.onclick = () => openExplore(v);
   head.append(back, el('h2', '', fam.name), el('p', 'glEx-where', v ? T('To lys', 'Two lights') : T('Ett lys', 'One light')));
 
+  const main = el('div', 'glEx-main');
   const pic = el('div', 'glEx-pic');
-  let select: ((i: number) => void) | null = null;
   const windowed = !fam.locked && base === 0 && v === 0 && fam.chapters.length === L.panes.length;
+  let select: ((i: number) => void) | null = null;
   if (windowed) {
     const stage = el('div', 'glCw-stage glEx-window');
-    select = drawWindow(stage, state, (i) => pick(i));
+    select = drawWindow(stage, state, (i) => openSheet(i));
+    paneMarks(stage, state);
     pic.append(stage);
   } else pic.append(art(base));
+  main.append(pic);
 
-  const chapters = el('div', 'glEx-chapters');
-  chapters.setAttribute('role', 'tablist');
-  state.panes.forEach((p, i) => {
-    const icon = p.kind === 'lit' ? CHECK : p.kind === 'locked' || p.kind === 'next' ? LOCK : '';
-    const b = button('glEx-chip glEx-' + p.kind, `<b>${p.chapter.chapter}</b><span>${icon}</span>`);
-    b.style.setProperty('--fill', String(p.fill));
-    b.setAttribute('role', 'tab');
-    b.setAttribute(
-      'aria-label',
-      T('Kapittel ', 'Chapter ') +
-        p.chapter.chapter +
-        ', ' +
-        (p.kind === 'lit' ? T('fullført', 'completed') : p.kind === 'open' ? T('åpent', 'open') : T('låst', 'locked')),
-    );
-    b.onclick = () => pick(i);
-    chapters.append(b);
-  });
-  const chLabel = el('p', 'glEx-chLabel', T('Kapitler', 'Chapters'));
-  const foot = el('div', 'glEx-foot');
-  d.append(sky(), pic, head, chLabel, chapters, foot);
+  // families without a window yet choose the chapter in a row of numerals under their picture
+  if (!windowed && !fam.locked) {
+    const chapters = el('div', 'glEx-chapters');
+    state.panes.forEach((p, i) => {
+      const icon = p.kind === 'lit' ? CHECK : p.kind === 'locked' || p.kind === 'next' ? LOCK : '';
+      const b = button('glEx-chip glEx-' + p.kind, `<b>${p.chapter.chapter}</b><span>${icon}</span>`);
+      b.style.setProperty('--fill', String(p.fill));
+      b.setAttribute('aria-label', T('Kapittel ', 'Chapter ') + p.chapter.chapter + ', ' + (p.kind === 'lit' ? T('fullført', 'completed') : p.kind === 'open' ? T('åpent', 'open') : T('låst', 'locked')));
+      b.onclick = () => openSheet(i);
+      chapters.append(b);
+    });
+    main.append(chapters);
+  }
+
+  // one line and one action under the picture
+  const under = el('div', 'glEx-under');
+  if (fam.locked) under.append(el('p', 'glEx-status', fam.lockText));
+  else {
+    const done = state.panes.filter((p) => p.kind === 'lit').length;
+    under.append(el('p', 'glEx-status', T(`${done} av ${state.panes.length} kapitler fullført. Trykk på et kapittel for å se brettene.`, `${done} of ${state.panes.length} chapters completed. Tap a chapter to see its boards.`)));
+    const p = state.panes[state.focus];
+    if (p?.nextKey) {
+      const n = p.chapter.keys.indexOf(p.nextKey) + 1;
+      const go = button('glEx-go', '');
+      go.textContent = T(`Fortsett: kapittel ${p.chapter.chapter}, brett ${n}`, `Continue: chapter ${p.chapter.chapter}, board ${n}`);
+      go.onclick = () => play(p.nextKey!, p.chapter);
+      under.append(go);
+    }
+  }
+  main.append(under);
+
+  const sheet = el('div', 'glEx-sheet');
+  sheet.hidden = true;
+  d.append(sky(), main, head, sheet);
 
   const fit = (): void => {
     if (!windowed) return;
     const stage = pic.firstElementChild as HTMLElement;
     const box = pic.getBoundingClientRect();
-    // the window spans about x 0.22-0.80 and y 0.33-0.76 of the picture
-    const s = box.height / (0.45 * L.height);
+    // the window spans about y 0.33-0.76 of the picture: it fills the box's height
+    const s = box.height / (0.46 * L.height);
     const w = L.width * s,
       h = L.height * s;
-    Object.assign(stage.style, { width: w + 'px', height: h + 'px', left: box.width / 2 - 0.51 * w + 'px', top: -0.32 * h + 'px' });
+    Object.assign(stage.style, { width: w + 'px', height: h + 'px', left: box.width / 2 - 0.51 * w + 'px', top: -0.315 * h + 'px' });
   };
   const onResize = (): void => fit();
   addEventListener('resize', onResize);
@@ -330,35 +380,35 @@ export function openFamily(base: number, v: number, chapter?: number): void {
   requestAnimationFrame(fit);
   fit();
 
-  function pick(i: number): void {
-    sel = i;
+  const closeSheet = (): void => {
+    sheet.hidden = true;
+    d.classList.remove('glEx-sheetOpen');
+    select?.(-1);
+  };
+  back.onclick = () => (sheet.hidden ? openExplore(v) : closeSheet());
+  main.addEventListener('click', (ev) => {
+    if (!sheet.hidden && !(ev.target as Element).closest('.glCw-pane,.glEx-chip')) closeSheet();
+  });
+
+  function openSheet(i: number): void {
     remember.set(key, state.panes[i]!.chapter.chapter);
     select?.(i);
-    chapters.querySelectorAll('.glEx-chip').forEach((b, j) => b.setAttribute('aria-selected', String(j === i)));
-    chapters.children[i]?.scrollIntoView({ inline: 'center', block: 'nearest' });
-    drawFoot();
-  }
-
-  function drawFoot(): void {
-    foot.replaceChildren();
-    if (fam.locked) {
-      foot.append(el('p', 'glEx-status', fam.lockText));
-      chapters.hidden = chLabel.hidden = true;
-      return;
-    }
-    const p = state.panes[sel]!;
+    d.classList.add('glEx-sheetOpen');
+    sheet.replaceChildren();
+    const p = state.panes[i]!;
     const ch = p.chapter;
     const open = fam.rules.open(fam.journey, ch);
     let status: string;
     if (p.kind === 'lit') status = T(`Fullført, ${p.stars} av ${p.maxStars} stjerner`, `Completed, ${p.stars} of ${p.maxStars} stars`);
     else if (open) {
-      status = T(`Åpent, ${p.solved} av ${ch.keys.length} brett løst, ${p.stars} stjerner`, `Open, ${p.solved} of ${ch.keys.length} boards solved, ${p.stars} stars`);
-      const nx = state.panes[sel + 1];
+      status = T(`${p.solved} av ${ch.keys.length} brett løst, ${p.stars} stjerner`, `${p.solved} of ${ch.keys.length} boards solved, ${p.stars} stars`);
+      const nx = state.panes[i + 1];
       if (nx && (nx.kind === 'next' || nx.kind === 'locked') && base < 16) {
         const need = Math.max(0, gate(ch) - p.stars);
-        if (need) status += T(`. ${need} stjerner til kapittel ${nx.chapter.chapter} åpnes`, `. ${need} stars until chapter ${nx.chapter.chapter} opens`);
+        if (need) status += T(`. ${need} til kapittel ${nx.chapter.chapter} åpnes`, `. ${need} until chapter ${nx.chapter.chapter} opens`);
       }
     } else status = T('Låst. ', 'Locked. ') + gl28Requirement(fam.journey, ch);
+    const grab = el('i', 'glEx-grab');
     const h = el('h3', '', T(`Kapittel ${ch.chapter}`, `Chapter ${ch.chapter}`));
     const st = el('p', 'glEx-status' + (open ? '' : ' is-locked'), status);
     const grid = el('div', 'glEx-boards');
@@ -369,10 +419,9 @@ export function openFamily(base: number, v: number, chapter?: number): void {
       const shape = el('img', 'glEx-shape');
       shape.alt = '';
       shape.draggable = false;
-      b.append(shape);
       const meta = el('span', 'glEx-meta');
-      meta.innerHTML = `<b>${j + 1}</b>` + (!ok ? LOCK : rank ? `<small>${'★'.repeat(rank)}</small>` : '');
-      b.append(meta);
+      meta.innerHTML = `<b>${j + 1}</b>` + (!ok ? LOCK : `<small>${rank ? '★'.repeat(rank) : ''}</small>`);
+      b.append(shape, meta);
       b.setAttribute('aria-label', T('Brett ', 'Board ') + (j + 1) + (rank ? `, ${rank} ${T('stjerner', 'stars')}` : '') + (ok ? '' : T(', låst', ', locked')));
       b.onclick = () => (ok ? play(k, ch) : void locked(ch, k, j));
       grid.append(b);
@@ -384,20 +433,28 @@ export function openFamily(base: number, v: number, chapter?: number): void {
         }
       }
     });
-    foot.append(h, st, grid);
+    sheet.append(grab, h, st, grid);
     if (p.nextKey && open) {
       const n = ch.keys.indexOf(p.nextKey) + 1;
-      const go = button('glEx-go', '', undefined);
+      const go = button('glEx-go', '');
       go.textContent = p.solved ? T(`Fortsett med brett ${n}`, `Continue with board ${n}`) : T(`Spill brett ${n}`, `Play board ${n}`);
       go.onclick = () => play(p.nextKey!, ch);
-      foot.append(go);
+      sheet.append(go);
     } else if (!open && base < 16 && G13.canUnlock(fam.journey, ch)) {
       const buy = button('glEx-go', '');
       buy.textContent = T(`Åpne kapitlet for ${G13.unlockPrice(ch)} lumen`, `Open the chapter for ${G13.unlockPrice(ch)} lumen`);
       buy.onclick = () => void buyChapter(ch);
-      foot.append(buy);
+      sheet.append(buy);
     }
+    sheet.hidden = false;
   }
+
+  // a swipe down on the sheet closes it
+  let sy = 0;
+  sheet.addEventListener('pointerdown', (ev) => (sy = ev.clientY));
+  sheet.addEventListener('pointerup', (ev) => {
+    if (ev.clientY - sy > 60) closeSheet();
+  });
 
   function play(k: string, ch: Chapter): void {
     const c = ch.chapter;
@@ -441,8 +498,10 @@ export function openFamily(base: number, v: number, chapter?: number): void {
     if (!ok || short) return;
     if (GLP36Purchase.run(e2, () => G13.unlock(e2, ch), write35) === 'committed') openFamily(base, v, ch.chapter);
   }
-
-  pick(sel);
+  if (chapter !== undefined) {
+    const i = state.panes.findIndex((p) => p.chapter.chapter === chapter);
+    if (i >= 0) openSheet(i);
+  }
 }
 
 /** Explore replaces the family list and the chapter rail. */

@@ -192,7 +192,7 @@ export function drawWindow(stage: HTMLElement, state: WindowState, pick: (i: num
     if (t) pick(Number((t as SVGElement).dataset.i));
   });
   return (i: number) => {
-    const poly = pts(L.panes[i]!, (x, y) => `${x},${y}`);
+    const poly = i >= 0 && L.panes[i] ? pts(L.panes[i]!, (x, y) => `${x},${y}`) : '';
     svg.querySelectorAll('.glCw-sel polygon').forEach((p) => p.setAttribute('points', poly));
     svg.querySelectorAll('.glCw-pane').forEach((p, j) => p.setAttribute('aria-current', String(j === i)));
   };

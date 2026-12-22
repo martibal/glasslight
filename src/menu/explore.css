@@ -162,46 +162,57 @@ dialog.glEx .glEx-card.locked .glEx-art {
 dialog.glEx-family {
   overflow: hidden;
 }
-.glEx-pic {
+.glEx-main {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(env(safe-area-inset-top, 0px) + 128px);
-  height: 36dvh;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 140px);
+  transition: opacity 0.3s ease, translate 0.3s ease;
+}
+dialog.glEx-sheetOpen .glEx-main {
+  opacity: 0.35;
+  translate: 0 -7dvh;
+}
+@media (prefers-reduced-motion: reduce) {
+  .glEx-main,
+  .glEx-sheet { transition: none !important; animation: none !important; }
+}
+.glEx-pic {
+  position: relative;
+  width: 100%;
+  height: 52dvh;
   display: grid;
   place-items: center;
 }
 .glEx-pic > .glEx-art {
-  height: 84%;
+  height: 78%;
   aspect-ratio: 1;
 }
 .glEx-pic > .glEx-window {
   position: absolute;
-  /* the window picture is larger than the box: only the window itself shows */
   -webkit-mask-image: radial-gradient(36% 27% at 51% 54%, #000 72%, transparent 100%);
   mask-image: radial-gradient(36% 27% at 51% 54%, #000 72%, transparent 100%);
 }
-.glEx-chLabel {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(env(safe-area-inset-top, 0px) + 128px + 36dvh + 10px);
-  text-align: center;
-  font-size: 12px;
-  color: #9aa6b6;
+.glEx-marks g {
+  pointer-events: none;
 }
-.glEx-chLabel[hidden],
-.glEx-chapters[hidden] {
-  display: none !important;
+.glEx-mark-done {
+  /* etched into the lit glass, like the numerals */
+  stroke: #2a1430;
+  opacity: 0.75;
+}
+.glEx-mark-lock {
+  stroke: #e7ecf4;
+  opacity: 0.55;
 }
 .glEx-chapters {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(env(safe-area-inset-top, 0px) + 128px + 36dvh + 26px);
   display: flex;
   justify-content: safe center;
-  gap: 6px;
+  gap: 3px;
+  max-width: 100%;
+  margin-top: -2dvh;
   padding: 4px 16px;
   overflow-x: auto;
   scrollbar-width: none;
@@ -211,18 +222,17 @@ dialog.glEx-family {
 }
 dialog.glEx .glEx-chip {
   flex: none;
-  width: 42px;
+  width: 38px;
   display: grid;
   justify-items: center;
-  gap: 2px;
-  padding: 6px 0 5px;
+  gap: 3px;
+  padding: 6px 0;
   color: #c4cdd9;
-  border-bottom: 2px solid transparent;
 }
 .glEx-chip b {
   font-family: GLMenuNunito, system-ui, sans-serif;
   font-weight: 600;
-  font-size: 19px;
+  font-size: 22px;
   line-height: 1.1;
 }
 .glEx-chip span {
@@ -234,11 +244,9 @@ dialog.glEx .glEx-chip {
   width: 13px;
   height: 13px;
 }
-/* completed: warm, with a check */
 dialog.glEx .glEx-chip.glEx-lit {
   color: #f4d9a8;
 }
-/* open: a small bar fills with solved boards */
 dialog.glEx .glEx-chip.glEx-open span::before {
   content: '';
   width: 18px;
@@ -246,74 +254,98 @@ dialog.glEx .glEx-chip.glEx-open span::before {
   border-radius: 2px;
   background: linear-gradient(90deg, #f4e2c3 calc(var(--fill) * 100%), #ffffff2e calc(var(--fill) * 100%));
 }
-/* locked: dim, with a lock */
 dialog.glEx .glEx-chip.glEx-locked,
 dialog.glEx .glEx-chip.glEx-next {
   opacity: 0.45;
 }
-dialog.glEx .glEx-chip[aria-selected='true'] {
-  opacity: 1;
-  color: #fff4e4;
-  border-bottom-color: #f4e2c3;
-}
-
-.glEx-foot {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 18px 18px calc(env(safe-area-inset-bottom, 0px) + 16px);
+.glEx-under {
+  margin-top: auto;
+  padding: 0 24px calc(env(safe-area-inset-bottom, 0px) + 30px);
   text-align: center;
-  background: linear-gradient(transparent, #05070fd8 16%, #05070f);
-}
-.glEx-foot h3 {
-  font-family: GLMenuNunito, system-ui, sans-serif;
-  font-weight: 600;
-  font-size: 20px;
-  color: #f4e2c3;
 }
 .glEx-status {
-  margin-top: 4px !important;
   font-size: 13.5px;
-  line-height: 1.4;
+  line-height: 1.45;
   color: #c4cdd9;
 }
 .glEx-status.is-locked {
   color: #e8c99a;
 }
+dialog.glEx .glEx-go {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 9px 6px 7px;
+  font-family: GLMenuNunito, system-ui, sans-serif;
+  font-size: 18px;
+  color: #f4e2c3;
+  border-bottom: 1px solid #f4e2c366;
+}
+
+/* the boards of one chapter, in a sheet from below */
+.glEx-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px 18px calc(env(safe-area-inset-bottom, 0px) + 22px);
+  text-align: center;
+  background: linear-gradient(#0b1020f2, #070a14);
+  border-top: 1px solid rgb(244 226 195 / 0.12);
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -20px 50px #0008;
+  animation: glExUp 0.3s ease both;
+}
+.glEx-sheet[hidden] {
+  display: none;
+}
+@keyframes glExUp {
+  from { translate: 0 40%; opacity: 0; }
+}
+.glEx-grab {
+  display: block;
+  width: 36px;
+  height: 4px;
+  margin: 0 auto 12px;
+  border-radius: 2px;
+  background: #ffffff30;
+}
+.glEx-sheet h3 {
+  font-family: GLMenuNunito, system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 21px;
+  color: #f4e2c3;
+}
+.glEx-sheet .glEx-status {
+  margin-top: 4px !important;
+}
 .glEx-boards {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
+  gap: 14px 6px;
   max-width: 360px;
-  margin: 14px auto 0;
+  margin: 18px auto 0;
 }
 dialog.glEx .glEx-board {
-  position: relative;
-  aspect-ratio: 0.86;
-  border-radius: 12px;
   display: grid;
-  grid-template-rows: 1fr auto;
+  grid-template-rows: auto auto;
   justify-items: center;
-  padding: 4px 2px 5px;
+  gap: 5px;
   color: #dfe5ee;
-  background: linear-gradient(165deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.025));
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
 }
 .glEx-shape {
-  width: 100%;
-  height: 100%;
-  min-height: 0;
+  width: 52px;
+  height: 52px;
   object-fit: contain;
 }
 .glEx-shape:not([src]) {
   visibility: hidden;
 }
 .glEx-meta {
-  display: flex;
-  align-items: center;
-  gap: 4px;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
   line-height: 1;
+  min-height: 24px;
 }
 .glEx-meta b {
   font-family: GLMenuNunito, system-ui, sans-serif;
@@ -321,34 +353,28 @@ dialog.glEx .glEx-board {
   font-size: 13px;
 }
 .glEx-meta small {
-  font-size: 8.5px;
+  font-size: 9px;
   letter-spacing: 0.5px;
   color: #f4d9a8;
+  min-height: 9px;
 }
 .glEx-meta svg {
-  width: 11px;
-  height: 11px;
+  width: 10px;
+  height: 10px;
 }
-dialog.glEx .glEx-board.solved {
-  background: radial-gradient(120% 120% at 50% 100%, rgb(255 214 160 / 0.22), rgb(255 214 160 / 0.05) 70%);
-  box-shadow: inset 0 0 0 1px rgb(255 226 190 / 0.2);
+dialog.glEx .glEx-board.next .glEx-shape {
+  filter: drop-shadow(0 0 8px #ffd9a0aa);
 }
-dialog.glEx .glEx-board.next {
-  box-shadow: inset 0 0 0 1.5px #f4e2c3cc, 0 0 14px #ffd9a040;
+dialog.glEx .glEx-board.next b {
+  color: #fff4e4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #f4e2c399;
 }
 dialog.glEx .glEx-board.locked .glEx-shape {
-  opacity: 0.3;
+  opacity: 0.28;
   filter: grayscale(0.7);
 }
 dialog.glEx .glEx-board.locked .glEx-meta {
-  opacity: 0.6;
-}
-dialog.glEx .glEx-go {
-  display: inline-block;
-  margin-top: 12px;
-  padding: 9px 6px 7px;
-  font-family: GLMenuNunito, system-ui, sans-serif;
-  font-size: 18px;
-  color: #f4e2c3;
-  border-bottom: 1px solid #f4e2c366;
+  opacity: 0.55;
 }
