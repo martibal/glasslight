@@ -5,3 +5,4 @@ playwright-report/
 public/legacy/js/economy.js
 *.log
 .DS_Store
+__pycache__/
