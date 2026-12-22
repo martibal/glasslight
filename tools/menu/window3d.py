@@ -346,4 +346,17 @@ sc.cycles.max_bounces = 10; sc.cycles.transmission_bounces = 10; sc.cycles.caust
 sc.render.resolution_x, sc.render.resolution_y = W, H
 sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.view_settings.exposure = -0.2
 sc.render.filepath = OUT
+if os.environ.get('PROJ'):
+    import json
+    from bpy_extras.object_utils import world_to_camera_view
+    bpy.context.view_layer.update()
+    M = root.matrix_world; res = []
+    for poly in PANES:
+        pts = []
+        for x, y in poly:
+            q = world_to_camera_view(sc, cam, M @ Vector((x, y, 0.12)))
+            pts.append((round(q.x, 4), round(1 - q.y, 4)))
+        res.append(pts)
+    json.dump(res, open(os.environ['PROJ'], 'w'))
+    sys.exit(0)
 bpy.ops.render.render(write_still=True)
