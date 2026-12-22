@@ -8,7 +8,7 @@ import { config } from './economy/engine';
 import { startShell } from './native/shell';
 import { startLumenIntro } from './onboarding/lumenIntro';
 import { startReceipt } from './result/receipt';
-import { startChapterWindow } from './menu/chapterWindow';
+import { startExplore } from './menu/explore';
 
 declare global {
   interface Window {
@@ -31,7 +31,7 @@ try {
 }
 startReceipt();
 try {
-  startChapterWindow();
+  startExplore();
 } catch (e) {
-  console.error('Glasslight chapter window', e);
+  console.error('Glasslight explore', e);
 }

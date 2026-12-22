@@ -406,6 +406,12 @@ sc.cycles.max_bounces = 10; sc.cycles.transmission_bounces = 10; sc.cycles.caust
 sc.render.resolution_x, sc.render.resolution_y = W, H
 sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.view_settings.exposure = -0.2
 sc.render.filepath = OUT
+if MODE == 'bg':  # the landscape alone, for families that have no window yet
+    for o in PARTS:
+        o.hide_render = True
+    for o in sc.objects:
+        if o.parent is root:
+            o.hide_render = True
 if MODE == 'num':
     sc.render.film_transparent = True
     for o in sc.objects:
