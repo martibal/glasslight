@@ -1,5 +1,7 @@
 {
  "note": "Klassisk To lys, 22 Dec 2026: 8 generated boards (tools/difficulty/gen2.c) replace 8 surplus easy boards under the same keys; difficulty fields copied from the analog board; chapters re-ordered as a gentle staircase with easier boards first in chapters 3-7 and in the middle of 5-7 (tools/difficulty, docs/difficulty).",
+ "family": 8,
+ "kind": "flat",
  "boards": {
   "R4k2_classic_9_c5d8e29c1895d1b2": {
    "map": [

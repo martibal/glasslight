@@ -162,3 +162,9 @@ Alle 720 brett løses. Korrelasjonen med den lagrede vanskeligheten er 0,49–0,
 - Kapitlene sorteres stigende. Kapittel 3–7 starter med et lettere brett, og kapittel 5–7 har også et lettere brett i midten (omtrent 1,5 under kapitlets median).
 - Median per kapittel: 1,0 2,0 3,0 4,6 5,3 6,2 7,0. Største hopp 1,6 (før 3,3). Hoppet 3→4 skyldes at stigen ikke har trinn mellom utelukkelse og ett forsøk.
 - Trinn 12 i `scripts/legacy/optimize.mjs` legger dette inn fra `scripts/legacy/two-light-klassisk.json`. `tests/browser/twoLightBoards.spec.ts` sjekker at alle 8 lastes med ny form og fullføres med løsningen.
+
+## Kuber To lys som slak trapp (22. desember)
+
+- `tools/difficulty/gen2g.c` lager brett for en vilkårlig brettgraf. `graph.py cube` henter terningens 12 ringer, berøringer og kantnaboer fra spillets egne data. Regionene bygges som i de eksisterende Kuber-brettene: én stor region (minst 52 ruter) og fem små (3–16).
+- 10 genererte brett erstatter 10 av de 20 letteste. Median per kapittel: 1,5 3,0 4,6 6,0 7,1 7,8. Største hopp 1,6 (før 3,2).
+- Samme trinn 12 i `optimize.mjs`, nå for begge familiene, med planen i `scripts/legacy/two-light-kuber.json`.

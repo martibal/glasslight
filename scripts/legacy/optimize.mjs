@@ -415,15 +415,18 @@ const HINT_MODELS32=(()=>{
   }
 }
 
-// 12. Klassisk To lys as a gentle staircase. scripts/legacy/two-light-klassisk.json holds 8 boards
-//     made by tools/difficulty/gen2.c. Each takes the key of a surplus easy board, so every table
+// 12. Two-light families as a gentle staircase. scripts/legacy/two-light-<family>.json holds boards
+//     made by tools/difficulty/gen2.c (flat) or gen2g.c (cube). Each takes the key of a surplus easy board, so every table
 //     that lists boards stays complete. The new layout goes into the board tables, the hint groups
 //     and the pattern signature, and the difficulty fields (rewards, time, grading) are copied from
 //     the existing board that the analysis rates the same (its "analog"). The chapters get the new
 //     order. Applied once: a board whose map already matches is left alone.
 {
   const { createHash } = await import('node:crypto');
-  const plan = JSON.parse(read(join(root, 'scripts/legacy/two-light-klassisk.json')));
+  for (const planName of ['two-light-klassisk.json', 'two-light-kuber.json']) {
+  const plan = JSON.parse(read(join(root, 'scripts/legacy', planName)));
+  const cube = plan.kind === 'cube', LIB = cube ? 'LANTERN_LIBRARY' : 'BOARD_LIBRARY', F = plan.family;
+  const layoutOf = (b) => (cube ? b.regions : b.map);
   const js = (n) => join(root, 'public/legacy/js', n);
   const f063 = js('063.js'), f061 = js('061-glCP13Quota.js'), fCal = join(dataDir, 'CALIBRATION38.js'), fHeavy = join(dataDir, 'hint-models-heavy.json');
   let s = read(f063);
@@ -467,8 +470,8 @@ const HINT_MODELS32=(()=>{
   };
   const replaceParsed = (t, p, value) => t.slice(0, p.start) + jsonString(value) + t.slice(p.end);
 
-  const todo = Object.entries(plan.boards).filter(([key, b]) => JSON.stringify(entry(s, 'BOARD_LIBRARY', key).value.map) !== JSON.stringify(b.map));
-  const orderStale = !s.includes('"8:1":' + JSON.stringify(plan.chapters[0]));
+  const todo = Object.entries(plan.boards).filter(([key, b]) => JSON.stringify(layoutOf(entry(s, LIB, key).value)) !== JSON.stringify(layoutOf(b)));
+  const orderStale = !s.includes('"' + F + ':1":' + JSON.stringify(plan.chapters[0]));
   if (todo.length || orderStale) {
     const heavy = JSON.parse(read(fHeavy));
     let s061 = read(f061), cal = read(fCal);
@@ -482,15 +485,24 @@ const HINT_MODELS32=(()=>{
     const specs = parsedTable(s061, 'GLCP13_SPECS');
     const byId = new Map(g27.value.boards.map((b) => [b.id, b]));
     for (const [key, b] of todo) {
-      const n = Math.round(Math.sqrt(b.map.length)), an = b.analog;
-      if (!key.startsWith('R4k2_classic_' + n + '_') || !an.startsWith('R4k2_classic_' + n + '_')) throw new Error('size mismatch ' + key);
-      const sol = b.solution, first = Array.from({ length: n }, (_, r) => sol.find((c) => Math.floor(c / n) === r) % n);
-      // layout
-      const lib = entry(s, 'BOARD_LIBRARY', key).value;
-      s = setEntry(s, 'BOARD_LIBRARY', key, { ...lib, map: b.map, solution: first, solutionIds: sol });
-      specs.value[key] = { ...specs.value[key], regions: b.map, solution: sol };
+      const map = layoutOf(b), an = b.analog, sol = b.solution, lib = entry(s, LIB, key).value;
+      if (cube) {
+        if (!key.startsWith('R4k2_cube_4_') || !an.startsWith('R4k2_cube_4_') || map.length !== 96 || lib.faces?.length !== 6) throw new Error('cube mismatch ' + key);
+        // global ids are face*16+row*4+col
+        const faces = lib.faces.map((f, i) => {
+          const local = sol.filter((c) => Math.floor(c / 16) === i).map((c) => c - 16 * i);
+          return { ...f, map: map.slice(16 * i, 16 * i + 16), solution: local.map((c) => c % 4), solutionIds: local };
+        });
+        s = setEntry(s, LIB, key, { ...lib, faces, proof: sol, regions: map, solutionIds: sol });
+      } else {
+        const n = Math.round(Math.sqrt(map.length));
+        if (!key.startsWith('R4k2_classic_' + n + '_') || !an.startsWith('R4k2_classic_' + n + '_')) throw new Error('size mismatch ' + key);
+        const first = Array.from({ length: n }, (_, r) => sol.find((c) => Math.floor(c / n) === r) % n);
+        s = setEntry(s, LIB, key, { ...lib, map, solution: first, solutionIds: sol });
+      }
+      specs.value[key] = { ...specs.value[key], regions: map, solution: sol };
       const [groups, conflicts] = heavy[key];
-      const regionGroups = [...new Set(b.map)].sort((x, y) => x - y).map((g) => [['region', 0, g], b.map.reduce((m, v, i) => (v === g ? m | (1n << BigInt(i)) : m), 0n).toString(16)]);
+      const regionGroups = [...new Set(map)].sort((x, y) => x - y).map((g) => [['region', 0, g], map.reduce((m, v, i) => (v === g ? m | (1n << BigInt(i)) : m), 0n).toString(16)]);
       heavy[key] = [[...groups.filter((g) => g[0][0] !== 'region'), ...regionGroups], conflicts];
       // difficulty, copied from the analog
       for (const name of ['S45_FEATURES', 'PRESS_REWARDS', 'REWARDS_LEGACY51', 'REWARDS45', 'awards27old', 'awards27', 'seconds']) {
@@ -506,17 +518,17 @@ const HINT_MODELS32=(()=>{
       const g11 = parsedTable(s, 'GL11_DATA');
       g11.value.rows[key] = { ...g11.value.rows[key], score: g11.value.rows[an].score };
       s = replaceParsed(s, g11, g11.value);
-      const sig = createHash('sha256').update(JSON.stringify({ map: b.map, solution: sol })).digest('hex');
+      const sig = createHash('sha256').update(JSON.stringify({ map, solution: sol })).digest('hex');
       const c0 = calP.value[an];
       calP.value[key] = { ...calP.value[key], ...Object.fromEntries(['difficulty', 'score', 'referenceSeconds', 'initialForced', 'initialDistinctForced', 'initialForcedRatio', 'deductions', 'pairs', 'maxEliminationChain', 'candidateBurden', 'goldReward51'].filter((f) => f in c0).map((f) => [f, c0[f]])), checksum: sig, signature: sig, strongSignature51: sig, solutionSignature: sig };
       const a = byId.get(an), own = byId.get(key);
       for (const f of ['score', 'E', 'bottlenecks', 'highestTechnique']) if (f in a) own[f] = a[f]; else delete own[f];
     }
-    // chapters of Klassisk To lys (family 8 in GL27_DATA), and each board's chapter and level
-    const ch = g27.value.chapters.filter((c) => c.family === 8).sort((x, y) => x.chapter - y.chapter);
-    if (ch.length !== plan.chapters.length) throw new Error('Klassisk To lys has ' + ch.length + ' chapters');
+    // the family's chapters in GL27_DATA, and each board's chapter and level
+    const ch = g27.value.chapters.filter((c) => c.family === F).sort((x, y) => x.chapter - y.chapter);
+    if (ch.length !== plan.chapters.length) throw new Error(planName + ': family has ' + ch.length + ' chapters');
     const before = new Set(ch.flatMap((c) => c.keys)), after = new Set(plan.chapters.flat());
-    if (before.size !== after.size || [...after].some((k) => !before.has(k))) throw new Error('Klassisk To lys plan does not use the same boards');
+    if (before.size !== after.size || [...after].some((k) => !before.has(k))) throw new Error(planName + ' does not use the same boards');
     ch.forEach((c, i) => {
       c.keys = plan.chapters[i];
       c.keys.forEach((k, j) => { const x = byId.get(k); x.chapter = c.chapter; x.level = j + 1; });
@@ -531,8 +543,8 @@ const HINT_MODELS32=(()=>{
       const start = at + 'const order='.length, end = valueEnd(s, start);
       const order = JSON.parse(s.slice(start, end));
       plan.chapters.forEach((keys, i) => {
-        if (!order['8:' + (i + 1)]) throw new Error('order has no 8:' + (i + 1));
-        order['8:' + (i + 1)] = keys;
+        if (!order[F + ':' + (i + 1)]) throw new Error('order has no ' + F + ':' + (i + 1));
+        order[F + ':' + (i + 1)] = keys;
       });
       s = s.slice(0, start) + JSON.stringify(order) + s.slice(end);
     }
@@ -541,6 +553,7 @@ const HINT_MODELS32=(()=>{
     writeFileSync(f061, s061);
     writeFileSync(fCal, 'const CALIBRATION38=' + jsonString(calP.value) + ';\n');
     writeFileSync(fHeavy, JSON.stringify(heavy));
-    console.log('Klassisk To lys: ' + todo.length + ' new boards, chapters re-ordered');
+    console.log(planName + ': ' + todo.length + ' new boards, chapters re-ordered');
+  }
   }
 }
