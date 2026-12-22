@@ -5,6 +5,8 @@ test.use({ locale: 'nb-NO' });
 // Explore lists the families with their board shapes; a family shows chapters with a clear
 // status and the chosen chapter's boards with their shapes. Board in three taps.
 test('explore: families, chapters and boards', async ({ page }) => {
+  // board pictures are drawn by the game's renderer; without a GPU (CI) that is slow
+  test.setTimeout(360_000);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.setViewportSize({ width: 412, height: 892 });
@@ -29,7 +31,7 @@ test('explore: families, chapters and boards', async ({ page }) => {
   await page.screenshot({ path: 'test-results/explore-list.png' });
 
   await ex.locator('.glEx-card').first().click();
-  await expect(ex.locator('h2')).toHaveText('Klassiske brett');
+  await expect(ex.locator('h2')).toHaveText('Klassiske brett', { timeout: 60_000 });
   await expect(ex.locator('.glEx-chip')).toHaveCount(7);
   await expect(ex.locator('.glEx-chip[aria-selected="true"]')).toHaveText('3');
   await expect(ex.locator('h3')).toHaveText('Kapittel 3');
@@ -45,7 +47,7 @@ test('explore: families, chapters and boards', async ({ page }) => {
   // another family shows its own shape
   await ex.locator('.glEx-back').evaluate((b: HTMLButtonElement) => b.click());
   await ex.locator('.glEx-card').nth(1).click();
-  await expect(ex.locator('h2')).toHaveText('Formede brett');
+  await expect(ex.locator('h2')).toHaveText('Formede brett', { timeout: 60_000 });
   await page.waitForTimeout(1500);
   await page.screenshot({ path: 'test-results/explore-other.png' });
 
@@ -53,6 +55,6 @@ test('explore: families, chapters and boards', async ({ page }) => {
   await ex.locator('.glEx-board.next').click();
   await expect(page.locator('#glExplore')).toHaveCount(0);
   await page.evaluate(() => new Function('glA4MenuReturn()')());
-  await expect(page.locator('#glExplore h2')).toHaveText('Formede brett');
+  await expect(page.locator('#glExplore h2')).toHaveText('Formede brett', { timeout: 60_000 });
   expect(errors).toEqual([]);
 });
