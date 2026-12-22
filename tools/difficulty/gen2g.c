@@ -6,14 +6,15 @@
 // Output: one JSON line per board: {"regions":[...],"solution":[...]}
 //
 //   gcc -O3 -march=native -o /tmp/gen2g tools/difficulty/gen2g.c
-//   python3 tools/difficulty/graph.py cube | /tmp/gen2g COUNT SEED R SMIN SMAX BIGMIN > out.jsonl
+//   python3 tools/difficulty/graph.py cube | /tmp/gen2g COUNT SEED R SMIN SMAX BIGMIN [K] > out.jsonl
+// K is the lights per group (2 by default, 1 for Ett lys).
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 typedef unsigned __int128 M;
 #define BIT(i) (((M)1) << (i))
-static int n, G, R, SMIN, SMAX, BIGMIN;
+static int n, G, R, SMIN, SMAX, BIGMIN, K = 2;
 static M fixedg[64], conf[128], *dummy;
 static int orth[128][8], north[128];
 static int reg[128];
@@ -48,7 +49,7 @@ static int count(int limit) {
   ng = 0;
   for (int g = 0; g < G; g++) grp[ng++] = fixedg[g];
   for (int r = 0; r < R; r++) { M m = 0; for (int i = 0; i < n; i++) if (reg[i] == r) m |= BIT(i); grp[ng++] = m; }
-  int need[96]; for (int g = 0; g < ng; g++) need[g] = 2;
+  int need[96]; for (int g = 0; g < ng; g++) need[g] = K;
   M all = 0; for (int i = 0; i < n; i++) all |= BIT(i);
   nsol = 0; cap = limit; rec(all, need, 0);
   return nsol;
@@ -95,7 +96,7 @@ static void readmask(M *m) { int k, x; *m = 0; if (scanf("%d", &k) != 1) exit(2)
 
 int main(int argc, char **argv) {
   int want = atoi(argv[1]); rng ^= (unsigned long long)atoll(argv[2]) * 2654435761ULL;
-  R = atoi(argv[3]); SMIN = atoi(argv[4]); SMAX = atoi(argv[5]); BIGMIN = atoi(argv[6]);
+  R = atoi(argv[3]); SMIN = atoi(argv[4]); SMAX = atoi(argv[5]); BIGMIN = atoi(argv[6]); if (argc > 7) K = atoi(argv[7]);
   if (scanf("%d %d", &n, &G) != 2) return 2;
   for (int g = 0; g < G; g++) readmask(&fixedg[g]);
   for (int i = 0; i < n; i++) readmask(&conf[i]);

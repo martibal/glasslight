@@ -42,3 +42,11 @@ test('generated two-light boards play to the end', async ({ page }) => {
   }
   expect(errors).toEqual([]);
 });
+
+test('Ett lys chapters use the rising order', async ({ page }) => {
+  const plan = JSON.parse(readFileSync('scripts/legacy/one-light-order.json', 'utf8')).families as Record<string, string[][]>;
+  await page.goto('./');
+  await page.waitForFunction(() => (window as any).GLBuild, null, { timeout: 90_000 });
+  const got = await page.evaluate(() => new Function('return GL27_DATA.chapters.filter(c=>c.family<8).map(c=>[c.family,c.chapter,c.keys])')());
+  for (const [f, c, keys] of got as [number, number, string[]][]) expect(keys, f + ':' + c).toEqual(plan[String(f)][c - 1]);
+});

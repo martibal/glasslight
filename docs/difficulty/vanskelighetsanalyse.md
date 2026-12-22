@@ -176,3 +176,10 @@ Alle 720 brett løses. Korrelasjonen med den lagrede vanskeligheten er 0,49–0,
 - Sylindre: 16 nye brett. Median 1,5 3,0 4,0 5,0 6,0 5,8 6,3 7,1, største hopp 1,5 (før 1,8). Kapittel 6 er overgangen til 98 ruter.
 - Sfærer: 19 nye brett. Median 1,5 3,0 4,0 5,6 6,5 6,5 7,0 7,7, største hopp 1,6 (før 2,1).
 - Før var rekkefølgen inne i kapitlene tilfeldig: Sylindre kapittel 1 sluttet med 5,3 og 6,0, kapittel 2 med 7,7. Nå stiger hvert kapittel.
+
+## Ett lys: stigende rekkefølge i kapitlene (22. desember)
+
+- Valgt vei: Ett lys er den rolige modusen. Logikken flater ut etter kapittel 3–4 (median D rundt 3,0 i Lanterner 4–20, Kantkoblede 5–18, Kuber 4–18, Delte farger 2–16), og progresjonen kommer fra størrelse og form. Vanskeligere Ett lys-brett for toppen av hver familie kommer senere, når generatoren takler Ett lys-regioner og lanterner over 128 ruter (første forsøk ga 0 brett på 12 minutter).
+- Kapitlene beholder brettene sine. Inne i hvert kapittel kommer mindre brett først, og innen samme størrelse de lettere. Fra midten av familien flyttes det letteste av de senere brettene til plass 6 som pusterom.
+- Andel steg til et klart lettere brett av samme størrelse (fall over 0,5): før 3–13 % per familie, nå 0 %.
+- `tools/difficulty/onelight_order.py` lager `scripts/legacy/one-light-order.json`, og trinn 13 i `optimize.mjs` legger det inn.

@@ -558,3 +558,40 @@ const HINT_MODELS32=(()=>{
   }
   }
 }
+
+// 13. Ett lys: rising order inside each chapter (scripts/legacy/one-light-order.json, made by
+//     tools/difficulty/onelight_order.py). Chapters keep their boards; only the order changes, in
+//     the start-up order table and in GL27_DATA.
+{
+  const plan = JSON.parse(read(join(root, 'scripts/legacy/one-light-order.json'))).families;
+  const f063 = join(root, 'public/legacy/js', '063.js');
+  let s = read(f063);
+  const head = 'const order={"0:1":';
+  const at = s.indexOf(head);
+  if (at < 0) throw new Error('chapter order table not found');
+  const start = at + 'const order='.length;
+  let end = start, depth = 0;
+  for (; end < s.length; end++) { const c = s[end]; if (c === '{') depth++; else if (c === '}' && --depth === 0) { end++; break; } }
+  const order = JSON.parse(s.slice(start, end));
+  let changed = 0;
+  for (const [f, rows] of Object.entries(plan)) {
+    rows.forEach((keys, i) => {
+      const k = f + ':' + (i + 1), old = order[k];
+      if (!old || old.length !== keys.length || [...keys].sort().join() !== [...old].sort().join()) throw new Error('one-light order ' + k + ' does not match the chapter');
+      if (old.join() !== keys.join()) { order[k] = keys; changed++; }
+    });
+  }
+  if (changed) {
+    s = s.slice(0, start) + JSON.stringify(order) + s.slice(end);
+    const h = "const GL27_DATA=JSON.parse('", a = s.indexOf(h) + h.length, b = s.indexOf("')", a);
+    const g = JSON.parse(s.slice(a, b).replace(/\\u([0-9a-f]{4})/g, (_, x) => String.fromCharCode(parseInt(x, 16))));
+    const byId = new Map(g.boards.map((x) => [x.id, x]));
+    for (const c of g.chapters) {
+      const keys = order[c.family + ':' + c.chapter];
+      if (plan[c.family] && keys) { c.keys = keys; keys.forEach((k, j) => { const x = byId.get(k); if (x) x.level = j + 1; }); }
+    }
+    s = s.slice(0, a - "JSON.parse('".length) + jsonString(g) + s.slice(b + 2);
+    writeFileSync(f063, s);
+    console.log('Ett lys order: ' + changed + ' chapters');
+  }
+}
