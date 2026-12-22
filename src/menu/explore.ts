@@ -199,7 +199,8 @@ function shell(): HTMLDialogElement {
   });
   document.body.append(d);
   dialog = d;
-  d.showModal();
+  // not modal: the game's own sheets (gl19Dialog, intros) must be able to open above it
+  d.show();
   return d;
 }
 
@@ -551,4 +552,21 @@ export function startExplore(): void {
     }
     return oldLevels.apply(this, [f, ...a]);
   };
+  // the game still returns to its old chapter view (back from a board, packs): show the family here instead
+  new MutationObserver(() => {
+    const main = document.getElementById('u3-main');
+    if (!main || main.dataset.glEx) return;
+    main.dataset.glEx = '1';
+    const name = main.querySelector('.u3-title h2')?.textContent?.trim() ?? '';
+    const v = /to lys|two light/i.test(main.querySelector('.u3-title small')?.textContent ?? '') ? 1 : 0;
+    let base = gl27Names.indexOf(name);
+    for (let i = 0; i < 4 && base < 0; i++) if (geo()?.name(i) === name) base = 16 + i;
+    if (base < 0) return;
+    const on = [...main.querySelectorAll('#u3-dock [data-u3-index]')].findIndex((b) => b.classList.contains('on'));
+    try {
+      openFamily(base, v, on >= 0 ? on + 1 : undefined);
+    } catch (err) {
+      console.error('Glasslight explore', err);
+    }
+  }).observe(document.body, { childList: true, subtree: true });
 }

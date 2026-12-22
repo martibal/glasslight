@@ -12,6 +12,7 @@ dialog.glEx {
   border-radius: 0 !important;
   box-shadow: none !important;
   transform: none !important;
+  z-index: 2147480000;
   background: #05070f;
   color: #f4e2c3;
   overflow: hidden auto;
