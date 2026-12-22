@@ -106,12 +106,14 @@ def glass(t, seed, poly, fill, roundel=False):
         a2 = a1
     bm = n.new('ShaderNodeBump'); bm.inputs['Strength'].default_value = 0.3; bm.inputs['Distance'].default_value = 0.05
     L.new(a2.outputs[0], bm.inputs['Height']); L.new(bm.outputs[0], b.inputs['Normal']); L.new(bm.outputs[0], b.inputs['Coat Normal'])
-    cn = n.new('ShaderNodeTexNoise'); cn.inputs['Scale'].default_value = 1.3; cn.inputs['Detail'].default_value = 7; cn.inputs['Distortion'].default_value = 1.2
-    L.new(tc.outputs['Object'], cn.inputs['Vector'])
+    cn = n.new('ShaderNodeTexNoise'); cn.inputs['Scale'].default_value = 1.1; cn.inputs['Detail'].default_value = 7; cn.inputs['Distortion'].default_value = 0.4
+    cmap = n.new('ShaderNodeMapping'); cmap.inputs['Scale'].default_value = (1.0, 2.6, 1.0); cmap.inputs['Rotation'].default_value = (0, 0, seed * 0.7)
+    L.new(tc.outputs['Object'], cmap.inputs[0])
+    L.new(cmap.outputs[0], cn.inputs['Vector'])
     cr = n.new('ShaderNodeValToRGB')
     dim = 1.0 if fill > 0 else 0.5
     cr.color_ramp.elements[0].color = (*[x * 0.55 * dim for x in t], 1); cr.color_ramp.elements[1].color = (*[min(1, x * 1.12) * dim for x in t], 1)
-    cr.color_ramp.elements[0].position = 0.35; cr.color_ramp.elements[1].position = 0.68
+    cr.color_ramp.elements[0].position = 0.3; cr.color_ramp.elements[1].position = 0.75
     L.new(cn.outputs[0], cr.inputs[0]); L.new(cr.outputs[0], b.inputs['Base Color'])
     if fill == 0:
         b.inputs['Emission Color'].default_value = (*t, 1); b.inputs['Emission Strength'].default_value = 0.014
@@ -133,16 +135,22 @@ def glass(t, seed, poly, fill, roundel=False):
     L.new(tc.outputs['Object'], vm.inputs[0])
     rad = n.new('ShaderNodeMapRange'); rad.interpolation_type = 'SMOOTHSTEP'
     rad.inputs['From Max'].default_value = size * 0.75
-    rad.inputs['To Min'].default_value = 1.4 if roundel else 1.1; rad.inputs['To Max'].default_value = 0.035
+    rad.inputs['To Min'].default_value = 1.4 if roundel else 0.85; rad.inputs['To Max'].default_value = 0.05
     L.new(vm.outputs['Value'], rad.inputs['Value'])
     tex = n.new('ShaderNodeMapRange'); tex.inputs['To Min'].default_value = 0.15; tex.inputs['To Max'].default_value = 2.1
-    L.new(cn.outputs[0], tex.inputs['Value'])
+    dp = n.new('ShaderNodeTexVoronoi'); dp.feature = 'SMOOTH_F1'; dp.inputs['Scale'].default_value = 3.2
+    L.new(tc.outputs['Object'], dp.inputs['Vector'])
+    mixd = n.new('ShaderNodeMath'); mixd.operation = 'MULTIPLY_ADD'; mixd.inputs[1].default_value = -0.45
+    L.new(dp.outputs['Distance'], mixd.inputs[0]); L.new(cn.outputs[0], mixd.inputs[2])
+    sub = n.new('ShaderNodeMath'); sub.operation = 'SUBTRACT'; sub.inputs[1].default_value = -0.25
+    L.new(mixd.outputs[0], sub.inputs[0])
+    L.new(sub.outputs[0], tex.inputs['Value'])
     m1 = n.new('ShaderNodeMath'); m1.operation = 'MULTIPLY'; L.new(mr.outputs[0], m1.inputs[0]); L.new(rad.outputs[0], m1.inputs[1])
     m2 = n.new('ShaderNodeMath'); m2.operation = 'MULTIPLY'; L.new(m1.outputs[0], m2.inputs[0]); L.new(tex.outputs[0], m2.inputs[1])
     L.new(m2.outputs[0], b.inputs['Emission Strength'])
     hot = n.new('ShaderNodeValToRGB')
     sat = tuple(max(0, (x - 0.5 * min(t)) / (1 - 0.5 * min(t))) for x in t)
-    warm = tuple(0.35 * w + 0.65 * x for w, x in zip((1, 0.9, 0.8), t))
+    warm = tuple(0.22 * w + 0.78 * x for w, x in zip((1, 0.92, 0.85), t))
     hot.color_ramp.elements[0].color = (*sat, 1); hot.color_ramp.elements[1].color = (*(warm if not roundel else (1, 0.95, 0.9)), 1)
     nr = n.new('ShaderNodeMapRange'); nr.inputs['From Max'].default_value = rad.inputs['To Min'].default_value
     L.new(rad.outputs[0], nr.inputs['Value']); L.new(nr.outputs[0], hot.inputs[0]); L.new(hot.outputs[0], b.inputs['Emission Color'])
@@ -192,28 +200,87 @@ for poly in PANES:
         a, b = poly[i], poly[(i + 1) % len(poly)]
         key = tuple(sorted([(round(a[0], 3), round(a[1], 3)), (round(b[0], 3), round(b[1], 3))]))
         edges[key] = edges.get(key, 0) + 1
-for i, (a, b) in enumerate(edges):
-    came([a, b], 0.1, 'e%d' % i)
-outline = ARCH[1:] + ARCH[:1]
-came(ARCH, 0.22, 'frame', closed=True, z=0.06)
-joints = set()
-for (a, b), n in edges.items():
-    if n > 1:
-        joints.add(a); joints.add(b)
-for p in joints:
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.13, location=(p[0], p[1], 0.07), segments=24, ring_count=12)
-    j = bpy.context.object; j.scale = (1.3, 1.0, 0.25); j.rotation_euler = (0, 0, rnd.uniform(0, 3)); j.data.materials.append(solder)
-    for f in j.data.polygons:
-        f.use_smooth = True
 
-wall, _, _ = mat('wall', **{'Base Color': (0.03, 0.032, 0.045, 1), 'Roughness': 0.9})
-bpy.ops.mesh.primitive_plane_add(size=80, location=(0, 0, -0.9)); bpy.context.object.data.materials.append(wall)
+# blackened bronze: thin flat cames with a soft crown, mitred by overlap, no solder blobs
+bronze, bnt, bb = mat('bronze', **{'Base Color': (0.06, 0.045, 0.035, 1), 'Metallic': 1.0, 'Roughness': 0.3,
+                                   'Anisotropic': 0.4})
+_n = bnt.nodes.new('ShaderNodeTexNoise'); _n.inputs['Scale'].default_value = 40; _n.inputs['Detail'].default_value = 6
+_r = bnt.nodes.new('ShaderNodeMapRange'); _r.inputs['To Min'].default_value = 0.24; _r.inputs['To Max'].default_value = 0.4
+bnt.links.new(_n.outputs[0], _r.inputs['Value']); bnt.links.new(_r.outputs[0], bb.inputs['Roughness'])
+
+
+def bar(a, b, w, h, name):
+    ax, ay = a; bx, by = b
+    dx, dy = bx - ax, by - ay; ln = math.hypot(dx, dy); ux, uy = dx / ln, dy / ln; nx, ny = -uy, ux
+    e = w * 0.5
+    p0 = (ax - ux * e, ay - uy * e); p1 = (bx + ux * e, by + uy * e)
+    vs = []
+    for z in (0.0, h):
+        for (px, py) in (p0, p1):
+            for sgn in (-1, 1):
+                vs.append((px + nx * w / 2 * sgn, py + ny * w / 2 * sgn, z - 0.02))
+    # indices: z0: p0-,p0+,p1-,p1+ ; z1: +4
+    fs = [(0, 2, 3, 1), (4, 5, 7, 6), (0, 1, 5, 4), (2, 6, 7, 3), (0, 4, 6, 2), (1, 3, 7, 5)]
+    me = bpy.data.meshes.new(name); me.from_pydata(vs, [], fs); me.update()
+    o = bpy.data.objects.new(name, me); sc.collection.objects.link(o); me.materials.append(bronze)
+    bv = o.modifiers.new('b', 'BEVEL'); bv.width = min(w, h) * 0.42; bv.segments = 5; bv.harden_normals = False
+    for f in me.polygons:
+        f.use_smooth = True
+    return o
+
+
+for i, (a, b) in enumerate(edges):
+    bar(a, b, 0.085, 0.07, 'e%d' % i)
+
+
+def offset(poly, d):
+    n = len(poly); out = []
+    for i in range(n):
+        p0, p1, p2 = poly[i - 1], poly[i], poly[(i + 1) % n]
+        def nrm(a, b):
+            dx, dy = b[0] - a[0], b[1] - a[1]; l = math.hypot(dx, dy); return (dy / l, -dx / l)
+        n1, n2 = nrm(p0, p1), nrm(p1, p2); mx, my = n1[0] + n2[0], n1[1] + n2[1]; ml = math.hypot(mx, my)
+        k = d / max(0.3, (mx * n1[0] + my * n1[1]) / ml)
+        out.append((p1[0] + mx / ml * k, p1[1] + my / ml * k))
+    return out
+
+
+# frame: a stepped bronze profile around the arch
+outer, inner = offset(ARCH, 0.42), offset(ARCH, -0.05)
+mid_ = offset(ARCH, 0.2)
+def ring(o_, i_, z0, z1, name):
+    n = len(o_); vs = [(*p, z0) for p in o_] + [(*p, z0) for p in i_] + [(*p, z1) for p in o_] + [(*p, z1) for p in i_]
+    fs = []
+    for i in range(n):
+        j = (i + 1) % n
+        fs += [(i, j, n + j, n + i), (2 * n + i, 3 * n + i, 3 * n + j, 2 * n + j), (i, 2 * n + i, 2 * n + j, j), (n + i, n + j, 3 * n + j, 3 * n + i)]
+    me = bpy.data.meshes.new(name); me.from_pydata(vs, [], fs); me.update()
+    o = bpy.data.objects.new(name, me); sc.collection.objects.link(o); me.materials.append(bronze)
+    bv = o.modifiers.new('b', 'BEVEL'); bv.width = 0.03; bv.segments = 4
+    for f in me.polygons:
+        f.use_smooth = True
+    return o
+ring(outer, mid_, -0.12, 0.08, 'frameA'); ring(mid_, inner, -0.06, 0.16, 'frameB')
+
+# no wall: the window hangs in the game's own night sky, seen faintly through the unlit glass
+sky = bpy.data.images.load(os.path.join(os.path.dirname(__file__), '../../public/media/splash/aurora.webp'))
+sm = bpy.data.materials.new('sky'); nt = sm.node_tree; nt.nodes.clear()
+o_ = nt.nodes.new('ShaderNodeOutputMaterial'); em = nt.nodes.new('ShaderNodeEmission'); it = nt.nodes.new('ShaderNodeTexImage'); it.image = sky
+em.inputs['Strength'].default_value = float(os.environ.get('SKY', '0.22'))
+hs = nt.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Hue'].default_value = 0.62; hs.inputs['Saturation'].default_value = 0.55
+mixc = nt.nodes.new('ShaderNodeMix'); mixc.data_type = 'RGBA'; mixc.blend_type = 'MULTIPLY'; mixc.inputs[0].default_value = 1.0
+nt.links.new(it.outputs[0], hs.inputs['Color']); nt.links.new(hs.outputs[0], mixc.inputs[6]); mixc.inputs[7].default_value = (0.55, 0.6, 1.0, 1)
+nt.links.new(mixc.outputs[2], em.inputs['Color']); nt.links.new(em.outputs[0], o_.inputs[0])
+bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0.6, -8)); bg = bpy.context.object
+bg.scale = (34, 50, 1); bg.data.materials.append(sm)
+for u in bg.data.uv_layers[0].data:
+    pass
 w = bpy.data.worlds.new('w'); sc.world = w
-w.node_tree.nodes['Background'].inputs[0].default_value = (0.012, 0.016, 0.03, 1)
-bpy.ops.object.light_add(type='AREA', location=(-5, 9, 10)); k = bpy.context.object
-k.data.energy = 300; k.data.size = 12; k.data.color = (0.75, 0.82, 1.0); k.rotation_euler = (math.radians(-40), math.radians(-25), 0)
-bpy.ops.object.light_add(type='AREA', location=(-10, -6, 2.5)); r2 = bpy.context.object
-r2.data.energy = 700; r2.data.size = 5; r2.data.color = (0.7, 0.78, 1.0); r2.rotation_euler = (math.radians(70), math.radians(-60), 0)
+w.node_tree.nodes['Background'].inputs[0].default_value = (0.004, 0.006, 0.012, 1)
+bpy.ops.object.light_add(type='AREA', location=(-6, 9, 9)); k = bpy.context.object
+k.data.energy = 260; k.data.size = 10; k.data.color = (0.8, 0.85, 1.0); k.rotation_euler = (math.radians(-42), math.radians(-28), 0)
+bpy.ops.object.light_add(type='AREA', location=(9, -4, 4)); r2 = bpy.context.object
+r2.data.energy = 220; r2.data.size = 4; r2.data.color = (1.0, 0.86, 0.72); r2.rotation_euler = (math.radians(55), math.radians(60), 0)
 
 bpy.ops.object.camera_add(location=(0.0, -1.8, 18.5)); cam = bpy.context.object
 cam.data.lens = 50; cam.rotation_euler = (math.atan2(1.8, 18.5), 0, 0); sc.camera = cam
