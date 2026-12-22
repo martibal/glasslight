@@ -143,6 +143,8 @@ function close(): void {
   d.remove();
 }
 
+const thumbs = (c: Chapter): string => `media/thumbs/${c.family}-${c.chapter}.webp`;
+
 const LOCK =
   '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="3.5" y="7" width="9" height="7" rx="1.4"/><path d="M5.5 7V4.5a2.5 2.5 0 0 1 5 0V7"/></svg>';
 const CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
@@ -423,23 +425,35 @@ export function openFamily(base: number, v: number, chapter?: number, litNow?: n
       const rank = fam.journey.ranks[k] ?? 0;
       const ok = open && fam.rules.accessible(fam.journey, k);
       const b = button('glEx-board' + (!ok ? ' locked' : rank ? ' solved' : '') + (k === p.nextKey ? ' next' : ''), '');
-      const shape = el('img', 'glEx-shape');
-      shape.alt = '';
-      shape.draggable = false;
+      const shape = el('span', 'glEx-shape');
+      shape.style.backgroundSize = `${ch.keys.length * 100}% 100%`;
+      shape.style.backgroundPositionX = `${(j / Math.max(1, ch.keys.length - 1)) * 100}%`;
       const meta = el('span', 'glEx-meta');
       meta.innerHTML = `<b>${j + 1}</b>` + (!ok ? LOCK : `<small>${rank ? '★'.repeat(rank) : ''}</small>`);
       b.append(shape, meta);
       b.setAttribute('aria-label', T('Brett ', 'Board ') + (j + 1) + (rank ? `, ${rank} ${T('stjerner', 'stars')}` : '') + (ok ? '' : T(', låst', ', locked')));
       b.onclick = () => (ok ? play(k, ch) : void locked(ch, k, j));
       grid.append(b);
-      if (base < 16) {
-        try {
-          glR4QueueArt(shape, base, k);
-        } catch {
-          /* no picture: the number stays */
-        }
-      }
     });
+    // the boards' pictures are rendered ahead (tools/menu/thumbs.mjs): one strip per chapter
+    if (base < 16) {
+      const url = thumbs(ch);
+      const probe = new Image();
+      probe.onload = () => grid.querySelectorAll<HTMLElement>('.glEx-shape').forEach((n) => (n.style.backgroundImage = `url(${url})`));
+      probe.onerror = () =>
+        grid.querySelectorAll<HTMLElement>('.glEx-shape').forEach((n, j) => {
+          // no strip for this chapter: draw the picture live, as the game does elsewhere
+          const im = el('img', 'glEx-shape');
+          im.alt = '';
+          n.replaceWith(im);
+          try {
+            glR4QueueArt(im, base, ch.keys[j]!);
+          } catch {
+            /* the number stays */
+          }
+        });
+      probe.src = url;
+    }
     body.append(h, st, grid);
     if (p.nextKey && open) {
       const n = ch.keys.indexOf(p.nextKey) + 1;
@@ -504,6 +518,7 @@ export function openFamily(base: number, v: number, chapter?: number, litNow?: n
     if (GLP36Purchase.run(e2, () => G13.unlock(e2, ch), write35) === 'committed') openFamily(base, v, ch.chapter);
   }
 
+  if (base < 16) for (const c of fam.chapters) new Image().src = thumbs(c);
   pick(state.focus);
   if (windowed && litNow !== undefined) showWindow(d, state, fam.name, litNow);
 }

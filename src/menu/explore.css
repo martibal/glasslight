@@ -270,11 +270,13 @@ dialog.glEx .glEx-board {
   color: #dfe5ee;
 }
 .glEx-shape {
-  width: 60px;
-  height: 60px;
+  display: block;
+  width: 64px;
+  height: 48px;
   object-fit: contain;
+  background: no-repeat 0 0 / 1000% 100%;
 }
-.glEx-shape:not([src]) {
+img.glEx-shape:not([src]) {
   visibility: hidden;
 }
 .glEx-meta {
