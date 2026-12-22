@@ -9,6 +9,7 @@ import { startShell } from './native/shell';
 import { startLumenIntro } from './onboarding/lumenIntro';
 import { startReceipt } from './result/receipt';
 import { startExplore } from './menu/explore';
+import { startPressTick } from './game/pressTick';
 
 declare global {
   interface Window {
@@ -35,3 +36,4 @@ try {
 } catch (e) {
   console.error('Glasslight explore', e);
 }
+startPressTick();

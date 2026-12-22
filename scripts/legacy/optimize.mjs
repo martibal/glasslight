@@ -372,3 +372,33 @@ const HINT_MODELS32=(()=>{
   ]);
   if (a + b) console.log('receipt: ' + (a + b) + ' hooks in the result sheet');
 }
+
+// 10. Press feedback: a cell reacts the moment a finger touches it. The game only knows what a
+//     touch means when the finger lifts (tap lights, holding sets a cross, dragging turns the
+//     lantern), so lighting still happens on release. On touch the cell sinks a little, its
+//     press glow is clearer and window.GLPressTick plays a soft tick (src/game/pressTick.ts).
+{
+  const f = join(root, 'public/legacy/js', '063.js');
+  let s = read(f);
+  let changed = 0;
+  for (const [from, to] of [
+    [
+      'm.scale.x*=k;m.scale.y*=k;m.position.x+=x;}}}s4SyncFaceFrames(now);',
+      'm.scale.x*=k;m.scale.y*=k;m.position.x+=x;}}const pc=s4Press?.cell;if(pc?.anchor?.parent&&pc.mesh&&!s4Events.has(pc)){const m=pc.mesh,k=1-.07*Math.min(1,(now-s4Press.at)/50);changed.push([m,m.scale.x,m.scale.y,m.position.x]);m.scale.x*=k;m.scale.y*=k;}}s4SyncFaceFrames(now);',
+    ],
+    ["g.fillStyle='rgba(255,226,176,.14)';g.beginPath();g.arc(p.x,p.y,p.r*.73,0,Math.PI*2);g.fill();", "g.fillStyle='rgba(255,226,176,.22)';g.beginPath();g.arc(p.x,p.y,p.r*.73,0,Math.PI*2);g.fill();"],
+    [
+      's4Press={id:e.pointerId,x:e.clientX,y:e.clientY,cell:c,at:performance.now(),logged:false};s4Schedule();},{capture:true});',
+      's4Press={id:e.pointerId,x:e.clientX,y:e.clientY,cell:c,at:performance.now(),logged:false};s4Schedule();dirty=true;try{window.GLPressTick?.()}catch{}},{capture:true});',
+    ],
+  ]) {
+    if (s.includes(from)) {
+      s = s.replace(from, () => to);
+      changed++;
+    } else if (!s.includes(to)) throw new Error('063.js: press hook not found: ' + from.slice(0, 60));
+  }
+  if (changed) {
+    writeFileSync(f, s);
+    console.log('press feedback: ' + changed + ' hooks');
+  }
+}
