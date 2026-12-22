@@ -3,11 +3,10 @@
 // "Continue" is always one tap. Locked boards and chapters are bought where they are shown.
 //
 // Explore lists every family with a picture of its boards. A family shows its chapters with a
-// clear status each, and the chosen chapter's boards with their shapes. Klassisk (one light)
-// also shows its glass window.
+// clear status each, and the chosen chapter's boards with their shapes.
 
 import './explore.css';
-import { drawWindow, gate, windowFor, windowState, type Chapter, type Journey, type Lang, type Rules, type Win, type WindowState } from './chapterWindow';
+import { gate, windowState, type Chapter, type Journey, type Lang, type Rules, type WindowState } from './chapterWindow';
 
 export const ONE = [0, 1, 2, 3, 7, 4, 5, 6, 16, 17, 18, 19];
 export const TWO = [0, 1, 3, 7, 6, 16, 17, 18, 19];
@@ -271,115 +270,21 @@ export function openExplore(v?: number): void {
   draw();
 }
 
-/** Marks on the window's panes: a check on completed chapters, a lock on locked ones. */
-function paneMarks(stage: HTMLElement, state: WindowState, win: Win): void {
-  const svg = stage.querySelector('svg.glCw-hit');
-  if (!svg) return;
-  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-  g.setAttribute('class', 'glEx-marks');
-  state.panes.forEach((p, i) => {
-    if (p.kind === 'open') return;
-    const poly = win.layout.panes[i]!;
-    let ax = 0,
-      cx = 0,
-      cy = 0;
-    for (let j = 0; j < poly.length; j++) {
-      const [x0, y0] = poly[j]!,
-        [x1, y1] = poly[(j + 1) % poly.length]!;
-      const c = x0! * y1! - x1! * y0!;
-      ax += c;
-      cx += (x0! + x1!) * c;
-      cy += (y0! + y1!) * c;
-    }
-    cx /= 3 * ax;
-    cy /= 3 * ax;
-    const y = cy + 34;
-    const m = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    m.setAttribute('transform', `translate(${cx.toFixed(1)} ${y.toFixed(1)}) scale(1.5)`);
-    m.setAttribute('class', p.kind === 'lit' ? 'glEx-mark-done' : 'glEx-mark-lock');
-    m.innerHTML =
-      p.kind === 'lit'
-        ? '<path d="M-6 0l4 4 8-9" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
-        : '<rect x="-5" y="-2" width="10" height="8" rx="1.6" fill="none" stroke-width="1.5"/><path d="M-3 -2v-2.6a3 3 0 0 1 6 0V-2" fill="none" stroke-width="1.5"/>';
-    g.append(m);
-  });
-  svg.insertBefore(g, svg.querySelector('.glCw-pane'));
-}
-
-/** The window as a picture of progress: over the family screen, never in the way to a board.
- *  With lit, the pane of that chapter lights up (the step from one base picture to the next). */
-function showWindow(d: HTMLDialogElement, state: WindowState, name: string, win: Win, lit?: number): void {
-  const L = win.layout;
-  const layerBox = el('div', 'glEx-windowView');
-  const stage = el('div', 'glCw-stage');
-  const before = lit !== undefined && lit === state.litPrefix - 1 ? lit : undefined;
-  if (before !== undefined) {
-    // the picture before this chapter was lit, fading into the one after
-    const old: WindowState = { ...state, litPrefix: before, panes: state.panes.map((p, i) => (i === before ? { ...p, kind: 'open', fill: 0.92 } : p)) };
-    drawWindow(stage, state, () => undefined, win)(-1);
-    const top = el('div', 'glCw-stage glEx-before');
-    drawWindow(top, old, () => undefined, win)(-1);
-    stage.append(top);
-  } else drawWindow(stage, state, () => undefined, win)(-1);
-  paneMarks(stage, state, win);
-  const words = el('div', 'glEx-windowWords');
-  const done = state.panes.filter((p) => p.kind === 'lit').length;
-  words.append(
-    el('h2', '', lit !== undefined ? T(`Kapittel ${lit + 1} er tent`, `Chapter ${lit + 1} is lit`) : name),
-    el('p', 'glEx-status', T(`${done} av ${state.panes.length} kapitler fullført`, `${done} of ${state.panes.length} chapters completed`)),
-  );
-  const ok = button('glEx-go', '', undefined);
-  ok.textContent = T('Videre', 'Continue');
-  words.append(ok);
-  layerBox.append(stage, words);
-  d.append(layerBox);
-  const fit = (): void => {
-    const vw = innerWidth,
-      vh = innerHeight;
-    const s = Math.max(vw / L.width, vh / L.height) * 1.05;
-    const w = L.width * s,
-      h = L.height * s;
-    Object.assign(stage.style, { width: w + 'px', height: h + 'px', left: (vw - w) / 2 + 'px', top: (vh - h) / 2 - vh * 0.04 + 'px' });
-  };
-  fit();
-  const off = (): void => {
-    removeEventListener('resize', fit);
-    layerBox.remove();
-  };
-  addEventListener('resize', fit);
-  ok.onclick = off;
-  layerBox.addEventListener('click', (ev) => {
-    if (ev.target === layerBox || (ev.target as Element).closest('.glCw-stage')) off();
-  });
-}
-
 /** One family: the chapters in a row, and the boards of the chosen chapter right below. */
-export function openFamily(base: number, v: number, chapter?: number, litNow?: number): void {
+export function openFamily(base: number, v: number, chapter?: number): void {
   const fam = family(base, v);
   const e = gl27E();
   const key = base + ':' + v;
   const lastC = e.lastBoard ? G13.at.get(e.lastBoard)?.c : undefined;
   const cur = chapter ?? remember.get(key) ?? (lastC && lastC.family === base + 8 * v ? lastC.chapter : null);
   const state: WindowState = windowState(fam.chapters, fam.journey, fam.rules, cur ?? null);
-  const win = fam.locked ? undefined : windowFor(base, v, fam.chapters.length);
-  const windowed = !!win;
 
   const d = shell();
   d.classList.add('glEx-family');
   const head = el('div', 'glEx-head');
   const back = button('glEx-back', ARROW, T('Tilbake', 'Back'));
-  back.onclick = () => {
-    const w = d.querySelector('.glEx-windowView');
-    if (w) w.remove();
-    else openExplore(v);
-  };
+  back.onclick = () => openExplore(v);
   head.append(back, el('h2', '', fam.name), el('p', 'glEx-where', v ? T('To lys', 'Two lights') : T('Ett lys', 'One light')));
-  if (windowed) {
-    const see = button('glEx-see', '');
-    see.textContent = T('Se vinduet', 'See the window');
-    see.onclick = () => showWindow(d, state, fam.name, win!);
-    head.append(see);
-  }
   d.append(sky(), head);
 
   if (fam.locked) {
@@ -490,13 +395,7 @@ export function openFamily(base: number, v: number, chapter?: number, litNow?: n
 
   function play(k: string, ch: Chapter): void {
     const c = ch.chapter;
-    const wasLit = state.panes.filter((p) => p.kind === 'lit').map((p) => p.chapter.chapter);
-    glA4MenuReturn = () => {
-      // back from the board: if this chapter has just been completed, the window shows it lighting up
-      const after = windowState(family(base, v).chapters, family(base, v).journey, family(base, v).rules, c);
-      const now = after.panes.findIndex((p) => p.chapter.chapter === c && p.kind === 'lit');
-      openFamily(base, v, c, now >= 0 && !wasLit.includes(c) ? now : undefined);
-    };
+    glA4MenuReturn = () => openFamily(base, v, c);
     close();
     fam.play(k);
   }
@@ -543,7 +442,6 @@ export function openFamily(base: number, v: number, chapter?: number, litNow?: n
   }
 
   pick(state.focus);
-  if (win && litNow !== undefined) showWindow(d, state, fam.name, win, litNow);
 }
 
 /** Explore replaces the family list and the chapter rail. */

@@ -163,15 +163,6 @@ dialog.glEx .glEx-card.locked .glEx-art {
 dialog.glEx-family {
   overflow: hidden;
 }
-dialog.glEx .glEx-see {
-  position: absolute;
-  right: 14px;
-  top: calc(env(safe-area-inset-top, 0px) + 48px);
-  padding: 6px 4px;
-  font-size: 13px;
-  color: #e8d3ae;
-  border-bottom: 1px solid #f4e2c355;
-}
 .glEx-chapters {
   position: relative;
   display: flex;
@@ -328,60 +319,3 @@ dialog.glEx .glEx-go {
   border-bottom: 1px solid #f4e2c366;
 }
 
-/* ---------- the window, as a picture of progress */
-.glEx-windowView {
-  position: fixed;
-  inset: 0;
-  z-index: 5;
-  background: #05070f;
-  animation: glExFade 0.35s ease both;
-}
-@keyframes glExFade {
-  from { opacity: 0; }
-}
-.glEx-windowView > .glCw-stage {
-  position: absolute;
-}
-.glEx-before {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  animation: glExLight 2.4s ease 0.7s both;
-}
-@keyframes glExLight {
-  to { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .glEx-before { animation-duration: 0.01s; animation-delay: 0s; }
-  .glEx-windowView { animation: none; }
-}
-.glEx-marks g {
-  pointer-events: none;
-}
-.glEx-mark-done {
-  stroke: #2a1430;
-  opacity: 0.75;
-}
-.glEx-mark-lock {
-  stroke: #e7ecf4;
-  opacity: 0.55;
-}
-.glEx-windowWords {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 60px 24px calc(env(safe-area-inset-bottom, 0px) + 30px);
-  text-align: center;
-  background: linear-gradient(transparent, #05070fe0 40%, #05070f);
-}
-.glEx-windowWords h2 {
-  font-family: GLMenuNunito, system-ui, sans-serif;
-  font-weight: 600;
-  font-size: 25px;
-  color: #f4e2c3;
-}
-.glEx-windowView .glEx-go {
-  margin-top: 16px;
-}

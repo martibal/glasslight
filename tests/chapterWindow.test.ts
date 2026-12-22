@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
 
-vi.mock('../src/menu/chapterWindow.css', () => ({}));
 import { gate, lines, windowState, type Chapter, type Rules } from '../src/menu/chapterWindow';
 
 const chapters: Chapter[] = [1, 2, 3, 4, 5, 6, 7].map((n) => ({

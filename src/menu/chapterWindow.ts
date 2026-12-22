@@ -1,20 +1,7 @@
-// The chapter window: a family's chapters as the panes of a lit glass window, standing in the
-// same night landscape as the splash screen. A pane lights up as its chapter is completed, the
-// frame and the sky behind warm up with the family's progress, and a tap on a pane chooses the
-// chapter. Klassisk and Formbrett (one light) have windows so far (WINDOWS below); the explore
-// screen (explore.ts) draws them.
-//
-// The picture is pre-rendered in Blender (tools/menu/window3d.py). Only whole layers are shipped:
-//   s0..s7  the window with chapters 1..k lit and the surroundings at progress k/7
-//   lit     every pane lit, without numerals (cut out to fill a pane that is part done)
-//   rim     every pane dark with warm light at the edges (cut out for the next chapter to open)
-//   num     bright numerals on a transparent background (cut out for open chapters)
-// The pane outlines (klassiskWindow.json, window-<name>.json) are in pixels of those images.
-// Each window is rendered by tools/menu/window-family.sh.
-
-import './chapterWindow.css';
-import klassisk from './klassiskWindow.json';
-import formbrett from './window-formbrett.json';
+// A family's chapters as a progress state: which are lit (completed), open, next to open or
+// locked, how far each is, and what the explore screen says about it (explore.ts draws it).
+// The name comes from the glass window this state first drew; the window renders are kept in
+// tools/menu/renders/ but are not part of the game.
 
 export interface Chapter {
   family: number;
@@ -130,86 +117,4 @@ export function lines(state: WindowState, i: number, lang: Lang): Lines {
     ? { label: nb ? `${p.solved ? 'Fortsett med' : 'Spill'} brett ${boardNo}` : `${p.solved ? 'Continue with' : 'Play'} board ${boardNo}`, kind: 'play' as const }
     : { label: nb ? 'Spill igjen for flere stjerner' : 'Play again for more stars', kind: 'chapter' as const };
   return { title, progress, status, hint: '', action, secondary: p.nextKey ? (nb ? 'Alle brett i kapitlet' : 'All boards in this chapter') : null };
-}
-
-// ---------------------------------------------------------------- DOM
-
-interface Layout {
-  width: number;
-  height: number;
-  panes: number[][][];
-}
-/** One family's window: where its layers are and the outlines of its panes. */
-export interface Win {
-  dir: string;
-  layout: Layout;
-}
-/** The windows by family and variant ("base:variant", variant 0 is Ett lys). */
-export const WINDOWS: Record<string, Win> = {
-  '0:0': { dir: 'media/window/klassisk/', layout: klassisk as Layout },
-  '1:0': { dir: 'media/window/formbrett/', layout: formbrett as Layout },
-};
-export const L = WINDOWS['0:0']!.layout;
-export const windowFor = (base: number, v: number, chapters: number): Win | undefined => {
-  const w = WINDOWS[base + ':' + v];
-  return w && w.layout.panes.length === chapters ? w : undefined;
-};
-
-const pts = (poly: number[][], f: (x: number, y: number) => string): string => poly.map(([x, y]) => f(x!, y!)).join(',');
-const clipPath = (poly: number[][], lay: Layout): string => `polygon(${pts(poly, (x, y) => `${((x / lay.width) * 100).toFixed(3)}% ${((y / lay.height) * 100).toFixed(3)}%`)})`;
-
-export function layer(src: string, cls: string, poly?: number[][], win: Win = WINDOWS['0:0']!): HTMLImageElement {
-  const im = document.createElement('img');
-  im.className = 'glCw-layer ' + cls;
-  im.src = src.includes('/') ? src : win.dir + src;
-  im.alt = '';
-  im.draggable = false;
-  if (poly) im.style.clipPath = clipPath(poly, win.layout);
-  return im;
-}
-
-/** Draws the window for a state into a stage element sized like the pictures. Returns a function
- *  that moves the selection outline to pane i. A tap on a pane calls pick(i). */
-export function drawWindow(stage: HTMLElement, state: WindowState, pick: (i: number) => void, win: Win = WINDOWS['0:0']!): (i: number) => void {
-  const L = win.layout;
-  stage.append(layer(`s${state.litPrefix}.webp`, 'glCw-base', undefined, win));
-  state.panes.forEach((p, i) => {
-    const poly = L.panes[i]!;
-    if (i < state.litPrefix) return;
-    if (p.kind === 'lit' || (p.kind === 'open' && p.fill > 0)) {
-      const im = layer('lit.webp', 'glCw-fill', poly, win);
-      if (p.kind !== 'lit') {
-        const ys = poly.map((q) => q[1]!);
-        const top = Math.min(...ys),
-          bottom = Math.max(...ys);
-        const line = bottom - (bottom - top) * p.fill;
-        const from = ((L.height - line) / L.height) * 100;
-        const soft = ((bottom - top) / L.height) * 100 * 0.18;
-        const m = `linear-gradient(to top, #000 ${(from - soft).toFixed(2)}%, transparent ${(from + soft).toFixed(2)}%)`;
-        im.style.maskImage = m;
-        im.style.setProperty('-webkit-mask-image', m);
-      }
-      stage.append(im);
-    }
-    if (p.kind === 'next') stage.append(layer('rim.webp', 'glCw-rim', poly, win), layer('num.webp', 'glCw-num glCw-num-faint', poly, win));
-    if (p.kind === 'open') stage.append(layer('num.webp', 'glCw-num', poly, win));
-  });
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', `0 0 ${L.width} ${L.height}`);
-  svg.setAttribute('preserveAspectRatio', 'none');
-  svg.classList.add('glCw-hit');
-  svg.innerHTML =
-    '<defs><filter id="glCwGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter></defs>' +
-    '<g class="glCw-sel"><polygon class="glCw-sel-glow" filter="url(#glCwGlow)"/><polygon class="glCw-sel-line"/></g>' +
-    L.panes.map((poly, i) => `<polygon class="glCw-pane" data-i="${i}" points="${pts(poly, (x, y) => `${x},${y}`)}"/>`).join('');
-  stage.append(svg);
-  svg.addEventListener('click', (ev) => {
-    const t = (ev.target as Element).closest('.glCw-pane');
-    if (t) pick(Number((t as SVGElement).dataset.i));
-  });
-  return (i: number) => {
-    const poly = i >= 0 && L.panes[i] ? pts(L.panes[i]!, (x, y) => `${x},${y}`) : '';
-    svg.querySelectorAll('.glCw-sel polygon').forEach((p) => p.setAttribute('points', poly));
-    svg.querySelectorAll('.glCw-pane').forEach((p, j) => p.setAttribute('aria-current', String(j === i)));
-  };
 }
