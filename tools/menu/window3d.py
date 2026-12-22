@@ -84,7 +84,7 @@ def mat(name, **k):
     return m, m.node_tree, b
 
 
-def glass(t, seed, poly, fill, roundel=False):
+def glass(t, seed, poly, fill, roundel=False, rim=False):
     m, nt, b = mat('glass%d%s' % (seed, 'r' if roundel else ''), **{'Transmission Weight': 0.85, 'Roughness': 0.08, 'IOR': 1.45,
                                                                     'Coat Weight': 1.0, 'Coat Roughness': 0.03})
     n = nt.nodes; L = nt.links
@@ -118,6 +118,17 @@ def glass(t, seed, poly, fill, roundel=False):
     cr.color_ramp.elements[0].color = (*[x * 0.55 * dim for x in t], 1); cr.color_ramp.elements[1].color = (*[min(1, x * 1.12) * dim for x in t], 1)
     cr.color_ramp.elements[0].position = 0.3; cr.color_ramp.elements[1].position = 0.75
     L.new(cn.outputs[0], cr.inputs[0]); L.new(cr.outputs[0], b.inputs['Base Color'])
+    if fill == 0 and rim:  # next to open: warm light seeping in from the edges
+        cx, cy = centroid(poly)
+        size = max(max(p[0] for p in poly) - min(p[0] for p in poly), max(p[1] for p in poly) - min(p[1] for p in poly))
+        vm = n.new('ShaderNodeVectorMath'); vm.operation = 'DISTANCE'; vm.inputs[1].default_value = (cx, cy, 0)
+        L.new(tc.outputs['Object'], vm.inputs[0])
+        rr = n.new('ShaderNodeMapRange'); rr.interpolation_type = 'SMOOTHSTEP'
+        rr.inputs['From Min'].default_value = size * 0.3; rr.inputs['From Max'].default_value = size * 0.62
+        rr.inputs['To Min'].default_value = 0.06; rr.inputs['To Max'].default_value = 0.32
+        L.new(vm.outputs['Value'], rr.inputs['Value']); L.new(rr.outputs[0], b.inputs['Emission Strength'])
+        b.inputs['Emission Color'].default_value = (*tuple(0.5 * w + 0.5 * x for w, x in zip((1, 0.75, 0.45), t)), 1)
+        return m
     if fill == 0:
         b.inputs['Emission Color'].default_value = (*t, 1); b.inputs['Emission Strength'].default_value = 0.03
         return m
@@ -208,7 +219,7 @@ block('back', ARCH, dark, -0.35, -0.3, 0)
 for k, poly in enumerate(PANES):
     ch = k + 1
     fill = 1.0 if ch <= LIT else (HALF if ch == LIT + 1 else 0.0)
-    g = block('pane%d' % k, inset(poly, 0.11), glass(tint(k), k, poly, fill), -0.12, 0.12, 0.07)
+    g = block('pane%d' % k, inset(poly, 0.11), glass(tint(k), k, poly, fill, rim=(ch == LIT + 2)), -0.12, 0.12, 0.07)
     g.visible_shadow = False
 
 
@@ -264,7 +275,7 @@ for k, poly in enumerate(PANES):
     nm = bpy.data.materials.new('nm%d' % k); nt = nm.node_tree; nt.nodes.clear()
     open_ = ch <= LIT + 1
     e = nt.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = (1, 0.95, 0.88, 1)
-    e.inputs[1].default_value = 3.0 if ch == LIT + 1 else 0.14
+    e.inputs[1].default_value = 3.0 if ch == LIT + 1 else (0.55 if ch == LIT + 2 else 0.14)
     if ch <= LIT:  # lit glass: the numeral is an etched shadow in the light
         e.inputs[0].default_value = (0.09, 0.03, 0.06, 1); e.inputs[1].default_value = 1.0
     tr = nt.nodes.new('ShaderNodeBsdfTransparent'); mx = nt.nodes.new('ShaderNodeMixShader')
