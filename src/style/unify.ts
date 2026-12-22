@@ -26,6 +26,9 @@ html body #gl19Dialog #gl19Cancel{background:none!important;box-shadow:none!impo
 html body #gl19Dialog #gl19Cancel[hidden]{display:none!important}
 html body #gl19Dialog button:focus-visible{outline:1px solid #f4e2c399!important;outline-offset:3px}
 html body #game35 #p4mode #p4light[aria-pressed="true"],html body #game35 #p4mode #p4mark[aria-pressed="true"]{background:radial-gradient(60% 55% at 50% 42%,rgb(244 205 131 / .2),transparent 72%)!important;border-color:transparent!important;box-shadow:none!important;color:#f6dba6!important}
+html body #ring31 nav button{background:none!important;box-shadow:none!important;border:0!important}
+html body #ring31 .geoModes button[aria-pressed="true"]{background:radial-gradient(60% 55% at 50% 42%,rgb(244 205 131 / .2),transparent 72%)!important;box-shadow:none!important;border-color:transparent!important;color:#f6dba6!important}
+html body #ring31 .geoModes button[aria-pressed="false"]{background:none!important;box-shadow:none!important}
 #gl19Dialog h2,#gl19Dialog h3,#gl19Title{font-family:GLMenuNunito,system-ui,sans-serif!important;font-weight:600!important}
 `;
 

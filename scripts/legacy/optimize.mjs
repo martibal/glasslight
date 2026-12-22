@@ -402,3 +402,15 @@ const HINT_MODELS32=(()=>{
     console.log('press feedback: ' + changed + ' hooks');
   }
 }
+
+// 11. Geometry screens: the same comma instead of a middle dot in their own strings (117.js builds
+//     them in code, not from the locale resources that src/style/unify.ts rewrites).
+{
+  const f = join(root, 'public/legacy/js', '117.js');
+  const s = read(f);
+  const n = s.split("' · '").length - 1;
+  if (n) {
+    writeFileSync(f, s.split("' · '").join("', '"));
+    console.log('geometry strings: ' + n + ' middle dots');
+  }
+}

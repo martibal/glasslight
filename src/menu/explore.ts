@@ -37,6 +37,7 @@ declare let glA4MenuReturn: (() => void) | null;
 interface Geo {
   name(i: number): string;
   img?(i: number): string;
+  hero?(i: number): string;
   chapterData(i: number, mode: number): { chapters: Chapter[]; chapter: number; medals: Record<string, number> };
 }
 const geo = (): Geo | undefined => (window as unknown as { geo36?: Geo }).geo36;
@@ -436,7 +437,8 @@ export function openFamily(base: number, v: number, chapter?: number, litNow?: n
       const rank = fam.journey.ranks[k] ?? 0;
       const ok = open && fam.rules.accessible(fam.journey, k);
       const b = button('glEx-board' + (!ok ? ' locked' : rank ? ' solved' : '') + (k === p.nextKey ? ' next' : ''), '');
-      const shape = el('span', 'glEx-shape');
+      const hero = base >= 16 ? geo()?.hero?.(Number(k)) : undefined;
+      const shape = hero ? Object.assign(el('img', 'glEx-shape'), { src: hero, alt: '' }) : el('span', 'glEx-shape');
       shape.style.backgroundSize = `${ch.keys.length * 100}% 100%`;
       shape.style.backgroundPositionX = `${(j / Math.max(1, ch.keys.length - 1)) * 100}%`;
       const meta = el('span', 'glEx-meta');
