@@ -7,7 +7,7 @@
 // also shows its glass window.
 
 import './explore.css';
-import { drawWindow, gate, L, windowState, type Chapter, type Journey, type Lang, type Rules, type WindowState } from './chapterWindow';
+import { drawWindow, gate, windowFor, windowState, type Chapter, type Journey, type Lang, type Rules, type Win, type WindowState } from './chapterWindow';
 
 export const ONE = [0, 1, 2, 3, 7, 4, 5, 6, 16, 17, 18, 19];
 export const TWO = [0, 1, 3, 7, 6, 16, 17, 18, 19];
@@ -272,14 +272,14 @@ export function openExplore(v?: number): void {
 }
 
 /** Marks on the window's panes: a check on completed chapters, a lock on locked ones. */
-function paneMarks(stage: HTMLElement, state: WindowState): void {
+function paneMarks(stage: HTMLElement, state: WindowState, win: Win): void {
   const svg = stage.querySelector('svg.glCw-hit');
   if (!svg) return;
   const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
   g.setAttribute('class', 'glEx-marks');
   state.panes.forEach((p, i) => {
     if (p.kind === 'open') return;
-    const poly = L.panes[i]!;
+    const poly = win.layout.panes[i]!;
     let ax = 0,
       cx = 0,
       cy = 0;
@@ -308,19 +308,20 @@ function paneMarks(stage: HTMLElement, state: WindowState): void {
 
 /** The window as a picture of progress: over the family screen, never in the way to a board.
  *  With lit, the pane of that chapter lights up (the step from one base picture to the next). */
-function showWindow(d: HTMLDialogElement, state: WindowState, name: string, lit?: number): void {
+function showWindow(d: HTMLDialogElement, state: WindowState, name: string, win: Win, lit?: number): void {
+  const L = win.layout;
   const layerBox = el('div', 'glEx-windowView');
   const stage = el('div', 'glCw-stage');
   const before = lit !== undefined && lit === state.litPrefix - 1 ? lit : undefined;
   if (before !== undefined) {
     // the picture before this chapter was lit, fading into the one after
     const old: WindowState = { ...state, litPrefix: before, panes: state.panes.map((p, i) => (i === before ? { ...p, kind: 'open', fill: 0.92 } : p)) };
-    drawWindow(stage, state, () => undefined)(-1);
+    drawWindow(stage, state, () => undefined, win)(-1);
     const top = el('div', 'glCw-stage glEx-before');
-    drawWindow(top, old, () => undefined)(-1);
+    drawWindow(top, old, () => undefined, win)(-1);
     stage.append(top);
-  } else drawWindow(stage, state, () => undefined)(-1);
-  paneMarks(stage, state);
+  } else drawWindow(stage, state, () => undefined, win)(-1);
+  paneMarks(stage, state, win);
   const words = el('div', 'glEx-windowWords');
   const done = state.panes.filter((p) => p.kind === 'lit').length;
   words.append(
@@ -360,7 +361,8 @@ export function openFamily(base: number, v: number, chapter?: number, litNow?: n
   const lastC = e.lastBoard ? G13.at.get(e.lastBoard)?.c : undefined;
   const cur = chapter ?? remember.get(key) ?? (lastC && lastC.family === base + 8 * v ? lastC.chapter : null);
   const state: WindowState = windowState(fam.chapters, fam.journey, fam.rules, cur ?? null);
-  const windowed = !fam.locked && base === 0 && v === 0 && fam.chapters.length === L.panes.length;
+  const win = fam.locked ? undefined : windowFor(base, v, fam.chapters.length);
+  const windowed = !!win;
 
   const d = shell();
   d.classList.add('glEx-family');
@@ -375,7 +377,7 @@ export function openFamily(base: number, v: number, chapter?: number, litNow?: n
   if (windowed) {
     const see = button('glEx-see', '');
     see.textContent = T('Se vinduet', 'See the window');
-    see.onclick = () => showWindow(d, state, fam.name);
+    see.onclick = () => showWindow(d, state, fam.name, win!);
     head.append(see);
   }
   d.append(sky(), head);
@@ -541,7 +543,7 @@ export function openFamily(base: number, v: number, chapter?: number, litNow?: n
   }
 
   pick(state.focus);
-  if (windowed && litNow !== undefined) showWindow(d, state, fam.name, litNow);
+  if (win && litNow !== undefined) showWindow(d, state, fam.name, win, litNow);
 }
 
 /** Explore replaces the family list and the chapter rail. */

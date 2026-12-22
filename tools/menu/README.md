@@ -15,3 +15,5 @@ PROJ=panes.json N=7 MODE=state LIT=0 python3 tools/menu/window3d.py 810 1755 1 x
 Encode as WebP (quality 86, numerals 90 with alpha). The pane outlines go to `src/menu/klassiskWindow.json` in pixels. Each layer takes about 2.5 minutes on two cores.
 
 `window.py` and `pane-test.py` are the earlier flat material tests.
+
+Other families: `sh tools/menu/window-family.sh <name> <chapters>` renders every layer into `public/media/window/<name>/` and writes the pane outlines to `src/menu/window-<name>.json` (about 3 minutes per layer). Add the window to `WINDOWS` in `src/menu/chapterWindow.ts`. Counts other than 7 and 14 get even rows of 2–4 panes with the arch as one or two panes on top.

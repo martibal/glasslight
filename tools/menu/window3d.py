@@ -29,28 +29,45 @@ rnd = random.Random(7)
 # ---------- layout ----------
 HW, Y0, Y1, AC = 3.2, -4.9, 4.9, 1.7          # half width, bottom, top, arch centre
 ARCH = [(-HW, Y0), (HW, Y0)] + [(HW * math.cos(a), AC + HW * math.sin(a)) for a in [i * math.pi / 40 for i in range(41)]]
-YS = [Y0, -2.95, -1.05, 0.8, 2.55, Y1 + 0.5] if N == 14 else [Y0, -2.35, 0.0, 2.2, Y1 + 0.5]
-NC = 3 if N == 14 else 2
+# Rows of NC panes and the arch on top as ARCHN panes (1 or 2): NC*ROWS + ARCHN = N.
+# Klassisk (7) and the 14-pane study keep their hand-tuned rows; other counts get even rows.
+if N == 14:
+    NC, ROWS, ARCHN = 3, 4, 2
+elif N == 7:
+    NC, ROWS, ARCHN = 2, 3, 1
+else:
+    NC, ROWS, ARCHN = next((c, (N - a) // c, a) for c in (2, 3, 4) for a in (1, 2) if (N - a) % c == 0 and (N - a) // c <= 6 and (c, a) != (3, 1))
+if N == 14:
+    YS = [Y0, -2.95, -1.05, 0.8, 2.55, Y1 + 0.5]
+elif N == 7:
+    YS = [Y0, -2.35, 0.0, 2.2, Y1 + 0.5]
+else:
+    YS = [Y0 + (2.2 - Y0) * r / ROWS for r in range(ROWS + 1)] + [Y1 + 0.5]
+JX, JY = (0.42, 0.3) if ROWS <= 4 else (0.32, 0.18)
 V = []
 for r, y in enumerate(YS):
     row = []
     for c in range(NC + 1):
         ex, ey = c in (0, NC), r in (0, len(YS) - 1)
-        row.append((-HW + 2 * HW * c / NC + (0 if ex else rnd.uniform(-0.42, 0.42)), y + (0 if ey else rnd.uniform(-0.3, 0.3))))
+        row.append((-HW + 2 * HW * c / NC + (0 if ex else rnd.uniform(-JX, JX)), y + (0 if ey else rnd.uniform(-JY, JY))))
     V.append(row)
 quads = []
-if N == 14:
-    for r in range(4):
-        for c in range(3):
-            quads.append([V[r][c], V[r][c + 1], V[r + 1][c + 1], V[r + 1][c]])
-    mid = ((V[4][1][0] + V[4][2][0]) / 2 + 0.1, (V[4][1][1] + V[4][2][1]) / 2)
-    quads.append([V[4][0], V[4][1], mid, (0.15, Y1 + 0.5), V[5][0]])
-    quads.append([mid, V[4][2], V[4][3], V[5][3], (0.15, Y1 + 0.5)])
-else:  # seven chapters: three rows of two and the arch on top
-    for r in range(3):
-        for c in range(2):
-            quads.append([V[r][c], V[r][c + 1], V[r + 1][c + 1], V[r + 1][c]])
-    quads.append([V[3][0], V[3][1], V[3][2], V[4][2], V[4][0]])
+for r in range(ROWS):
+    for c in range(NC):
+        quads.append([V[r][c], V[r][c + 1], V[r + 1][c + 1], V[r + 1][c]])
+R_, T_ = ROWS, ROWS + 1
+if ARCHN == 1:
+    quads.append(V[R_] + [V[T_][NC], V[T_][0]])
+else:  # split at the middle of the top row
+    if NC % 2 == 0:
+        mid = V[R_][NC // 2]
+        left, right = V[R_][:NC // 2 + 1], V[R_][NC // 2:]
+    else:
+        a, b = V[R_][NC // 2], V[R_][NC // 2 + 1]
+        mid = ((a[0] + b[0]) / 2 + 0.1, (a[1] + b[1]) / 2)
+        left, right = V[R_][:NC // 2 + 1] + [mid], [mid] + V[R_][NC // 2 + 1:]
+    quads.append(left + [(0.15, Y1 + 0.5), V[T_][0]])
+    quads.append(right + [V[T_][NC], (0.15, Y1 + 0.5)])
 
 
 def clip(poly, clipper):
@@ -283,11 +300,11 @@ for k, poly in enumerate(PANES):
         cr_ = x0 * y1 - x1 * y0; A_ += cr_; cx_ += (x0 + x1) * cr_; cy_ += (y0 + y1) * cr_
     cx, cy = cx_ / (3 * A_), cy_ / (3 * A_)
     cx *= 0.9
-    if k >= 12 or (N == 7 and k == 6):
-        cy -= 0.2 if N == 14 else 0.2
+    if k >= NC * ROWS:
+        cy -= 0.2
     if MODE in ('alllit', 'rim'):
         continue
-    cu = bpy.data.curves.new('num%d' % k, 'FONT'); cu.body = str(ch); cu.font = FONT; cu.size = 0.74 if N == 14 else 0.95
+    cu = bpy.data.curves.new('num%d' % k, 'FONT'); cu.body = str(ch); cu.font = FONT; cu.size = 0.95 if NC == 2 and ROWS <= 4 else 0.8 if NC <= 3 else 0.62
     cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; cu.extrude = 0.006
     o = bpy.data.objects.new('num%d' % k, cu); sc.collection.objects.link(o); o.location = (cx, cy, 0.125)
     nm = bpy.data.materials.new('nm%d' % k); nt = nm.node_tree; nt.nodes.clear()

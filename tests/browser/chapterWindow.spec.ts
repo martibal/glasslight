@@ -56,3 +56,26 @@ test('explore: families, chapters and boards', async ({ page }) => {
   await page.screenshot({ path: 'test-results/explore-lit.png' });
   expect(errors).toEqual([]);
 });
+
+test('Formbrett has its own window with nine panes', async ({ page }) => {
+  test.setTimeout(240_000);
+  await page.setViewportSize({ width: 412, height: 892 });
+  await page.goto('./');
+  await page.waitForFunction(() => typeof (window as any).chapters35 === 'function' && (window as any).GLBuild, null, { timeout: 90_000 });
+  await page.evaluate(() => {
+    const w = document.getElementById('glWelcomeV3') as HTMLDialogElement | null;
+    w?.close?.();
+    w?.remove();
+    (window as any).chapters35();
+  });
+  const ex = page.locator('#glExplore');
+  await ex.locator('.glEx-card').nth(1).click();
+  await expect(ex.locator('h2')).toHaveText('Formede brett', { timeout: 60_000 });
+  await ex.locator('.glEx-see').click();
+  const view = ex.locator('.glEx-windowView');
+  await expect(view).toBeVisible();
+  await expect(view.locator('.glCw-pane')).toHaveCount(9);
+  await expect(view.locator('img.glCw-base')).toHaveAttribute('src', /media\/window\/formbrett\/s0\.webp/);
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: 'test-results/formbrett-window.png' });
+});
