@@ -158,61 +158,25 @@ dialog.glEx .glEx-card.locked .glEx-art {
   height: 12px;
 }
 
-/* ---------- one family */
+/* ---------- one family: chapters in a row, the chosen chapter's boards below */
 dialog.glEx-family {
   overflow: hidden;
 }
-.glEx-main {
+dialog.glEx .glEx-see {
   position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-top: calc(env(safe-area-inset-top, 0px) + 140px);
-  transition: opacity 0.3s ease, translate 0.3s ease;
-}
-dialog.glEx-sheetOpen .glEx-main {
-  opacity: 0.35;
-  translate: 0 -7dvh;
-}
-@media (prefers-reduced-motion: reduce) {
-  .glEx-main,
-  .glEx-sheet { transition: none !important; animation: none !important; }
-}
-.glEx-pic {
-  position: relative;
-  width: 100%;
-  height: 52dvh;
-  display: grid;
-  place-items: center;
-}
-.glEx-pic > .glEx-art {
-  height: 78%;
-  aspect-ratio: 1;
-}
-.glEx-pic > .glEx-window {
-  position: absolute;
-  -webkit-mask-image: radial-gradient(36% 27% at 51% 54%, #000 72%, transparent 100%);
-  mask-image: radial-gradient(36% 27% at 51% 54%, #000 72%, transparent 100%);
-}
-.glEx-marks g {
-  pointer-events: none;
-}
-.glEx-mark-done {
-  /* etched into the lit glass, like the numerals */
-  stroke: #2a1430;
-  opacity: 0.75;
-}
-.glEx-mark-lock {
-  stroke: #e7ecf4;
-  opacity: 0.55;
+  right: 14px;
+  top: calc(env(safe-area-inset-top, 0px) + 48px);
+  padding: 6px 4px;
+  font-size: 13px;
+  color: #e8d3ae;
+  border-bottom: 1px solid #f4e2c355;
 }
 .glEx-chapters {
+  position: relative;
   display: flex;
   justify-content: safe center;
   gap: 3px;
-  max-width: 100%;
-  margin-top: -2dvh;
+  margin-top: 14px;
   padding: 4px 16px;
   overflow-x: auto;
   scrollbar-width: none;
@@ -222,17 +186,18 @@ dialog.glEx-sheetOpen .glEx-main {
 }
 dialog.glEx .glEx-chip {
   flex: none;
-  width: 38px;
+  width: 40px;
   display: grid;
   justify-items: center;
   gap: 3px;
-  padding: 6px 0;
+  padding: 6px 0 7px;
   color: #c4cdd9;
+  border-bottom: 2px solid transparent;
 }
 .glEx-chip b {
   font-family: GLMenuNunito, system-ui, sans-serif;
   font-weight: 600;
-  font-size: 22px;
+  font-size: 20px;
   line-height: 1.1;
 }
 .glEx-chip span {
@@ -258,12 +223,32 @@ dialog.glEx .glEx-chip.glEx-locked,
 dialog.glEx .glEx-chip.glEx-next {
   opacity: 0.45;
 }
-.glEx-under {
-  margin-top: auto;
-  padding: 0 24px calc(env(safe-area-inset-bottom, 0px) + 30px);
+dialog.glEx .glEx-chip[aria-selected='true'] {
+  opacity: 1;
+  color: #fff4e4;
+  border-bottom-color: #f4e2c3;
+}
+.glEx-body {
+  position: relative;
+  padding: 26px 18px calc(env(safe-area-inset-bottom, 0px) + 24px);
   text-align: center;
 }
+.glEx-body > .glEx-art {
+  width: 60%;
+  aspect-ratio: 1;
+  margin: 10px auto 18px;
+  display: grid;
+  place-items: center;
+  opacity: 0.5;
+}
+.glEx-body h3 {
+  font-family: GLMenuNunito, system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 22px;
+  color: #f4e2c3;
+}
 .glEx-status {
+  margin-top: 5px !important;
   font-size: 13.5px;
   line-height: 1.45;
   color: #c4cdd9;
@@ -271,70 +256,22 @@ dialog.glEx .glEx-chip.glEx-next {
 .glEx-status.is-locked {
   color: #e8c99a;
 }
-dialog.glEx .glEx-go {
-  display: inline-block;
-  margin-top: 14px;
-  padding: 9px 6px 7px;
-  font-family: GLMenuNunito, system-ui, sans-serif;
-  font-size: 18px;
-  color: #f4e2c3;
-  border-bottom: 1px solid #f4e2c366;
-}
-
-/* the boards of one chapter, in a sheet from below */
-.glEx-sheet {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 10px 18px calc(env(safe-area-inset-bottom, 0px) + 22px);
-  text-align: center;
-  background: linear-gradient(#0b1020f2, #070a14);
-  border-top: 1px solid rgb(244 226 195 / 0.12);
-  border-radius: 22px 22px 0 0;
-  box-shadow: 0 -20px 50px #0008;
-  animation: glExUp 0.3s ease both;
-}
-.glEx-sheet[hidden] {
-  display: none;
-}
-@keyframes glExUp {
-  from { translate: 0 40%; opacity: 0; }
-}
-.glEx-grab {
-  display: block;
-  width: 36px;
-  height: 4px;
-  margin: 0 auto 12px;
-  border-radius: 2px;
-  background: #ffffff30;
-}
-.glEx-sheet h3 {
-  font-family: GLMenuNunito, system-ui, sans-serif;
-  font-weight: 600;
-  font-size: 21px;
-  color: #f4e2c3;
-}
-.glEx-sheet .glEx-status {
-  margin-top: 4px !important;
-}
 .glEx-boards {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 14px 6px;
-  max-width: 360px;
-  margin: 18px auto 0;
+  gap: 22px 4px;
+  max-width: 380px;
+  margin: 28px auto 0;
 }
 dialog.glEx .glEx-board {
   display: grid;
-  grid-template-rows: auto auto;
   justify-items: center;
-  gap: 5px;
+  gap: 6px;
   color: #dfe5ee;
 }
 .glEx-shape {
-  width: 52px;
-  height: 52px;
+  width: 60px;
+  height: 60px;
   object-fit: contain;
 }
 .glEx-shape:not([src]) {
@@ -343,27 +280,27 @@ dialog.glEx .glEx-board {
 .glEx-meta {
   display: grid;
   justify-items: center;
-  gap: 2px;
+  gap: 3px;
   line-height: 1;
-  min-height: 24px;
+  min-height: 26px;
 }
 .glEx-meta b {
   font-family: GLMenuNunito, system-ui, sans-serif;
   font-weight: 600;
-  font-size: 13px;
+  font-size: 14px;
 }
 .glEx-meta small {
-  font-size: 9px;
+  font-size: 9.5px;
   letter-spacing: 0.5px;
   color: #f4d9a8;
-  min-height: 9px;
+  min-height: 10px;
 }
 .glEx-meta svg {
-  width: 10px;
-  height: 10px;
+  width: 11px;
+  height: 11px;
 }
 dialog.glEx .glEx-board.next .glEx-shape {
-  filter: drop-shadow(0 0 8px #ffd9a0aa);
+  filter: drop-shadow(0 0 9px #ffd9a0b0);
 }
 dialog.glEx .glEx-board.next b {
   color: #fff4e4;
@@ -377,4 +314,71 @@ dialog.glEx .glEx-board.locked .glEx-shape {
 }
 dialog.glEx .glEx-board.locked .glEx-meta {
   opacity: 0.55;
+}
+dialog.glEx .glEx-go {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 9px 6px 7px;
+  font-family: GLMenuNunito, system-ui, sans-serif;
+  font-size: 18px;
+  color: #f4e2c3;
+  border-bottom: 1px solid #f4e2c366;
+}
+
+/* ---------- the window, as a picture of progress */
+.glEx-windowView {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: #05070f;
+  animation: glExFade 0.35s ease both;
+}
+@keyframes glExFade {
+  from { opacity: 0; }
+}
+.glEx-windowView > .glCw-stage {
+  position: absolute;
+}
+.glEx-before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: glExLight 2.4s ease 0.7s both;
+}
+@keyframes glExLight {
+  to { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glEx-before { animation-duration: 0.01s; animation-delay: 0s; }
+  .glEx-windowView { animation: none; }
+}
+.glEx-marks g {
+  pointer-events: none;
+}
+.glEx-mark-done {
+  stroke: #2a1430;
+  opacity: 0.75;
+}
+.glEx-mark-lock {
+  stroke: #e7ecf4;
+  opacity: 0.55;
+}
+.glEx-windowWords {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 60px 24px calc(env(safe-area-inset-bottom, 0px) + 30px);
+  text-align: center;
+  background: linear-gradient(transparent, #05070fe0 40%, #05070f);
+}
+.glEx-windowWords h2 {
+  font-family: GLMenuNunito, system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 25px;
+  color: #f4e2c3;
+}
+.glEx-windowView .glEx-go {
+  margin-top: 16px;
 }
