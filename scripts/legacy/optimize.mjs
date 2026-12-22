@@ -414,3 +414,133 @@ const HINT_MODELS32=(()=>{
     console.log('geometry strings: ' + n + ' middle dots');
   }
 }
+
+// 12. Klassisk To lys as a gentle staircase. scripts/legacy/two-light-klassisk.json holds 8 boards
+//     made by tools/difficulty/gen2.c. Each takes the key of a surplus easy board, so every table
+//     that lists boards stays complete. The new layout goes into the board tables, the hint groups
+//     and the pattern signature, and the difficulty fields (rewards, time, grading) are copied from
+//     the existing board that the analysis rates the same (its "analog"). The chapters get the new
+//     order. Applied once: a board whose map already matches is left alone.
+{
+  const { createHash } = await import('node:crypto');
+  const plan = JSON.parse(read(join(root, 'scripts/legacy/two-light-klassisk.json')));
+  const js = (n) => join(root, 'public/legacy/js', n);
+  const f063 = js('063.js'), f061 = js('061-glCP13Quota.js'), fCal = join(dataDir, 'CALIBRATION38.js'), fHeavy = join(dataDir, 'hint-models-heavy.json');
+  let s = read(f063);
+
+  // end of the JSON value that starts at i
+  const valueEnd = (t, i) => {
+    let depth = 0, str = false;
+    for (let j = i; j < t.length; j++) {
+      const c = t[j];
+      if (str) { if (c === '\\') j++; else if (c === '"') str = false; continue; }
+      if (c === '"') { str = true; if (depth === 0 && j > i) return j; continue; }
+      if (c === '{' || c === '[') depth++;
+      else if (c === '}' || c === ']') { depth--; if (depth === 0) return j + 1; }
+      else if (depth === 0 && (c === ',' || c === ')')) return j;
+    }
+    throw new Error('unterminated value');
+  };
+  // a table written as an object literal: "const NAME=" then optional Object.freeze( or JSON.parse('
+  const table = (t, name) => {
+    const m = new RegExp('(?:const|let|var)\\s+' + name + '\\s*=\\s*(Object\\.freeze\\(|JSON\\.parse\\(\')?').exec(t);
+    if (!m) throw new Error('table ' + name + ' not found');
+    const start = m.index + m[0].length;
+    return { start, end: valueEnd(t, start), parsed: m[1] === "JSON.parse('" };
+  };
+  const entry = (t, name, key) => {
+    const tb = table(t, name), k = '"' + key + '":', i = t.indexOf(k, tb.start);
+    if (i < 0 || i > tb.end) throw new Error(name + ' has no ' + key);
+    const a = i + k.length, b = valueEnd(t, a);
+    return { a, b, value: JSON.parse(t.slice(a, b)) };
+  };
+  const setEntry = (t, name, key, value) => {
+    const e = entry(t, name, key);
+    return t.slice(0, e.a) + JSON.stringify(value) + t.slice(e.b);
+  };
+  const decode = (x) => JSON.parse(x.replace(/\\u([0-9a-f]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16))));
+  const parsedTable = (t, name) => {
+    const tb = table(t, name);
+    if (!tb.parsed) throw new Error(name + ' is not JSON.parse');
+    const end = t.indexOf("')", tb.start);
+    return { start: tb.start - "JSON.parse('".length, end: end + 2, value: decode(t.slice(tb.start, end)) };
+  };
+  const replaceParsed = (t, p, value) => t.slice(0, p.start) + jsonString(value) + t.slice(p.end);
+
+  const todo = Object.entries(plan.boards).filter(([key, b]) => JSON.stringify(entry(s, 'BOARD_LIBRARY', key).value.map) !== JSON.stringify(b.map));
+  const orderStale = !s.includes('"8:1":' + JSON.stringify(plan.chapters[0]));
+  if (todo.length || orderStale) {
+    const heavy = JSON.parse(read(fHeavy));
+    let s061 = read(f061), cal = read(fCal);
+    const calP = { start: 0, end: 0, value: null };
+    {
+      const m = cal.match(/^const CALIBRATION38=JSON\.parse\('([\s\S]*)'\);\s*$/);
+      if (!m) throw new Error('CALIBRATION38.js has an unexpected shape');
+      calP.value = decode(m[1]);
+    }
+    const g27 = parsedTable(s, 'GL27_DATA');
+    const specs = parsedTable(s061, 'GLCP13_SPECS');
+    const byId = new Map(g27.value.boards.map((b) => [b.id, b]));
+    for (const [key, b] of todo) {
+      const n = Math.round(Math.sqrt(b.map.length)), an = b.analog;
+      if (!key.startsWith('R4k2_classic_' + n + '_') || !an.startsWith('R4k2_classic_' + n + '_')) throw new Error('size mismatch ' + key);
+      const sol = b.solution, first = Array.from({ length: n }, (_, r) => sol.find((c) => Math.floor(c / n) === r) % n);
+      // layout
+      const lib = entry(s, 'BOARD_LIBRARY', key).value;
+      s = setEntry(s, 'BOARD_LIBRARY', key, { ...lib, map: b.map, solution: first, solutionIds: sol });
+      specs.value[key] = { ...specs.value[key], regions: b.map, solution: sol };
+      const [groups, conflicts] = heavy[key];
+      const regionGroups = [...new Set(b.map)].sort((x, y) => x - y).map((g) => [['region', 0, g], b.map.reduce((m, v, i) => (v === g ? m | (1n << BigInt(i)) : m), 0n).toString(16)]);
+      heavy[key] = [[...groups.filter((g) => g[0][0] !== 'region'), ...regionGroups], conflicts];
+      // difficulty, copied from the analog
+      for (const name of ['S45_FEATURES', 'PRESS_REWARDS', 'REWARDS_LEGACY51', 'REWARDS45', 'awards27old', 'awards27', 'seconds']) {
+        const tb = table(s, name);
+        if (tb.parsed) {
+          const p = parsedTable(s, name);
+          p.value[key] = p.value[an];
+          s = replaceParsed(s, p, p.value);
+        } else s = setEntry(s, name, key, entry(s, name, an).value);
+      }
+      const prog = entry(s, 'PROGRESSION31', an).value;
+      s = setEntry(s, 'PROGRESSION31', key, { ...entry(s, 'PROGRESSION31', key).value, difficulty: prog.difficulty, score: prog.score, referenceSeconds: prog.referenceSeconds });
+      const g11 = parsedTable(s, 'GL11_DATA');
+      g11.value.rows[key] = { ...g11.value.rows[key], score: g11.value.rows[an].score };
+      s = replaceParsed(s, g11, g11.value);
+      const sig = createHash('sha256').update(JSON.stringify({ map: b.map, solution: sol })).digest('hex');
+      const c0 = calP.value[an];
+      calP.value[key] = { ...calP.value[key], ...Object.fromEntries(['difficulty', 'score', 'referenceSeconds', 'initialForced', 'initialDistinctForced', 'initialForcedRatio', 'deductions', 'pairs', 'maxEliminationChain', 'candidateBurden', 'goldReward51'].filter((f) => f in c0).map((f) => [f, c0[f]])), checksum: sig, signature: sig, strongSignature51: sig, solutionSignature: sig };
+      const a = byId.get(an), own = byId.get(key);
+      for (const f of ['score', 'E', 'bottlenecks', 'highestTechnique']) if (f in a) own[f] = a[f]; else delete own[f];
+    }
+    // chapters of Klassisk To lys (family 8 in GL27_DATA), and each board's chapter and level
+    const ch = g27.value.chapters.filter((c) => c.family === 8).sort((x, y) => x.chapter - y.chapter);
+    if (ch.length !== plan.chapters.length) throw new Error('Klassisk To lys has ' + ch.length + ' chapters');
+    const before = new Set(ch.flatMap((c) => c.keys)), after = new Set(plan.chapters.flat());
+    if (before.size !== after.size || [...after].some((k) => !before.has(k))) throw new Error('Klassisk To lys plan does not use the same boards');
+    ch.forEach((c, i) => {
+      c.keys = plan.chapters[i];
+      c.keys.forEach((k, j) => { const x = byId.get(k); x.chapter = c.chapter; x.level = j + 1; });
+    });
+    // GL27_DATA was located before the edits above changed 063.js; find it again
+    s = replaceParsed(s, parsedTable(s, 'GL27_DATA'), g27.value);
+    // the chapter order the game applies at start (const order={"0:1":[...],...})
+    {
+      const head = 'const order={"0:1":';
+      const at = s.indexOf(head);
+      if (at < 0 || s.indexOf(head, at + 1) >= 0) throw new Error('chapter order table not found once');
+      const start = at + 'const order='.length, end = valueEnd(s, start);
+      const order = JSON.parse(s.slice(start, end));
+      plan.chapters.forEach((keys, i) => {
+        if (!order['8:' + (i + 1)]) throw new Error('order has no 8:' + (i + 1));
+        order['8:' + (i + 1)] = keys;
+      });
+      s = s.slice(0, start) + JSON.stringify(order) + s.slice(end);
+    }
+    s061 = replaceParsed(s061, specs, specs.value);
+    writeFileSync(f063, s);
+    writeFileSync(f061, s061);
+    writeFileSync(fCal, 'const CALIBRATION38=' + jsonString(calP.value) + ';\n');
+    writeFileSync(fHeavy, JSON.stringify(heavy));
+    console.log('Klassisk To lys: ' + todo.length + ' new boards, chapters re-ordered');
+  }
+}

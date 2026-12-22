@@ -154,3 +154,11 @@ Alle 720 brett løses. Korrelasjonen med den lagrede vanskeligheten er 0,49–0,
 - **Omsortering alene fjerner ikke hoppet.** Sortert etter målt vanskelighet blir største hopp mellom kapitler 2,0 i Klassisk og Kuber (før 3,3 og 3,2). Det mangler brett i tung-båndet: Klassisk har 6, Kuber 8.
 - **Ledige brett:** 120 To lys-brett ligger utenfor kapitlene. 90 er Dagens To lys. De 30 andre er lette 8×8-brett.
 - **Nye brett:** en enkel generator (tilfeldige regioner rundt en løsning) ga 0 entydige brett av 20. Nye brett krever en ordentlig generator som justerer regionene til løsningen er entydig.
+
+## Klassisk To lys som slak trapp (22. desember)
+
+- `tools/difficulty/gen2.c` lager flate To lys-brett: tilfeldige sammenhengende regioner som justeres celle for celle til brettet har nøyaktig én løsning. `score_specs.py` måler dem med samme stige som `analyze3.py`. 600 genererte 9×9- og 10×10-brett hadde samme regionstørrelser, kantlengde og kompakthet som de eksisterende.
+- 8 genererte brett fyller hullet mellom 3,0 og 5,3. De tar nøklene til 8 av de 23 letteste brettene, så alle tabeller i spillet forblir komplette. Belønning, tid og gradering kopieres fra det eksisterende brettet analysen gir samme vanskelighet.
+- Kapitlene sorteres stigende. Kapittel 3–7 starter med et lettere brett, og kapittel 5–7 har også et lettere brett i midten (omtrent 1,5 under kapitlets median).
+- Median per kapittel: 1,0 2,0 3,0 4,6 5,3 6,2 7,0. Største hopp 1,6 (før 3,3). Hoppet 3→4 skyldes at stigen ikke har trinn mellom utelukkelse og ett forsøk.
+- Trinn 12 i `scripts/legacy/optimize.mjs` legger dette inn fra `scripts/legacy/two-light-klassisk.json`. `tests/browser/twoLightBoards.spec.ts` sjekker at alle 8 lastes med ny form og fullføres med løsningen.
