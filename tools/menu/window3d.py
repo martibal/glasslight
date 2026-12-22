@@ -278,6 +278,7 @@ def emissive_img(name, path, strength, alpha=False):
     return m
 
 
+PG = min(1.0, LIT / 14)  # family progress: frame and surroundings brighten with it
 CAM = Vector((4.6, -14.5, 3.0)); DIR = Vector((-4.6, 14.5, 0)).normalized()
 
 
@@ -289,9 +290,27 @@ def card(m, dist, width, aspect, bottom):
 
 
 A = '/home/claude/lantern4/'
-card(emissive_img('sky', A + 'sky.png', 1.5), 170, 260, 1800 / 2400, -40)
-card(emissive_img('far', A + 'mtn_far.png', 1.0, True), 150, 230, 1800 / 2400, -(1 - 0.86) * 230 * 0.75)
-card(emissive_img('near', A + 'mtn_near.png', 0.6, True), 110, 150, 1800 / 2400, -(1 - 0.95) * 150 * 0.75)
+card(emissive_img('sky', A + 'sky.png', 1.1 + 0.7 * PG), 170, 260, 1800 / 2400, -40)
+card(emissive_img('far', A + 'mtn_far.png', 0.7 + 0.6 * PG, True), 150, 230, 1800 / 2400, -(1 - 0.86) * 230 * 0.75)
+card(emissive_img('near', A + 'mtn_near.png', 0.4 + 0.5 * PG, True), 110, 150, 1800 / 2400, -(1 - 0.95) * 150 * 0.75)
+
+
+# warm glow that rises on the horizon behind the window as the family is completed
+gm = bpy.data.materials.new('glowband'); nt = gm.node_tree; nt.nodes.clear()
+tc = nt.nodes.new('ShaderNodeTexCoord')
+sub_ = nt.nodes.new('ShaderNodeVectorMath'); sub_.operation = 'SUBTRACT'; sub_.inputs[1].default_value = (0.5, 0.32, 0)
+mul_ = nt.nodes.new('ShaderNodeVectorMath'); mul_.operation = 'MULTIPLY'; mul_.inputs[1].default_value = (1.9, 2.6, 0)
+ln_ = nt.nodes.new('ShaderNodeVectorMath'); ln_.operation = 'LENGTH'
+nt.links.new(tc.outputs['UV'], sub_.inputs[0]); nt.links.new(sub_.outputs[0], mul_.inputs[0]); nt.links.new(mul_.outputs[0], ln_.inputs[0])
+inv = nt.nodes.new('ShaderNodeMapRange'); inv.inputs['From Min'].default_value = 0; inv.inputs['From Max'].default_value = 1; inv.inputs['To Min'].default_value = 1; inv.inputs['To Max'].default_value = 0
+nt.links.new(ln_.outputs['Value'], inv.inputs['Value'])
+pw = nt.nodes.new('ShaderNodeMath'); pw.operation = 'POWER'; pw.inputs[1].default_value = 2.0; nt.links.new(inv.outputs[0], pw.inputs[0])
+em_ = nt.nodes.new('ShaderNodeEmission'); em_.inputs[0].default_value = (1, 0.45, 0.17, 1)
+st_ = nt.nodes.new('ShaderNodeMath'); st_.operation = 'MULTIPLY'; st_.inputs[1].default_value = 1.15 * PG ** 1.5
+nt.links.new(pw.outputs[0], st_.inputs[0]); nt.links.new(st_.outputs[0], em_.inputs[1])
+tr_ = nt.nodes.new('ShaderNodeBsdfTransparent'); ad = nt.nodes.new('ShaderNodeAddShader'); out_ = nt.nodes.new('ShaderNodeOutputMaterial')
+nt.links.new(tr_.outputs[0], ad.inputs[0]); nt.links.new(em_.outputs[0], ad.inputs[1]); nt.links.new(ad.outputs[0], out_.inputs[0])
+card(gm, 128, 200, 0.5, -30)
 
 
 def area(loc, e, s_, c, tgt=(0, 0, 3)):
@@ -304,9 +323,21 @@ area((-14, -4, 6), 900, 3, (0.85, 0.9, 1.0)); area((10, 9, 14), 5000, 8, (0.4, 0
 area((-3, -10, 20), 500, 6, (1, 0.85, 0.7)).visible_glossy = False
 # warm light behind the lit glass so the brass catches it
 bpy.ops.object.light_add(type='POINT', location=(0.5, 1.2, 2.2)); L = bpy.context.object
-L.data.energy = 900 * max(1, LIT) / 6; L.data.color = (1, 0.75, 0.45); L.data.shadow_soft_size = 1.5; L.visible_glossy = False; L.visible_transmission = False
-w = bpy.data.worlds.new('w'); sc.world = w; w.node_tree.nodes['Background'].inputs[0].default_value = (0.01, 0.02, 0.035, 1)
+L.data.energy = 200 + 1800 * PG; L.data.color = (1, 0.75, 0.45); L.data.shadow_soft_size = 1.5; L.visible_glossy = False; L.visible_transmission = False
+# warm light that grows with progress: on the frame from the front and in a pool on the floor
+bpy.ops.object.light_add(type='SPOT', location=(3.2, -7.5, 5.2)); sp_ = bpy.context.object
+sp_.data.energy = 7000 * PG ** 1.2 + 1; sp_.data.color = (1, 0.8, 0.55); sp_.data.spot_size = math.radians(24); sp_.data.spot_blend = 0.6
+sp_.data.shadow_soft_size = 0.8; sp_.visible_transmission = False
+sp_.rotation_euler = (Vector((0, 0, 4.2)) - sp_.location).to_track_quat('-Z', 'Y').to_euler()
+w = bpy.data.worlds.new('w'); sc.world = w; w.node_tree.nodes['Background'].inputs[0].default_value = (0.01 + 0.012 * PG, 0.02 + 0.008 * PG, 0.035, 1)
 
+# warm reflector behind the camera, seen only in the brass: the frame warms up with progress
+rm_ = bpy.data.materials.new('reflector'); nt = rm_.node_tree; nt.nodes.clear()
+e2 = nt.nodes.new('ShaderNodeEmission'); e2.inputs[0].default_value = (1, 0.7, 0.4, 1); e2.inputs[1].default_value = 0.05 + 2.4 * PG ** 1.3
+o2 = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(e2.outputs[0], o2.inputs[0])
+bpy.ops.mesh.primitive_plane_add(size=1, location=(CAM.x * 1.6, CAM.y * 1.6, 5), rotation=(math.radians(90), 0, math.atan2(-DIR.x, DIR.y)))
+rf = bpy.context.object; rf.scale = (26, 14, 1); rf.data.materials.append(rm_); rf.visible_camera = False; rf.visible_shadow = False
+rf.visible_diffuse = False
 bpy.ops.object.camera_add(location=CAM); cam = bpy.context.object; sc.camera = cam; cam.data.lens = 30
 cam.rotation_euler = (Vector((0, 0, 3.9)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
 cam.data.dof.use_dof = True; cam.data.dof.focus_distance = (cam.location - Vector((0, 0, 3))).length - 0.5; cam.data.dof.aperture_fstop = 1.4
