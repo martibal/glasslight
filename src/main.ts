@@ -10,6 +10,7 @@ import { startLumenIntro } from './onboarding/lumenIntro';
 import { startReceipt } from './result/receipt';
 import { startExplore } from './menu/explore';
 import { startPressTick } from './game/pressTick';
+import { startUnify } from './style/unify';
 
 declare global {
   interface Window {
@@ -18,6 +19,11 @@ declare global {
   }
 }
 
+try {
+  startUnify();
+} catch (e) {
+  console.error('Glasslight unify', e);
+}
 window.GLBuild = { version: __APP_VERSION__, economy: config.version };
 if (window.GLEconomy?.version !== config.version) {
   console.error('Glasslight: legacy economy ' + window.GLEconomy?.version + ' differs from engine ' + config.version);
