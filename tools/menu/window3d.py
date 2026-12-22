@@ -13,6 +13,15 @@ from mathutils import Vector
 
 W, H, SPP, OUT = int(sys.argv[-4]), int(sys.argv[-3]), int(sys.argv[-2]), sys.argv[-1]
 LIT = int(os.environ.get('LIT', '5')); HALF = float(os.environ.get('HALF', '0.5'))
+N = int(os.environ.get('N', '14'))
+# MODE: preview (one finished picture), state (layer: chapters 1..LIT lit, no current/next marks),
+# alllit (every pane lit, no numerals), rim (every pane dark with the next-to-open glow, no numerals),
+# num (only the bright numerals, on a transparent background)
+MODE = os.environ.get('MODE', 'preview')
+if MODE == 'alllit':
+    LIT = N
+if MODE in ('state', 'alllit', 'rim', 'num'):
+    HALF = 0.0
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 rnd = random.Random(7)
@@ -20,21 +29,28 @@ rnd = random.Random(7)
 # ---------- layout ----------
 HW, Y0, Y1, AC = 3.2, -4.9, 4.9, 1.7          # half width, bottom, top, arch centre
 ARCH = [(-HW, Y0), (HW, Y0)] + [(HW * math.cos(a), AC + HW * math.sin(a)) for a in [i * math.pi / 40 for i in range(41)]]
-YS = [Y0, -2.95, -1.05, 0.8, 2.55, Y1 + 0.5]
+YS = [Y0, -2.95, -1.05, 0.8, 2.55, Y1 + 0.5] if N == 14 else [Y0, -2.35, 0.0, 2.2, Y1 + 0.5]
+NC = 3 if N == 14 else 2
 V = []
 for r, y in enumerate(YS):
     row = []
-    for c in range(4):
-        ex, ey = c in (0, 3), r in (0, 5)
-        row.append((-HW + 2 * HW * c / 3 + (0 if ex else rnd.uniform(-0.42, 0.42)), y + (0 if ey else rnd.uniform(-0.3, 0.3))))
+    for c in range(NC + 1):
+        ex, ey = c in (0, NC), r in (0, len(YS) - 1)
+        row.append((-HW + 2 * HW * c / NC + (0 if ex else rnd.uniform(-0.42, 0.42)), y + (0 if ey else rnd.uniform(-0.3, 0.3))))
     V.append(row)
 quads = []
-for r in range(4):
-    for c in range(3):
-        quads.append([V[r][c], V[r][c + 1], V[r + 1][c + 1], V[r + 1][c]])
-mid = ((V[4][1][0] + V[4][2][0]) / 2 + 0.1, (V[4][1][1] + V[4][2][1]) / 2)
-quads.append([V[4][0], V[4][1], mid, (0.15, Y1 + 0.5), V[5][0]])
-quads.append([mid, V[4][2], V[4][3], V[5][3], (0.15, Y1 + 0.5)])
+if N == 14:
+    for r in range(4):
+        for c in range(3):
+            quads.append([V[r][c], V[r][c + 1], V[r + 1][c + 1], V[r + 1][c]])
+    mid = ((V[4][1][0] + V[4][2][0]) / 2 + 0.1, (V[4][1][1] + V[4][2][1]) / 2)
+    quads.append([V[4][0], V[4][1], mid, (0.15, Y1 + 0.5), V[5][0]])
+    quads.append([mid, V[4][2], V[4][3], V[5][3], (0.15, Y1 + 0.5)])
+else:  # seven chapters: three rows of two and the arch on top
+    for r in range(3):
+        for c in range(2):
+            quads.append([V[r][c], V[r][c + 1], V[r + 1][c + 1], V[r + 1][c]])
+    quads.append([V[3][0], V[3][1], V[3][2], V[4][2], V[4][0]])
 
 
 def clip(poly, clipper):
@@ -68,7 +84,7 @@ PAL = [(0.08, 0.28, 0.95), (0.22, 0.16, 0.92), (0.45, 0.1, 0.85), (0.72, 0.08, 0
 
 
 def tint(k):
-    x = k / 13 * (len(PAL) - 1); i = min(len(PAL) - 2, int(x)); f = x - i
+    x = k / (N - 1) * (len(PAL) - 1); i = min(len(PAL) - 2, int(x)); f = x - i
     return tuple(a + (b - a) * f for a, b in zip(PAL[i], PAL[i + 1]))
 
 
@@ -219,7 +235,7 @@ block('back', ARCH, dark, -0.35, -0.3, 0)
 for k, poly in enumerate(PANES):
     ch = k + 1
     fill = 1.0 if ch <= LIT else (HALF if ch == LIT + 1 else 0.0)
-    g = block('pane%d' % k, inset(poly, 0.11), glass(tint(k), k, poly, fill, rim=(ch == LIT + 2)), -0.12, 0.12, 0.07)
+    g = block('pane%d' % k, inset(poly, 0.11), glass(tint(k), k, poly, fill, rim=(MODE == 'rim' or (MODE == 'preview' and ch == LIT + 2))), -0.12, 0.12, 0.07)
     g.visible_shadow = False
 
 
@@ -267,16 +283,20 @@ for k, poly in enumerate(PANES):
         cr_ = x0 * y1 - x1 * y0; A_ += cr_; cx_ += (x0 + x1) * cr_; cy_ += (y0 + y1) * cr_
     cx, cy = cx_ / (3 * A_), cy_ / (3 * A_)
     cx *= 0.9
-    if k >= 12:
-        cy -= 0.2
-    cu = bpy.data.curves.new('num%d' % k, 'FONT'); cu.body = str(ch); cu.font = FONT; cu.size = 0.74
+    if k >= 12 or (N == 7 and k == 6):
+        cy -= 0.2 if N == 14 else 0.2
+    if MODE in ('alllit', 'rim'):
+        continue
+    cu = bpy.data.curves.new('num%d' % k, 'FONT'); cu.body = str(ch); cu.font = FONT; cu.size = 0.74 if N == 14 else 0.95
     cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; cu.extrude = 0.006
     o = bpy.data.objects.new('num%d' % k, cu); sc.collection.objects.link(o); o.location = (cx, cy, 0.125)
     nm = bpy.data.materials.new('nm%d' % k); nt = nm.node_tree; nt.nodes.clear()
-    open_ = ch <= LIT + 1
+    open_ = ch <= LIT + 1 if MODE == 'preview' else ch <= LIT
+    if MODE == 'num':
+        open_ = True
     e = nt.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = (1, 0.95, 0.88, 1)
-    e.inputs[1].default_value = 3.0 if ch == LIT + 1 else (0.55 if ch == LIT + 2 else 0.14)
-    if ch <= LIT:  # lit glass: the numeral is an etched shadow in the light
+    e.inputs[1].default_value = (3.0 if ch == LIT + 1 else (0.55 if ch == LIT + 2 else 0.14)) if MODE == 'preview' else (3.0 if MODE == 'num' else 0.14)
+    if ch <= LIT and MODE != 'num':  # lit glass: the numeral is an etched shadow in the light
         e.inputs[0].default_value = (0.09, 0.03, 0.06, 1); e.inputs[1].default_value = 1.0
     tr = nt.nodes.new('ShaderNodeBsdfTransparent'); mx = nt.nodes.new('ShaderNodeMixShader')
     mx.inputs[0].default_value = 0.8 if open_ else 0.55
@@ -318,7 +338,7 @@ def emissive_img(name, path, strength, alpha=False):
     return m
 
 
-PG = min(1.0, LIT / 14)  # family progress: frame and surroundings brighten with it
+PG = float(os.environ['PG']) if 'PG' in os.environ else min(1.0, LIT / N)  # family progress: frame and surroundings brighten with it
 CAM = Vector((4.6, -14.5, 3.0)); DIR = Vector((-4.6, 14.5, 0)).normalized()
 
 
@@ -386,6 +406,12 @@ sc.cycles.max_bounces = 10; sc.cycles.transmission_bounces = 10; sc.cycles.caust
 sc.render.resolution_x, sc.render.resolution_y = W, H
 sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.view_settings.exposure = -0.2
 sc.render.filepath = OUT
+if MODE == 'num':
+    sc.render.film_transparent = True
+    for o in sc.objects:
+        if o.type in ('MESH', 'CURVE') and not o.name.startswith('num'):
+            o.hide_render = True
+    sc.render.image_settings.color_mode = 'RGBA'
 if os.environ.get('PROJ'):
     import json
     from bpy_extras.object_utils import world_to_camera_view
