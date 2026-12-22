@@ -62,6 +62,15 @@ describe('access', () => {
     expect(bundleAccessPrice(golds)).toBeLessThanOrEqual(singles);
     expect(bundleAccessPrice([])).toBe(0);
   });
+
+  it('as a bundle costs more than its boards and the chapter bonuses can pay back', () => {
+    // a cheap chapter: ten boards that pay 5 at gold, 50 in all, plus 10 + 15 in chapter bonuses
+    expect(bundleAccessPrice(Array(10).fill(5))).toBeGreaterThan(50 + 25);
+    for (let i = 0; i + 10 <= keys.length; i += 10) {
+      const golds = keys.slice(i, i + 10).map((k) => awards[k][3]);
+      expect(bundleAccessPrice(golds)).toBeGreaterThan(golds.reduce((s, g) => s + g, 0) + 25);
+    }
+  });
 });
 
 describe('archive', () => {

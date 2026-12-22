@@ -26,6 +26,9 @@ export interface EconomyConfig {
   streakCap: number;
   access: number;
   minAccess: number;
+  /** Lumen a bundle costs at least above what its boards pay at gold: covers the chapter bonuses
+   *  (10 for completing, 15 for all stars) with a margin, so buying never pays for itself. */
+  accessMargin: number;
   archive: number;
   minArchive: number;
   freeze: number;
@@ -83,7 +86,8 @@ export function singleAccessPrice(gold: number, c: EconomyConfig = config): numb
 /** Price to open a set of locked boards at once (a chapter, or what is left of it). */
 export function bundleAccessPrice(golds: readonly number[], c: EconomyConfig = config): number {
   if (!golds.length) return 0;
-  return Math.max(25, round5(c.access * golds.reduce((s, g) => s + g, 0)));
+  const gold = golds.reduce((s, g) => s + g, 0);
+  return Math.max(25, round5(Math.max(c.access * gold, gold + c.accessMargin)));
 }
 
 /** Price to replay one missed daily board from the archive. */
