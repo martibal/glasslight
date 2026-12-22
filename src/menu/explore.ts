@@ -1,12 +1,13 @@
-// Explore: one screen instead of three. The family list, the chapter rail and the board grid
-// become a single view per family: swipe sideways between families, tap a chapter, tap a board.
+// Explore: two screens instead of three. The family list stays as an overview, and the chapter
+// rail and the board grid become one screen per family: tap a chapter, tap a board.
 // "Continue" is always one tap. Locked boards and chapters are bought where they are shown.
 //
-// Klassisk (one light) shows its glass window; the other families show the same landscape with
-// their chapters as a row of numerals until their windows are rendered.
+// Explore lists every family with a picture of its boards. A family shows its chapters with a
+// clear status each, and the chosen chapter's boards with their shapes. Klassisk (one light)
+// also shows its glass window.
 
 import './explore.css';
-import { drawWindow, gate, L, layer, windowState, type Chapter, type Journey, type Lang, type Rules, type WindowState } from './chapterWindow';
+import { drawWindow, gate, L, windowState, type Chapter, type Journey, type Lang, type Rules, type WindowState } from './chapterWindow';
 
 export const ONE = [0, 1, 2, 3, 7, 4, 5, 6, 16, 17, 18, 19];
 export const TWO = [0, 1, 3, 7, 6, 16, 17, 18, 19];
@@ -35,6 +36,7 @@ declare let glA4MenuReturn: (() => void) | null;
 
 interface Geo {
   name(i: number): string;
+  img?(i: number): string;
   chapterData(i: number, mode: number): { chapters: Chapter[]; chapter: number; medals: Record<string, number> };
 }
 const geo = (): Geo | undefined => (window as unknown as { geo36?: Geo }).geo36;
@@ -123,8 +125,11 @@ function family(base: number, v: number): Family {
 
 // ---------------------------------------------------------------- screen
 
+declare const GLP3_FAMILY_IMAGES: string[];
+declare function glR4QueueArt(img: HTMLImageElement, f: number, k?: string | null): void;
+
 let dialog: HTMLDialogElement | null = null;
-let remember = new Map<string, number>();
+const remember = new Map<string, number>();
 
 function close(): void {
   const d = dialog;
@@ -140,203 +145,254 @@ function close(): void {
 
 const LOCK =
   '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="3.5" y="7" width="9" height="7" rx="1.4"/><path d="M5.5 7V4.5a2.5 2.5 0 0 1 5 0V7"/></svg>';
+const CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
+const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 
-export function openExplore(base?: number, v?: number, chapter?: number): void {
+/** The picture of a family: a real board of that family. */
+function art(base: number): HTMLElement {
+  const box = document.createElement('div');
+  box.className = 'glEx-art';
+  if (base >= 16) box.innerHTML = geo()?.img?.(base - 16) ?? '';
+  else {
+    const im = document.createElement('img');
+    im.src = GLP3_FAMILY_IMAGES[base] ?? '';
+    im.alt = '';
+    box.append(im);
+  }
+  return box;
+}
+
+function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text?: string): HTMLElementTagNameMap[K] {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+function button(cls: string, html: string, label?: string): HTMLButtonElement {
+  const b = el('button', cls);
+  b.type = 'button';
+  b.innerHTML = html;
+  if (label) b.setAttribute('aria-label', label);
+  return b;
+}
+
+const sky = (): HTMLElement => {
+  const n = el('div', 'glEx-sky');
+  n.style.backgroundImage = 'url(media/window/landscape.webp)';
+  return n;
+};
+
+function shell(): HTMLDialogElement {
   close();
-  const e = gl27E();
-  const last = e.lastBoard ? G13.at.get(e.lastBoard)?.c : undefined;
-  let mode = v ?? (last && last.family >= 8 ? 1 : 0);
-  let list = mode ? TWO : ONE;
-  let at = Math.max(0, list.indexOf(base ?? (last ? last.family % 8 : 0)));
-
-  // the legacy browse page underneath stops the game and its previews
   try {
-    browse35('', openHome35);
+    browse35('', openHome35); // the legacy page underneath stops the game and its previews
   } catch {
     /* home stays underneath */
   }
-
-  const d = document.createElement('dialog');
-  d.className = 'glEx';
+  const d = el('dialog', 'glEx');
   d.id = 'glExplore';
-  const bg = document.createElement('div');
-  bg.className = 'glEx-stage';
-  const head = document.createElement('div');
-  head.className = 'glEx-head';
-  const back = document.createElement('button');
-  back.type = 'button';
-  back.className = 'glEx-back';
-  back.setAttribute('aria-label', T('Tilbake', 'Back'));
-  back.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+  d.addEventListener('close', () => {
+    if (dialog === d) dialog = null;
+    d.remove();
+  });
+  document.body.append(d);
+  dialog = d;
+  d.showModal();
+  return d;
+}
+
+const progressOf = (f: Family): { solved: number; total: number; lit: number } => {
+  let solved = 0,
+    total = 0,
+    lit = 0;
+  for (const c of f.chapters) {
+    const n = c.keys.filter((k) => (f.journey.ranks[k] ?? 0) > 0).length;
+    solved += n;
+    total += c.keys.length;
+    if (n === c.keys.length) lit++;
+  }
+  return { solved, total, lit };
+};
+
+/** All families at once, each with a picture of its boards. */
+export function openExplore(v?: number): void {
+  const e = gl27E();
+  const last = e.lastBoard ? G13.at.get(e.lastBoard)?.c : undefined;
+  let mode = v ?? (last && last.family >= 8 ? 1 : 0);
+  const d = shell();
+  const head = el('div', 'glEx-head');
+  const back = button('glEx-back', ARROW, T('Tilbake', 'Back'));
   back.onclick = () => {
     close();
     openHome35();
   };
-  const title = document.createElement('h2');
-  const modes = document.createElement('div');
-  modes.className = 'glEx-modes';
-  const m0 = document.createElement('button');
-  const m1 = document.createElement('button');
-  for (const [b, n, label] of [
-    [m0, 0, T('Ett lys', 'One light')],
-    [m1, 1, T('To lys', 'Two lights')],
-  ] as const) {
-    b.type = 'button';
-    b.textContent = label;
-    b.onclick = () => {
-      if (mode === n) return;
-      const cur = list[at]!;
-      mode = n;
-      list = mode ? TWO : ONE;
-      at = Math.max(0, list.indexOf(cur));
-      paint(0);
-    };
-    modes.append(b);
-  }
-  const where = document.createElement('p');
-  where.className = 'glEx-where';
-  const hint = document.createElement('p');
-  hint.className = 'glEx-hint';
-  hint.textContent = T('Sveip for å bytte familie', 'Swipe to change family');
-  hint.hidden = flag('glasslight.explore.swiped');
-  head.append(back, title, modes, where, hint);
-
-  const prev = document.createElement('button');
-  const next = document.createElement('button');
-  prev.className = 'glEx-arrow glEx-prev';
-  next.className = 'glEx-arrow glEx-next';
-  prev.type = next.type = 'button';
-  prev.setAttribute('aria-label', T('Forrige familie', 'Previous family'));
-  next.setAttribute('aria-label', T('Neste familie', 'Next family'));
-  prev.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
-  next.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
-
-  const strip = document.createElement('div');
-  strip.className = 'glEx-strip';
-  const foot = document.createElement('div');
-  foot.className = 'glEx-foot';
-  d.append(bg, strip, head, prev, next, foot);
-  document.body.append(d);
-
-  let fam: Family;
-  let state: WindowState;
-  let sel = 0;
-  let select: ((i: number) => void) | null = null;
-
-  const fit = (stage: HTMLElement): void => {
-    const vw = innerWidth,
-      vh = innerHeight;
-    const s = Math.max(vw / L.width, vh / L.height) * 1.12;
-    const w = L.width * s,
-      hh = L.height * s;
-    const lift = Math.min(vh * 0.11, (hh - vh) / 2);
-    Object.assign(stage.style, { width: w + 'px', height: hh + 'px', left: (vw - w) / 2 + 'px', top: (vh - hh) / 2 - lift + 'px' });
-  };
-
-  function paint(dir: number): void {
-    fam = family(list[at]!, mode);
-    const key = fam.base + ':' + mode;
-    const cur = remember.get(key) ?? (key === (chapter !== undefined ? (base ?? -1) + ':' + mode : '') ? chapter : undefined);
-    const lastC = e.lastBoard ? G13.at.get(e.lastBoard)?.c : undefined;
-    state = windowState(fam.chapters, fam.journey, fam.rules, cur ?? (lastC && lastC.family === fam.base + 8 * mode ? lastC.chapter : null));
-    sel = state.focus;
-    title.textContent = fam.name;
-    m0.setAttribute('aria-pressed', String(mode === 0));
-    m1.setAttribute('aria-pressed', String(mode === 1));
-    where.textContent = T(`${at + 1} av ${list.length}`, `${at + 1} of ${list.length}`);
-    prev.hidden = at === 0;
-    next.hidden = at === list.length - 1;
-
-    // the picture: Klassisk's window, or the landscape with the chapters as numerals
-    const stage = document.createElement('div');
-    stage.className = 'glCw-stage glEx-pic';
-    if (dir) stage.style.animation = `glExIn${dir > 0 ? 'R' : 'L'} .32s ease both`;
-    strip.replaceChildren();
-    select = null;
-    if (!fam.locked && fam.base === 0 && mode === 0 && fam.chapters.length === L.panes.length) {
-      select = drawWindow(stage, state, (i) => pick(i));
-    } else {
-      stage.append(layer('media/window/landscape.webp', 'glCw-base'));
-      if (!fam.locked) {
-        state.panes.forEach((p, i) => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'glEx-ch glEx-' + p.kind;
-          b.textContent = String(p.chapter.chapter);
-          b.style.setProperty('--fill', String(p.kind === 'lit' ? 1 : p.fill));
-          b.setAttribute('aria-label', T('Kapittel ', 'Chapter ') + p.chapter.chapter);
-          b.onclick = () => pick(i);
-          strip.append(b);
-        });
-      }
+  const modes = el('div', 'glEx-modes');
+  const grid = el('div', 'glEx-grid');
+  head.append(back, el('h2', '', T('Utforsk', 'Explore')), modes);
+  const draw = (): void => {
+    modes.replaceChildren();
+    for (const [n, label] of [
+      [0, T('Ett lys', 'One light')],
+      [1, T('To lys', 'Two lights')],
+    ] as const) {
+      const b = button('', label);
+      b.setAttribute('aria-pressed', String(mode === n));
+      b.onclick = () => {
+        mode = n;
+        draw();
+      };
+      modes.append(b);
     }
-    bg.replaceChildren(stage);
-    fit(stage);
-    pick(sel, false);
-  }
+    grid.replaceChildren();
+    for (const base of mode ? TWO : ONE) {
+      const f = family(base, mode);
+      const p = progressOf(f);
+      const card = button('glEx-card' + (f.locked ? ' locked' : ''), '', f.name);
+      card.append(art(base), el('strong', '', f.name));
+      if (f.locked) {
+        const s = el('small', 'glEx-cardLock');
+        s.innerHTML = LOCK + T('Låst', 'Locked');
+        card.append(s);
+      } else {
+        card.append(el('small', '', T(`${p.solved} av ${p.total} brett`, `${p.solved} of ${p.total} boards`)));
+        const bar = el('i', 'glEx-bar');
+        bar.style.setProperty('--p', String(p.total ? p.solved / p.total : 0));
+        card.append(bar);
+      }
+      card.onclick = () => openFamily(base, mode);
+      grid.append(card);
+    }
+  };
+  d.append(sky(), head, grid);
+  draw();
+}
 
-  function pick(i: number, user = true): void {
+/** One family: its picture, its chapters, and the boards of the chosen chapter. */
+export function openFamily(base: number, v: number, chapter?: number): void {
+  const fam = family(base, v);
+  const e = gl27E();
+  const key = base + ':' + v;
+  const lastC = e.lastBoard ? G13.at.get(e.lastBoard)?.c : undefined;
+  const cur = chapter ?? remember.get(key) ?? (lastC && lastC.family === base + 8 * v ? lastC.chapter : null);
+  const state: WindowState = windowState(fam.chapters, fam.journey, fam.rules, cur ?? null);
+  let sel = state.focus;
+
+  const d = shell();
+  d.classList.add('glEx-family');
+  const head = el('div', 'glEx-head');
+  const back = button('glEx-back', ARROW, T('Tilbake', 'Back'));
+  back.onclick = () => openExplore(v);
+  head.append(back, el('h2', '', fam.name), el('p', 'glEx-where', v ? T('To lys', 'Two lights') : T('Ett lys', 'One light')));
+
+  const pic = el('div', 'glEx-pic');
+  let select: ((i: number) => void) | null = null;
+  const windowed = !fam.locked && base === 0 && v === 0 && fam.chapters.length === L.panes.length;
+  if (windowed) {
+    const stage = el('div', 'glCw-stage glEx-window');
+    select = drawWindow(stage, state, (i) => pick(i));
+    pic.append(stage);
+  } else pic.append(art(base));
+
+  const chapters = el('div', 'glEx-chapters');
+  chapters.setAttribute('role', 'tablist');
+  state.panes.forEach((p, i) => {
+    const icon = p.kind === 'lit' ? CHECK : p.kind === 'locked' || p.kind === 'next' ? LOCK : '';
+    const b = button('glEx-chip glEx-' + p.kind, `<b>${p.chapter.chapter}</b><span>${icon}</span>`);
+    b.style.setProperty('--fill', String(p.fill));
+    b.setAttribute('role', 'tab');
+    b.setAttribute(
+      'aria-label',
+      T('Kapittel ', 'Chapter ') +
+        p.chapter.chapter +
+        ', ' +
+        (p.kind === 'lit' ? T('fullført', 'completed') : p.kind === 'open' ? T('åpent', 'open') : T('låst', 'locked')),
+    );
+    b.onclick = () => pick(i);
+    chapters.append(b);
+  });
+  const chLabel = el('p', 'glEx-chLabel', T('Kapitler', 'Chapters'));
+  const foot = el('div', 'glEx-foot');
+  d.append(sky(), pic, head, chLabel, chapters, foot);
+
+  const fit = (): void => {
+    if (!windowed) return;
+    const stage = pic.firstElementChild as HTMLElement;
+    const box = pic.getBoundingClientRect();
+    // the window spans about x 0.22-0.80 and y 0.33-0.76 of the picture
+    const s = box.height / (0.45 * L.height);
+    const w = L.width * s,
+      h = L.height * s;
+    Object.assign(stage.style, { width: w + 'px', height: h + 'px', left: box.width / 2 - 0.51 * w + 'px', top: -0.32 * h + 'px' });
+  };
+  const onResize = (): void => fit();
+  addEventListener('resize', onResize);
+  d.addEventListener('close', () => removeEventListener('resize', onResize));
+  requestAnimationFrame(fit);
+  fit();
+
+  function pick(i: number): void {
     sel = i;
-    remember.set(fam.base + ':' + mode, state.panes[i]?.chapter.chapter ?? 1);
+    remember.set(key, state.panes[i]!.chapter.chapter);
     select?.(i);
-    strip.querySelectorAll<HTMLElement>('.glEx-ch').forEach((b, j) => b.setAttribute('aria-current', String(j === i)));
-    strip.querySelector<HTMLElement>('[aria-current="true"]')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: user ? 'smooth' : 'instant' });
+    chapters.querySelectorAll('.glEx-chip').forEach((b, j) => b.setAttribute('aria-selected', String(j === i)));
+    chapters.children[i]?.scrollIntoView({ inline: 'center', block: 'nearest' });
     drawFoot();
   }
 
   function drawFoot(): void {
     foot.replaceChildren();
     if (fam.locked) {
-      const p = document.createElement('p');
-      p.className = 'glEx-l1';
-      p.textContent = fam.lockText;
-      foot.append(p);
+      foot.append(el('p', 'glEx-status', fam.lockText));
+      chapters.hidden = chLabel.hidden = true;
       return;
     }
-    const p = state.panes[sel];
-    if (!p) return;
+    const p = state.panes[sel]!;
     const ch = p.chapter;
-    const h = document.createElement('h3');
-    h.textContent = T(`Kapittel ${ch.chapter}`, `Chapter ${ch.chapter}`);
-    const l1 = document.createElement('p');
-    l1.className = 'glEx-l1';
     const open = fam.rules.open(fam.journey, ch);
-    if (open) {
-      l1.textContent = T(`${p.stars} av ${p.maxStars} stjerner`, `${p.stars} of ${p.maxStars} stars`);
+    let status: string;
+    if (p.kind === 'lit') status = T(`Fullført, ${p.stars} av ${p.maxStars} stjerner`, `Completed, ${p.stars} of ${p.maxStars} stars`);
+    else if (open) {
+      status = T(`Åpent, ${p.solved} av ${ch.keys.length} brett løst, ${p.stars} stjerner`, `Open, ${p.solved} of ${ch.keys.length} boards solved, ${p.stars} stars`);
       const nx = state.panes[sel + 1];
-      if (nx && (nx.kind === 'next' || nx.kind === 'locked') && fam.base < 16) {
+      if (nx && (nx.kind === 'next' || nx.kind === 'locked') && base < 16) {
         const need = Math.max(0, gate(ch) - p.stars);
-        if (need) l1.textContent += T(`, ${need} til kapittel ${nx.chapter.chapter}`, `, ${need} to chapter ${nx.chapter.chapter}`);
+        if (need) status += T(`. ${need} stjerner til kapittel ${nx.chapter.chapter} åpnes`, `. ${need} stars until chapter ${nx.chapter.chapter} opens`);
       }
-    } else {
-      l1.textContent = gl28Requirement(fam.journey, ch);
-    }
-    const grid = document.createElement('div');
-    grid.className = 'glEx-boards';
+    } else status = T('Låst. ', 'Locked. ') + gl28Requirement(fam.journey, ch);
+    const h = el('h3', '', T(`Kapittel ${ch.chapter}`, `Chapter ${ch.chapter}`));
+    const st = el('p', 'glEx-status' + (open ? '' : ' is-locked'), status);
+    const grid = el('div', 'glEx-boards');
     ch.keys.forEach((k, j) => {
       const rank = fam.journey.ranks[k] ?? 0;
       const ok = open && fam.rules.accessible(fam.journey, k);
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'glEx-board' + (!ok ? ' locked' : rank ? ' solved' : '') + (k === p.nextKey ? ' next' : '');
-      b.innerHTML = `<b>${j + 1}</b>` + (!ok ? LOCK : rank ? `<small>${'★'.repeat(rank)}</small>` : '');
+      const b = button('glEx-board' + (!ok ? ' locked' : rank ? ' solved' : '') + (k === p.nextKey ? ' next' : ''), '');
+      const shape = el('img', 'glEx-shape');
+      shape.alt = '';
+      shape.draggable = false;
+      b.append(shape);
+      const meta = el('span', 'glEx-meta');
+      meta.innerHTML = `<b>${j + 1}</b>` + (!ok ? LOCK : rank ? `<small>${'★'.repeat(rank)}</small>` : '');
+      b.append(meta);
       b.setAttribute('aria-label', T('Brett ', 'Board ') + (j + 1) + (rank ? `, ${rank} ${T('stjerner', 'stars')}` : '') + (ok ? '' : T(', låst', ', locked')));
       b.onclick = () => (ok ? play(k, ch) : void locked(ch, k, j));
       grid.append(b);
+      if (base < 16) {
+        try {
+          glR4QueueArt(shape, base, k);
+        } catch {
+          /* no picture: the number stays */
+        }
+      }
     });
-    foot.append(h, l1, grid);
+    foot.append(h, st, grid);
     if (p.nextKey && open) {
-      const go = document.createElement('button');
-      go.type = 'button';
-      go.className = 'glEx-go';
       const n = ch.keys.indexOf(p.nextKey) + 1;
+      const go = button('glEx-go', '', undefined);
       go.textContent = p.solved ? T(`Fortsett med brett ${n}`, `Continue with board ${n}`) : T(`Spill brett ${n}`, `Play board ${n}`);
       go.onclick = () => play(p.nextKey!, ch);
       foot.append(go);
-    } else if (!open && fam.base < 16 && G13.canUnlock(fam.journey, ch)) {
-      const buy = document.createElement('button');
-      buy.type = 'button';
-      buy.className = 'glEx-go';
+    } else if (!open && base < 16 && G13.canUnlock(fam.journey, ch)) {
+      const buy = button('glEx-go', '');
       buy.textContent = T(`Åpne kapitlet for ${G13.unlockPrice(ch)} lumen`, `Open the chapter for ${G13.unlockPrice(ch)} lumen`);
       buy.onclick = () => void buyChapter(ch);
       foot.append(buy);
@@ -344,16 +400,14 @@ export function openExplore(base?: number, v?: number, chapter?: number): void {
   }
 
   function play(k: string, ch: Chapter): void {
-    const b = fam.base,
-      m = mode,
-      c = ch.chapter;
-    glA4MenuReturn = () => openExplore(b, m, c);
+    const c = ch.chapter;
+    glA4MenuReturn = () => openFamily(base, v, c);
     close();
     fam.play(k);
   }
 
   async function locked(ch: Chapter, k: string, j: number): Promise<void> {
-    if (fam.base >= 16) return;
+    if (base >= 16) return;
     const e2 = gl27E();
     if (!fam.rules.open(e2, ch)) {
       await gl19Dialog({ title: T(`Kapittel ${ch.chapter} er låst`, `Chapter ${ch.chapter} is locked`), text: gl28Requirement(e2, ch), info: true });
@@ -385,51 +439,10 @@ export function openExplore(base?: number, v?: number, chapter?: number): void {
       primary: short ? 'OK' : T(`Åpne for ${price} lumen`, `Open for ${price} lumen`),
     });
     if (!ok || short) return;
-    if (GLP36Purchase.run(e2, () => G13.unlock(e2, ch), write35) === 'committed') paint(0);
+    if (GLP36Purchase.run(e2, () => G13.unlock(e2, ch), write35) === 'committed') openFamily(base, v, ch.chapter);
   }
 
-  const go = (dir: number): void => {
-    const n = at + dir;
-    if (n < 0 || n >= list.length) return;
-    at = n;
-    if (!hint.hidden) {
-      hint.hidden = true;
-      setFlag('glasslight.explore.swiped');
-    }
-    paint(dir);
-  };
-  prev.onclick = () => go(-1);
-  next.onclick = () => go(1);
-  // swipe on the picture, not on the boards
-  let sx = 0,
-    sy = 0,
-    on = false;
-  bg.addEventListener('pointerdown', (ev) => {
-    on = true;
-    sx = ev.clientX;
-    sy = ev.clientY;
-  });
-  d.addEventListener('pointerup', (ev) => {
-    if (!on) return;
-    on = false;
-    const dx = ev.clientX - sx,
-      dy = ev.clientY - sy;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) go(dx < 0 ? 1 : -1);
-  });
-
-  const onResize = (): void => {
-    const s = bg.firstElementChild as HTMLElement | null;
-    if (s) fit(s);
-  };
-  addEventListener('resize', onResize);
-  d.addEventListener('close', () => {
-    removeEventListener('resize', onResize);
-    if (dialog === d) dialog = null;
-    d.remove();
-  });
-  dialog = d;
-  d.showModal();
-  paint(0);
+  pick(sel);
 }
 
 /** Explore replaces the family list and the chapter rail. */
@@ -451,7 +464,7 @@ export function startExplore(): void {
   w.levels35 = function (f: number, ...a: unknown[]) {
     if (Number.isInteger(f) && f >= 0 && f < 16) {
       try {
-        openExplore(f % 8, f >= 8 ? 1 : 0, typeof a[0] === 'number' ? a[0] : undefined);
+        openFamily(f % 8, f >= 8 ? 1 : 0, typeof a[0] === 'number' ? a[0] : undefined);
         return;
       } catch (err) {
         console.error('Glasslight explore', err);

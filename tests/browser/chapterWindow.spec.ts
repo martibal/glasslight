@@ -2,9 +2,9 @@ import { expect, test } from '@playwright/test';
 
 test.use({ locale: 'nb-NO' });
 
-// Explore: one screen per family. Klassisk shows its window, a pane picks the chapter and the
-// boards sit right under it; swiping changes family.
-test('explore: family, chapter and board on one screen', async ({ page }) => {
+// Explore lists the families with their board shapes; a family shows chapters with a clear
+// status and the chosen chapter's boards with their shapes. Board in three taps.
+test('explore: families, chapters and boards', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.setViewportSize({ width: 412, height: 892 });
@@ -23,42 +23,36 @@ test('explore: family, chapter and board on one screen', async ({ page }) => {
     (window as any).chapters35();
   });
   const ex = page.locator('#glExplore');
-  await expect(ex).toBeVisible();
+  await expect(ex.locator('h2')).toHaveText('Utforsk');
+  await expect(ex.locator('.glEx-card')).toHaveCount(12);
+  await page.waitForTimeout(600);
+  await page.screenshot({ path: 'test-results/explore-list.png' });
+
+  await ex.locator('.glEx-card').first().click();
   await expect(ex.locator('h2')).toHaveText('Klassiske brett');
+  await expect(ex.locator('.glEx-chip')).toHaveCount(7);
+  await expect(ex.locator('.glEx-chip[aria-selected="true"]')).toHaveText('3');
   await expect(ex.locator('h3')).toHaveText('Kapittel 3');
   await expect(ex.locator('.glEx-board')).toHaveCount(10);
-  await expect(ex.locator('.glEx-board.next')).toHaveText('5');
   await expect(ex.locator('.glEx-go')).toHaveText('Fortsett med brett 5');
-  await page.waitForTimeout(500);
+  await page.waitForTimeout(1500);
   await page.screenshot({ path: 'test-results/explore-klassisk.png' });
 
-  // a pane changes the chapter and its boards
-  await ex.locator('.glCw-pane[data-i="0"]').click({ force: true });
-  await expect(ex.locator('h3')).toHaveText('Kapittel 1');
-  await expect(ex.locator('.glEx-board.solved')).toHaveCount(10);
+  // a locked chapter says so
+  await ex.locator('.glEx-chip').nth(5).click();
+  await expect(ex.locator('.glEx-status')).toContainText('Låst');
 
-  // swipe to the next family
-  await ex.locator('.glEx-next').click();
-  await expect(ex.locator('h2')).not.toHaveText('Klassiske brett');
-  await expect(ex.locator('.glEx-ch').first()).toBeVisible();
-  await page.waitForTimeout(500);
+  // another family shows its own shape
+  await ex.locator('.glEx-back').evaluate((b: HTMLButtonElement) => b.click());
+  await ex.locator('.glEx-card').nth(1).click();
+  await expect(ex.locator('h2')).toHaveText('Formede brett');
+  await page.waitForTimeout(1500);
   await page.screenshot({ path: 'test-results/explore-other.png' });
 
-  // two lights
-  await ex.locator('.glEx-modes button').nth(1).click();
-  await page.waitForTimeout(400);
-  await page.screenshot({ path: 'test-results/explore-two.png' });
-
   // a board starts the game in one tap, and leaving the game comes back here
-  await ex.locator('.glEx-modes button').nth(0).click();
-  await ex.locator('.glEx-prev').click();
-  await expect(ex.locator('h3')).toHaveText('Kapittel 1'); // the chapter is remembered
-  await ex.locator('.glCw-pane[data-i="2"]').click({ force: true });
   await ex.locator('.glEx-board.next').click();
   await expect(page.locator('#glExplore')).toHaveCount(0);
-  expect(await page.evaluate(() => typeof new Function('return glA4MenuReturn')())).toBe('function');
   await page.evaluate(() => new Function('glA4MenuReturn()')());
-  await expect(page.locator('#glExplore')).toBeVisible();
-  await expect(page.locator('#glExplore h2')).toHaveText('Klassiske brett');
+  await expect(page.locator('#glExplore h2')).toHaveText('Formede brett');
   expect(errors).toEqual([]);
 });
