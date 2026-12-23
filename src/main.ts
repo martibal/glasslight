@@ -12,6 +12,8 @@ import { startReceipt } from './result/receipt';
 import { startExplore } from './menu/explore';
 import { startLumenBalance } from './menu/lumenBalance';
 import { startPressTick } from './game/pressTick';
+import { startCurved } from './game/curved';
+import { startFrameGovernor } from './game/frameGovernor';
 import { startUnify } from './style/unify';
 
 declare global {
@@ -46,6 +48,13 @@ try {
   console.error('Glasslight explore', e);
 }
 startPressTick();
+for (const [name, start] of [['curved boards', startCurved], ['frame governor', startFrameGovernor]] as const) {
+  try {
+    start();
+  } catch (e) {
+    console.error('Glasslight ' + name, e);
+  }
+}
 try {
   startLumenBalance();
 } catch (e) {

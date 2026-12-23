@@ -8586,7 +8586,7 @@ function update(F,now,dt,getS,doneIn,cel){const S=STYLES[F.k],k=F.k,TX=texs(),GE
   }
   if(quiet||low)for(const name of ['rip']){const layer=t.fx[name];if(layer)for(const o of Array.isArray(layer)?layer:[layer])(o.s||o).visible=false;}
   zExtra+=.043*sweep-.017*mark;
-  const SK=(window.gl50Sink??1)*kb;t.me.position.set(t.x,t.y,t.z0+.08+press*(k==='sjo'?.6:1)-.046*kb-S.depth*t.pd-latch+zExtra);t.me.scale.set((1-.03*t.pd)*(1-.2*SK)*t.bsx,(1-.03*t.pd)*(1-.2*SK)*t.bsy,(1-S.squash*t.pd)*(1-.3*SK));
+  const SK=(window.gl50Sink??1)*kb*(F.curved?.25:1);t.me.position.set(t.x,t.y,t.z0+.08+press*(k==='sjo'?.6:1)-.046*kb*(F.curved?.35:1)-S.depth*t.pd-latch+zExtra);t.me.scale.set((1-.03*t.pd)*(1-.2*SK)*t.bsx,(1-.03*t.pd)*(1-.2*SK)*t.bsy,(1-S.squash*t.pd)*(1-.3*SK));
   if(k==='krystall'){t.me.rotation.set(-.12*t.pd,.12*t.pd,0);}
   else if(k==='knapp'||k==='sjo')t.me.rotation.x=.038*t.pd;
  }}

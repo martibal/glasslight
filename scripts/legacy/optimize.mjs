@@ -696,3 +696,19 @@ const HINT_MODELS32=(()=>{
     console.log('Dagens To lys: ' + todo.length + ' new boards');
   }
 }
+
+// 15. Excluded cells on curved boards (spheres, cylinders) sink and shrink less: on a curve the
+//     shrink opens gaps between the tiles that show straight through the board. Flat boards keep
+//     the full step down.
+{
+  const f = join(root, 'public/legacy/js', '063.js');
+  let s = read(f);
+  const from = "const SK=(window.gl50Sink??1)*kb;t.me.position.set(t.x,t.y,t.z0+.08+press*(k==='sjo'?.6:1)-.046*kb-S.depth*t.pd-latch+zExtra);";
+  const to = "const SK=(window.gl50Sink??1)*kb*(F.curved?.25:1);t.me.position.set(t.x,t.y,t.z0+.08+press*(k==='sjo'?.6:1)-.046*kb*(F.curved?.35:1)-S.depth*t.pd-latch+zExtra);";
+  if (!s.includes(to)) {
+    if (s.split(from).length !== 2) throw new Error('excluded-cell sink not found once');
+    s = s.replace(from, to);
+    writeFileSync(f, s);
+    console.log('curved boards: shallower excluded cells');
+  }
+}

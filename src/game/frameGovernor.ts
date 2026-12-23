@@ -1,0 +1,88 @@
+// Fewer frames when nothing is being touched.
+//
+// The sky, the aurora, the dust and the lit glass animate on every screen, at the display's rate
+// (up to 120 times a second on a phone at 120 Hz), even while the player sits and thinks. They
+// move slowly, so 30 frames a second looks the same. This wraps requestAnimationFrame: while the
+// player touches the screen, and for a short while after, every frame runs as before; when the
+// player is still and no celebration plays, the queued callbacks run at most 30 times a second.
+// Nothing is skipped, only spaced out.
+
+export const IDLE_AFTER_MS = 2000;
+export const IDLE_INTERVAL_MS = 1000 / 30;
+
+type Native = { request: (cb: FrameRequestCallback) => number; cancel: (id: number) => void };
+
+export interface Governor {
+  request(cb: FrameRequestCallback): number;
+  cancel(id: number): void;
+  input(now: number): void;
+}
+
+/** The scheduler itself, with the browser's frame functions passed in (tested in isolation). */
+export function governor(native: Native, busy: () => boolean, clock: () => number): Governor {
+  let queue = new Map<number, FrameRequestCallback>();
+  let next = 1;
+  let pending = 0;
+  let lastRun = -Infinity;
+  let lastInput = -Infinity;
+  const pump = (t: number) => {
+    pending = 0;
+    if (!queue.size) return;
+    const idle = clock() - lastInput > IDLE_AFTER_MS && !busy();
+    if (idle && t - lastRun < IDLE_INTERVAL_MS - 1) {
+      pending = native.request(pump);
+      return;
+    }
+    lastRun = t;
+    const run = queue;
+    queue = new Map();
+    for (const cb of run.values()) {
+      try {
+        cb(t);
+      } catch (e) {
+        // as a thrown animation callback would: reported, and the others still run
+        setTimeout(() => {
+          throw e;
+        });
+      }
+    }
+  };
+  return {
+    request(cb) {
+      const id = next++;
+      queue.set(id, cb);
+      if (!pending) pending = native.request(pump);
+      return id;
+    },
+    cancel(id) {
+      queue.delete(id);
+    },
+    input(now) {
+      lastInput = now;
+    },
+  };
+}
+
+declare const celebration: unknown;
+
+export function startFrameGovernor(): void {
+  // browser tests drive the game without touch input and wait for frames; they keep the full rate
+  // (the scheduler itself is tested in tests/frameGovernor.test.ts)
+  if (navigator.webdriver) return;
+  const w = window as unknown as { requestAnimationFrame: typeof requestAnimationFrame; cancelAnimationFrame: typeof cancelAnimationFrame };
+  const native = { request: w.requestAnimationFrame.bind(window), cancel: w.cancelAnimationFrame.bind(window) };
+  const busy = () => {
+    try {
+      return !!celebration;
+    } catch {
+      return false;
+    }
+  };
+  const g = governor(native, busy, () => performance.now());
+  w.requestAnimationFrame = (cb) => g.request(cb);
+  w.cancelAnimationFrame = (id) => g.cancel(id);
+  const mark = () => g.input(performance.now());
+  for (const type of ['pointerdown', 'pointermove', 'pointerup', 'wheel', 'keydown', 'touchstart', 'touchmove'])
+    window.addEventListener(type, mark, { capture: true, passive: true });
+  mark();
+}

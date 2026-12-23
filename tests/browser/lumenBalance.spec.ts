@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 // The lumen balance shows in the top row of the home screen and the menus, follows the ledger,
-// and gives the corner to the timer on a board.
+// and stands left of the timer on a board.
 test.use({ locale: 'nb-NO' });
 
 test('the lumen balance is in the top row of every menu', async ({ page }) => {
@@ -33,7 +33,11 @@ test('the lumen balance is in the top row of every menu', async ({ page }) => {
   await expect(page.locator('#glExplore')).toBeVisible();
   await expect(lumen).toBeVisible();
   await expect(lumen).toHaveText('45');
-  // on a board the timer has the corner
+  // on a board it stands left of the timer, in its row
   await run("gl27Enter(GL27_DATA.chapters.find(c=>c.family===0&&c.chapter===1).keys[0])");
-  await expect(lumen).toBeHidden();
+  await expect(lumen).toBeVisible();
+  await expect(lumen).toHaveText('45');
+  const [g, t] = await Promise.all([lumen.boundingBox(), page.locator('#attemptClock').boundingBox()]);
+  expect(Math.abs(g!.y + g!.height / 2 - (t!.y + t!.height / 2))).toBeLessThan(2);
+  expect(g!.x + g!.width).toBeLessThanOrEqual(t!.x);
 });

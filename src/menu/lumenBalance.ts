@@ -1,7 +1,7 @@
 // The lumen balance in the top row of every menu screen, the home screen included: the drop and
 // the number, no box. It sits where the browse screens had theirs (left of the profile button),
-// takes its place there, and opens the store on tap as that one did. On a board the timer has the
-// corner, so the balance waits for the result.
+// takes its place there, and opens the store on tap as that one did. On a board it stands left of
+// the timer.
 
 import './lumenBalance.css';
 
@@ -20,6 +20,12 @@ const visible = (el: Element | null): el is HTMLElement => {
 
 /** Where the top row is: the profile button if it shows, else the back button of the screen. */
 function anchor(): { top: number; height: number; right: number } | null {
+  if (screen35 === 'game') {
+    const clock = document.getElementById('attemptClock');
+    if (!visible(clock)) return null;
+    const r = clock.getBoundingClientRect();
+    return { top: r.top, height: r.height, right: window.innerWidth - r.left + 6 };
+  }
   // the browse screens' profile button, or the home screen's
   const profile = [document.getElementById('glCP25Profile'), document.getElementById('a4Profile')].find(visible) ?? null;
   if (profile) {
@@ -33,7 +39,6 @@ function anchor(): { top: number; height: number; right: number } | null {
 }
 
 const blocked = (): boolean =>
-  screen35 === 'game' ||
   !!document.querySelector('#glWelcomeV3[open], #glIntroSplash:not([hidden])') ||
   !!document.querySelector('#gl19Dialog:not([hidden])');
 
