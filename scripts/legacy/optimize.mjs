@@ -423,7 +423,7 @@ const HINT_MODELS32=(()=>{
 //     order. Applied once: a board whose map already matches is left alone.
 {
   const { createHash } = await import('node:crypto');
-  for (const planName of ['two-light-klassisk.json', 'two-light-kuber.json', 'two-light-sylindre.json', 'two-light-sfaerer.json']) {
+  for (const planName of ['two-light-klassisk.json', 'two-light-kuber.json', 'two-light-sylindre.json', 'two-light-sfaerer.json', 'two-light-formbrett.json']) {
   const plan = JSON.parse(read(join(root, 'scripts/legacy', planName)));
   const cube = plan.kind === 'cube', LIB = cube ? 'LANTERN_LIBRARY' : 'BOARD_LIBRARY', F = plan.family;
   const layoutOf = (b) => (cube ? b.regions : b.map);
@@ -503,7 +503,7 @@ const HINT_MODELS32=(()=>{
       }
       specs.value[key] = { ...specs.value[key], regions: map, solution: sol };
       const [groups, conflicts] = heavy[key];
-      const regionGroups = [...new Set(map)].sort((x, y) => x - y).map((g) => [['region', 0, g], map.reduce((m, v, i) => (v === g ? m | (1n << BigInt(i)) : m), 0n).toString(16)]);
+      const regionGroups = [...new Set(map)].filter((g) => g >= 0).sort((x, y) => x - y).map((g) => [['region', 0, g], map.reduce((m, v, i) => (v === g ? m | (1n << BigInt(i)) : m), 0n).toString(16)]);
       heavy[key] = [[...groups.filter((g) => g[0][0] !== 'region'), ...regionGroups], conflicts];
       // difficulty, copied from the analog
       for (const name of ['S45_FEATURES', 'PRESS_REWARDS', 'REWARDS_LEGACY51', 'REWARDS45', 'awards27old', 'awards27', 'seconds']) {

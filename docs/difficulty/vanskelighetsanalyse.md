@@ -183,3 +183,9 @@ Alle 720 brett løses. Korrelasjonen med den lagrede vanskeligheten er 0,49–0,
 - Kapitlene beholder brettene sine. Inne i hvert kapittel kommer mindre brett først, og innen samme størrelse de lettere. Fra midten av familien flyttes det letteste av de senere brettene til plass 6 som pusterom.
 - Andel steg til et klart lettere brett av samme størrelse (fall over 0,5): før 3–13 % per familie, nå 0 %.
 - `tools/difficulty/onelight_order.py` lager `scripts/legacy/one-light-order.json`, og trinn 13 i `optimize.mjs` legger det inn.
+
+## Formbrett To lys (23. desember)
+
+- Formbrett To lys var ikke med i omgangen 22. desember. Nå er det gjort: 12 nye brett, hvert generert på formen (masken) til brettet det erstatter, så formen blir den samme og bare regionene endres. `graph.py masked:<nøkkel>` gir grafen over de spillbare rutene.
+- `staircase.py` gir ikke lenger bort nøkler fra den tyngre halvdelen av en størrelse: et tungt brett er innhold, ikke overskudd.
+- Median per kapittel: 1,5 2,8 4,3 5,0 5,6 6,3 6,9 (før 1,0 2,0 3,5 4,8 6,0 6,0 6,4, men med tilfeldig rekkefølge inne i kapitlene: kapittel 4 begynte med 4,6 og 6,2 og hadde 1,5 som tredje brett).

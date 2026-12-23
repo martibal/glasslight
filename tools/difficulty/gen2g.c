@@ -85,7 +85,7 @@ static int init(void) {
   }
   // the large region must be connected
   int any = -1; for (int i = 0; i < n; i++) if (reg[i] == 0) { any = i; break; }
-  int saved = reg[any]; (void)saved;
+  if (any < 0) return 0;
   int seen[128] = {0}, st[128], sp = 0, got = 1, total = 0; for (int i = 0; i < n; i++) total += reg[i] == 0;
   st[sp++] = any; seen[any] = 1;
   while (sp) { int c = st[--sp]; for (int j = 0; j < north[c]; j++) { int x = orth[c][j]; if (!seen[x] && reg[x] == 0) { seen[x] = 1; got++; st[sp++] = x; } } }

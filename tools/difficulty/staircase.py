@@ -63,17 +63,32 @@ def main():
                 chosen.append(near)
             else:
                 need.append(t)
-        # surplus boards give their keys; easiest first
+        # surplus boards give their keys; easiest first, and never a board from the harder half of
+        # its size (a hard board is content, not surplus)
         free.sort(key=lambda b: b['s'])
+        middle = st.median(b['s'] for b in tier)
+        keep_hard = [b for b in free if b['s'] > middle]
+        free = [b for b in free if b['s'] <= middle]
+        need = need[:len(free)]
+        chosen += keep_hard
+        if os.environ.get('NEEDS'):
+            # dry run: which boards give their keys, and the difficulty each new board should have
+            for t, old in zip(need, free):
+                print(json.dumps({'size': size, 'target': round(t, 2), 'key': old['id'], 'score': round(old['s'], 2)}))
+            continue
         used = set()
         for t, old in zip(need, free):
-            nb = min((g for g in gen[size] if g['id'] not in used), key=lambda g: abs(g['s'] - t))
+            # a shaped board keeps its own outline: its new layout was generated on its mask
+            own = [g for g in gen[size] if g['id'] not in used and g['spec'].get('mask') == old['id']]
+            nb = min(own or [g for g in gen[size] if g['id'] not in used and 'mask' not in g['spec']], key=lambda g: abs(g['s'] - t))
             used.add(nb['id'])
             adds.append((nb, old))
             chosen.append(nb)
             drops.append(old)
         chosen += free[len(need):]
 
+    if os.environ.get('NEEDS'):
+        return
     # breathers: first board of chapter 3 on, and the sixth of the last half of the chapters
     late = chapters[len(chapters) // 2:]
     slots = {c: ([0] if i >= 2 else []) + ([5] if c in late and i >= 3 else []) for i, c in enumerate(chapters)}
