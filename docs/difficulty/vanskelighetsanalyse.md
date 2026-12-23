@@ -189,3 +189,10 @@ Alle 720 brett løses. Korrelasjonen med den lagrede vanskeligheten er 0,49–0,
 - Formbrett To lys var ikke med i omgangen 22. desember. Nå er det gjort: 12 nye brett, hvert generert på formen (masken) til brettet det erstatter, så formen blir den samme og bare regionene endres. `graph.py masked:<nøkkel>` gir grafen over de spillbare rutene.
 - `staircase.py` gir ikke lenger bort nøkler fra den tyngre halvdelen av en størrelse: et tungt brett er innhold, ikke overskudd.
 - Median per kapittel: 1,5 2,8 4,3 5,0 5,6 6,3 6,9 (før 1,0 2,0 3,5 4,8 6,0 6,0 6,4, men med tilfeldig rekkefølge inne i kapitlene: kapittel 4 begynte med 4,6 og 6,2 og hadde 1,5 som tredje brett).
+
+## Dagens To lys: et år (23. desember)
+
+- Listen hadde 90 brett og begynte på nytt etter 90 dager (fra 11. mars 2027). Nå har den 365: 275 genererte brett er lagt til etter de gamle, så alle dager som allerede er spilt, beholder brettet sitt.
+- Klassiske og formede brett veksler som før. Dag i får omtrent vanskeligheten til dag i mod 90, så ukerytmen er den samme (median 5,0 mot 4,6 i de gamle). Formede brett er generert på formene til de formede dagens brett.
+- Hvert nytt brett er en kopi av et eksisterende dagens brett med samme vanskelighet i alle tabellene, med egen layout, egne hintregioner og egen signatur (trinn 14 i `optimize.mjs`, plan i `scripts/legacy/daily-two-extra.json`, laget av `tools/difficulty/daily_two.py`).
+- Tester: alle 275 lastes med egen form og fullføres med løsningen, og et nytt brett spilles gjennom den vanlige dagens-flyten og betaler.

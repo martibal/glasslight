@@ -595,3 +595,104 @@ const HINT_MODELS32=(()=>{
     console.log('Ett lys order: ' + changed + ' chapters');
   }
 }
+
+// 14. New boards for Dagens To lys (scripts/legacy/daily-two-extra.json, made by
+//     tools/difficulty/daily_two.py). A new board is a copy of its analog, an existing daily board
+//     the analysis rates the same, in every table that lists the analog: rewards, time, grading,
+//     hint models, calibration. Only the layout, the hint regions and the pattern signature are its
+//     own. The keys are appended to GL27_DATA.dailyTwo, so every day already played keeps its board.
+{
+  const { createHash } = await import('node:crypto');
+  const plan = JSON.parse(read(join(root, 'scripts/legacy/daily-two-extra.json'))).boards;
+  const files = ['063.js', '061-glCP13Quota.js', '065-gl-steps-b-c.js'].map((n) => join(root, 'public/legacy/js', n)).concat([join(dataDir, 'CALIBRATION38.js'), join(dataDir, 'HINT_MODELS32.js')]);
+  const fHeavy = join(dataDir, 'hint-models-heavy.json');
+  const lib = read(files[0]);
+  const todo = plan.filter((b) => !lib.includes('"' + b.key + '":{"n":'));
+  if (todo.length) {
+    // end of the JSON value that starts at i (object, array, string or number)
+    const valueEnd = (t, i) => {
+      if (t[i] === '"') { for (let j = i + 1; ; j++) { if (t[j] === '\\') j++; else if (t[j] === '"') return j + 1; } }
+      if (t[i] !== '{' && t[i] !== '[') { let j = i; while (!',}]'.includes(t[j])) j++; return j; }
+      let depth = 0, str = false;
+      for (let j = i; j < t.length; j++) {
+        const c = t[j];
+        if (str) { if (c === '\\') j++; else if (c === '"') str = false; continue; }
+        if (c === '"') str = true;
+        else if (c === '{' || c === '[') depth++;
+        else if ((c === '}' || c === ']') && --depth === 0) return j + 1;
+      }
+      throw new Error('unterminated value');
+    };
+    const objectStart = (t, i) => { let depth = 0; for (let j = i; j >= 0; j--) { const c = t[j]; if (c === '}') depth++; else if (c === '{') { if (depth === 0) return j; depth--; } } throw new Error('no object'); };
+    const arr = (a) => '[' + a.join(',') + ']';
+    const byAnalog = new Map();
+    for (const b of todo) { if (!byAnalog.has(b.analog)) byAnalog.set(b.analog, []); byAnalog.get(b.analog).push(b); }
+    const liveMask = (b) => b.map.reduce((m, v, i) => (v >= 0 ? m | (1n << BigInt(i)) : m), 0n).toString(16);
+    const own = (b, slice) => {
+      let x = slice.split('"' + b.analog + '"').join('"' + b.key + '"');
+      // the light hint model starts with the mask of the playable cells
+      if (/^\["[0-9a-f]+",100,10,1\]$/.test(x)) x = '["' + liveMask(b) + '",100,10,1]';
+      const sig = createHash('sha256').update(JSON.stringify({ map: b.map, solution: b.solution })).digest('hex');
+      if (x.includes('"map":[') && x.includes('"solutionIds":[')) {
+        const n = 10, first = Array.from({ length: n }, (_, r) => b.solution.find((c) => Math.floor(c / n) === r) % n);
+        x = x.replace(/"map":\[[^\]]*\]/, '"map":' + arr(b.map)).replace(/"solutionIds":\[[^\]]*\]/, '"solutionIds":' + arr(b.solution)).replace(/"solution":\[[^\]]*\]/, '"solution":' + arr(first));
+      } else if (x.startsWith('{"n":') && x.includes('"regions":[')) {
+        x = x.replace(/"regions":\[[^\]]*\]/, '"regions":' + arr(b.map)).replace(/"solution":\[[^\]]*\]/, '"solution":' + arr(b.solution));
+      }
+      return x.replace(/"(checksum|signature|strongSignature51|solutionSignature)":"[0-9a-f]+"/g, (_, f) => '"' + f + '":"' + sig + '"');
+    };
+    for (const f of files) {
+      let t = read(f);
+      const inserts = [];
+      for (const [an, boards] of byAnalog) {
+        for (let i = t.indexOf('"' + an + '"'); i >= 0; i = t.indexOf('"' + an + '"', i + 1)) {
+          const after = i + an.length + 2;
+          if (t[after] === ':') {
+            // "analog":value in a table
+            const end = valueEnd(t, after + 1), slice = t.slice(after + 1, end);
+            inserts.push([end, boards.map((b) => ',"' + b.key + '":' + own(b, slice)).join('')]);
+          } else if (t.slice(i - 5, i) === '"id":') {
+            // {"id":"analog",...} in a list of boards
+            const s0 = objectStart(t, i), end = valueEnd(t, s0), slice = t.slice(s0, end);
+            if (t[s0 - 1] !== ':') inserts.push([end, boards.map((b) => ',' + own(b, slice)).join('')]);
+          } else if (t.slice(i - 12, i).includes('dailyTwo":[') || /"dailyTwo":\[[^\]]*$/.test(t.slice(Math.max(0, i - 4000), i))) {
+            // the daily list itself gets the new days at its end, below
+          } else if (t[after] === ',' || t[after] === ']') {
+            inserts.push([after, boards.map((b) => ',"' + b.key + '"').join('')]);
+          }
+        }
+      }
+      inserts.sort((a, b) => b[0] - a[0]);
+      for (const [at, text] of inserts) t = t.slice(0, at) + text + t.slice(at);
+      if (f === files[0]) {
+        const h = '"dailyTwo":[', a = t.indexOf(h), e = t.indexOf(']', a);
+        if (a < 0 || t.indexOf(h, a + 1) >= 0) throw new Error('dailyTwo list not found once');
+        t = t.slice(0, e) + todo.map((b) => ',"' + b.key + '"').join('') + t.slice(e);
+      }
+      writeFileSync(f, t);
+    }
+    const heavy = JSON.parse(read(fHeavy));
+    for (const b of todo) {
+      const [groups, conflicts] = heavy[b.analog];
+      const regions = [...new Set(b.map)].filter((g) => g >= 0).sort((x, y) => x - y).map((g) => [['region', 0, g], b.map.reduce((m, v, i) => (v === g ? m | (1n << BigInt(i)) : m), 0n).toString(16)]);
+      // a shaped board's rows, columns and touching cells follow its own outline, so they come from
+      // the generated layout's playable cells; a classic board shares them with its analog
+      if (b.map.some((v) => v < 0)) {
+        const live = b.map.map((v) => v >= 0), mask = (cs) => cs.reduce((m, c) => m | (1n << BigInt(c)), 0n).toString(16);
+        const lines = Array.from({ length: 10 }, (_, r) => [
+          [['row', 0, r], mask(Array.from({ length: 10 }, (_, c) => r * 10 + c).filter((i) => live[i]))],
+          [['col', 0, r], mask(Array.from({ length: 10 }, (_, q) => q * 10 + r).filter((i) => live[i]))],
+        ]).flat();
+        const conf = {};
+        for (let i = 0; i < 100; i++) if (live[i]) {
+          const r = Math.floor(i / 10), c = i % 10, near = [];
+          for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const rr = r + dr, cc = c + dc; if ((dr || dc) && rr >= 0 && rr < 10 && cc >= 0 && cc < 10 && live[rr * 10 + cc]) near.push(rr * 10 + cc); }
+          conf[i] = mask(near);
+        }
+        heavy[b.key] = [[...lines, ...regions], conf];
+      } else heavy[b.key] = [[...groups.filter((g) => g[0][0] !== 'region'), ...regions], conflicts];
+    }
+    writeFileSync(fHeavy, JSON.stringify(heavy));
+    console.log('Dagens To lys: ' + todo.length + ' new boards');
+  }
+}
