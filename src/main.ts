@@ -5,6 +5,7 @@
 
 import { startPlayBilling } from './billing/play';
 import { config } from './economy/engine';
+import { startSaveMirror } from './native/saveMirror';
 import { startShell } from './native/shell';
 import { startLumenIntro } from './onboarding/lumenIntro';
 import { startReceipt } from './result/receipt';
@@ -30,6 +31,7 @@ if (window.GLEconomy?.version !== config.version) {
 }
 
 void startShell().catch((e) => console.error('Glasslight shell', e));
+void startSaveMirror().catch((e) => console.error('Glasslight save mirror', e));
 void startPlayBilling().catch((e) => console.error('Glasslight billing', e));
 try {
   startLumenIntro();
