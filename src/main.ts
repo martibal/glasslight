@@ -10,6 +10,7 @@ import { startShell } from './native/shell';
 import { startLumenIntro } from './onboarding/lumenIntro';
 import { startReceipt } from './result/receipt';
 import { startExplore } from './menu/explore';
+import { startLumenBalance } from './menu/lumenBalance';
 import { startPressTick } from './game/pressTick';
 import { startUnify } from './style/unify';
 
@@ -45,3 +46,8 @@ try {
   console.error('Glasslight explore', e);
 }
 startPressTick();
+try {
+  startLumenBalance();
+} catch (e) {
+  console.error('Glasslight lumen balance', e);
+}
