@@ -14,8 +14,8 @@ test('spheres and cylinders get their inner surface, spheres their light from be
         new Function(
           'f',
           `const k=GL27_DATA.chapters.find(c=>c.family===f&&c.chapter===1).keys[0];switchBoard(k);
-           const fill=scene.children.find(o=>o.name==='glBottomFill');
-           return {shell:!!root.children.find(o=>o.name==='glCurvedShell'),fill:fill?fill.intensity:0};`,
+           const fill=scene.children.find(o=>o.name==='glBottomFill'),view=scene.children.find(o=>o.name==='glViewFill');
+           return {shell:!!root.children.find(o=>o.name==='glCurvedShell'),fill:(fill?fill.intensity:0)+(view?view.intensity:0)};`,
         )(f),
       family,
     );

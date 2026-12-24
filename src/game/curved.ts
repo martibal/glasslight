@@ -1,7 +1,7 @@
 // Curved boards (spheres and cylinders) get a quiet inner surface just under the tiles, so the
 // narrow gaps between tiles show a calm, dim glass colour instead of the board's hollow inside
-// and the far side. Spheres also get a soft light from below, so the colours on the lower half
-// stay apart; flat boards and the upper half look as before.
+// and the far side. Spheres also get a soft light from below and one from the player's side, so
+// the colours stay apart wherever the sphere is turned; flat boards look as before.
 //
 // The legacy layer builds every board in rebuild(); this wraps it and adds both after the build.
 // The three.js classes are the legacy bundle's own (minified names): Sphere and Cylinder geometry,
@@ -11,6 +11,7 @@
 declare const board: { orbital?: boolean; wrap?: boolean } | null;
 declare const root: any;
 declare const scene: any;
+declare const cam: any;
 declare const cells: { anchor?: any; missing?: boolean; pitch?: number }[];
 declare const Hn: any; // SphereGeometry
 declare const kt: any; // CylinderGeometry
@@ -20,8 +21,10 @@ declare const ho: any; // DirectionalLight
 
 export const SHELL_DEPTH = 0.42; // below the tile surface, in cell widths: under the deepest press
 export const FILL = 0.9;
+export const VIEW_FILL = 0.8; // from the camera: whatever side of the sphere faces the player
 
 let fill: any = null;
+let view: any = null;
 
 /** The radii of the tile surface, in the board's own space. */
 export function radii(points: { x: number; y: number; z: number }[], sphere: boolean): { rx: number; ry: number; rz: number; h: number } {
@@ -62,6 +65,15 @@ function setFill(): void {
     scene.add(fill);
   }
   fill.intensity = board?.orbital ? FILL : 0;
+  // the camera stays put and the board turns, so a light where the camera is lights the side the
+  // player turned towards them, the bottom included
+  if (!view && cam) {
+    view = new ho('#fff6ea', 0);
+    view.position.copy(cam.position).normalize().multiplyScalar(10);
+    view.name = 'glViewFill';
+    scene.add(view);
+  }
+  if (view) view.intensity = board?.orbital ? VIEW_FILL : 0;
 }
 
 export function startCurved(): void {
