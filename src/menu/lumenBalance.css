@@ -33,3 +33,12 @@
 #gl12Wallet {
   visibility: hidden !important;
 }
+
+/* Appearance and Sound had their own balance below the top row: the shared one is enough.
+   Appearance keeps the slot's width so its title stays centred. */
+#adBalance {
+  visibility: hidden;
+}
+.gsp-balance {
+  display: none;
+}
