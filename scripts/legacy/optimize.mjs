@@ -720,7 +720,7 @@ const HINT_MODELS32=(()=>{
   const f = join(root, 'public/legacy/js', '117.js');
   let s = read(f);
   const edits = [
-    ['function load(i){clear47();bg38.reset();', 'function load(i){if(window.glGeoAccess&&bank[i]&&!window.glGeoAccess.board(i,book)){const b0=bank[i];menu(b0.f,b0.k-1,b0.ch);q('p').textContent=window.glGeoAccess.reason(i,book);q('p').classList.add('geoWhy');return}clear47();bg38.reset();'],
+    ['function load(i){clear47();bg38.reset();', "function load(i){if(window.glGeoAccess&&bank[i]&&!window.glGeoAccess.board(i,book)){const b0=bank[i];menu(b0.f,b0.k-1,b0.ch);q('p').textContent=window.glGeoAccess.reason(i,book);q('p').classList.add('geoWhy');return}clear47();bg38.reset();"],
     ["  if(book.history?.length)q('section').innerHTML+=btn('report37'", "  window.glGeoAccess?.mark(q('section'),f,book)\n  if(book.history?.length)q('section').innerHTML+=btn('report37'"],
     ['function route37(e,normal){', 'function route37(e,normal){const r=route37raw(e,normal);return r!=null&&window.glGeoAccess&&!window.glGeoAccess.board(r)?null:r}\nfunction route37raw(e,normal){'],
   ];
@@ -734,5 +734,18 @@ const HINT_MODELS32=(()=>{
   if (n) {
     writeFileSync(f, s);
     console.log('geometry access: ' + n + ' hooks');
+  }
+}
+
+// 17. The daily screen says what a streak freeze does, under the count.
+{
+  const f = join(root, 'public/legacy/js', '092-glCP25Menu.js');
+  let s = read(f);
+  const from = "st.append(week,node35('p','glCP25ProgressText',t(`${e.freeze} av 2 rekkefrys`,`${e.freeze} of 2 streak freezes`)));";
+  const to = "st.append(week,node35('p','glCP25ProgressText',t(`${e.freeze} av 2 rekkefrys`,`${e.freeze} of 2 streak freezes`)),node35('p','glCP25ProgressText glUIBFreezeNote',t('Står du over en dag, holder en rekkefrys rekken i live. Den brukes av seg selv neste gang du spiller.','Miss a day and a streak freeze keeps your streak alive. It is used by itself the next time you play.')));";
+  if (!s.includes(to)) {
+    if (s.split(from).length !== 2) throw new Error('streak freeze count not found once');
+    writeFileSync(f, s.replace(from, to));
+    console.log('daily: streak freeze note');
   }
 }

@@ -36,12 +36,15 @@ test('the lumen balance is in the top row of every menu', async ({ page }) => {
   // one balance per screen: no screen shows its own next to the shared one
   const others = () =>
     run(`const n=gl12Num(gl27E().balance).replace(/\\s/g,'');const out=[];for(const el of document.querySelectorAll('body *')){if(el.closest('#glLumen'))continue;const t=(el.textContent||'').replace(/\\s/g,'');if(!t.includes(n)||t.length>n.length+30)continue;if([...el.children].some(c=>(c.textContent||'').replace(/\\s/g,'').includes(n)))continue;const box=el.parentElement||el;if(!/lumen/i.test(box.textContent||'')&&!box.querySelector('svg'))continue;const b=el.getBoundingClientRect();if(b.width&&b.height&&b.top<120&&getComputedStyle(el).visibility!=='hidden')out.push(el.id||el.tagName)}return out`);
-  for (const sc of ['openHome35()', 'chapters35()', 'openAtelierRoot67()', 'openVisualCustomize115()', 'openSoundCustomize115()', 'gl27Store()', 'gl27Packs()']) {
+  for (const sc of ['openHome35()', 'chapters35()', 'openAtelierRoot67()', 'openVisualCustomize115()', 'openSoundCustomize115()', 'gl27Store()', 'gl27Packs()', 'gl12Daily()']) {
     await run(sc);
     await page.waitForTimeout(900);
     await expect(lumen, sc).toBeVisible();
     expect(await others(), sc).toEqual([]);
   }
+  // the daily screen says what a streak freeze does
+  await run('gl12Daily()');
+  await expect(page.locator('#browse35 .glUIBFreezeNote')).toContainText('Står du over en dag');
   await run('openHome35()');
   // on a board it stands left of the timer, in its row
   await run("gl27Enter(GL27_DATA.chapters.find(c=>c.family===0&&c.chapter===1).keys[0])");

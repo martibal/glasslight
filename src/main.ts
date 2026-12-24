@@ -3,6 +3,7 @@
 //
 // New code lives in typed modules under src/ and is wired in here.
 
+import './style/dailyFreeze.css';
 import { startPlayBilling } from './billing/play';
 import { config } from './economy/engine';
 import { startSaveMirror } from './native/saveMirror';
