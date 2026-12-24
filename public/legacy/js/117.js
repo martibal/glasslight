@@ -4393,7 +4393,8 @@ function suggest37(book,mode,first){
  const target=last?(bank[last.i].f+(fast||recent.length===3&&recent.every(x=>bank[x.i].f===bank[last.i].f)?1:0))%4:first
  return options.sort((a,b)=>(bank[a].f-target+4)%4-(bank[b].f-target+4)%4)[0]
 }
-function route37(e,normal){
+function route37(e,normal){const r=route37raw(e,normal);return r!=null&&window.glGeoAccess&&!window.glGeoAccess.board(r)?null:r}
+function route37raw(e,normal){
  if(!e||e.menu25?.guided30===false||e.menu25?.fixed32||e.menu25?.resume&&e.menu25.resume.mode!=='normal')return null
  const book=read36(),n=Object.keys(e.ranks).length
  if(book.resume37!=null&&!book.saves?.[book.resume37]?.done&&book.anchor===n)return book.resume37
@@ -4608,6 +4609,7 @@ const p4SVG=k=>`<svg class="p4icon" width="24" height="24" viewBox="0 0 24 24" f
   q('p').textContent=measure37(book,f,m+1)||t('Velg antall lys og brett','Choose lights and board')
   const count=Object.keys(book.medals).filter(j=>j>=a&&j<a+max*10).length
   q('section').innerHTML='<div class="pick36">'+[1,2].map(k=>btn('mode'+(k-1),k+t(' lys',' light'+(k>1?'s':''))).replace('<button','<button aria-pressed="'+(m===k-1)+'"')).join('')+'<div>'+btn('before','‹')+' '+t('Kapittel ','Chapter ')+ch+' / '+max+' '+btn('after','›')+'</div><article>'+Array.from({length:10},(_,x)=>btn('go'+(i+x),(x+1)+'<small>'+(['','Ⅲ','Ⅱ','Ⅰ'][book.medals[i+x]||0]|| (book.saves[i+x]?'·':' '))+'</small>',String(x+1))).join('')+'</article></div>'
+  window.glGeoAccess?.mark(q('section'),f,book)
   if(book.history?.length)q('section').innerHTML+=btn('report37',t('Eksporter testdata','Export test data'))
   button('before').disabled=ch===1;button('after').disabled=ch===max
   q('output').textContent=count+' / '+max*10+t(' fullført',' complete')+', '+Object.keys(book.medals).length+' / 560'
@@ -4642,7 +4644,7 @@ const p4SVG=k=>`<svg class="p4icon" width="24" height="24" viewBox="0 0 24 24" f
   }
   tick()
  }
- function load(i){clear47();bg38.reset();
+ function load(i){if(window.glGeoAccess&&bank[i]&&!window.glGeoAccess.board(i,book)){const b0=bank[i];menu(b0.f,b0.k-1,b0.ch);q('p').textContent=window.glGeoAccess.reason(i,book);q('p').classList.add('geoWhy');return}clear47();bg38.reset();
   if(s)pause()
   q('section').scrollTop=q('section').scrollLeft=0
   choosing=false;for(const el of [q('nav'),q('footer'),button('zoom'),q('time')])el.style.display=''

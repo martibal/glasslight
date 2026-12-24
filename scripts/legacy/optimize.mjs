@@ -712,3 +712,27 @@ const HINT_MODELS32=(()=>{
     console.log('curved boards: shallower excluded cells');
   }
 }
+
+// 16. Geometry families open step by step, as the others do (src/menu/geoAccess.ts holds the
+//     rules): a locked board does not load, the board list marks locked boards, and suggestions
+//     never point at a locked board.
+{
+  const f = join(root, 'public/legacy/js', '117.js');
+  let s = read(f);
+  const edits = [
+    ['function load(i){clear47();bg38.reset();', 'function load(i){if(window.glGeoAccess&&bank[i]&&!window.glGeoAccess.board(i,book)){const b0=bank[i];menu(b0.f,b0.k-1,b0.ch);q('p').textContent=window.glGeoAccess.reason(i,book);q('p').classList.add('geoWhy');return}clear47();bg38.reset();'],
+    ["  if(book.history?.length)q('section').innerHTML+=btn('report37'", "  window.glGeoAccess?.mark(q('section'),f,book)\n  if(book.history?.length)q('section').innerHTML+=btn('report37'"],
+    ['function route37(e,normal){', 'function route37(e,normal){const r=route37raw(e,normal);return r!=null&&window.glGeoAccess&&!window.glGeoAccess.board(r)?null:r}\nfunction route37raw(e,normal){'],
+  ];
+  let n = 0;
+  for (const [from, to] of edits) {
+    if (s.includes(to)) continue;
+    if (s.split(from).length !== 2) throw new Error('geometry access hook not found once: ' + from.slice(0, 40));
+    s = s.replace(from, to);
+    n++;
+  }
+  if (n) {
+    writeFileSync(f, s);
+    console.log('geometry access: ' + n + ' hooks');
+  }
+}

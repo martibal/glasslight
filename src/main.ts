@@ -12,6 +12,7 @@ import { startReceipt } from './result/receipt';
 import { startExplore } from './menu/explore';
 import { startLumenBalance } from './menu/lumenBalance';
 import { startJourneyResume } from './menu/journeyResume';
+import { startGeoAccess } from './menu/geoAccess';
 import { startPressTick } from './game/pressTick';
 import { startCurved } from './game/curved';
 import { startFrameGovernor } from './game/frameGovernor';
@@ -49,7 +50,7 @@ try {
   console.error('Glasslight explore', e);
 }
 startPressTick();
-for (const [name, start] of [['curved boards', startCurved], ['frame governor', startFrameGovernor], ['journey resume', startJourneyResume]] as const) {
+for (const [name, start] of [['curved boards', startCurved], ['frame governor', startFrameGovernor], ['journey resume', startJourneyResume], ['geometry access', startGeoAccess]] as const) {
   try {
     start();
   } catch (e) {

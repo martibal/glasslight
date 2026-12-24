@@ -196,3 +196,14 @@ Alle 720 brett løses. Korrelasjonen med den lagrede vanskeligheten er 0,49–0,
 - Klassiske og formede brett veksler som før. Dag i får omtrent vanskeligheten til dag i mod 90, så ukerytmen er den samme (median 5,0 mot 4,6 i de gamle). Formede brett er generert på formene til de formede dagens brett.
 - Hvert nytt brett er en kopi av et eksisterende dagens brett med samme vanskelighet i alle tabellene, med egen layout, egne hintregioner og egen signatur (trinn 14 i `optimize.mjs`, plan i `scripts/legacy/daily-two-extra.json`, laget av `tools/difficulty/daily_two.py`).
 - Tester: alle 275 lastes med egen form og fullføres med løsningen, og et nytt brett spilles gjennom den vanlige dagens-flyten og betaler.
+
+## Geometrifamiliene åpnes trinnvis
+
+Rosett, Bikube, Möbius og Torus følger nå samme regler som de andre familiene (src/menu/geoAccess.ts):
+
+- Ett lys kapittel 1 er åpent. Et kapittel åpnes når kapitlet før er løst, har 20 av 30 stjerner, eller kjøpes for lumen (samme pakkepris som ellers, regnet fra brettenes gullbelønning).
+- Inne i et kapittel åpnes brettene etter hverandre.
+- To lys åpnes når kapittel 3 med ett lys er løst, eller for lumen (samme pris som To lys i de andre familiene).
+- Det spilleren allerede har tjent, stenger aldri: et kapittel med en medalje, et brett med medalje eller lagrede lys, og To lys med en medalje forblir åpne.
+- Kjøp lagres i hovedboken som geo_chapter:<familie>:<modus>:<kapittel> og geo_two:<familie>.
+- Geometriskjermen laster ikke et låst brett. Den viser kapitlet med grunnen i stedet, og forslag peker aldri på et låst brett.

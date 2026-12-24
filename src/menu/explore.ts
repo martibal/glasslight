@@ -6,6 +6,7 @@
 // clear status each, and the chosen chapter's boards with their shapes.
 
 import './explore.css';
+import { boardOpen, buy, canBuy, chapterOpen, chapterPrice, geoState, purchaseId, reason, twoId, twoOpen, twoPrice, type GeoChapter } from './geoAccess';
 import { gate, windowState, type Chapter, type Journey, type Lang, type Rules, type WindowState } from './chapterWindow';
 
 export const ONE = [0, 1, 2, 3, 7, 4, 5, 6, 16, 17, 18, 19];
@@ -81,18 +82,25 @@ export interface Family {
 function family(base: number, v: number): Family {
   if (base >= 16) {
     const g = geo()!;
-    const data = g.chapterData(base - 16, v);
+    const f = base - 16;
+    const data = g.chapterData(f, v);
     const journey = { ranks: data.medals };
+    const s = geoState(f);
+    const m = v as 0 | 1;
+    const locked = m === 1 && !twoOpen(s);
     return {
       base,
       v,
-      name: g.name(base - 16),
-      locked: false,
-      lockText: '',
+      name: g.name(f),
+      locked,
+      lockText: locked ? T('To lys åpnes når kapittel 3 med ett lys er løst, eller med lumen.', 'Two lights opens when chapter 3 with one light is solved, or with lumen.') : '',
       chapters: data.chapters,
       journey,
-      rules: { open: () => true, accessible: () => true },
-      play: (k) => (window as unknown as { openRosette31(i: number, m: number, a: boolean, k: string): void }).openRosette31(base - 16, v, true, k),
+      rules: {
+        open: (_e, c) => chapterOpen(s, m, c as unknown as GeoChapter),
+        accessible: (_e, k) => boardOpen(s, Number(k)),
+      },
+      play: (k) => (window as unknown as { openRosette31(i: number, m: number, a: boolean, k: string): void }).openRosette31(f, v, true, k),
     };
   }
   const id = base + 8 * v;
@@ -290,6 +298,15 @@ export function openFamily(base: number, v: number, chapter?: number): void {
   if (fam.locked) {
     const body = el('div', 'glEx-body');
     body.append(art(base), el('p', 'glEx-status', fam.lockText));
+    if (base >= 16) {
+      const price = twoPrice();
+      const go = button('glEx-go', '');
+      go.textContent = T(`Åpne To lys for ${price} lumen`, `Open Two lights for ${price} lumen`);
+      go.onclick = async () => {
+        if (await buy(T('To lys', 'Two lights'), price, 'geo_two', String(base - 16), twoId(base - 16))) openFamily(base, v);
+      };
+      body.append(go);
+    }
     d.append(body);
     return;
   }
@@ -324,7 +341,7 @@ export function openFamily(base: number, v: number, chapter?: number): void {
     else if (open) {
       status = T(`${p.solved} av ${ch.keys.length} brett løst, ${p.stars} stjerner`, `${p.solved} of ${ch.keys.length} boards solved, ${p.stars} stars`);
       const nx = state.panes[i + 1];
-      if (nx && (nx.kind === 'next' || nx.kind === 'locked') && base < 16) {
+      if (nx && (nx.kind === 'next' || nx.kind === 'locked')) {
         const need = Math.max(0, gate(ch) - p.stars);
         if (need) status += T(`. ${need} til kapittel ${nx.chapter.chapter} åpnes`, `. ${need} until chapter ${nx.chapter.chapter} opens`);
       }
@@ -381,6 +398,15 @@ export function openFamily(base: number, v: number, chapter?: number): void {
       go.textContent = p.solved ? T(`Fortsett med brett ${n}`, `Continue with board ${n}`) : T(`Spill brett ${n}`, `Play board ${n}`);
       go.onclick = () => play(p.nextKey!, ch);
       body.append(go);
+    } else if (!open && base >= 16 && canBuy(geoState(base - 16), v as 0 | 1, ch as unknown as GeoChapter)) {
+      const price = chapterPrice(ch as unknown as GeoChapter);
+      const go = button('glEx-go', '');
+      go.textContent = T(`Åpne kapitlet for ${price} lumen`, `Open the chapter for ${price} lumen`);
+      go.onclick = async () => {
+        const f = base - 16;
+        if (await buy(T(`kapittel ${ch.chapter}`, `chapter ${ch.chapter}`), price, 'geo_chapter', `${f}:${v}:${ch.chapter}`, purchaseId(f, v, ch.chapter))) openFamily(base, v, ch.chapter);
+      };
+      body.append(go);
     } else if (!open && base < 16 && chain.length && G13.canUnlock(fam.journey, chain[0]!)) {
       const price = chain.reduce((n, c) => n + G13.unlockPrice(c), 0);
       const buy = button('glEx-go', '');
@@ -401,7 +427,10 @@ export function openFamily(base: number, v: number, chapter?: number): void {
   }
 
   async function locked(ch: Chapter, k: string, j: number): Promise<void> {
-    if (base >= 16) return;
+    if (base >= 16) {
+      await gl19Dialog({ title: T(`Brett ${j + 1} er låst`, `Board ${j + 1} is locked`), text: reason(geoState(base - 16), Number(k)), info: true });
+      return;
+    }
     const e2 = gl27E();
     if (!fam.rules.open(e2, ch)) {
       await gl19Dialog({ title: T(`Kapittel ${ch.chapter} er låst`, `Chapter ${ch.chapter} is locked`), text: gl28Requirement(e2, ch), info: true });
