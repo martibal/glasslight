@@ -44,9 +44,11 @@ test('geometry families open step by step', async ({ page }) => {
   await expect(page.locator('#ring31')).toContainText('Løs brett 5 først', { timeout: 30_000 });
   expect(await run("return document.querySelectorAll('#ring31 article button.geoLocked').length")).toBe(9);
   await run("document.getElementById('ring31')?.close()");
+  await page.waitForFunction(() => !document.getElementById('ring31'), null, { timeout: 30_000 });
   await run('openRosette31(0,1,true,80)');
   await expect(page.locator('#ring31')).toContainText('To lys åpnes', { timeout: 30_000 });
   await run("document.getElementById('ring31')?.close()");
+  await page.waitForFunction(() => !document.getElementById('ring31'), null, { timeout: 30_000 });
 
   // medals a player already has count: chapter 3 solved opens To lys
   expect(await run("const m={};for(let i=0;i<30;i++)m[i]=1;return glGeoAccess.board(80,{medals:m,saves:{}})")).toBe(true);
