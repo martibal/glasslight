@@ -749,3 +749,47 @@ const HINT_MODELS32=(()=>{
     console.log('daily: streak freeze note');
   }
 }
+
+// 18. Restart clears revealed lights too. The attempt keeps a count of reveals used
+//     (revealSpent), so a restart never lifts the Silver cap a reveal set.
+{
+  const f = join(root, 'public/legacy/js', '063.js');
+  let s = read(f);
+  const edits = [
+    ['let glRevealLocks=[],glRevealApplying=false;', 'let glRevealLocks=[],glRevealApplying=false,glRevealSpent=0;'],
+    ["errors=0;hints=0;glRevealLocks=[];lightPresses=0;finishLatched=false;resultSnapshot=null;", "errors=0;hints=0;glRevealLocks=[];glRevealSpent=0;lightPresses=0;finishLatched=false;resultSnapshot=null;"],
+    ['presses:lightPresses,reveals:glRevealLocks.length};celebration=', 'presses:lightPresses,reveals:glRevealLocks.length+glRevealSpent};celebration='],
+    ['presses:lightPresses,reveals:glRevealLocks.length}:null;paused35=null;', 'presses:lightPresses,reveals:glRevealLocks.length+glRevealSpent}:null;paused35=null;'],
+    ['s45Grade(t,{presses:lightPresses,hints,reveals:glRevealLocks.length})', 's45Grade(t,{presses:lightPresses,hints,reveals:glRevealLocks.length+glRevealSpent})'],
+    ['hints===0&&!glRevealLocks.length)mastered34', 'hints===0&&!glRevealLocks.length&&!glRevealSpent)mastered34'],
+    ['presses:lightPresses,revealed:glRevealLocks.slice()};write35();', 'presses:lightPresses,revealed:glRevealLocks.slice(),revealSpent:glRevealSpent};write35();'],
+    ['function restore35(key){const a=save35.attempts[key];glRevealLocks=a?.revealed?.slice()||[];', 'function restore35(key){const a=save35.attempts[key];glRevealLocks=a?.revealed?.slice()||[];glRevealSpent=Number.isSafeInteger(a?.revealSpent)&&a.revealSpent>0?a.revealSpent:0;'],
+    ['revealed:glRevealValidLocks(k,a.revealed,faces),', 'revealed:glRevealValidLocks(k,a.revealed,faces),revealSpent:Number.isSafeInteger(a.revealSpent)&&a.revealSpent>0&&a.revealSpent<1e6?a.revealSpent:0,'],
+    ['const keep=!finishLatched&&(startedAt!==null||lightPresses>0||hints>0||glRevealLocks.length>0);', 'const keep=!finishLatched&&(startedAt!==null||lightPresses>0||hints>0||glRevealLocks.length>0||glRevealSpent>0);'],
+    ['presses:lightPresses,revealed:glRevealLocks.slice()}:null;const wasLoading', 'presses:lightPresses,spent:glRevealSpent+glRevealLocks.length}:null;const wasLoading'],
+    ['if(old){glRevealLocks=old.revealed;glRevealReapply();startedAt=', 'if(old){glRevealLocks=[];glRevealSpent=old.spent;startedAt='],
+    ["'Plasser ett riktig lys på brettet. Lyset blir låst, og du kan maksimalt få sølv i dette forsøket.','Place one correct light on the board. It stays locked, and Silver is the highest medal you can earn in this attempt.'", "'Plasser ett riktig lys på brettet. Lyset blir låst, og du kan maksimalt få sølv i dette forsøket. Starter du på nytt, fjernes lyset, men sølvgrensen gjelder til brettet er løst.','Place one correct light on the board. It stays locked, and Silver is the highest medal you can earn in this attempt. Restarting removes the light, but the Silver limit stays until the board is solved.'"],
+  ];
+  let n = 0;
+  for (const [from, to] of edits) {
+    if (s.includes(to)) continue;
+    if (s.split(from).length !== 2) throw new Error('restart reveal hook not found once: ' + from.slice(0, 50));
+    s = s.replace(from, to);
+    n++;
+  }
+  if (n) {
+    writeFileSync(f, s);
+    console.log('restart clears revealed lights: ' + n + ' edits');
+  }
+}
+
+// 18b. The help text no longer says that restarting keeps revealed lights.
+{
+  const f = join(root, 'public/legacy/js', '092-glCP25Menu.js');
+  const s = read(f);
+  const from = 'Restarting does not reset presses or revealed lights.';
+  if (s.includes(from)) {
+    writeFileSync(f, s.split(from).join('Restarting does not reset presses or hints.'));
+    console.log('help: restart text');
+  }
+}
