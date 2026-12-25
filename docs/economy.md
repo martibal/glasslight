@@ -16,13 +16,13 @@ Source of truth: `src/economy/config.json`. The formulas are in `src/economy/eng
 
 **Renewable sinks**: freezing a streak costs 100, revealing a light 20, two-light mode 600 once.
 
-**The shop** has 56 items totalling 43,780 lumen. Prices follow what an item is, not its place in the list: each category has one cheap first item, and every other item in it costs the same (materials 2,600, completion effects 1,500, backgrounds 800, palettes 750, music 550, victory music 500, side sounds 300). Categories are priced by how much of the game they change: the material is on every lantern all the time, a sound is heard now and then.
+**The shop** has 56 items totalling 37,500 lumen. Every item in a category costs the same, because within a category the items are equally good: materials and completion effects 1,000, backgrounds and palettes 750, music and victory music 500, side sounds 250. Categories differ a little by how much of the game they change. Every price fits the smallest lumen pack (1,000 lumen): one material, two pieces of music or four side sounds, so a buyer is not left with odd lumen they did not want.
 
 **Money**: packs of 1,000, 3,000 and 7,500 lumen, and a starter pack of 2,000.
 
 ## The numbers
 
-Across all 2,313 boards with a time budget (45.8 hours of play), a full gold run earns 96,248 lumen. The whole shop takes 45.5 % of that, about 21 hours of gold play. Lumen left over is meant for boards: chapters, To lys and the archive. More content should come as more boards, not dearer cosmetics.
+Across all 2,313 boards with a time budget (45.8 hours of play), a full gold run earns 96,248 lumen. The whole shop takes 39 % of that, about 18 hours of gold play. Lumen left over is meant for boards: chapters, To lys and the archive. More content should come as more boards, not dearer cosmetics.
 
 ## What the tests guard
 
@@ -35,8 +35,8 @@ Across all 2,313 boards with a time budget (45.8 hours of play), a full gold run
 - access always costs more than gold pays back, and a bundle is never dearer than singles
 - an archive day costs less than gold pays (above 25 lumen), and bronze never profits from a pack
 - a pack is cheaper than its days one by one, and needs its minimum of missed days
-- the shop stays between 40 and 50 % of a full gold run
-- in each category, every item but the first costs the same
+- the shop stays between 35 and 50 % of a full gold run
+- in each category, every item costs the same, in steps of 250 up to 1,000
 
 ## Changing the economy
 
