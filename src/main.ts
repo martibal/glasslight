@@ -3,10 +3,21 @@
 //
 // New code lives in typed modules under src/ and is wired in here.
 
+import './style/dailyFreeze.css';
 import { startPlayBilling } from './billing/play';
 import { config } from './economy/engine';
+import { startSaveMirror } from './native/saveMirror';
 import { startShell } from './native/shell';
 import { startLumenIntro } from './onboarding/lumenIntro';
+import { startReceipt } from './result/receipt';
+import { startExplore } from './menu/explore';
+import { startLumenBalance } from './menu/lumenBalance';
+import { startJourneyResume } from './menu/journeyResume';
+import { startGeoAccess } from './menu/geoAccess';
+import { startPressTick } from './game/pressTick';
+import { startCurved } from './game/curved';
+import { startFrameGovernor } from './game/frameGovernor';
+import { startUnify } from './style/unify';
 
 declare global {
   interface Window {
@@ -15,15 +26,40 @@ declare global {
   }
 }
 
+try {
+  startUnify();
+} catch (e) {
+  console.error('Glasslight unify', e);
+}
 window.GLBuild = { version: __APP_VERSION__, economy: config.version };
 if (window.GLEconomy?.version !== config.version) {
   console.error('Glasslight: legacy economy ' + window.GLEconomy?.version + ' differs from engine ' + config.version);
 }
 
 void startShell().catch((e) => console.error('Glasslight shell', e));
+void startSaveMirror().catch((e) => console.error('Glasslight save mirror', e));
 void startPlayBilling().catch((e) => console.error('Glasslight billing', e));
 try {
   startLumenIntro();
 } catch (e) {
   console.error('Glasslight lumen intro', e);
+}
+startReceipt();
+try {
+  startExplore();
+} catch (e) {
+  console.error('Glasslight explore', e);
+}
+startPressTick();
+for (const [name, start] of [['curved boards', startCurved], ['frame governor', startFrameGovernor], ['journey resume', startJourneyResume], ['geometry access', startGeoAccess]] as const) {
+  try {
+    start();
+  } catch (e) {
+    console.error('Glasslight ' + name, e);
+  }
+}
+try {
+  startLumenBalance();
+} catch (e) {
+  console.error('Glasslight lumen balance', e);
 }

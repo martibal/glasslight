@@ -332,3 +332,464 @@ const HINT_MODELS32=(()=>{
     console.log('economy: ' + changed + ' legacy formulas now call GLEconomy.engine');
   }
 }
+
+// 9. Result receipt: the result sheet shows what the board paid and each bonus on its own line
+//    (src/result/receipt.ts). G13.settle reports its bonuses as structured `awards`, and the
+//    sheet asks window.GLReceipt to draw the lumen part.
+{
+  const patch = (file, swaps) => {
+    const f = join(root, 'public/legacy/js', file);
+    let s = read(f);
+    let changed = 0;
+    for (const [from, to] of swaps) {
+      if (s.includes(from)) {
+        s = s.replace(from, () => to);
+        changed++;
+      } else if (!s.includes(to)) throw new Error(file + ': receipt hook not found: ' + from.slice(0, 60));
+    }
+    if (changed) writeFileSync(f, s);
+    return changed;
+  };
+  const a = patch('063.js', [
+    ['let earn=0,bonus=0,events=[],adId=null;', 'let earn=0,bonus=0,events=[],awards=[],adId=null;'],
+    [
+      "if(book(e,'daily:'+d,n,'streak')){bonus+=n;events.push('Rekke · +'+n);}",
+      "if(book(e,'daily:'+d,n,'streak')){bonus+=n;events.push('Rekke · +'+n);awards.push({kind:'streak',id:'daily:'+d,n,days:streak(e,d)});}",
+    ],
+    [
+      "if(book(e,id,n,'milestone',label)){bonus+=n;events.push(label+' · +'+n);}",
+      "if(book(e,id,n,'milestone',label)){bonus+=n;events.push(label+' · +'+n);awards.push({kind:id.split(':')[0],id,n,label});}",
+    ],
+    ['return {earned:earn+bonus,baseEarned:earn,bonus,events,adId,previous:old};}', 'return {earned:earn+bonus,baseEarned:earn,bonus,events,awards,adId,previous:old};}'],
+  ]);
+  const b = patch('127-gl47-result.js', [
+    [' let counter=null;\n if(d.earned){', ' let counter=null;\n const receipt=window.GLReceipt?.build?.(data,d);if(receipt)content.append(receipt.el);\n else if(d.earned){'],
+    ['quiet?go():later(go,1000);}\n return a;', 'quiet?go():later(go,1000);}\n if(receipt)later(()=>receipt.play(quiet,buzz49),1000);\n return a;'],
+    [
+      "noUpgrade:['daily','daily2','archive','archive2'].includes(x.mode),earned},{",
+      "noUpgrade:['daily','daily2','archive','archive2'].includes(x.mode),earned,base:s.replayed45?0:(x.baseEarned??earned),awards:s.replayed45?[]:(x.awards||[]),mode:x.mode},{",
+    ],
+  ]);
+  if (a + b) console.log('receipt: ' + (a + b) + ' hooks in the result sheet');
+}
+
+// 10. Press feedback: a cell reacts the moment a finger touches it. The game only knows what a
+//     touch means when the finger lifts (tap lights, holding sets a cross, dragging turns the
+//     lantern), so lighting still happens on release. On touch the cell sinks a little, its
+//     press glow is clearer and window.GLPressTick plays a soft tick (src/game/pressTick.ts).
+{
+  const f = join(root, 'public/legacy/js', '063.js');
+  let s = read(f);
+  let changed = 0;
+  for (const [from, to] of [
+    [
+      'm.scale.x*=k;m.scale.y*=k;m.position.x+=x;}}}s4SyncFaceFrames(now);',
+      'm.scale.x*=k;m.scale.y*=k;m.position.x+=x;}}const pc=s4Press?.cell;if(pc?.anchor?.parent&&pc.mesh&&!s4Events.has(pc)){const m=pc.mesh,k=1-.07*Math.min(1,(now-s4Press.at)/50);changed.push([m,m.scale.x,m.scale.y,m.position.x]);m.scale.x*=k;m.scale.y*=k;}}s4SyncFaceFrames(now);',
+    ],
+    ["g.fillStyle='rgba(255,226,176,.14)';g.beginPath();g.arc(p.x,p.y,p.r*.73,0,Math.PI*2);g.fill();", "g.fillStyle='rgba(255,226,176,.22)';g.beginPath();g.arc(p.x,p.y,p.r*.73,0,Math.PI*2);g.fill();"],
+    [
+      's4Press={id:e.pointerId,x:e.clientX,y:e.clientY,cell:c,at:performance.now(),logged:false};s4Schedule();},{capture:true});',
+      's4Press={id:e.pointerId,x:e.clientX,y:e.clientY,cell:c,at:performance.now(),logged:false};s4Schedule();dirty=true;try{window.GLPressTick?.()}catch{}},{capture:true});',
+    ],
+  ]) {
+    if (s.includes(from)) {
+      s = s.replace(from, () => to);
+      changed++;
+    } else if (!s.includes(to)) throw new Error('063.js: press hook not found: ' + from.slice(0, 60));
+  }
+  if (changed) {
+    writeFileSync(f, s);
+    console.log('press feedback: ' + changed + ' hooks');
+  }
+}
+
+// 11. Geometry screens: the same comma instead of a middle dot in their own strings (117.js builds
+//     them in code, not from the locale resources that src/style/unify.ts rewrites).
+{
+  const f = join(root, 'public/legacy/js', '117.js');
+  const s = read(f);
+  const n = s.split("' · '").length - 1;
+  if (n) {
+    writeFileSync(f, s.split("' · '").join("', '"));
+    console.log('geometry strings: ' + n + ' middle dots');
+  }
+}
+
+// 12. Two-light families as a gentle staircase. scripts/legacy/two-light-<family>.json holds boards
+//     made by tools/difficulty/gen2.c (flat) or gen2g.c (cube). Each takes the key of a surplus easy board, so every table
+//     that lists boards stays complete. The new layout goes into the board tables, the hint groups
+//     and the pattern signature, and the difficulty fields (rewards, time, grading) are copied from
+//     the existing board that the analysis rates the same (its "analog"). The chapters get the new
+//     order. Applied once: a board whose map already matches is left alone.
+{
+  const { createHash } = await import('node:crypto');
+  for (const planName of ['two-light-klassisk.json', 'two-light-kuber.json', 'two-light-sylindre.json', 'two-light-sfaerer.json', 'two-light-formbrett.json']) {
+  const plan = JSON.parse(read(join(root, 'scripts/legacy', planName)));
+  const cube = plan.kind === 'cube', LIB = cube ? 'LANTERN_LIBRARY' : 'BOARD_LIBRARY', F = plan.family;
+  const layoutOf = (b) => (cube ? b.regions : b.map);
+  const js = (n) => join(root, 'public/legacy/js', n);
+  const f063 = js('063.js'), f061 = js('061-glCP13Quota.js'), fCal = join(dataDir, 'CALIBRATION38.js'), fHeavy = join(dataDir, 'hint-models-heavy.json');
+  let s = read(f063);
+
+  // end of the JSON value that starts at i
+  const valueEnd = (t, i) => {
+    let depth = 0, str = false;
+    for (let j = i; j < t.length; j++) {
+      const c = t[j];
+      if (str) { if (c === '\\') j++; else if (c === '"') str = false; continue; }
+      if (c === '"') { str = true; if (depth === 0 && j > i) return j; continue; }
+      if (c === '{' || c === '[') depth++;
+      else if (c === '}' || c === ']') { depth--; if (depth === 0) return j + 1; }
+      else if (depth === 0 && (c === ',' || c === ')')) return j;
+    }
+    throw new Error('unterminated value');
+  };
+  // a table written as an object literal: "const NAME=" then optional Object.freeze( or JSON.parse('
+  const table = (t, name) => {
+    const m = new RegExp('(?:const|let|var)\\s+' + name + '\\s*=\\s*(Object\\.freeze\\(|JSON\\.parse\\(\')?').exec(t);
+    if (!m) throw new Error('table ' + name + ' not found');
+    const start = m.index + m[0].length;
+    return { start, end: valueEnd(t, start), parsed: m[1] === "JSON.parse('" };
+  };
+  const entry = (t, name, key) => {
+    const tb = table(t, name), k = '"' + key + '":', i = t.indexOf(k, tb.start);
+    if (i < 0 || i > tb.end) throw new Error(name + ' has no ' + key);
+    const a = i + k.length, b = valueEnd(t, a);
+    return { a, b, value: JSON.parse(t.slice(a, b)) };
+  };
+  const setEntry = (t, name, key, value) => {
+    const e = entry(t, name, key);
+    return t.slice(0, e.a) + JSON.stringify(value) + t.slice(e.b);
+  };
+  const decode = (x) => JSON.parse(x.replace(/\\u([0-9a-f]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16))));
+  const parsedTable = (t, name) => {
+    const tb = table(t, name);
+    if (!tb.parsed) throw new Error(name + ' is not JSON.parse');
+    const end = t.indexOf("')", tb.start);
+    return { start: tb.start - "JSON.parse('".length, end: end + 2, value: decode(t.slice(tb.start, end)) };
+  };
+  const replaceParsed = (t, p, value) => t.slice(0, p.start) + jsonString(value) + t.slice(p.end);
+
+  const todo = Object.entries(plan.boards).filter(([key, b]) => JSON.stringify(layoutOf(entry(s, LIB, key).value)) !== JSON.stringify(layoutOf(b)));
+  const orderStale = !s.includes('"' + F + ':1":' + JSON.stringify(plan.chapters[0]));
+  if (todo.length || orderStale) {
+    const heavy = JSON.parse(read(fHeavy));
+    let s061 = read(f061), cal = read(fCal);
+    const calP = { start: 0, end: 0, value: null };
+    {
+      const m = cal.match(/^const CALIBRATION38=JSON\.parse\('([\s\S]*)'\);\s*$/);
+      if (!m) throw new Error('CALIBRATION38.js has an unexpected shape');
+      calP.value = decode(m[1]);
+    }
+    const g27 = parsedTable(s, 'GL27_DATA');
+    const specs = parsedTable(s061, 'GLCP13_SPECS');
+    const byId = new Map(g27.value.boards.map((b) => [b.id, b]));
+    for (const [key, b] of todo) {
+      const map = layoutOf(b), an = b.analog, sol = b.solution, lib = entry(s, LIB, key).value;
+      if (cube) {
+        if (!key.startsWith('R4k2_cube_4_') || !an.startsWith('R4k2_cube_4_') || map.length !== 96 || lib.faces?.length !== 6) throw new Error('cube mismatch ' + key);
+        // global ids are face*16+row*4+col
+        const faces = lib.faces.map((f, i) => {
+          const local = sol.filter((c) => Math.floor(c / 16) === i).map((c) => c - 16 * i);
+          return { ...f, map: map.slice(16 * i, 16 * i + 16), solution: local.map((c) => c % 4), solutionIds: local };
+        });
+        s = setEntry(s, LIB, key, { ...lib, faces, proof: sol, regions: map, solutionIds: sol });
+      } else {
+        // flat, cylinder and sphere boards: n columns, map.length / n rows
+        const n = lib.n, prefix = (k) => k.split('_').slice(0, 3).join('_');
+        if (prefix(key) !== prefix(an) || lib.map.length !== map.length) throw new Error('size mismatch ' + key);
+        const first = Array.from({ length: map.length / n }, (_, r) => sol.find((c) => Math.floor(c / n) === r) % n);
+        s = setEntry(s, LIB, key, { ...lib, map, solution: first, solutionIds: sol });
+      }
+      specs.value[key] = { ...specs.value[key], regions: map, solution: sol };
+      const [groups, conflicts] = heavy[key];
+      const regionGroups = [...new Set(map)].filter((g) => g >= 0).sort((x, y) => x - y).map((g) => [['region', 0, g], map.reduce((m, v, i) => (v === g ? m | (1n << BigInt(i)) : m), 0n).toString(16)]);
+      heavy[key] = [[...groups.filter((g) => g[0][0] !== 'region'), ...regionGroups], conflicts];
+      // difficulty, copied from the analog
+      for (const name of ['S45_FEATURES', 'PRESS_REWARDS', 'REWARDS_LEGACY51', 'REWARDS45', 'awards27old', 'awards27', 'seconds']) {
+        const tb = table(s, name);
+        if (tb.parsed) {
+          const p = parsedTable(s, name);
+          p.value[key] = p.value[an];
+          s = replaceParsed(s, p, p.value);
+        } else s = setEntry(s, name, key, entry(s, name, an).value);
+      }
+      const prog = entry(s, 'PROGRESSION31', an).value;
+      s = setEntry(s, 'PROGRESSION31', key, { ...entry(s, 'PROGRESSION31', key).value, difficulty: prog.difficulty, score: prog.score, referenceSeconds: prog.referenceSeconds });
+      const g11 = parsedTable(s, 'GL11_DATA');
+      g11.value.rows[key] = { ...g11.value.rows[key], score: g11.value.rows[an].score };
+      s = replaceParsed(s, g11, g11.value);
+      const sig = createHash('sha256').update(JSON.stringify({ map, solution: sol })).digest('hex');
+      const c0 = calP.value[an];
+      calP.value[key] = { ...calP.value[key], ...Object.fromEntries(['difficulty', 'score', 'referenceSeconds', 'initialForced', 'initialDistinctForced', 'initialForcedRatio', 'deductions', 'pairs', 'maxEliminationChain', 'candidateBurden', 'goldReward51'].filter((f) => f in c0).map((f) => [f, c0[f]])), checksum: sig, signature: sig, strongSignature51: sig, solutionSignature: sig };
+      const a = byId.get(an), own = byId.get(key);
+      for (const f of ['score', 'E', 'bottlenecks', 'highestTechnique']) if (f in a) own[f] = a[f]; else delete own[f];
+    }
+    // the family's chapters in GL27_DATA, and each board's chapter and level
+    const ch = g27.value.chapters.filter((c) => c.family === F).sort((x, y) => x.chapter - y.chapter);
+    if (ch.length !== plan.chapters.length) throw new Error(planName + ': family has ' + ch.length + ' chapters');
+    const before = new Set(ch.flatMap((c) => c.keys)), after = new Set(plan.chapters.flat());
+    if (before.size !== after.size || [...after].some((k) => !before.has(k))) throw new Error(planName + ' does not use the same boards');
+    ch.forEach((c, i) => {
+      c.keys = plan.chapters[i];
+      c.keys.forEach((k, j) => { const x = byId.get(k); x.chapter = c.chapter; x.level = j + 1; });
+    });
+    // GL27_DATA was located before the edits above changed 063.js; find it again
+    s = replaceParsed(s, parsedTable(s, 'GL27_DATA'), g27.value);
+    // the chapter order the game applies at start (const order={"0:1":[...],...})
+    {
+      const head = 'const order={"0:1":';
+      const at = s.indexOf(head);
+      if (at < 0 || s.indexOf(head, at + 1) >= 0) throw new Error('chapter order table not found once');
+      const start = at + 'const order='.length, end = valueEnd(s, start);
+      const order = JSON.parse(s.slice(start, end));
+      plan.chapters.forEach((keys, i) => {
+        if (!order[F + ':' + (i + 1)]) throw new Error('order has no ' + F + ':' + (i + 1));
+        order[F + ':' + (i + 1)] = keys;
+      });
+      s = s.slice(0, start) + JSON.stringify(order) + s.slice(end);
+    }
+    s061 = replaceParsed(s061, specs, specs.value);
+    writeFileSync(f063, s);
+    writeFileSync(f061, s061);
+    writeFileSync(fCal, 'const CALIBRATION38=' + jsonString(calP.value) + ';\n');
+    writeFileSync(fHeavy, JSON.stringify(heavy));
+    console.log(planName + ': ' + todo.length + ' new boards, chapters re-ordered');
+  }
+  }
+}
+
+// 13. Ett lys: rising order inside each chapter (scripts/legacy/one-light-order.json, made by
+//     tools/difficulty/onelight_order.py). Chapters keep their boards; only the order changes, in
+//     the start-up order table and in GL27_DATA.
+{
+  const plan = JSON.parse(read(join(root, 'scripts/legacy/one-light-order.json'))).families;
+  const f063 = join(root, 'public/legacy/js', '063.js');
+  let s = read(f063);
+  const head = 'const order={"0:1":';
+  const at = s.indexOf(head);
+  if (at < 0) throw new Error('chapter order table not found');
+  const start = at + 'const order='.length;
+  let end = start, depth = 0;
+  for (; end < s.length; end++) { const c = s[end]; if (c === '{') depth++; else if (c === '}' && --depth === 0) { end++; break; } }
+  const order = JSON.parse(s.slice(start, end));
+  let changed = 0;
+  for (const [f, rows] of Object.entries(plan)) {
+    rows.forEach((keys, i) => {
+      const k = f + ':' + (i + 1), old = order[k];
+      if (!old || old.length !== keys.length || [...keys].sort().join() !== [...old].sort().join()) throw new Error('one-light order ' + k + ' does not match the chapter');
+      if (old.join() !== keys.join()) { order[k] = keys; changed++; }
+    });
+  }
+  if (changed) {
+    s = s.slice(0, start) + JSON.stringify(order) + s.slice(end);
+    const h = "const GL27_DATA=JSON.parse('", a = s.indexOf(h) + h.length, b = s.indexOf("')", a);
+    const g = JSON.parse(s.slice(a, b).replace(/\\u([0-9a-f]{4})/g, (_, x) => String.fromCharCode(parseInt(x, 16))));
+    const byId = new Map(g.boards.map((x) => [x.id, x]));
+    for (const c of g.chapters) {
+      const keys = order[c.family + ':' + c.chapter];
+      if (plan[c.family] && keys) { c.keys = keys; keys.forEach((k, j) => { const x = byId.get(k); if (x) x.level = j + 1; }); }
+    }
+    s = s.slice(0, a - "JSON.parse('".length) + jsonString(g) + s.slice(b + 2);
+    writeFileSync(f063, s);
+    console.log('Ett lys order: ' + changed + ' chapters');
+  }
+}
+
+// 14. New boards for Dagens To lys (scripts/legacy/daily-two-extra.json, made by
+//     tools/difficulty/daily_two.py). A new board is a copy of its analog, an existing daily board
+//     the analysis rates the same, in every table that lists the analog: rewards, time, grading,
+//     hint models, calibration. Only the layout, the hint regions and the pattern signature are its
+//     own. The keys are appended to GL27_DATA.dailyTwo, so every day already played keeps its board.
+{
+  const { createHash } = await import('node:crypto');
+  const plan = JSON.parse(read(join(root, 'scripts/legacy/daily-two-extra.json'))).boards;
+  const files = ['063.js', '061-glCP13Quota.js', '065-gl-steps-b-c.js'].map((n) => join(root, 'public/legacy/js', n)).concat([join(dataDir, 'CALIBRATION38.js'), join(dataDir, 'HINT_MODELS32.js')]);
+  const fHeavy = join(dataDir, 'hint-models-heavy.json');
+  const lib = read(files[0]);
+  const todo = plan.filter((b) => !lib.includes('"' + b.key + '":{"n":'));
+  if (todo.length) {
+    // end of the JSON value that starts at i (object, array, string or number)
+    const valueEnd = (t, i) => {
+      if (t[i] === '"') { for (let j = i + 1; ; j++) { if (t[j] === '\\') j++; else if (t[j] === '"') return j + 1; } }
+      if (t[i] !== '{' && t[i] !== '[') { let j = i; while (!',}]'.includes(t[j])) j++; return j; }
+      let depth = 0, str = false;
+      for (let j = i; j < t.length; j++) {
+        const c = t[j];
+        if (str) { if (c === '\\') j++; else if (c === '"') str = false; continue; }
+        if (c === '"') str = true;
+        else if (c === '{' || c === '[') depth++;
+        else if ((c === '}' || c === ']') && --depth === 0) return j + 1;
+      }
+      throw new Error('unterminated value');
+    };
+    const objectStart = (t, i) => { let depth = 0; for (let j = i; j >= 0; j--) { const c = t[j]; if (c === '}') depth++; else if (c === '{') { if (depth === 0) return j; depth--; } } throw new Error('no object'); };
+    const arr = (a) => '[' + a.join(',') + ']';
+    const byAnalog = new Map();
+    for (const b of todo) { if (!byAnalog.has(b.analog)) byAnalog.set(b.analog, []); byAnalog.get(b.analog).push(b); }
+    const liveMask = (b) => b.map.reduce((m, v, i) => (v >= 0 ? m | (1n << BigInt(i)) : m), 0n).toString(16);
+    const own = (b, slice) => {
+      let x = slice.split('"' + b.analog + '"').join('"' + b.key + '"');
+      // the light hint model starts with the mask of the playable cells
+      if (/^\["[0-9a-f]+",100,10,1\]$/.test(x)) x = '["' + liveMask(b) + '",100,10,1]';
+      const sig = createHash('sha256').update(JSON.stringify({ map: b.map, solution: b.solution })).digest('hex');
+      if (x.includes('"map":[') && x.includes('"solutionIds":[')) {
+        const n = 10, first = Array.from({ length: n }, (_, r) => b.solution.find((c) => Math.floor(c / n) === r) % n);
+        x = x.replace(/"map":\[[^\]]*\]/, '"map":' + arr(b.map)).replace(/"solutionIds":\[[^\]]*\]/, '"solutionIds":' + arr(b.solution)).replace(/"solution":\[[^\]]*\]/, '"solution":' + arr(first));
+      } else if (x.startsWith('{"n":') && x.includes('"regions":[')) {
+        x = x.replace(/"regions":\[[^\]]*\]/, '"regions":' + arr(b.map)).replace(/"solution":\[[^\]]*\]/, '"solution":' + arr(b.solution));
+      }
+      return x.replace(/"(checksum|signature|strongSignature51|solutionSignature)":"[0-9a-f]+"/g, (_, f) => '"' + f + '":"' + sig + '"');
+    };
+    for (const f of files) {
+      let t = read(f);
+      const inserts = [];
+      for (const [an, boards] of byAnalog) {
+        for (let i = t.indexOf('"' + an + '"'); i >= 0; i = t.indexOf('"' + an + '"', i + 1)) {
+          const after = i + an.length + 2;
+          if (t[after] === ':') {
+            // "analog":value in a table
+            const end = valueEnd(t, after + 1), slice = t.slice(after + 1, end);
+            inserts.push([end, boards.map((b) => ',"' + b.key + '":' + own(b, slice)).join('')]);
+          } else if (t.slice(i - 5, i) === '"id":') {
+            // {"id":"analog",...} in a list of boards
+            const s0 = objectStart(t, i), end = valueEnd(t, s0), slice = t.slice(s0, end);
+            if (t[s0 - 1] !== ':') inserts.push([end, boards.map((b) => ',' + own(b, slice)).join('')]);
+          } else if (t.slice(i - 12, i).includes('dailyTwo":[') || /"dailyTwo":\[[^\]]*$/.test(t.slice(Math.max(0, i - 4000), i))) {
+            // the daily list itself gets the new days at its end, below
+          } else if (t[after] === ',' || t[after] === ']') {
+            inserts.push([after, boards.map((b) => ',"' + b.key + '"').join('')]);
+          }
+        }
+      }
+      inserts.sort((a, b) => b[0] - a[0]);
+      for (const [at, text] of inserts) t = t.slice(0, at) + text + t.slice(at);
+      if (f === files[0]) {
+        const h = '"dailyTwo":[', a = t.indexOf(h), e = t.indexOf(']', a);
+        if (a < 0 || t.indexOf(h, a + 1) >= 0) throw new Error('dailyTwo list not found once');
+        t = t.slice(0, e) + todo.map((b) => ',"' + b.key + '"').join('') + t.slice(e);
+      }
+      writeFileSync(f, t);
+    }
+    const heavy = JSON.parse(read(fHeavy));
+    for (const b of todo) {
+      const [groups, conflicts] = heavy[b.analog];
+      const regions = [...new Set(b.map)].filter((g) => g >= 0).sort((x, y) => x - y).map((g) => [['region', 0, g], b.map.reduce((m, v, i) => (v === g ? m | (1n << BigInt(i)) : m), 0n).toString(16)]);
+      // a shaped board's rows, columns and touching cells follow its own outline, so they come from
+      // the generated layout's playable cells; a classic board shares them with its analog
+      if (b.map.some((v) => v < 0)) {
+        const live = b.map.map((v) => v >= 0), mask = (cs) => cs.reduce((m, c) => m | (1n << BigInt(c)), 0n).toString(16);
+        const lines = Array.from({ length: 10 }, (_, r) => [
+          [['row', 0, r], mask(Array.from({ length: 10 }, (_, c) => r * 10 + c).filter((i) => live[i]))],
+          [['col', 0, r], mask(Array.from({ length: 10 }, (_, q) => q * 10 + r).filter((i) => live[i]))],
+        ]).flat();
+        const conf = {};
+        for (let i = 0; i < 100; i++) if (live[i]) {
+          const r = Math.floor(i / 10), c = i % 10, near = [];
+          for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const rr = r + dr, cc = c + dc; if ((dr || dc) && rr >= 0 && rr < 10 && cc >= 0 && cc < 10 && live[rr * 10 + cc]) near.push(rr * 10 + cc); }
+          conf[i] = mask(near);
+        }
+        heavy[b.key] = [[...lines, ...regions], conf];
+      } else heavy[b.key] = [[...groups.filter((g) => g[0][0] !== 'region'), ...regions], conflicts];
+    }
+    writeFileSync(fHeavy, JSON.stringify(heavy));
+    console.log('Dagens To lys: ' + todo.length + ' new boards');
+  }
+}
+
+// 15. Excluded cells on curved boards (spheres, cylinders) sink and shrink less: on a curve the
+//     shrink opens gaps between the tiles that show straight through the board. Flat boards keep
+//     the full step down.
+{
+  const f = join(root, 'public/legacy/js', '063.js');
+  let s = read(f);
+  const from = "const SK=(window.gl50Sink??1)*kb;t.me.position.set(t.x,t.y,t.z0+.08+press*(k==='sjo'?.6:1)-.046*kb-S.depth*t.pd-latch+zExtra);";
+  const to = "const SK=(window.gl50Sink??1)*kb*(F.curved?.25:1);t.me.position.set(t.x,t.y,t.z0+.08+press*(k==='sjo'?.6:1)-.046*kb*(F.curved?.35:1)-S.depth*t.pd-latch+zExtra);";
+  if (!s.includes(to)) {
+    if (s.split(from).length !== 2) throw new Error('excluded-cell sink not found once');
+    s = s.replace(from, to);
+    writeFileSync(f, s);
+    console.log('curved boards: shallower excluded cells');
+  }
+}
+
+// 16. Geometry families open step by step, as the others do (src/menu/geoAccess.ts holds the
+//     rules): a locked board does not load, the board list marks locked boards, and suggestions
+//     never point at a locked board.
+{
+  const f = join(root, 'public/legacy/js', '117.js');
+  let s = read(f);
+  const edits = [
+    ['function load(i){clear47();bg38.reset();', "function load(i){if(window.glGeoAccess&&bank[i]&&!window.glGeoAccess.board(i,book)){const b0=bank[i];menu(b0.f,b0.k-1,b0.ch);q('p').textContent=window.glGeoAccess.reason(i,book);q('p').classList.add('geoWhy');return}clear47();bg38.reset();"],
+    ["  if(book.history?.length)q('section').innerHTML+=btn('report37'", "  window.glGeoAccess?.mark(q('section'),f,book)\n  if(book.history?.length)q('section').innerHTML+=btn('report37'"],
+    ['function route37(e,normal){', 'function route37(e,normal){const r=route37raw(e,normal);return r!=null&&window.glGeoAccess&&!window.glGeoAccess.board(r)?null:r}\nfunction route37raw(e,normal){'],
+  ];
+  let n = 0;
+  for (const [from, to] of edits) {
+    if (s.includes(to)) continue;
+    if (s.split(from).length !== 2) throw new Error('geometry access hook not found once: ' + from.slice(0, 40));
+    s = s.replace(from, to);
+    n++;
+  }
+  if (n) {
+    writeFileSync(f, s);
+    console.log('geometry access: ' + n + ' hooks');
+  }
+}
+
+// 17. The daily screen says what a streak freeze does, under the count.
+{
+  const f = join(root, 'public/legacy/js', '092-glCP25Menu.js');
+  let s = read(f);
+  const from = "st.append(week,node35('p','glCP25ProgressText',t(`${e.freeze} av 2 rekkefrys`,`${e.freeze} of 2 streak freezes`)));";
+  const to = "st.append(week,node35('p','glCP25ProgressText',t(`${e.freeze} av 2 rekkefrys`,`${e.freeze} of 2 streak freezes`)),node35('p','glCP25ProgressText glUIBFreezeNote',t('Står du over en dag, holder en rekkefrys rekken i live. Den brukes av seg selv neste gang du spiller.','Miss a day and a streak freeze keeps your streak alive. It is used by itself the next time you play.')));";
+  if (!s.includes(to)) {
+    if (s.split(from).length !== 2) throw new Error('streak freeze count not found once');
+    writeFileSync(f, s.replace(from, to));
+    console.log('daily: streak freeze note');
+  }
+}
+
+// 18. Restart clears revealed lights too. The attempt keeps a count of reveals used
+//     (revealSpent), so a restart never lifts the Silver cap a reveal set.
+{
+  const f = join(root, 'public/legacy/js', '063.js');
+  let s = read(f);
+  const edits = [
+    ['let glRevealLocks=[],glRevealApplying=false;', 'let glRevealLocks=[],glRevealApplying=false,glRevealSpent=0;'],
+    ["errors=0;hints=0;glRevealLocks=[];lightPresses=0;finishLatched=false;resultSnapshot=null;", "errors=0;hints=0;glRevealLocks=[];glRevealSpent=0;lightPresses=0;finishLatched=false;resultSnapshot=null;"],
+    ['presses:lightPresses,reveals:glRevealLocks.length};celebration=', 'presses:lightPresses,reveals:glRevealLocks.length+glRevealSpent};celebration='],
+    ['presses:lightPresses,reveals:glRevealLocks.length}:null;paused35=null;', 'presses:lightPresses,reveals:glRevealLocks.length+glRevealSpent}:null;paused35=null;'],
+    ['s45Grade(t,{presses:lightPresses,hints,reveals:glRevealLocks.length})', 's45Grade(t,{presses:lightPresses,hints,reveals:glRevealLocks.length+glRevealSpent})'],
+    ['hints===0&&!glRevealLocks.length)mastered34', 'hints===0&&!glRevealLocks.length&&!glRevealSpent)mastered34'],
+    ['presses:lightPresses,revealed:glRevealLocks.slice()};write35();', 'presses:lightPresses,revealed:glRevealLocks.slice(),revealSpent:glRevealSpent};write35();'],
+    ['function restore35(key){const a=save35.attempts[key];glRevealLocks=a?.revealed?.slice()||[];', 'function restore35(key){const a=save35.attempts[key];glRevealLocks=a?.revealed?.slice()||[];glRevealSpent=Number.isSafeInteger(a?.revealSpent)&&a.revealSpent>0?a.revealSpent:0;'],
+    ['revealed:glRevealValidLocks(k,a.revealed,faces),', 'revealed:glRevealValidLocks(k,a.revealed,faces),revealSpent:Number.isSafeInteger(a.revealSpent)&&a.revealSpent>0&&a.revealSpent<1e6?a.revealSpent:0,'],
+    ['const keep=!finishLatched&&(startedAt!==null||lightPresses>0||hints>0||glRevealLocks.length>0);', 'const keep=!finishLatched&&(startedAt!==null||lightPresses>0||hints>0||glRevealLocks.length>0||glRevealSpent>0);'],
+    ['presses:lightPresses,revealed:glRevealLocks.slice()}:null;const wasLoading', 'presses:lightPresses,spent:glRevealSpent+glRevealLocks.length}:null;const wasLoading'],
+    ['if(old){glRevealLocks=old.revealed;glRevealReapply();startedAt=', 'if(old){glRevealLocks=[];glRevealSpent=old.spent;startedAt='],
+    ["'Plasser ett riktig lys på brettet. Lyset blir låst, og du kan maksimalt få sølv i dette forsøket.','Place one correct light on the board. It stays locked, and Silver is the highest medal you can earn in this attempt.'", "'Plasser ett riktig lys på brettet. Lyset blir låst, og du kan maksimalt få sølv i dette forsøket. Starter du på nytt, fjernes lyset, men sølvgrensen gjelder til brettet er løst.','Place one correct light on the board. It stays locked, and Silver is the highest medal you can earn in this attempt. Restarting removes the light, but the Silver limit stays until the board is solved.'"],
+  ];
+  let n = 0;
+  for (const [from, to] of edits) {
+    if (s.includes(to)) continue;
+    if (s.split(from).length !== 2) throw new Error('restart reveal hook not found once: ' + from.slice(0, 50));
+    s = s.replace(from, to);
+    n++;
+  }
+  if (n) {
+    writeFileSync(f, s);
+    console.log('restart clears revealed lights: ' + n + ' edits');
+  }
+}
+
+// 18b. The help text no longer says that restarting keeps revealed lights.
+{
+  const f = join(root, 'public/legacy/js', '092-glCP25Menu.js');
+  const s = read(f);
+  const from = 'Restarting does not reset presses or revealed lights.';
+  if (s.includes(from)) {
+    writeFileSync(f, s.split(from).join('Restarting does not reset presses or hints.'));
+    console.log('help: restart text');
+  }
+}

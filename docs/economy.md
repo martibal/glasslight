@@ -16,13 +16,13 @@ Source of truth: `src/economy/config.json`. The formulas are in `src/economy/eng
 
 **Renewable sinks**: freezing a streak costs 100, revealing a light 20, two-light mode 600 once.
 
-**The shop** has 56 items totalling 62,115 lumen, weighted by category (materials highest, then jewellery and patterns, backgrounds, music, variants and frames). The finale item J07 costs 6,300.
+**The shop** has 56 items totalling 37,500 lumen. Every item in a category costs the same, because within a category the items are equally good: materials and completion effects 1,000, backgrounds and palettes 750, music and victory music 500, side sounds 250. Categories differ a little by how much of the game they change. Every price fits the smallest lumen pack (1,000 lumen): one material, two pieces of music or four side sounds, so a buyer is not left with odd lumen they did not want.
 
 **Money**: packs of 1,000, 3,000 and 7,500 lumen, and a starter pack of 2,000.
 
 ## The numbers
 
-Across all 2,313 boards with a time budget (45.8 hours of play), a full gold run earns 96,248 lumen. The whole shop takes 64.5 % of that. A player who solves everything well can buy everything, and has lumen left for access and the archive, but will not get there without playing most of the game.
+Across all 2,313 boards with a time budget (45.8 hours of play), a full gold run earns 96,248 lumen. The whole shop takes 39 % of that, about 18 hours of gold play. Lumen left over is meant for boards: chapters, To lys and the archive. More content should come as more boards, not dearer cosmetics.
 
 ## What the tests guard
 
@@ -35,7 +35,8 @@ Across all 2,313 boards with a time budget (45.8 hours of play), a full gold run
 - access always costs more than gold pays back, and a bundle is never dearer than singles
 - an archive day costs less than gold pays (above 25 lumen), and bronze never profits from a pack
 - a pack is cheaper than its days one by one, and needs its minimum of missed days
-- the shop stays between 60 and 75 % of a full gold run
+- the shop stays between 35 and 50 % of a full gold run
+- in each category, every item costs the same, in steps of 250 up to 1,000
 
 ## Changing the economy
 

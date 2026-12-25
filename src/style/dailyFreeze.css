@@ -1,0 +1,4 @@
+/* The note under the streak freeze count belongs to it: close below, not a new block. */
+#browse35 .glUIBFreezeNote {
+  margin-top: -12px !important;
+}

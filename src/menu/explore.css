@@ -1,0 +1,321 @@
+/* Explore (src/menu/explore.ts): the families with their board shapes, then one family per screen. */
+dialog.glEx {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  z-index: 2147480000;
+  background: #05070f;
+  color: #f4e2c3;
+  overflow: hidden auto;
+  font-family: GLMenuInter, system-ui, sans-serif;
+}
+dialog.glEx::backdrop {
+  background: #05070f;
+}
+dialog.glEx p,
+dialog.glEx h2,
+dialog.glEx h3 {
+  letter-spacing: normal;
+  text-transform: none;
+  margin: 0;
+}
+dialog.glEx button {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+dialog.glEx button:focus-visible {
+  outline: 1px solid #f4e2c399;
+  outline-offset: 3px;
+}
+/* the same night sky as the splash, faint behind everything */
+.glEx-sky {
+  position: fixed;
+  inset: 0;
+  background: center 30% / cover no-repeat;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.glEx-head {
+  position: relative;
+  padding: calc(env(safe-area-inset-top, 0px) + 66px) 24px 6px;
+  text-align: center;
+}
+.glEx-head h2 {
+  font-family: GLMenuNunito, system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 27px;
+  color: #f4e2c3;
+}
+.glEx-where {
+  margin-top: 4px !important;
+  font-size: 13.5px;
+  color: #c4cdd9;
+}
+dialog.glEx .glEx-back {
+  position: absolute;
+  left: 14px;
+  top: calc(env(safe-area-inset-top, 0px) + 40px);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: #d9dfe8;
+}
+.glEx-back svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.glEx-modes {
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+  margin-top: 10px;
+}
+dialog.glEx .glEx-modes button {
+  padding: 6px 2px 5px;
+  font-size: 14.5px;
+  color: #c4cdd9;
+  opacity: 0.55;
+  border-bottom: 1px solid transparent;
+}
+dialog.glEx .glEx-modes button[aria-pressed='true'] {
+  opacity: 1;
+  color: #f4e2c3;
+  border-bottom-color: #f4e2c380;
+}
+
+/* ---------- the overview */
+.glEx-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px 8px;
+  padding: 18px 12px calc(env(safe-area-inset-bottom, 0px) + 40px);
+}
+dialog.glEx .glEx-card {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  text-align: center;
+}
+.glEx-card .glEx-art {
+  width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.glEx-art img {
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 22px #0009);
+}
+.glEx-card strong {
+  font-family: GLMenuNunito, system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 13.5px;
+  line-height: 1.2;
+  color: #f4e2c3;
+}
+.glEx-card small {
+  font-size: 11.5px;
+  color: #aeb8c6;
+}
+.glEx-bar {
+  display: block;
+  width: 60%;
+  height: 2px;
+  margin-top: 3px;
+  background: linear-gradient(90deg, #f4e2c3 calc(var(--p) * 100%), #ffffff22 calc(var(--p) * 100%));
+}
+dialog.glEx .glEx-card.locked .glEx-art {
+  opacity: 0.38;
+  filter: grayscale(0.6);
+}
+.glEx-cardLock {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.glEx-cardLock svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* ---------- one family: chapters in a row, the chosen chapter's boards below */
+dialog.glEx-family {
+  overflow: hidden;
+}
+.glEx-chapters {
+  position: relative;
+  display: flex;
+  justify-content: safe center;
+  gap: 3px;
+  margin-top: 14px;
+  padding: 4px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.glEx-chapters::-webkit-scrollbar {
+  display: none;
+}
+dialog.glEx .glEx-chip {
+  flex: none;
+  width: 40px;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 6px 0 7px;
+  color: #c4cdd9;
+  border-bottom: 2px solid transparent;
+}
+.glEx-chip b {
+  font-family: GLMenuNunito, system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.1;
+}
+.glEx-chip span {
+  height: 13px;
+  display: grid;
+  place-items: center;
+}
+.glEx-chip svg {
+  width: 13px;
+  height: 13px;
+}
+dialog.glEx .glEx-chip.glEx-lit {
+  color: #f4d9a8;
+}
+dialog.glEx .glEx-chip.glEx-open span::before {
+  content: '';
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #f4e2c3 calc(var(--fill) * 100%), #ffffff2e calc(var(--fill) * 100%));
+}
+dialog.glEx .glEx-chip.glEx-locked,
+dialog.glEx .glEx-chip.glEx-next {
+  opacity: 0.45;
+}
+dialog.glEx .glEx-chip[aria-selected='true'] {
+  opacity: 1;
+  color: #fff4e4;
+  border-bottom-color: #f4e2c3;
+}
+.glEx-body {
+  position: relative;
+  padding: 26px 18px calc(env(safe-area-inset-bottom, 0px) + 24px);
+  text-align: center;
+}
+.glEx-body > .glEx-art {
+  width: 60%;
+  aspect-ratio: 1;
+  margin: 10px auto 18px;
+  display: grid;
+  place-items: center;
+  opacity: 0.5;
+}
+.glEx-body h3 {
+  font-family: GLMenuNunito, system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 22px;
+  color: #f4e2c3;
+}
+.glEx-status {
+  margin-top: 5px !important;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #c4cdd9;
+}
+.glEx-status.is-locked {
+  color: #e8c99a;
+}
+.glEx-boards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 22px 4px;
+  max-width: 380px;
+  margin: 28px auto 0;
+}
+dialog.glEx .glEx-board {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  color: #dfe5ee;
+}
+.glEx-shape {
+  display: block;
+  width: 64px;
+  height: 48px;
+  object-fit: contain;
+  background: no-repeat 0 0 / 1000% 100%;
+}
+img.glEx-shape:not([src]) {
+  visibility: hidden;
+}
+.glEx-meta {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  line-height: 1;
+  min-height: 26px;
+}
+.glEx-meta b {
+  font-family: GLMenuNunito, system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+}
+.glEx-meta small {
+  font-size: 9.5px;
+  letter-spacing: 0.5px;
+  color: #f4d9a8;
+  min-height: 10px;
+}
+.glEx-meta svg {
+  width: 11px;
+  height: 11px;
+}
+dialog.glEx .glEx-board.next .glEx-shape {
+  filter: drop-shadow(0 0 9px #ffd9a0b0);
+}
+dialog.glEx .glEx-board.next b {
+  color: #fff4e4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #f4e2c399;
+}
+dialog.glEx .glEx-board.locked .glEx-shape {
+  opacity: 0.28;
+  filter: grayscale(0.7);
+}
+dialog.glEx .glEx-board.locked .glEx-meta {
+  opacity: 0.55;
+}
+dialog.glEx .glEx-go {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 9px 6px 7px;
+  font-family: GLMenuNunito, system-ui, sans-serif;
+  font-size: 18px;
+  color: #f4e2c3;
+  border-bottom: 1px solid #f4e2c366;
+}
+

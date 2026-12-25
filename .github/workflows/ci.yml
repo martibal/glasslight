@@ -11,9 +11,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  verify:
+  # Every job runs on standard GitHub-hosted runners (ubuntu-latest). In a public repository
+  # those are free, so splitting the browser tests over several runners costs nothing.
+  checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,7 +23,6 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
       - name: Legacy layout
         run: npm run check:legacy
       - name: Typecheck
@@ -30,28 +31,44 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
-      - name: Browser smoke tests
-        run: npm run test:browser
       - name: Single-file build
         run: node scripts/legacy/assemble.mjs dist dist/Glasslight.html
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: playwright-report
-          path: playwright-report
-          retention-days: 7
       - uses: actions/upload-artifact@v4
         with:
           name: glasslight-single-file
           path: dist/Glasslight.html
           retention-days: 14
 
+  # The browser tests, split in four parts that run at the same time.
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: Browser tests, part ${{ matrix.shard }} of 4
+        run: npx playwright test --shard=${{ matrix.shard }}/4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report-${{ matrix.shard }}
+          path: playwright-report
+          retention-days: 7
+
+  # Built at the same time as the tests; the publish job below waits for all of them.
   android:
-    needs: verify
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    permissions:
-      contents: write # publishes the test APK to the "test" pre-release
     env:
       GL_VERSION_CODE: ${{ github.run_number }}
     steps:
@@ -109,14 +126,28 @@ jobs:
           name: glasslight-test-apk-${{ github.run_number }}
           path: android/app/build/outputs/apk/debug/*.apk
           retention-days: 14
+
+  # The test APK goes out only when the checks, every browser test part and the Android build passed.
+  publish:
+    needs: [checks, browser, android]
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # publishes the test APK to the "test" pre-release
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: glasslight-test-apk-${{ github.run_number }}
+          path: apk
       # A fixed link the phone can open directly, without a zip or a GitHub sign-in:
       # https://github.com/martibal/glasslight/releases/download/test/glasslight-test.apk
       - name: Publish test APK
-        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk glasslight-test.apk
+          cp apk/app-debug.apk glasslight-test.apk
           notes="Testversjon bygg ${{ github.run_number }} fra ${{ github.head_ref || github.ref_name }} (${GITHUB_SHA::7}). Installeres ved siden av Play-versjonen."
           if gh release view test >/dev/null 2>&1; then
             gh release edit test --notes "$notes"

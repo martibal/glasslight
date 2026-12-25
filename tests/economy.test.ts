@@ -62,6 +62,15 @@ describe('access', () => {
     expect(bundleAccessPrice(golds)).toBeLessThanOrEqual(singles);
     expect(bundleAccessPrice([])).toBe(0);
   });
+
+  it('as a bundle costs more than its boards and the chapter bonuses can pay back', () => {
+    // a cheap chapter: ten boards that pay 5 at gold, 50 in all, plus 10 + 15 in chapter bonuses
+    expect(bundleAccessPrice(Array(10).fill(5))).toBeGreaterThan(50 + 25);
+    for (let i = 0; i + 10 <= keys.length; i += 10) {
+      const golds = keys.slice(i, i + 10).map((k) => awards[k][3]);
+      expect(bundleAccessPrice(golds)).toBeGreaterThan(golds.reduce((s, g) => s + g, 0) + 25);
+    }
+  });
 });
 
 describe('archive', () => {
@@ -95,11 +104,26 @@ describe('archive', () => {
 });
 
 describe('shop', () => {
-  it('everything in the shop takes 60 to 75 percent of what a full gold run earns', () => {
+  it('everything in the shop takes 35 to 50 percent of what a full gold run earns', () => {
+    // Lumen left over is meant for boards (chapters, To lys, archive), not for dearer cosmetics.
     const earned = keys.reduce((s, k) => s + awards[k][3], 0);
     const share = shopTotal() / earned;
-    expect(share).toBeGreaterThan(0.6);
-    expect(share).toBeLessThan(0.75);
+    expect(share).toBeGreaterThan(0.35);
+    expect(share).toBeLessThan(0.5);
+  });
+
+  it('prices follow what an item is, not its place in the list', () => {
+    // one price per category, and each fits the smallest lumen pack (1,000) without odd leftovers
+    const groups = new Map<string, number[]>();
+    for (const [k, p] of Object.entries(config.prices)) {
+      const c = ['sea', 'washi', 'enamel', 'gem'].includes(k) ? 'material' : k.replace(/\d/g, '');
+      groups.set(c, [...(groups.get(c) ?? []), p]);
+    }
+    for (const [c, ps] of groups) {
+      expect(new Set(ps).size, c).toBe(1);
+      expect(ps[0]! % 250, c).toBe(0);
+      expect(ps[0]!, c).toBeLessThanOrEqual(1000);
+    }
   });
 
   it('every price is a positive whole number', () => {

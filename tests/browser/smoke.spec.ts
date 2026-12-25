@@ -148,3 +148,19 @@ test('the lumen sheet opens once, after the first board that paid lumen', async 
   await page.waitForTimeout(800);
   await expect(page.locator('#glLumenIntro')).toHaveCount(0);
 });
+
+test('a solve reports its bonuses, and the receipt lists them', async ({ page }) => {
+  await page.goto('./');
+  await page.waitForFunction(() => (window as any).GLBuild, null, { timeout: 90_000 });
+  const r = await page.evaluate(() => {
+    const g = (n: string) => new Function('return ' + n)();
+    const G = g('G13'), e = G.fresh(G.date('2026-12-21', 0));
+    const key = G.D.chapters[0].keys[0];
+    const x = G.settle(e, key, 3, 'normal', e.lastDay);
+    const rc = (window as any).GLReceipt.build({ base: x.baseEarned, rank: 3, mode: 'normal', awards: x.awards });
+    return { base: x.baseEarned, earned: x.earned, kinds: x.awards.map((a: any) => a.kind), lines: rc?.el.querySelectorAll('.glRcLine').length ?? -1 };
+  });
+  expect(r.kinds).toContain('early');
+  expect(r.earned).toBeGreaterThanOrEqual(r.base + 20);
+  expect(r.lines).toBe(r.kinds.length);
+});

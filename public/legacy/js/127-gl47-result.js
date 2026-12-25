@@ -99,7 +99,8 @@ function create(owner,parent,data,acts){
   sc.append(you,bars,lbl);content.append(sc);
  }
  let counter=null;
- if(d.earned){const lum=el('div','gl49lum gl49rise d3');counter=el('b','',t('awardN',{n:num(0)}));lum.append(counter,el('span','',t('lumenWord')));content.append(lum);}
+ const receipt=window.GLReceipt?.build?.(data,d);if(receipt)content.append(receipt.el);
+ else if(d.earned){const lum=el('div','gl49lum gl49rise d3');counter=el('b','',t('awardN',{n:num(0)}));lum.append(counter,el('span','',t('lumenWord')));content.append(lum);}
  const actions=el('div','gl49acts gl49rise d4');
  const key=(label,main)=>{const b=el('button','gl49key'+(main?' main':''));b.type='button';b.append(el('span','gl49keylbl',label));return b};
  const primary=key(t('next'),true),again=key(t('again')),home=key(t('home'));actions.append(primary,again,home);content.append(actions);
@@ -122,6 +123,7 @@ function create(owner,parent,data,acts){
  if(you)later(()=>{const sc=you.parentNode,w=sc.clientWidth;you.style.left=Math.max(30,Math.min(w-30,+you.dataset.at*w))+'px';you.classList.add('in');},620);
  if(hit>=0)later(()=>p.querySelector('.gl49seg.hit')?.classList.add('glow'),1350);
  if(counter){const go=()=>{const start=performance.now();const tick=now=>{if(active!==a)return;const x=quiet?1:Math.min(1,Math.max(0,(now-start)/500));counter.textContent=t('awardN',{n:num(Math.round(d.earned*x))});if(x<1)a.raf=requestAnimationFrame(tick);else{counter.classList.add('pop');buzz49(18);}};tick(start);};quiet?go():later(go,1000);}
+ if(receipt)later(()=>receipt.play(quiet,buzz49),1000);
  return a;
 }
 window.addEventListener('resize',()=>{if(active){const a=active;const space=a.collapsed?innerHeight-40:innerHeight-a.panel.offsetHeight;a.owner.style.setProperty('--gl47-space',Math.max(100,space)+'px');dirty=true;}});
@@ -135,7 +137,7 @@ gl33Settle=function(v,...args){
  const x=s.economy45||{},ctx=G13.at.get(boardKey),meta=G13.B.get(boardKey),table=table51(boardKey,save35.medals45?.[boardKey]);
  const f=ctx?.c.family??meta?.family??0,rank=x.attemptMedal||x.record?.medal||(table?s45Grade(table,s):'');
  const earned=s.replayed45?0:(x.earned||0);
- try{create(popup,popup,{family:f,two:f>=8&&f<16||!!glCP13IsTwo(),chapter:ctx?.c.chapter,board:ctx?ctx.i+1:0,rank,ms:s.time,presses:s.presses,hints:s.hints,reveals:s.reveals,perfect:table?.[5],gold:table?.[0],silver:table?.[4],noUpgrade:['daily','daily2','archive','archive2'].includes(x.mode),earned},{
+ try{create(popup,popup,{family:f,two:f>=8&&f<16||!!glCP13IsTwo(),chapter:ctx?.c.chapter,board:ctx?ctx.i+1:0,rank,ms:s.time,presses:s.presses,hints:s.hints,reveals:s.reveals,perfect:table?.[5],gold:table?.[0],silver:table?.[4],noUpgrade:['daily','daily2','archive','archive2'].includes(x.mode),earned,base:s.replayed45?0:(x.baseEarned??earned),awards:s.replayed45?[]:(x.awards||[]),mode:x.mode},{
  next:()=>$('#nextBoard26').onclick(),again:()=>$('#playAgain').onclick(),home:()=>openHome35(),
  collapse:on=>gl33Collapse(on),resize:()=>{dirty=true;}
  });}catch(e){clear(popup);popup.classList.remove('gl47legacy');console.warn('Result fallback',e);}
