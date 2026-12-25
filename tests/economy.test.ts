@@ -104,11 +104,26 @@ describe('archive', () => {
 });
 
 describe('shop', () => {
-  it('everything in the shop takes 60 to 75 percent of what a full gold run earns', () => {
+  it('everything in the shop takes 40 to 50 percent of what a full gold run earns', () => {
+    // Lumen left over is meant for boards (chapters, To lys, archive), not for dearer cosmetics.
     const earned = keys.reduce((s, k) => s + awards[k][3], 0);
     const share = shopTotal() / earned;
-    expect(share).toBeGreaterThan(0.6);
-    expect(share).toBeLessThan(0.75);
+    expect(share).toBeGreaterThan(0.4);
+    expect(share).toBeLessThan(0.5);
+  });
+
+  it('prices follow what an item is, not its place in the list', () => {
+    // one cheap first item per category, every other item in it at the same price
+    const groups = new Map<string, number[]>();
+    for (const [k, p] of Object.entries(config.prices)) {
+      const c = ['sea', 'washi', 'enamel', 'gem'].includes(k) ? 'material' : k.replace(/\d/g, '');
+      groups.set(c, [...(groups.get(c) ?? []), p]);
+    }
+    for (const [c, ps] of groups) {
+      const sorted = [...ps].sort((a, b) => a - b);
+      expect(new Set(sorted.slice(1)).size, c).toBe(1);
+      expect(sorted[0]!, c).toBeLessThan(sorted[1]!);
+    }
   });
 
   it('every price is a positive whole number', () => {
