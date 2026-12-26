@@ -105,6 +105,9 @@ function sync(d: HTMLDialogElement): void {
 function watch(d: HTMLDialogElement): void {
   if (d.dataset.glSound) return;
   d.dataset.glSound = '1';
+  // a full-screen panel lays out its own header (soundLook.css): undo a push from an earlier layout
+  for (const k of ['top', 'height', 'max-height']) d.style.removeProperty(k);
+  delete d.dataset.gl50push;
   // a tap on a locked row, or on its price, picks it, and the purchase waits for the primary button
   d.addEventListener(
     'click',

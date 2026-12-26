@@ -38,6 +38,13 @@ test('daily and sound lists follow the menu rules', async ({ page }) => {
   await page.locator('#browseContent35 .customTile115').first().click();
   const pop = page.locator('#glSoundPopup');
   await expect(pop.locator('.gsp-row[data-kind="locked"]').first()).toBeVisible();
+  // the shared back and home buttons cover neither the title nor the line under it
+  await page.waitForTimeout(800);
+  const clash = await js<string[]>(page, `const nav=[...document.querySelectorAll('#gl50Nav button')].filter(b=>b.checkVisibility()).map(b=>b.getBoundingClientRect());
+    const hit=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;
+    return ['#glSoundPopup h2','#glSoundPopup .gsp-info span'].filter(s=>{const r=document.querySelector(s).getBoundingClientRect();return nav.some(n=>hit(n,r));})`);
+  expect(clash).toEqual([]);
+  expect(await js<number>(page, "return Math.round(document.querySelector('#glSoundPopup').getBoundingClientRect().top)")).toBe(0);
   // the row ends are text, not filled buttons
   const bg = await js<string>(page, "return getComputedStyle(document.querySelector('#glSoundPopup .gsp-row[data-kind=locked] .gsp-action')).backgroundColor");
   expect(bg).toBe('rgba(0, 0, 0, 0)');

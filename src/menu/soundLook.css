@@ -10,9 +10,23 @@ html body #glSoundPopup {
   margin: 0 !important;
   color: var(--gl-text, #f5f2eb);
 }
+/* A full-screen panel: the shared back and home buttons (#gl50Nav) do not push it down, so the
+   header leaves their room itself, the way every full screen does: the title stands to the right
+   of the two buttons, in the same row, below the status bar. */
+html body #glSoundPopup {
+  inset: 0 !important;
+  top: 0 !important;
+  height: 100dvh !important;
+  max-height: none !important;
+}
 html body #glSoundPopup .gsp-head {
-  padding: 8px var(--gl-margin, 24px) 4px !important;
+  min-height: 44px;
+  padding: calc(env(safe-area-inset-top, 0px) + 12px) var(--gl-margin, 24px) 4px calc(env(safe-area-inset-left, 0px) + 112px) !important;
   border: 0 !important;
+  box-sizing: content-box;
+}
+html body #glSoundPopup .gsp-head h2 {
+  line-height: 44px !important;
 }
 html body #glSoundPopup h2 {
   font: 800 24px/1.2 var(--glui-title, Nunito, sans-serif) !important;
