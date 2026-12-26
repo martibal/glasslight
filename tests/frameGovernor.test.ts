@@ -55,4 +55,19 @@ describe('frame governor', () => {
     d.frames(10);
     expect(seen).toEqual(['b']);
   });
+
+  it('says when frames are spaced out, so frame rates are not measured then', () => {
+    const d = display();
+    let busy = false;
+    const g = governor(d.native, () => busy, d.clock);
+    g.input(d.clock());
+    expect(g.paced()).toBe(false);
+    d.frames(Math.ceil((IDLE_AFTER_MS / 1000) * 120) + 2);
+    expect(g.paced()).toBe(true);
+    busy = true;
+    expect(g.paced()).toBe(false);
+    busy = false;
+    g.input(d.clock());
+    expect(g.paced()).toBe(false);
+  });
 });

@@ -793,3 +793,35 @@ const HINT_MODELS32=(()=>{
     console.log('help: restart text');
   }
 }
+
+// 19. Resolution, Android back and a lost 3D surface.
+//  a) The automatic resolution measures frames only while the player uses the screen. Frames the
+//     idle governor spaces out (src/game/frameGovernor.ts) read as a slow phone, and every step
+//     down and back up resizes the whole 3D surface: a flicker each time.
+//  b) One listener for Android back: src/native/shell.ts. Two listeners took two steps back per
+//     press, the second while the screen before was still being built.
+{
+  const f = join(root, 'public/legacy/js', '063.js');
+  let s = read(f);
+  const edits = [
+    [
+      'function gl9Rendered(r,now,scope,frozen=false){const rate=gl9Rate(r);if(r===renderer&&gl31Zooming()){',
+      'function gl9Rendered(r,now,scope,frozen=false){const rate=gl9Rate(r);if(window.glFramePaced?.()){rate.last=0;rate.highMs=0;return rate;}if(r===renderer&&gl31Zooming()){',
+    ],
+    [
+      "if(window.Capacitor?.Plugins?.App?.addListener){try{window.Capacitor.Plugins.App.addListener('backButton',()=>{if(document.getElementById('glWelcomeV3')||screen35==='browse'||screen35==='game')gl12BackAction();else if(window.Capacitor.Plugins.App.minimizeApp)window.Capacitor.Plugins.App.minimizeApp();});}catch{}}",
+      '/* Android back: src/native/shell.ts */',
+    ],
+  ];
+  let n = 0;
+  for (const [from, to] of edits) {
+    if (s.includes(to)) continue;
+    if (s.split(from).length !== 2) throw new Error('step 19 hook not found once: ' + from.slice(0, 50));
+    s = s.replace(from, to);
+    n++;
+  }
+  if (n) {
+    writeFileSync(f, s);
+    console.log('resolution and back: ' + n + ' edits');
+  }
+}

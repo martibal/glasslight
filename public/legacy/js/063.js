@@ -6471,7 +6471,7 @@ function gl9Sample(q,now,max,scope,frozen=false){
  return q;
 }
 function gl9Rate(r){let q=gl9Rates.get(r);if(!q){q=gl9NewRate(gl9Max());gl9Rates.set(r,q);}return q;}
-function gl9Rendered(r,now,scope,frozen=false){const rate=gl9Rate(r);if(r===renderer&&gl31Zooming()){rate.last=now;rate.start=now;rate.frames=0;rate.highMs=0;return rate;}return gl9Sample(rate,now,gl9Max(),scope,frozen);}
+function gl9Rendered(r,now,scope,frozen=false){const rate=gl9Rate(r);if(window.glFramePaced?.()){rate.last=0;rate.highMs=0;return rate;}if(r===renderer&&gl31Zooming()){rate.last=now;rate.start=now;rate.frames=0;rate.highMs=0;return rate;}return gl9Sample(rate,now,gl9Max(),scope,frozen);}
  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(typeof renderer!=='undefined'&&renderer){const q=gl9Rate(renderer);q.last=0;q.highMs=0;}if(typeof gl8Preview!=='undefined'&&gl8Preview?.r){const q=gl9Rate(gl8Preview.r);q.last=0;q.highMs=0;}}});
 function gl9ResetRate(r,scope){const q=gl9NewRate(gl9Max());q.scope=scope;gl9Rates.set(r,q);return q;}
 function gl9TextureQuality(tx,r){if(!tx||!tx.isTexture||tx.isRenderTargetTexture||tx.isCubeTexture||tx.isCompressedTexture)return tx;tx.generateMipmaps=true;tx.minFilter=1008;tx.magFilter=1006;tx.anisotropy=r?.capabilities?.getMaxAnisotropy?.()||1;tx.needsUpdate=true;return tx;}
@@ -6778,7 +6778,7 @@ let gl12Sentinel=false;
 gl12Hist=function(){if(gl12Popping||gl12Sentinel)return;try{window.history.pushState({gl12:true},'');gl12Sentinel=true;}catch{}};
 window.addEventListener('popstate',()=>{gl12Sentinel=false;if(screen35==='browse'||screen35==='game'){gl12BackAction();if(screen35==='browse'||screen35==='game')gl12Hist();}});
 window.addEventListener('glasslight-native-back',()=>{if(screen35==='browse'||screen35==='game')gl12BackAction();});
-if(window.Capacitor?.Plugins?.App?.addListener){try{window.Capacitor.Plugins.App.addListener('backButton',()=>{if(document.getElementById('glWelcomeV3')||screen35==='browse'||screen35==='game')gl12BackAction();else if(window.Capacitor.Plugins.App.minimizeApp)window.Capacitor.Plugins.App.minimizeApp();});}catch{}}
+/* Android back: src/native/shell.ts */
 const gl12NativeGame=openGame35;openGame35=function(...a){gl12Hist();return gl12NativeGame(...a);};
 $('#a4DailyTab').onclick=()=>gl12TabGo('daily');
 // Keep existing home layout; only tab destinations are normalized.

@@ -5,7 +5,8 @@
 // move slowly, so 30 frames a second looks the same. This wraps requestAnimationFrame: while the
 // player touches the screen, and for a short while after, every frame runs as before; when the
 // player is still and no celebration plays, the queued callbacks run at most 30 times a second.
-// Nothing is skipped, only spaced out.
+// Nothing is skipped, only spaced out. While frames are spaced out, the game's resolution control
+// does not measure them (window.glFramePaced).
 
 export const IDLE_AFTER_MS = 2000;
 export const IDLE_INTERVAL_MS = 1000 / 30;
@@ -16,6 +17,8 @@ export interface Governor {
   request(cb: FrameRequestCallback): number;
   cancel(id: number): void;
   input(now: number): void;
+  /** true while frames are spaced out: frame rates measured now say nothing about the phone */
+  paced(): boolean;
 }
 
 /** The scheduler itself, with the browser's frame functions passed in (tested in isolation). */
@@ -60,6 +63,9 @@ export function governor(native: Native, busy: () => boolean, clock: () => numbe
     input(now) {
       lastInput = now;
     },
+    paced() {
+      return clock() - lastInput > IDLE_AFTER_MS && !busy();
+    },
   };
 }
 
@@ -80,6 +86,9 @@ export function startFrameGovernor(): void {
   };
   const g = governor(native, busy, () => performance.now());
   w.requestAnimationFrame = (cb) => g.request(cb);
+  // The game lowers its resolution when it draws fewer than 52 frames a second. Frames spaced out
+  // on purpose must not count, or every rest reads as a slow phone (see optimize.mjs step 19).
+  (window as unknown as { glFramePaced?: () => boolean }).glFramePaced = () => g.paced();
   w.cancelAnimationFrame = (id) => g.cancel(id);
   const mark = () => g.input(performance.now());
   for (const type of ['pointerdown', 'pointermove', 'pointerup', 'wheel', 'keydown', 'touchstart', 'touchmove'])
