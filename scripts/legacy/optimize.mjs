@@ -825,3 +825,29 @@ const HINT_MODELS32=(()=>{
     console.log('resolution and back: ' + n + ' edits');
   }
 }
+
+// 20. Prices the player reads come from the economy, never from numbers typed into the text.
+//  a) "Lumen brukes til": reveal and streak freeze from GLEconomy; chapter and archive prices vary,
+//     so the sheet says where to find them instead of one made-up number.
+//  b) The store row for board packs shows the real range of the pack prices.
+{
+  const f74 = join(root, 'public/legacy/js', '074-glP32BPresentation.js');
+  let s = read(f74);
+  const from = "const rows=[[glRevealText(\"Avslør et lys\",\"Reveal a light\"),10],[t.chapter,160],[t.archive,40],[t.freeze,60],[t.master,40]];for(const [label,n] of rows){const row=node35('div','glP32BPriceRow');row.append(node35('span','',label),node35('strong','',gl12Num(n)+' '+t.lumen));panel.append(row);}";
+  const to = "const rows=[[glRevealText(\"Avslør et lys\",\"Reveal a light\"),GLEconomy.reveal],[t.chapter,t.chapterVaries],[t.archive,t.archiveVaries],[t.freeze,GLEconomy.freeze],[t.master,40]];for(const [label,n] of rows){const row=node35('div','glP32BPriceRow');row.append(node35('span','',label),node35('strong','',typeof n==='number'?gl12Num(n)+' '+t.lumen:n));panel.append(row);}";
+  if (!s.includes(to)) {
+    const parts = s.split(from);
+    if (parts.length < 2) throw new Error('price sheet rows not found');
+    writeFileSync(f74, parts.join(to));
+    console.log('price sheet: ' + (parts.length - 1) + ' copies');
+  }
+  const f63 = join(root, 'public/legacy/js', '063.js');
+  let t = read(f63);
+  const a = "GL34.t(GLP36_PLAYER?'store.packsPrice':'store.testPacksPrice')";
+  const b = "GL34.t(GLP36_PLAYER?'store.packsPrice':'store.testPacksPrice',{min:GL34.number(Math.min(...Object.values(GLEconomy.packs))),max:GL34.number(Math.max(...Object.values(GLEconomy.packs)))})";
+  if (!t.includes(b)) {
+    if (t.split(a).length !== 2) throw new Error('packs price row not found once');
+    writeFileSync(f63, t.replace(a, b));
+    console.log('store: packs price range');
+  }
+}

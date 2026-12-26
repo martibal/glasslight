@@ -1,0 +1,85 @@
+/* Shared rules for the menus (docs/design/menus.md).
+ *
+ * Buttons, strongest to weakest:
+ *   1. .gl-primary    flat sand, 52 px: at most one per screen, the main next step
+ *   2. .gl-secondary  1 px outline, 44 px: choices about what is on screen
+ *   3. .gl-link       gold text, no frame: small extra choices
+ *   4. .gl-status     text at the end of a row (in use, owned, price): never a button
+ *
+ * Space: an 8 px grid, 24 px side margin, rows at least 64 px, 40 px between sections,
+ * sections set apart by space or a faint tone, never by frames. Touch targets at least 44 px.
+ */
+:root {
+  --gl-margin: 24px;
+  --gl-section: 40px;
+  --gl-row: 64px;
+  --gl-text: #f5f2eb;
+  --gl-muted: #aeb7c6;
+  --gl-gold: #f4cd83;
+  --gl-sand: #d9c398;
+  --gl-ink: #24190c;
+  --gl-line: rgba(245, 242, 235, 0.08);
+  --gl-outline: rgba(245, 242, 235, 0.26);
+  --gl-tone: rgba(245, 242, 235, 0.025);
+}
+
+.gl-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--gl-sand);
+  color: var(--gl-ink);
+  font: 800 17px var(--glui-title, Nunito, system-ui, sans-serif);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.gl-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--gl-outline);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--gl-text);
+  font: 700 15px var(--glui-title, Nunito, system-ui, sans-serif);
+}
+.gl-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gl-gold);
+  font: 700 15px var(--glui-title, Nunito, system-ui, sans-serif);
+}
+.gl-status {
+  margin-left: auto;
+  font: 600 14px var(--glui-body, Inter, system-ui, sans-serif);
+  color: var(--gl-muted);
+  font-variant-numeric: tabular-nums;
+}
+.gl-status.is-on {
+  color: var(--gl-gold);
+}
+.gl-tone {
+  background: var(--gl-tone);
+}
+
+/* Appearance tabs: spread over the width inside the side margin, so the last one keeps the same
+   distance to the edge as everything else on the screen. */
+#adTabs {
+  display: flex !important;
+  justify-content: space-between;
+  margin: 0 var(--gl-margin) !important;
+}
+#adTabs button {
+  flex: none;
+  padding: 0;
+}
