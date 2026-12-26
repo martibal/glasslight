@@ -1,0 +1,302 @@
+/* Daily in the calm menu style: no cards, sections set apart by space and one faint tone.
+   Rules: docs/design/menus.md. The DOM is the legacy one, adjusted by dailyLook.ts. */
+html body #browseContent35[data-glui-route='daily'] {
+  --dl-pad: 16px; /* the menu column already sits 16 px in from the edges */
+}
+
+/* cards become plain sections */
+html body #browseContent35[data-glui-route='daily'] .glUIBDailyCard,
+html body #browseContent35[data-glui-route='daily'] .glUIBStreak {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  backdrop-filter: none !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBDailyCard {
+  margin: 16px 0 0 !important;
+  column-gap: 18px !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBDailyCard strong {
+  font: 800 22px var(--glui-title, Nunito, sans-serif) !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBDailyCard button {
+  margin-top: 22px !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBStreak {
+  margin: var(--gl-section, 40px) 0 0 !important;
+}
+
+/* streak: thin lantern, "1 dag på rad" */
+html body #browseContent35[data-glui-route='daily'] .glUIBStreakTop {
+  gap: 12px !important;
+  margin-bottom: 18px !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBFlame {
+  width: 28px !important;
+  height: 28px !important;
+  color: var(--gl-gold, #f4cd83) !important;
+  background: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBFlame svg {
+  width: 28px;
+  height: 28px;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBStreakTop small {
+  display: none !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBStreakNum {
+  font: 800 22px/1.2 var(--glui-title, Nunito, sans-serif) !important;
+  color: var(--gl-text, #f5f2eb) !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBStreakNum::after {
+  content: attr(data-suffix);
+}
+
+/* week: day name over a dot */
+html body #browseContent35[data-glui-route='daily'] .glUIBWeek {
+  display: grid !important;
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+  gap: 0 !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBWeekDay {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--gl-muted, #aeb7c6);
+  background: none !important;
+  border: 0 !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBDayMark {
+  width: 10px !important;
+  height: 10px !important;
+  min-width: 0 !important;
+  border-radius: 50% !important;
+  font-size: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px rgba(245, 242, 235, 0.28) !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBDayMark[data-state='done'] {
+  background: var(--gl-gold, #f4cd83) !important;
+  box-shadow: none !important;
+}
+
+/* streak freeze: note, then the count and the link on one row */
+html body #browseContent35[data-glui-route='daily'] .glUIBFreezeNote {
+  margin: 22px 0 0 !important;
+  font-size: 15px !important;
+  line-height: 1.55 !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glDl-freeze {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+html body #browseContent35[data-glui-route='daily'] .glDl-freeze p {
+  margin: 0 !important;
+  flex: 1;
+}
+html body #browseContent35[data-glui-route='daily'] .glDl-freeze .gl-link {
+  width: auto !important;
+  min-width: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  color: var(--gl-gold, #f4cd83) !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glDl-freeze .gl-link:disabled {
+  color: var(--gl-muted, #aeb7c6) !important;
+  opacity: 1 !important;
+}
+
+/* archive: one faint tone instead of a card, edge to edge */
+html body #browseContent35[data-glui-route='daily'] .glUIBCalendar {
+  margin: var(--gl-section, 40px) calc(-1 * var(--dl-pad)) 0 !important;
+  padding: 32px var(--dl-pad) 24px !important;
+  background: var(--gl-tone, rgba(245, 242, 235, 0.025)) !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBCalendar h3 {
+  font: 800 22px var(--glui-title, Nunito, sans-serif) !important;
+  margin: 0 0 8px !important;
+}
+
+/* month header: arrows in their own 44 px columns, so they never cover the month */
+html body #browseContent35[data-glui-route='daily'] .glUIBCalendarHeader {
+  grid-template-columns: 44px minmax(0, 1fr) 44px !important;
+  margin: 22px 0 8px !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBCalendarHeader button {
+  width: 44px !important;
+  min-width: 0 !important;
+  height: 44px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font-size: 22px !important;
+  color: var(--gl-text, #f5f2eb) !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBCalendarHeader button:disabled {
+  opacity: 0.3 !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBCalendarHeader strong {
+  font: 700 17px var(--glui-title, Nunito, sans-serif) !important;
+  text-transform: none;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBCalendarHeader strong::first-letter {
+  text-transform: uppercase;
+}
+
+/* days: numbers, no boxes */
+html body #browseContent35[data-glui-route='daily'] .glUIBCalendarGrid {
+  width: auto !important;
+  margin-inline: 0 !important;
+  row-gap: 6px !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBCalendarGrid > button {
+  position: relative;
+  justify-self: center;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: none !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  font: 600 15px var(--glui-body, Inter, sans-serif) !important;
+  font-variant-numeric: tabular-nums;
+  color: var(--gl-text, #f5f2eb) !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBCalendarGrid > button span {
+  display: none !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBCalendarGrid > button[data-state='done'] {
+  box-shadow: inset 0 0 0 1.5px var(--gl-gold, #f4cd83) !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBCalendarGrid > button[data-state='owned']::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--gl-gold, #f4cd83);
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBCalendarGrid > button[data-state='none'] {
+  color: #7d8799 !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBCalendarGrid > button[data-today] {
+  background: var(--gl-sand, #d9c398) !important;
+  color: var(--gl-ink, #24190c) !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBCalendarGrid > button[aria-pressed='true']:not([data-today]) {
+  background: rgba(245, 242, 235, 0.1) !important;
+}
+
+/* label left, price right, as list rows */
+html body #browseContent35[data-glui-route='daily'] .glUIBCalendarActions {
+  padding: 18px 0 0 !important;
+  gap: 0 !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBCalendarActions > strong {
+  font: 600 14px var(--glui-body, Inter, sans-serif) !important;
+  color: var(--gl-muted, #aeb7c6) !important;
+  padding-bottom: 8px;
+}
+html body #browseContent35[data-glui-route='daily'] .glDl-row {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100% !important;
+  min-height: var(--gl-row, 64px) !important;
+  padding: 12px 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--gl-line, rgba(245, 242, 235, 0.08)) !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  text-align: left;
+  font: 600 16px var(--glui-body, Inter, sans-serif) !important;
+  color: var(--gl-text, #f5f2eb) !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glDl-row:last-child {
+  border-bottom: 1px solid var(--gl-line, rgba(245, 242, 235, 0.08)) !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glDl-value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--gl-gold, #f4cd83);
+  white-space: nowrap;
+}
+html body #browseContent35[data-glui-route='daily'] .glDl-row:disabled {
+  opacity: 1 !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glDl-row:disabled .glDl-value {
+  color: var(--gl-muted, #aeb7c6);
+}
+
+/* order: the month first, then the chosen day, then whole periods */
+html body #browseContent35[data-glui-route='daily'] .glUIBCalendar {
+  display: flex !important;
+  flex-direction: column;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBCalendarHeader {
+  order: 1;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBCalendarGrid {
+  order: 2;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBCalendarActions:not(.glUIBArchivePacks) {
+  order: 3;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBArchivePacks {
+  order: 4;
+  padding-top: 28px !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBArchivePacks:empty {
+  display: none !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBCalendar,
+html body #browseContent35[data-glui-route='daily'] .glUIBCalendar h3,
+html body #browseContent35[data-glui-route='daily'] .glUIBCalendar > p {
+  text-align: left !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBCalendarActions {
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch !important;
+  width: 100% !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBWeek,
+html body #browseContent35[data-glui-route='daily'] .glUIBCalendarHeader,
+html body #browseContent35[data-glui-route='daily'] .glUIBCalendarGrid {
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBCalendar {
+  align-items: stretch !important;
+}
+html body #browseContent35[data-glui-route='daily'] .glUIBArchivePacks::before {
+  content: attr(data-heading);
+  font: 600 14px var(--glui-body, Inter, sans-serif);
+  color: var(--gl-muted, #aeb7c6);
+  padding-bottom: 8px;
+}

@@ -1,0 +1,115 @@
+/* Sound lists in the calm menu style. Rules: docs/design/menus.md. */
+html body #glSoundPopup {
+  background: linear-gradient(180deg, #141c2b 0%, #1d283b 40%, #111827 100%) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  width: 100vw !important;
+  max-width: none !important;
+  left: 0 !important;
+  margin: 0 !important;
+  color: var(--gl-text, #f5f2eb);
+}
+html body #glSoundPopup .gsp-head {
+  padding: 8px var(--gl-margin, 24px) 4px !important;
+  border: 0 !important;
+}
+html body #glSoundPopup h2 {
+  font: 800 24px/1.2 var(--glui-title, Nunito, sans-serif) !important;
+}
+html body #glSoundPopup .gsp-info {
+  padding: 0 var(--gl-margin, 24px) 12px !important;
+  border: 0 !important;
+  font-size: 13px !important;
+  color: var(--gl-muted, #aeb7c6) !important;
+}
+html body #glSoundPopup .gsp-list {
+  padding: 0 0 16px !important;
+}
+html body #glSoundPopup .gsp-row {
+  grid-template-columns: 44px minmax(0, 1fr) auto !important;
+  gap: 12px !important;
+  min-height: var(--gl-row, 64px) !important;
+  padding: 10px var(--gl-margin, 24px) !important;
+  border: 0 !important;
+  border-top: 1px solid var(--gl-line, rgba(245, 242, 235, 0.08)) !important;
+  cursor: pointer;
+}
+html body #glSoundPopup .gsp-row:last-child {
+  border-bottom: 1px solid var(--gl-line, rgba(245, 242, 235, 0.08)) !important;
+}
+html body #glSoundPopup .gsp-row[data-pick] {
+  background: rgba(245, 242, 235, 0.04);
+}
+html body #glSoundPopup .gsp-play {
+  width: 32px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  margin: 6px !important;
+  border-radius: 50% !important;
+  border: 1.5px solid rgba(245, 242, 235, 0.55) !important;
+  color: var(--gl-text, #f5f2eb) !important;
+}
+html body #glSoundPopup .gsp-row[data-pick] .gsp-play {
+  border-color: var(--gl-gold, #f4cd83) !important;
+  color: var(--gl-gold, #f4cd83) !important;
+}
+html body #glSoundPopup .gsp-play svg {
+  width: 11px !important;
+  height: 11px !important;
+}
+html body #glSoundPopup .gsp-name {
+  font: 600 16px var(--glui-body, Inter, sans-serif) !important;
+  color: var(--gl-text, #f5f2eb) !important;
+}
+html body #glSoundPopup .gsp-row[data-active='true'] .gsp-name {
+  color: var(--gl-text, #f5f2eb) !important;
+}
+html body #glSoundPopup .gsp-detail {
+  font-size: 13px !important;
+  color: var(--gl-muted, #aeb7c6) !important;
+}
+/* the row's end: text, never a filled button */
+html body #glSoundPopup .gsp-action {
+  width: auto !important;
+  min-width: 0 !important;
+  height: 44px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  text-align: right;
+  white-space: nowrap !important;
+  font: 600 14px var(--glui-body, Inter, sans-serif) !important;
+  font-variant-numeric: tabular-nums;
+  color: var(--gl-muted, #aeb7c6) !important;
+  opacity: 1 !important;
+}
+html body #glSoundPopup .gsp-row[data-kind='on'] .gsp-action {
+  color: var(--gl-gold, #f4cd83) !important;
+  background: none !important;
+}
+html body #glSoundPopup .gsp-row[data-kind='owned'] .gsp-action {
+  font: 700 15px var(--glui-title, Nunito, sans-serif) !important;
+  color: var(--gl-gold, #f4cd83) !important;
+}
+html body #glSoundPopup .gsp-row[data-kind='locked'] .gsp-action:disabled {
+  color: var(--gl-muted, #aeb7c6) !important;
+}
+/* one primary, only while a locked sound is picked */
+html body #glSoundPopup .glSd-primary {
+  flex: none;
+  margin: 12px var(--gl-margin, 24px) 20px !important;
+  width: auto !important;
+}
+html body #glSoundPopup .glSd-primary:disabled {
+  opacity: 0.55 !important;
+  cursor: default;
+}
+
+/* Sound page: the volume sliders stand on the background, no box */
+html body #browseContent35 .gl12Volume {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 4px 0 8px !important;
+}
