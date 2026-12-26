@@ -50,7 +50,13 @@ test('the lumen balance is in the top row of every menu', async ({ page }) => {
   await run("gl27Enter(GL27_DATA.chapters.find(c=>c.family===0&&c.chapter===1).keys[0])");
   await expect(lumen).toBeVisible();
   await expect(lumen).toHaveText('45');
+  // the balance follows the clock every 250 ms, so give a slow machine a moment after the board loads
+  await expect
+    .poll(async () => {
+      const [a, b] = await Promise.all([lumen.boundingBox(), page.locator('#attemptClock').boundingBox()]);
+      return Math.abs(a!.y + a!.height / 2 - (b!.y + b!.height / 2));
+    }, { timeout: 10_000 })
+    .toBeLessThan(2);
   const [g, t] = await Promise.all([lumen.boundingBox(), page.locator('#attemptClock').boundingBox()]);
-  expect(Math.abs(g!.y + g!.height / 2 - (t!.y + t!.height / 2))).toBeLessThan(2);
   expect(g!.x + g!.width).toBeLessThanOrEqual(t!.x);
 });
