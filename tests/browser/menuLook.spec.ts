@@ -57,3 +57,43 @@ test('daily and sound lists follow the menu rules', async ({ page }) => {
   await expect(pop.locator('.glSd-primary')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test('appearance: "Vis på brett" on the side margin, in use said once, a calmer sky in Explore', async ({ page }) => {
+  test.setTimeout(300_000);
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./');
+  await page.waitForFunction(() => (window as any).GLBuild && typeof (window as any).gl27Enter === 'function', null, { timeout: 90_000 });
+  await page.waitForTimeout(1500);
+  for (let i = 0; i < 8 && (await page.locator('#glWelcomeV3[open]').count()); i++) { await page.locator('#glWelcomeV3[open] button:visible').last().click(); await page.waitForTimeout(600); }
+  await js(page, 'openVisualCustomize115()');
+  await page.waitForTimeout(1500);
+  // the hint shows the first time, without a middle dot
+  await expect(page.locator('#adTools > span')).toBeVisible();
+  expect(await page.locator('#adTools > span').textContent()).not.toContain('·');
+  for (let t = 0; t < 4; t++) {
+    await page.locator('#adTabs button').nth(t).click();
+    await page.waitForTimeout(1000);
+    const show = page.locator('#adTools > button.try38');
+    await expect(show).toBeVisible();
+    await expect.poll(async () => { const b = await show.boundingBox(); return Math.round(390 - b!.x - b!.width); }).toBe(24);
+  }
+  // an item in use: "I bruk" once, no button
+  await page.locator('#adTabs button').first().click();
+  await expect(page.locator('#adStatus')).toHaveText('I bruk');
+  await expect(page.locator('#adAction button')).toBeHidden();
+  // the second visit has no hint
+  await js(page, "document.querySelector('#adBack')?.click()");
+  await page.reload();
+  await page.waitForFunction(() => (window as any).GLBuild && typeof (window as any).gl27Enter === 'function', null, { timeout: 90_000 });
+  await page.waitForTimeout(1500);
+  await js(page, 'openVisualCustomize115()');
+  await page.waitForTimeout(1500);
+  await expect(page.locator('#adTools > span')).toBeHidden();
+  // Explore: the sky is faint
+  await js(page, 'chapters35()');
+  await page.waitForTimeout(1000);
+  expect(await js<string>(page, "return getComputedStyle(document.querySelector('.glEx-sky')).opacity")).toBe('0.28');
+  expect(errors).toEqual([]);
+});

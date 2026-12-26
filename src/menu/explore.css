@@ -38,12 +38,14 @@ dialog.glEx button:focus-visible {
   outline: 1px solid #f4e2c399;
   outline-offset: 3px;
 }
-/* the same night sky as the splash, faint behind everything */
+/* the same night sky as the splash, faint behind everything: dimmed and less saturated, so the
+   models are what the eye finds (docs/design/menus.md, Utforsk) */
 .glEx-sky {
   position: fixed;
   inset: 0;
   background: center 30% / cover no-repeat;
-  opacity: 0.55;
+  opacity: 0.28;
+  filter: saturate(0.5);
   pointer-events: none;
 }
 
