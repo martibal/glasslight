@@ -259,10 +259,9 @@ def self_symmetry(labels, faces, rows, cols):
 # cells and every row, column, ring or diagonal to another one. So a cube gets its rotations and
 # mirror images, a cylinder its turns about the axis, a Möbius band only what it really has.
 
+# all pattern rules stop the build (fase 4 closed with none open)
 ENFORCE_PATTERNS = True
-# too many boards of one pattern in a chapter can only be fixed with new boards; that waits for
-# the owner's go-ahead (docs/quality/boards.md lists them)
-ENFORCE_CAP = False
+ENFORCE_CAP = True
 FAST = '--patterns' in sys.argv  # only solutions and patterns, for planning chapter orders
 
 GEOCLASS = {0: 'flat', 1: 'flat', 2: 'lantern', 3: 'cylinder', 4: 'lantern', 5: 'lantern', 6: 'cube', 7: 'sphere'}
@@ -411,7 +410,7 @@ GEO_CACHE = {}
 _POSSIBLE = {}
 
 
-def possible_classes(x, geo, limit=10):
+def possible_classes(x, geo, limit=12):
     """How many solution patterns (up to the shape's symmetries) the board's shape allows at all:
     every row, column, ring and loop with its number of lights, diagonals at most theirs, and no
     two lights touching. Regions are left out, since any pattern can be given regions. Counted up
@@ -423,9 +422,9 @@ def possible_classes(x, geo, limit=10):
     key = (geo, tuple(exact), tuple(atmost), x['full'])
     if key in _POSSIBLE:
         return _POSSIBLE[key]
+    found = set()
     member = [[gi for gi, m in enumerate(exact) if m >> c & 1] for c in range(n)]
     amember = [[gi for gi, m in enumerate(atmost) if m >> c & 1] for c in range(n)]
-    found = set()
     nodes = [0]
 
     def go(cand, need, aneed, placed):
@@ -463,8 +462,8 @@ def possible_classes(x, geo, limit=10):
         go(cand & ~c, need, aneed, placed)
 
     go(x['full'], [k] * len(exact), [k] * len(atmost), 0)
-    _POSSIBLE[key] = len(found)
-    return len(found)
+    _POSSIBLE[key] = frozenset('%s/%s' % ('-'.join(map(str, geo)), f) for f in found)
+    return _POSSIBLE[key]
 
 
 def solution_classes(results, extra):
@@ -492,7 +491,8 @@ def solution_classes(results, extra):
                 if best is None or f < best:
                     best = f
             r['layoutClass'] = (geo, best)
-            r['possibleClasses'] = possible_classes(extra[r['id']], geo)
+            r['possibleSet'] = possible_classes(extra[r['id']], geo)
+            r['possibleClasses'] = len(r['possibleSet'])
     return groups
 
 
@@ -648,6 +648,9 @@ def main():
     waived = json.load(open(os.path.join(HERE, 'exceptions.json')))['boards']
     pending = []
     reps, hard = geo_parity()
+    # every rule is mandatory: a board on the exceptions list is itself an error
+    for i in waived:
+        hard.append((i, 'on the exceptions list (tools/validate/exceptions.json must stay empty)'))
     print('geometry rules compared on %d boards' % len(reps), file=sys.stderr)
     group_sizes = solution_classes(results, extra)
     print('symmetry groups: ' + ', '.join('%s=%d' % ('-'.join(map(str, g)), n) for g, n in sorted(group_sizes.items())), file=sys.stderr)
@@ -689,7 +692,7 @@ def main():
     for i in nested:
         if i not in waived:
             hard.append((i, 'block search inside a hypothesis (B3 review)'))
-    metrics = [{k: v for k, v in r.items() if k not in ('fingerprint', 'layout')} for r in results]
+    metrics = [{k: v for k, v in r.items() if k not in ('fingerprint', 'layout', 'possibleSet', 'layoutClass')} for r in results]
     json.dump(metrics, open(os.path.join(HERE, 'metrics.json'), 'w'), separators=(',', ':'))
     write_report(results, hard, dupes, sym_issues, nested, waived, time.time() - t0, sample, pending)
     print('%d boards in %.0f s, %d hard errors, %d with nested hypothesis' % (len(results), time.time() - t0, len(hard), len(nested)))
@@ -710,8 +713,13 @@ def chapter_rule(lst):
     by = {}
     for r in lst:
         by.setdefault(r['solutionClass'], []).append(r)
+    # the patterns the chapter can hold: every pattern that at least one of its boards' shapes allows
+    # (a shaped board's holes decide which patterns fit it), counted over the whole chapter
+    union = set()
+    for r in lst:
+        union |= r['possibleSet']
     for cls, rs in by.items():
-        C = min(r['possibleClasses'] for r in rs)
+        C = len(union)
         cap = n if C <= 1 else max(2, -(-n // C))
         if len(rs) > cap:
             out.append(([r['id'] for r in rs], '%d brett med samme løsningsmønster, grensen er %d (%d mulige mønstre)' % (len(rs), cap, C)))

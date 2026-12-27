@@ -511,7 +511,8 @@ const HINT_MODELS32=(()=>{
         const first = Array.from({ length: map.length / n }, (_, r) => sol.find((c) => Math.floor(c / n) === r) % n);
         s = setEntry(s, LIB, key, { ...lib, map, solution: first, solutionIds: sol });
       }
-      specs.value[key] = { ...specs.value[key], regions: map, solution: sol };
+      // only two-light boards have a CP13 spec; a one-light board must not get one (fase 4)
+      if (specs.value[key]) specs.value[key] = { ...specs.value[key], regions: map, solution: sol };
       // a one-light board lists the cells of its own groups as conflicts, so a new layout brings its own (fase 4)
       const [groups, conflicts0] = heavy[key];
       const conflicts = b.conflicts ?? conflicts0;
@@ -564,6 +565,8 @@ const HINT_MODELS32=(()=>{
       });
       s = s.slice(0, start) + JSON.stringify(order) + s.slice(end);
     }
+    // bygg 241 gave the replaced one-light sphere a CP13 spec by mistake; one-light plans have none
+    if (planName === 'one-light-fase4.json') for (const key of Object.keys(plan.boards)) delete specs.value[key];
     s061 = replaceParsed(s061, specs, specs.value);
     writeFileSync(f063, s);
     writeFileSync(f061, s061);
@@ -1183,6 +1186,7 @@ const HINT_MODELS32=(()=>{
     // declarations of 063.js into a syntax error, so the wrapper keeps its base in a closure
     "validSave35=(base=>function(v){if(v?.g13&&!(v.g13.boardRevision>=" + r + ")){const raw=JSON.parse(JSON.stringify(v));glA" + r + "Upgrade(raw);return base(raw);}return base(v);})(validSave35); ";
   const rev5 = ['bank41_sphere_012'];
+  const rev6 = ['R4gen_0_823228824a627a602378', 'R4gen_0_a33bdebaceada3862446', 'R4gen_0_e484acb319cc04e60273', 'R4k2_cyl_7_4652689e809d35ff_s3', 'R4k2_cyl_7_f8f79ce7ce42d5d4', 'R4k2_sphere_7_0f9d3c276efd58b5', 'bank42_shaped_002', 'bank42_shaped_019', 'bank42_shaped_024', 'bank43_shaped_015', 'bank43_shaped_021', 'bank43_shaped_025', 'cal38_classic_003', 'cal38_shaped_024', 'cal39_shaped_024', 'small_p02'];
   const helpers = move(4, rev4);
   const edits = [
     ["function glBoardId(k){return glBoardRev3().has(k)?k+'@2':k}", "function glBoardId(k){return glBoardRev4().has(k)?k+'@3':glBoardRev3().has(k)?k+'@2':k}", 'function glBoardRev5('],
@@ -1190,10 +1194,16 @@ const HINT_MODELS32=(()=>{
     ['const glA2ValidBase=validSave35;', helpers + 'const glA2ValidBase=validSave35;', 'function glA4Upgrade(raw){'],
     ['shape(raw,boardFor);glCP19Migrate(raw);glA3Upgrade(raw);const out=normalize(copy(raw));', 'shape(raw,boardFor);glCP19Migrate(raw);glA3Upgrade(raw);glA4Upgrade(raw);const out=normalize(copy(raw));', 'glA4Upgrade(raw);glA5Upgrade(raw);'],
     // revision 5
-    ["function glBoardId(k){return glBoardRev4().has(k)?k+'@3':", "function glBoardId(k){return glBoardRev5().has(k)||glBoardRev4().has(k)?k+'@3':"],
-    ['chapterRevision:3,boardRevision:4,boardOrderRevision:4', 'chapterRevision:3,boardRevision:5,boardOrderRevision:4'],
+    ["function glBoardId(k){return glBoardRev4().has(k)?k+'@3':", "function glBoardId(k){return glBoardRev5().has(k)||glBoardRev4().has(k)?k+'@3':", 'function glBoardRev6('],
+    ['chapterRevision:3,boardRevision:4,boardOrderRevision:4', 'chapterRevision:3,boardRevision:5,boardOrderRevision:4', 'function glBoardRev6('],
     ['const glA2ValidBase=validSave35;', move(5, rev5) + 'const glA2ValidBase=validSave35;', 'function glA5Upgrade(raw){'],
-    ['glA3Upgrade(raw);glA4Upgrade(raw);const out=', 'glA3Upgrade(raw);glA4Upgrade(raw);glA5Upgrade(raw);const out='],
+    ['glA3Upgrade(raw);glA4Upgrade(raw);const out=', 'glA3Upgrade(raw);glA4Upgrade(raw);glA5Upgrade(raw);const out=', 'function glBoardRev6('],
+    // revision 6: the 16 boards that repeated a solution pattern too often in their chapter. Some of
+    // them were @2 already (step 24), so these get @4.
+    ["function glBoardId(k){return glBoardRev5()", "function glBoardId(k){return glBoardRev6().has(k)?k+'@4':glBoardRev5()"],
+    ['chapterRevision:3,boardRevision:5,boardOrderRevision:4', 'chapterRevision:3,boardRevision:6,boardOrderRevision:4'],
+    ['const glA2ValidBase=validSave35;', move(6, rev6) + 'const glA2ValidBase=validSave35;', 'function glA6Upgrade(raw){'],
+    ['glA4Upgrade(raw);glA5Upgrade(raw);const out=', 'glA4Upgrade(raw);glA5Upgrade(raw);glA6Upgrade(raw);const out='],
   ];
   let n = 0;
   for (const [from, to, later] of edits) {
