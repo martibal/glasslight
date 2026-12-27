@@ -76,6 +76,46 @@ function resumeLink(): void {
   else root.prepend(row);
 }
 
+interface ClockState {
+  phone: string;
+  game: string;
+  blocked: boolean;
+}
+
+/** On the Daily screen: the game's date is after the phone's (a clock that was set ahead). */
+function clockNote(): void {
+  const root = document.querySelector<HTMLElement>('#browseContent35[data-glui-route="daily"]');
+  if (!root || root.querySelector('.glDc-clock')) return;
+  const st = safe(() => (window as unknown as { glClockBackState?: (d: string) => ClockState | null }).glClockBackState?.(localDay()) ?? null, null);
+  if (!st) return;
+  const date = (d: string) => safe(() => GL34?.date?.(d) ?? d, d);
+  const box = document.createElement('div');
+  box.className = 'glDc-clock';
+  const p = document.createElement('p');
+  p.textContent = en()
+    ? 'The phone’s date (' + date(st.phone) + ') is earlier than the game’s (' + date(st.game) + '). That happens when the clock was set ahead.'
+    : 'Telefonens dato (' + date(st.phone) + ') er tidligere enn spillets dato (' + date(st.game) + '). Det skjer når klokka har vært stilt fram.';
+  box.append(p);
+  if (st.blocked) {
+    const q = document.createElement('p');
+    q.textContent = en()
+      ? 'You bought archive days after the phone’s date, so the game keeps its date. The daily board continues when that date is reached.'
+      : 'Du har kjøpt arkivdager etter telefonens dato, så spillet beholder sin dato. Dagens fortsetter når datoen er nådd.';
+    box.append(q);
+  } else {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'gl-link';
+    b.textContent = en() ? 'Use the phone’s date' : 'Bruk telefonens dato';
+    b.onclick = () => {
+      const ok = safe(() => (window as unknown as { glClockBack?: (d: string) => boolean }).glClockBack?.(localDay()) ?? false, false);
+      if (ok) safe(() => gl12Daily(), undefined);
+    };
+    box.append(b);
+  }
+  root.prepend(box);
+}
+
 export function startDayChange(): void {
   // the start of the app already set the day (read35)
   document.addEventListener('visibilitychange', () => {
@@ -97,6 +137,7 @@ export function startDayChange(): void {
     queueMicrotask(() => {
       queued = false;
       resumeLink();
+      clockNote();
     });
   }).observe(document.body, { childList: true, subtree: true });
   (window as unknown as { glDayChange?: unknown }).glDayChange = { refreshDay, localDay };

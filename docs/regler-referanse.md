@@ -134,3 +134,4 @@ Disse står som verifikasjonspunkter i fasene som er nevnt, og skal ikke glemmes
 |---|---|---|---|
 | 27.12.2026 | 0 | T0.5 | Dokumentet godkjent og frosset |
 | 27.12.2026 | 1 | T1.1–T1.8 | Dagens hopper rett til telefonens dato (bare framover). Et daglig forsøk tilhører startdatoen og kan fullføres etter midnatt. Daglige forsøk lagres per dato. Gårsdagens uferdige forsøk kan fullføres etter omstart. Dagsskifte ved retur fra bakgrunn og ved midnatt. |
+| 27.12.2026 | 2 | T2.1–T2.13 | Geometri i hovedlagringen. Sikrere kopi på telefonen. De 65 utskiftede To lys-brettene har ny ID (nøkkel@2) og gir egne belønninger, gamle medaljer ligger i historikken. Er spillets dato etter telefonens, kan spilleren velge «Bruk telefonens dato» på Daglig-skjermen. |

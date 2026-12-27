@@ -1019,3 +1019,38 @@ const HINT_MODELS32=(()=>{
     console.log('board identities: ' + n + ' edits');
   }
 }
+
+// 25. A clock that was set too far ahead (kravspesifikasjon T2.13).
+//  The day only moves forward (step 22), so a player who opened the game with the clock set ahead
+//  stays on that day until it really comes. glClockBack moves the game back to the phone's date,
+//  on the player's request (src/daily/dayChange.ts): rewards and medals stay, the dailies already
+//  played on later dates stay in the record (so they never pay again), and the streak counts only
+//  days up to today. It is refused when an archive day on or after today was bought, because the
+//  save rules need archive days before the game's date. The rule "the last daily is not after the
+//  game's date" is dropped for this; every other save rule stays.
+{
+  const f = join(root, 'public/legacy/js', '063.js');
+  let s = read(f);
+  const edits = [
+    ['need(e.lastDaily===null||e.lastDaily<=e.lastDay);', '/* T2.13: the last daily may lie after the game day (step 25) */'],
+    [
+      'for(let x=e.lastDaily;has(x);x=date(x,-1))run++;e.streak=Math.max(e.streak,run);return e.streak;}',
+      'for(let x=e.lastDaily<e.lastDay?e.lastDaily:e.lastDay;has(x);x=date(x,-1))run++;e.streak=e.lastDaily>e.lastDay?Math.max(1,run):Math.max(e.streak,run);return e.streak;}',
+    ],
+    [
+      'window.glDailyResumable=glDailyResumable;',
+      "window.glDailyResumable=glDailyResumable; function glClockBackState(today){const e=gl27E();if(typeof today!=='string'||!/^\\d{4}-\\d{2}-\\d{2}$/.test(today)||!(today<e.lastDay))return null;const blocked=Object.keys(e.archive||{}).some(d=>d>=today)||Object.keys(e.archive2||{}).some(d=>d>=today);return {phone:today,game:e.lastDay,blocked};} function glClockBack(today){const st=glClockBackState(today);if(!st||st.blocked)return false;const e=gl27E(),before=G13.copy(e);e.lastDay=today;e.freeDay=today;e.freeUsed=false;const has=x=>!!e.daily[x]||!!e.daily2?.[x];const past=[...new Set([...Object.keys(e.daily),...Object.keys(e.daily2||{})])].filter(d=>d<=today).sort();let run=0;for(let x=past.at(-1);x&&has(x);x=G13.date(x,-1))run++;if(e.lastDaily)e.streak=Math.max(1,run);try{validSave35(JSON.parse(JSON.stringify(save35)));}catch{save35.g13=before;return false;}write35();return true;} window.glClockBackState=glClockBackState;window.glClockBack=glClockBack;",
+    ],
+  ];
+  let n = 0;
+  for (const [from, to] of edits) {
+    if (s.includes(to)) continue;
+    if (s.split(from).length !== 2) throw new Error('step 25 hook not found once: ' + from.slice(0, 60));
+    s = s.replace(from, () => to);
+    n++;
+  }
+  if (n) {
+    writeFileSync(f, s);
+    console.log('clock back: ' + n + ' edits');
+  }
+}

@@ -300,3 +300,18 @@ html body #browseContent35[data-glui-route='daily'] .glUIBArchivePacks::before {
   color: var(--gl-muted, #aeb7c6);
   padding-bottom: 8px;
 }
+
+/* src/daily/dayChange.ts: a clock set ahead, and yesterday's board to finish. Plain text and a
+   text link at the top of the screen, no card. */
+html body #browseContent35[data-glui-route='daily'] .glDc-clock {
+  margin: 16px 0 24px;
+}
+html body #browseContent35[data-glui-route='daily'] .glDc-clock p {
+  margin: 0 0 8px;
+  color: var(--gl-muted, #aeb7c6);
+  font-size: 15px;
+  line-height: 1.45;
+}
+html body #browseContent35[data-glui-route='daily'] .glDc-resume {
+  margin: 8px 0 16px;
+}

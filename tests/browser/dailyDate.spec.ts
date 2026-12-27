@@ -167,3 +167,60 @@ test("yesterday's unfinished attempt can be finished after a restart", async ({ 
   // done: no link any more
   expect(await js<string | null>(page, 'return glDailyResumable(a)', day)).toBeNull();
 });
+
+test('a clock that was set ahead can be moved back, without paying twice', async ({ page }) => {
+  test.setTimeout(300_000);
+  // the clock set three days ahead, and the daily played there
+  await page.clock.setFixedTime(new Date('2026-12-30T10:00:00+01:00'));
+  await start(page);
+  const ahead = await js<string>(page, 'return gl27DailyKey(gl27E().lastDay)');
+  await js(page, 'openHome35()');
+  await page.waitForTimeout(500);
+  await js(page, "gl27Enter(a,'daily')", ahead);
+  await page.waitForTimeout(1200);
+  await intros(page);
+  expect(await light(page)).toBe(true);
+  await page.waitForTimeout(2500);
+  await js(page, 'try{gl12BackAction()}catch{}');
+
+  // back to the right date: the game stays ahead until the player chooses
+  await page.clock.setFixedTime(new Date('2026-12-27T10:00:00+01:00'));
+  await start(page);
+  let s = await state(page);
+  expect(s.lastDay).toBe('2026-12-30');
+  const paid = s.balance;
+  // an archive day bought after the phone's date blocks the move
+  expect(await js<boolean>(page, "const e=gl27E();e.archive['2026-12-29']='x';const b=glClockBackState('2026-12-27').blocked;delete e.archive['2026-12-29'];return b")).toBe(true);
+  await js(page, 'gl12Daily()');
+  await expect(page.locator('.glDc-clock p').first()).toContainText('Telefonens dato');
+  await page.locator('.glDc-clock button').click();
+  await page.waitForTimeout(800);
+  s = await state(page);
+  expect(s.lastDay).toBe('2026-12-27');
+  expect(s.balance).toBe(paid);
+  expect(s.daily['2026-12-30']).toBeTruthy();
+  expect(await valid(page)).toBe('ok');
+  expect(await page.locator('.glDc-clock').count()).toBe(0);
+  const backup = await js<string>(page, "try{GLP36Backup.parse(localStorage.getItem(SAVE35),GLP36Storage.decode,validSave35,glP36BoardFor);return 'ok'}catch(x){return String(x.message||x)}");
+  expect(backup).toBe('ok');
+
+  // today's daily pays
+  const today = await js<string>(page, 'return gl27DailyKey(gl27E().lastDay)');
+  await js(page, 'openHome35()');
+  await page.waitForTimeout(500);
+  await js(page, "gl27Enter(a,'daily')", today);
+  await page.waitForTimeout(1200);
+  await intros(page);
+  expect(await light(page)).toBe(true);
+  await page.waitForTimeout(2500);
+  s = await state(page);
+  expect(s.balance).toBeGreaterThan(paid);
+  expect(await valid(page)).toBe('ok');
+
+  // when the date ahead really comes, its daily does not pay again
+  await page.clock.setFixedTime(new Date('2026-12-30T10:00:00+01:00'));
+  await start(page);
+  expect((await state(page)).lastDay).toBe('2026-12-30');
+  expect(await js<number>(page, "return G13.settle(gl27E(),a,3,'daily','2026-12-30').earned", ahead)).toBe(0);
+  expect(await valid(page)).toBe('ok');
+});
