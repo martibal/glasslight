@@ -43,7 +43,8 @@ Fase 8 og 9 inneholder bare navn og Play-butikk. Feil som eventuelt dukker opp i
 
 | Nr | Beslutning | Må være tatt før |
 |---|---|---|
-| B1 | Betyr «én sjanse» i Dagens én belønning, eller ingen ny runde i det hele tatt? | Fase 1 |
+| B1 | Dagens: ett offisielt forsøk per dag og modus (Ett lys og To lys hver for seg). Avbrutt forsøk kan gjenopptas. Omstart nullstiller ikke trykk eller forsøkshistorikk. Fullføring låser dagens resultat, medalje og lumen. Senere runder samme dag er trening uten belønning og kan ikke forbedre resultatet. Avklart 27.12.2026. Arkivets belønning avklares før fase 1 starter, se B1b. | Fase 1 |
+| B1b | Arkiv: skal en tidligere dag fortsatt kunne kjøpes for 90 % av gull og gi brettbelønning uten rekkebonus (slik det er i dag), eller spilles som trening uten belønning? | Fase 1 |
 | B2 | Skal dagens økonomimodell E1.3 beholdes, eller erstattes av E3? | Fase 3 |
 | B3 | Kan To lys-brett kreve motsigelsesbevis (prøve et lys og se at det fører til en umulighet)? | Fase 4 |
 | B4 | Skal dine egne løsetider brukes som grov kontroll av vanskelighetsrekkefølgen? | Fase 5 |
