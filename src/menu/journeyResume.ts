@@ -6,6 +6,7 @@
 // forgets the unfinished geometry board as the place to continue; its saved lights stay.
 
 declare function gl27Enter(k: string, mode?: string, day?: string | null): unknown;
+declare const save35: { geo36?: { resume37?: number | null } } | undefined;
 
 export const GEO_STORE = 'Glasslight.Geo36';
 
@@ -28,6 +29,12 @@ export function startJourneyResume(): void {
   if (typeof enter !== 'function') return;
   w.gl27Enter = function (this: unknown, ...a: Parameters<typeof gl27Enter>) {
     forgetGeoResume();
+    // the main save holds the book too (src/save/geoBook.ts); opening the board writes it
+    try {
+      if (save35?.geo36 && save35.geo36.resume37 != null) save35.geo36.resume37 = null;
+    } catch {
+      /* no save yet */
+    }
     return enter.apply(this, a);
   };
 }

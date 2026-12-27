@@ -929,3 +929,44 @@ const HINT_MODELS32=(()=>{
     console.log('daily date: ' + n + ' edits');
   }
 }
+
+// 23. Geometry progress lives in the main save (kravspesifikasjon T2.1–T2.5).
+//  The geometry boards kept their own store (localStorage Glasslight.Geo36), outside the checked
+//  save, the file copy and the export. Now the main save carries it as save35.geo36:
+//  a) validSave35 keeps a well-formed geo36 (medals 1–3, saves, index) and drops a broken one,
+//     so a save without geometry still loads.
+//  b) The geometry screen reads its book from the save (src/save/geoBook.ts) and every save of the
+//     book is committed with the rest of the progress.
+//  c) A solved board's medal is staged into the save before the payout is booked, so the medal
+//     and the lumen are written together.
+{
+  const f63 = join(root, 'public/legacy/js', '063.js');
+  let a = read(f63);
+  const fromA = 'return out;}\nlet gl5StorageLocked=false,';
+  const toA =
+    "{const g=glGeoClean36(v.geo36);if(g)out.geo36=g;}return out;}\nfunction glGeoClean36(g){if(!g||typeof g!=='object'||Array.isArray(g))return null;const int=x=>Number.isSafeInteger(x)&&x>=0;if(!int(g.idx)||!g.saves||typeof g.saves!=='object'||!g.medals||typeof g.medals!=='object')return null;for(const [i,r] of Object.entries(g.medals))if(!/^\\d+$/.test(i)||![1,2,3].includes(r))return null;return JSON.parse(JSON.stringify(g));}\nlet gl5StorageLocked=false,";
+  if (!a.includes('function glGeoClean36(g)')) {
+    if (a.split(fromA).length !== 2) throw new Error('step 23 validSave35 end not found once');
+    writeFileSync(f63, a.replace(fromA, () => toA));
+    console.log('save: geometry kept in the checked save');
+  }
+  const f = join(root, 'public/legacy/js', '117.js');
+  let s = read(f);
+  const edits = [
+    ['try{const x=JSON.parse(localStorage.getItem(key));if(x&&bank[x.idx]&&x.saves&&x.medals)book=x}catch{fail=true}', 'try{const x=window.glGeoBook?.read(key)??JSON.parse(localStorage.getItem(key));if(x&&bank[x.idx]&&x.saves&&x.medals)book=x}catch{fail=true}'],
+    ['function read36(){try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}}', 'function read36(){try{return window.glGeoBook?.read(key)??JSON.parse(localStorage.getItem(key))??{}}catch{return {}}}'],
+    ['try{localStorage.setItem(key,JSON.stringify(book))}catch{fail=true}', 'try{localStorage.setItem(key,JSON.stringify(book))}catch{fail=true}window.glGeoBook?.commit(key,book)'],
+    ['s.hist=[];s.reward=window.gl35award?.(book.idx,medal,b.pay)', 's.hist=[];window.glGeoBook?.stage(key,book);s.reward=window.gl35award?.(book.idx,medal,b.pay)'],
+  ];
+  let n = 0;
+  for (const [from, to] of edits) {
+    if (s.includes(to)) continue;
+    if (s.split(from).length !== 2) throw new Error('step 23 hook not found once: ' + from.slice(0, 60));
+    s = s.replace(from, () => to);
+    n++;
+  }
+  if (n) {
+    writeFileSync(f, s);
+    console.log('geometry: book in the main save, ' + n + ' edits');
+  }
+}

@@ -8,6 +8,7 @@ import './style/ui.css';
 import { startPlayBilling } from './billing/play';
 import { config } from './economy/engine';
 import { startSaveMirror } from './native/saveMirror';
+import { startGeoBook } from './save/geoBook';
 import { startShell } from './native/shell';
 import { startLumenIntro } from './onboarding/lumenIntro';
 import { startReceipt } from './result/receipt';
@@ -44,8 +45,20 @@ if (window.GLEconomy?.version !== config.version) {
 }
 
 void startShell().catch((e) => console.error('Glasslight shell', e));
-void startSaveMirror().catch((e) => console.error('Glasslight save mirror', e));
-void startPlayBilling().catch((e) => console.error('Glasslight billing', e));
+// the progress first, then the purchases (T2.9): billing may book lumen, and must book it into
+// the profile that stays, not into one the mirror is about to replace
+try {
+  startGeoBook();
+} catch (e) {
+  console.error('Glasslight geometry book', e);
+}
+void startSaveMirror()
+  .catch((e) => {
+    console.error('Glasslight save mirror', e);
+    return false;
+  })
+  .then((reloading) => (reloading ? undefined : startPlayBilling()))
+  .catch((e) => console.error('Glasslight billing', e));
 try {
   startLumenIntro();
 } catch (e) {

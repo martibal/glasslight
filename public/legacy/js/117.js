@@ -20,7 +20,7 @@ function blocked(b,on,i){
  return false
 }
 const offset=(f,m)=>f*140+m*80
-function read36(){try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}}
+function read36(){try{return window.glGeoBook?.read(key)??JSON.parse(localStorage.getItem(key))??{}}catch{return {}}}
 function next36(f,m){
  const a=offset(f,m),l=m?60:80,medals=read36().medals||{}
  for(let i=a;i<a+l;i++)if(!medals[i])return i
@@ -4523,7 +4523,7 @@ const p4SVG=k=>`<svg class="p4icon" width="24" height="24" viewBox="0 0 24 24" f
 
  const btn=(id,label,aria=label)=>'<button type="button" data-act="'+id+'" aria-label="'+aria+'">'+label+'</button>'
  let book={idx:0,saves:{},medals:{}},fail=false
- try{const x=JSON.parse(localStorage.getItem(key));if(x&&bank[x.idx]&&x.saves&&x.medals)book=x}catch{fail=true}
+ try{const x=window.glGeoBook?.read(key)??JSON.parse(localStorage.getItem(key));if(x&&bank[x.idx]&&x.saves&&x.medals)book=x}catch{fail=true}
  let b,s,zoom=false,tool=false,now=()=>performance.now(),start=null
  const q=a=>d.querySelector(a),button=id=>q('[data-act="'+id+'"]')
  const names=[t('Rosett','Rosette'),t('Bikube','Honeycomb'),'Möbius','Torus']
@@ -4590,7 +4590,7 @@ const p4SVG=k=>`<svg class="p4icon" width="24" height="24" viewBox="0 0 24 24" f
   e.preventDefault();e.stopImmediatePropagation();bg38.reset();window.glGeo46?.stopCel();present47();
  },true);
  const elapsed=()=>s.ms+(start===null?0:now()-start)
- function save(){if(start!==null){s.ms=elapsed();start=now()}try{localStorage.setItem(key,JSON.stringify(book))}catch{fail=true}}
+ function save(){if(start!==null){s.ms=elapsed();start=now()}try{localStorage.setItem(key,JSON.stringify(book))}catch{fail=true}window.glGeoBook?.commit(key,book)}
  function pause(){save();start=null}
  const vis=()=>{if(document.hidden)pause();else if(!choosing&&!s.done)start=now()}
  const tick=()=>{if(choosing)return;let sec=Math.floor(elapsed()/1000);q('time').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
@@ -4668,7 +4668,7 @@ const p4SVG=k=>`<svg class="p4icon" width="24" height="24" viewBox="0 0 24 24" f
   if(tool){if(!cross)s.x=[...s.x,i]}else s.on=on?s.on.filter(j=>j!==i):[...s.on,i]
   if(s.on.length===b.n*b.k){
    pause();s.done=true;book.resume37=null;const first37=!book.medals[book.idx];const medal=grade(b.n*b.k,s.p);book.medals[book.idx]=Math.max(book.medals[book.idx]||0,medal)
-   s.hist=[];s.reward=window.gl35award?.(book.idx,medal,b.pay)
+   s.hist=[];window.glGeoBook?.stage(key,book);s.reward=window.gl35award?.(book.idx,medal,b.pay)
    if(first37)(book.history??=[]).push({i:book.idx,k:b.k,ms:Math.round(s.ms),rank:medal,presses:s.p,zoom:s.zoom37||0,errors:s.err37||0})
    window.r31log?.({type:b.kind,chapter:b.ch,lights:b.k,level:b.pos,earned:s.reward,totalMs:Math.round(s.ms),presses:s.p,medal})
   }
