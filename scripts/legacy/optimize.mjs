@@ -16,6 +16,14 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const dataDir = join(root, 'public/legacy/data');
 const read = (p) => readFileSync(p, 'utf8');
 
+// T4.8: a patch must find its text exactly once; a second copy means the edit would land in the
+// wrong place, so the run stops instead.
+function once(s, from, label) {
+  const n = s.split(from).length - 1;
+  if (n !== 1) throw new Error(label + ': expected 1 match, found ' + n + ': ' + from.slice(0, 60));
+  return s;
+}
+
 function literalOf(file, name) {
   const s = read(file).trim();
   if (s.startsWith('/* split by scripts/legacy/optimize.mjs */')) return null; // already split (step 6)
@@ -57,7 +65,7 @@ function asJsonParse(name, value) {
     "const parts=[];for(let i=0;i<a.opus.length;i+=65536){const raw=atob(a.opus.slice(i,i+65536)),bytes=new Uint8Array(raw.length);for(let j=0;j<raw.length;j++)bytes[j]=raw.charCodeAt(j);parts.push(bytes);}musicURL116=URL.createObjectURL(new Blob(parts,{type:'audio/ogg; codecs=opus'}));";
   const byUrl = 'musicURL116=a.src;/* music is a file in media/music (scripts/legacy/optimize.mjs) */';
   if (s.includes(decode)) {
-    writeFileSync(core, s.replace(decode, byUrl));
+    writeFileSync(core, once(s, decode, 'playMusic107').replace(decode, byUrl));
     console.log('music: playMusic107 now plays by URL');
   } else if (!s.includes(byUrl)) {
     throw new Error('playMusic107 has changed; update scripts/legacy/optimize.mjs');
@@ -147,7 +155,7 @@ function literalEnd(s, start) {
   }
   const decode = 'const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));const p=ctx.decodeAudioData(bytes.buffer).then(';
   const byUrl = 'const p=fetch(data).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer();}).then(buf=>ctx.decodeAudioData(buf)).then(';
-  if (s.includes(decode)) s = s.replace(decode, byUrl);
+  if (s.includes(decode)) s = once(s, decode, 'gl20Decode').replace(decode, byUrl);
   else if (!s.includes(byUrl)) throw new Error('gl20Decode has changed; update scripts/legacy/optimize.mjs');
   writeFileSync(core, s);
   if (moved) console.log('sfx: ' + moved + ' samples moved to public/media/sfx');
@@ -293,7 +301,7 @@ const HINT_MODELS32=(()=>{
   const s = read(f);
   const hide = 'requestAnimationFrame(()=>{splash.hidden=true;});';
   const finish = 'requestAnimationFrame(()=>{if(window.glSplash)window.glSplash.finish();else splash.hidden=true;});';
-  if (s.includes(hide)) writeFileSync(f, s.replace(hide, finish));
+  if (s.includes(hide)) writeFileSync(f, once(s, hide, 'splash hide').replace(hide, finish));
   else if (!s.includes(finish)) throw new Error('102-glWelcomeV3Module.js: splash hide not found; update scripts/legacy/optimize.mjs');
 }
 
@@ -323,7 +331,7 @@ const HINT_MODELS32=(()=>{
   let changed = 0;
   for (const [from, to] of swaps) {
     if (s.includes(from)) {
-      s = s.replace(from, () => to);
+      s = once(s, from, '063.js economy formula').replace(from, () => to);
       changed++;
     } else if (!s.includes(to)) throw new Error('063.js: economy formula not found: ' + from.slice(0, 60));
   }
@@ -343,7 +351,7 @@ const HINT_MODELS32=(()=>{
     let changed = 0;
     for (const [from, to] of swaps) {
       if (s.includes(from)) {
-        s = s.replace(from, () => to);
+        s = once(s, from, file + ' receipt hook').replace(from, () => to);
         changed++;
       } else if (!s.includes(to)) throw new Error(file + ': receipt hook not found: ' + from.slice(0, 60));
     }
@@ -394,7 +402,7 @@ const HINT_MODELS32=(()=>{
     ],
   ]) {
     if (s.includes(from)) {
-      s = s.replace(from, () => to);
+      s = once(s, from, '063.js press hook').replace(from, () => to);
       changed++;
     } else if (!s.includes(to)) throw new Error('063.js: press hook not found: ' + from.slice(0, 60));
   }
@@ -1113,4 +1121,28 @@ const HINT_MODELS32=(()=>{
     }
   }
   if (n) console.log('economy and medals: ' + n + ' edits');
+}
+
+// 27. Rosett has one rule text (fase 4). The engine (function blocked in 117.js) lets the sectors
+//     wrap: the last sector touches the first, all the way round. The rules sheet said
+//     "over toppen", the board footer "rundt sirkelen"; both now say "rundt sirkelen".
+{
+  const f = join(root, 'public/legacy/js', '117.js');
+  let s = read(f);
+  const from = "t('Ett lys per ring, sektor og farge. Lys kan ikke berøre hverandre, heller ikke diagonalt over toppen.','One light per ring, sector and color. No touching, even diagonally across the top.')";
+  const to = "t('Ett lys per ring, sektor og farge. Lys kan ikke berøre hverandre, heller ikke diagonalt rundt sirkelen.','One light per ring, sector and color. Lights cannot touch, including diagonally around the circle.')";
+  if (!s.includes(to)) {
+    once(s, from, 'step 27 Rosett rule');
+    writeFileSync(f, s.replace(from, () => to));
+    console.log('Rosett: one rule text');
+  }
+}
+
+// T4.8: fingerprints of everything this script produces. scripts/legacy/check.mjs (run in CI)
+// compares them, so a hand edit to a generated file, or a step that changed nothing it should
+// have, shows up as a failed check instead of a silent difference.
+{
+  const { hashLegacy } = await import('./hashes.mjs');
+  writeFileSync(join(root, 'scripts/legacy/generated-hashes.json'), JSON.stringify(hashLegacy(root), null, 1) + '\n');
+  console.log('generated files: fingerprints written');
 }

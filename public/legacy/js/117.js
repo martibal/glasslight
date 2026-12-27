@@ -4528,7 +4528,7 @@ const p4SVG=k=>`<svg class="p4icon" width="24" height="24" viewBox="0 0 24 24" f
  const q=a=>d.querySelector(a),button=id=>q('[data-act="'+id+'"]')
  const names=[t('Rosett','Rosette'),t('Bikube','Honeycomb'),'Möbius','Torus']
  const rules=[
- t('Ett lys per ring, sektor og farge. Lys kan ikke berøre hverandre, heller ikke diagonalt over toppen.','One light per ring, sector and color. No touching, even diagonally across the top.'),
+ t('Ett lys per ring, sektor og farge. Lys kan ikke berøre hverandre, heller ikke diagonalt rundt sirkelen.','One light per ring, sector and color. Lights cannot touch, including diagonally around the circle.'),
  t('Ett lys per farge. Ingen to lys på samme rette linje i noen av de tre retningene.','One light per color. No two lights on the same straight line in any of the three directions.'),
  t('Ett lys per rad, kolonne og farge. Ingen berøring, heller ikke diagonalt. Sidekantene møtes ved like tall, i motsatt rekkefølge.','One light per row, column and color. No touching, even diagonally. Side edges meet at matching numbers in reverse order.'),
  t('Ett lys per rad, kolonne og farge. Ingen berøring, heller ikke diagonalt. Topp møter bunn og venstre møter høyre, også i hjørnene.','One light per row, column and color. No touching, even diagonally. Top meets bottom and left meets right, including corners.')]

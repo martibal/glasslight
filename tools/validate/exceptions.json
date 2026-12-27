@@ -1,0 +1,7 @@
+{
+ "note": "Brett som bryter en regel i fase 4 og venter på eiers beslutning. De står i docs/quality/boards.md og stopper ikke bygget. Alle andre brudd stopper bygget.",
+ "boards": {
+  "R4k2_cube_4_621f2318eb957fd2": "Kube To lys, kapittel 6, brett 10. Teknikkstigen med ett antakelsesnivå blir ikke ferdig. Byttes ut, eller en dypere teknikk godtas.",
+  "R4daily2_classic_10_a1c6d4d0243395c8": "Dagens To lys (Klassisk). Trenger den lange prøven, der blokksøket brukes inni antakelsen. Godtas eller byttes ut."
+ }
+}

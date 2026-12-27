@@ -45,6 +45,28 @@ jobs:
           path: dist/Glasslight.html
           retention-days: 14
 
+  # Fase 4: every board in the bank has exactly one solution, can be solved step by step with the
+  # approved techniques, is not a copy of another board, and follows the game's own rules
+  # (tools/validate/boards.py). Runs beside the other jobs on a standard runner.
+  boards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Board quality
+        run: python3 tools/validate/boards.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: board-metrics
+          path: |
+            tools/validate/metrics.json
+            docs/quality/boards.md
+          retention-days: 30
+
   # The browser tests, split in five parts that run at the same time, one test at a time in each
   # part (playwright.config.ts). Runners in a public repository are free.
   browser:
@@ -136,7 +158,7 @@ jobs:
 
   # The test APK goes out only when the checks, every browser test part and the Android build passed.
   publish:
-    needs: [checks, browser, android]
+    needs: [checks, boards, browser, android]
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 10

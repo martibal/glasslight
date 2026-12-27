@@ -31,7 +31,7 @@ Alle familier: ett lys per gruppe (rad, kolonne eller tilsvarende) og per farge.
 | Torus | Ett lys per rad, kolonne og farge. Ingen berøring, heller ikke diagonalt. Topp møter bunn og venstre møter høyre, også i hjørnene |
 | To lys (alle familier) | Som Ett lys, men to lys per gruppe og farge |
 
-Kjent avvik: Rosett har to ulike tekster i 117.js. Den ene sier «heller ikke diagonalt over toppen», den andre «heller ikke diagonalt rundt sirkelen». Hvilken som stemmer med regelmotoren, avgjøres i fase 4.
+Rosett: sektorene går rundt, så den siste sektoren berører den første, også diagonalt. Regelmotoren (function blocked i 117.js) gjør dette, og begge tekstene sier nå «heller ikke diagonalt rundt sirkelen» (fase 4, steg 27).
 
 ## 1. Medaljer
 
@@ -125,7 +125,6 @@ Ikke innført i koden ennå. Gjelder fra fase 1 er godkjent.
 
 - Om dobbel belønning i Mesterprøve gjelder grunnbeløp eller også bonuser.
 - Hvordan restart oppfører seg i geometri sammenlignet med de vanlige familiene. Kontrolleres i fase 3 (T3.6).
-- Hvilken av de to Rosett-tekstene som er riktig. Avgjøres i fase 4.
 
 Disse står som verifikasjonspunkter i fasene som er nevnt, og skal ikke glemmes.
 
@@ -135,3 +134,4 @@ Disse står som verifikasjonspunkter i fasene som er nevnt, og skal ikke glemmes
 | 27.12.2026 | 0 | T0.5 | Dokumentet godkjent og frosset |
 | 27.12.2026 | 1 | T1.1–T1.8 | Dagens hopper rett til telefonens dato (bare framover). Et daglig forsøk tilhører startdatoen og kan fullføres etter midnatt. Daglige forsøk lagres per dato. Gårsdagens uferdige forsøk kan fullføres etter omstart. Dagsskifte ved retur fra bakgrunn og ved midnatt. |
 | 27.12.2026 | 2 | T2.1–T2.13 | Geometri i hovedlagringen. Sikrere kopi på telefonen. De 65 utskiftede To lys-brettene har ny ID (nøkkel@2) og gir egne belønninger, gamle medaljer ligger i historikken. Er spillets dato etter telefonens, kan spilleren velge «Bruk telefonens dato» på Daglig-skjermen. |
+| 27.12.2026 | 4 | T4.1–T4.8 | Kvalitetskontroll av alle 3148 brett i CI (tools/validate/boards.py, rapport i docs/quality/boards.md). Spillets regler og kontrollens regler sammenlignes for alle familier. Rosett har én regeltekst: «heller ikke diagonalt rundt sirkelen». Byggestegene krever nøyaktig ett treff, og genererte filer har fingeravtrykk. |
