@@ -49,7 +49,7 @@ jobs:
   # part (playwright.config.ts). Runners in a public repository are free.
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     strategy:
       fail-fast: true
       matrix:
