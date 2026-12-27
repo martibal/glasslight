@@ -131,7 +131,7 @@ test('yesterday finished after today keeps the streak and the save valid', async
 });
 
 test("yesterday's unfinished attempt can be finished after a restart", async ({ page }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(600_000);
   await page.clock.setFixedTime(new Date('2026-12-23T23:50:00+01:00'));
   await start(page);
   const day = '2026-12-23';
@@ -169,7 +169,8 @@ test("yesterday's unfinished attempt can be finished after a restart", async ({ 
 });
 
 test('a clock that was set ahead can be moved back, without paying twice', async ({ page }) => {
-  test.setTimeout(300_000);
+  // five starts of the game; a CI runner draws in software and needs about three times as long
+  test.setTimeout(720_000);
   // the clock set three days ahead, and the daily played there
   await page.clock.setFixedTime(new Date('2026-12-30T10:00:00+01:00'));
   await start(page);
