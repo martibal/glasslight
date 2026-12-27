@@ -158,6 +158,22 @@ GPTs anbefalte utgangspunkt, til eiers vurdering: B1 én belønningsgivende sjan
 | T5.7 | Hjem viser én tydelig anbefalt neste handling. Hver familie forklarer sin unike regel i én setning. | Fra Hjem til riktig brett med få trykk, aldri til feil familie. |
 | T5.8 | Teknikker introduseres med øvingsbrett før de blir nødvendige. | Ingen brett krever en teknikk som ikke er introdusert. |
 
+| T5.9 | Økonomien balanseres etter kjøpekraften underveis, ikke etter overskuddet når alt innhold er løst (lagt til 27.12.2026). Simuleringen fra T3.9 utvides med kjøpekraft etter 3, 10, 25, 50, 100, 200 og 500 løste brett per profil, i den rekkefølgen anbefalt reise faktisk gir: hva spilleren har råd til i Atelier, når det første kosmetiske kjøpet blir mulig, hvor mange varer som gjenstår, og hva en frivillig reklame og en lumenpakke er verdt i forhold. Spilletid kobles på først når den er målt (T5.10), aldri fra estimater per brett. E1.3 beholdes uendret til eier har et bedre beslutningsgrunnlag. | Rapport per profil og brettintervall i docs/economy. Eier godkjenner designmålene under. |
+| T5.10 | Målt spilletid: appen registrerer lokalt aktiv spilletid, fullførte brett og opptjent og brukt lumen, og kan dele det som tekst (samme kanal som målevisningen T0.2). Ingen skjult innsamling. Etter lansering brukes median og gjennomsnitt fra frivillig delte data, slik at noen få svært aktive spillere ikke forvrenger bildet. | Eksporten finnes. Personvernsiden beskriver den. |
+
+**Foreløpige designmål for økonomien (T5.9, kalibreres):**
+
+| Samlet spilletid | Ønsket opplevelse |
+|---|---|
+| 5 min | Setter pris på de første belønningene |
+| 15–30 min | Nærmer seg eller har råd til første interessante vare |
+| 1 time | Kan gjøre flere meningsfulle valg |
+| 3 timer | Bygger en personlig visuell stil |
+| 10 timer | Har fortsatt attraktive varer å jobbe mot |
+| 25 timer | Merker tydelig verdi av å spille lenge |
+
+Prioritet: kjøpekraft de første 30–60 minuttene er kritisk. Balansen mellom familiene, verdien av reklame og kjøp og progresjonen de første 10 timene er høy. Overskuddet etter hele kampanjen er lavere.
+
 **Målemodell for T5.1 (utgangspunkt):**
 
 | Mål | Definisjon |
