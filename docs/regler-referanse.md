@@ -133,3 +133,4 @@ Disse står som verifikasjonspunkter i fasene som er nevnt, og skal ikke glemmes
 | Dato | Fase | Krav | Endring |
 |---|---|---|---|
 | 27.12.2026 | 0 | T0.5 | Dokumentet godkjent og frosset |
+| 27.12.2026 | 1 | T1.1–T1.8 | Dagens hopper rett til telefonens dato (bare framover). Et daglig forsøk tilhører startdatoen og kan fullføres etter midnatt. Daglige forsøk lagres per dato. Gårsdagens uferdige forsøk kan fullføres etter omstart. Dagsskifte ved retur fra bakgrunn og ved midnatt. |

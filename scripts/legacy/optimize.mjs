@@ -875,3 +875,57 @@ const HINT_MODELS32=(()=>{
     console.log('about: build identity and measurement view, ' + n + ' edits');
   }
 }
+
+// 22. Dagens date (docs/kravspesifikasjon.md fase 1, T1.1–T1.8, B1, B1b).
+//  a) The date only moves forward, but straight to the phone's date however long the player was
+//     away. It used to move one day per start, so after a week away the player met an old board.
+//     A clock set back gives neither a new board nor a new reward (the save rules need it).
+//  b) A daily attempt belongs to the date it was started on: entry records that date, and the
+//     settlement pays for it as long as it is not after today and was not paid before. A board
+//     started at 23.58 and solved at 00.03 pays for the day before.
+//  c) Daily attempts are stored per date (daily:<date>:<key>), so the same board in a later round
+//     of the rotation starts fresh. An attempt in progress under the old name moves over once.
+//  d) Yesterday's unfinished official attempt can be resumed after a restart (glDailyResumable).
+//  e) The streak counts a late finish of yesterday without breaking or counting twice.
+{
+  const f = join(root, 'public/legacy/js', '063.js');
+  let s = read(f);
+  const edits = [
+    [
+      'const day=(old,now)=>!validDay(old)?now:now<=old?old:now>date(old,1)?date(old,1):now;',
+      'const day=(old,now)=>!validDay(old)?now:!validDay(now)||now<=old?old:now;',
+    ],
+    ["(mode==='daily2'&&(!dailyOpen(e)||d!==e.lastDay||k!==dailyTwoKey(d)))", "(mode==='daily2'&&(!dailyOpen(e)||!validDay(d)||d>e.lastDay||k!==dailyTwoKey(d)))"],
+    ['if(daily23&&(d!==e.lastDay||record23||', 'if(daily23&&(!validDay(d)||d>e.lastDay||record23||'],
+    ["if(['daily','daily2'].includes(mode)&&d===e.lastDay){", "if(['daily','daily2'].includes(mode)&&validDay(d)&&d<=e.lastDay){"],
+    [
+      'function streak(e,d){if(e.lastDaily===d)return e.streak;',
+      "function streak(e,d){if(e.lastDaily===d)return e.streak;if(e.lastDaily&&d<e.lastDaily){const has=x=>!!e.daily[x]||!!e.daily2?.[x];let run=0;for(let x=e.lastDaily;has(x);x=date(x,-1))run++;e.streak=Math.max(e.streak,run);return e.streak;}",
+    ],
+    [
+      "gl27Mode=m;gl27ModeDay=req.day;a5DailySession=m==='daily'?{key:k,day:e.lastDay}:null;",
+      "gl27Mode=m;gl27ModeDay=req.day??(m==='daily'||m==='daily2'?e.lastDay:null);a5DailySession=m==='daily'?{key:k,day:gl27ModeDay}:null;",
+    ],
+    ["if(['master','daily','archive','daily2','archive2'].includes(m))gl27Attach(k,m,req.day);", "if(['master','daily','archive','daily2','archive2'].includes(m))gl27Attach(k,m,gl27ModeDay);"],
+    ["m==='daily'?k===gl27DailyKey(e.lastDay):", "m==='daily'?(req.day&&req.day<e.lastDay?glDailyResumable(req.day)===k:k===gl27DailyKey(e.lastDay)):"],
+    [
+      "function gl27Attach(k,m,d){const e=gl27E(),id=m+':'+(d?d+':':'')+k;gl27Special={k,id,ordinary:save35.attempts[k],had:Object.hasOwn(save35.attempts,k)};if(e.modeAttempts[id])",
+      "function gl27Attach(k,m,d){const e=gl27E(),id=m+':'+(d?d+':':'')+k;if(m==='daily'&&d===e.lastDay&&!e.modeAttempts[id]&&e.modeAttempts['daily:'+k]&&!e.modeAttempts['daily:'+k].finished){e.modeAttempts[id]=e.modeAttempts['daily:'+k];delete e.modeAttempts['daily:'+k];}gl27Special={k,id,ordinary:save35.attempts[k],had:Object.hasOwn(save35.attempts,k)};if(e.modeAttempts[id])",
+    ],
+    [
+      "function gl27Enter(k,mode='normal',day=null){",
+      "function glDailyResumable(d){const e=gl27E();if(!d||d!==G13.date(e.lastDay,-1)||e.daily[d])return null;const k=gl27DailyKey(d),a=e.modeAttempts['daily:'+d+':'+k];return a&&!a.finished&&(a.presses>0||a.hints>0||(a.revealed||[]).length>0)?k:null;} window.glDailyResumable=glDailyResumable; function gl27Enter(k,mode='normal',day=null){",
+    ],
+  ];
+  let n = 0;
+  for (const [from, to] of edits) {
+    if (s.includes(to)) continue;
+    if (s.split(from).length !== 2) throw new Error('step 22 hook not found once: ' + from.slice(0, 60));
+    s = s.replace(from, to);
+    n++;
+  }
+  if (n) {
+    writeFileSync(f, s);
+    console.log('daily date: ' + n + ' edits');
+  }
+}
