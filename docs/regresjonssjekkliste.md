@@ -1,9 +1,9 @@
 # Regresjonssjekkliste for test-APK (T0.6)
 
-Kjøres på S24 for hvert nytt test-bygg. Samme liste sendes til de som tester på egne telefoner. Skriv ned bygg og commit fra Innstillinger, Om Glasslight, før du starter.
+Kjøres på S24 for hvert nytt test-bygg. Samme liste sendes til de som tester på egne telefoner. Skriv ned bygg og commit fra Profil (personikonet øverst til høyre på Hjem), Om og kontakt, før du starter.
 
 ## Før du starter
-1. Åpne Innstillinger, Om Glasslight. Noter versjon og commit.
+1. Trykk personikonet øverst til høyre på Hjem, bla ned og åpne Om og kontakt. Noter versjon og commit.
 2. Hold fingeren på versjonslinjen til Måling åpnes. Trykk Slå på måling hvis den er av.
 
 ## Spill

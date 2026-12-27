@@ -1,6 +1,6 @@
 // Hidden measurement view (kravspesifikasjon T0.1 and T0.2).
 //
-// Under Innstillinger, Om Glasslight, the version line shows the version, the commit and the
+// Under Profil, Om og kontakt (the person icon at the top right of Home), the version line shows the version, the commit and the
 // build number. A long press on it opens this view. When measuring is on, the game records, for
 // each board and for the menus between them:
 //   - drawn frames per second and the time between frames while the player uses the screen
