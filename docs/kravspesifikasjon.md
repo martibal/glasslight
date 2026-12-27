@@ -1,0 +1,255 @@
+# Glasslight – kravspesifikasjon og plan
+
+**Grunnlag:** revisjon av commit 538db0a, Claudes reviderte rapport og GPTs andregranskning
+**Dato:** 27.12.2026
+**Versjon:** 2.1, låst 27.12.2026 som styrende kravspesifikasjon. Faglig godkjent av GPT. Endringer krever eiers godkjenning.
+**Arbeidsnavn:** Glasslight (endelig navn velges i fase 8)
+
+## 1. Rammer
+
+Gjelder alle krav i dokumentet.
+
+- **R1 Ingen ekstra kostnader.** Ingen server, ingen betalt tjeneste, bare standard GitHub-runnere i offentlig repo.
+- **R2 Alt bygges og testes i CI.** Eier jobber bare fra telefon. Hvert krav verifiseres med automatisk test i CI, med kontroll på S24 via test-APK, eller med begge.
+- **R3 Ingen omskriving.** Kode som fungerer, erstattes bare når endringen gir en konkret og dokumentert forbedring. Godkjente menyer, grafikk og lyd gjenoppfinnes ikke. Legacy-kode røres bare der et krav i dette dokumentet krever det.
+- **R4 Én sannhetskilde for økonomi.** Priser og belønninger finnes bare i src/economy/config.json. Genererte filer redigeres aldri direkte.
+- **R5 Norsk først, engelsk deretter.** All ny tekst finnes på begge språk.
+- **R6 Utkast før implementering.** Hver fase starter med et utkast som eier godkjenner.
+- **R7 Små leveranser.** Én fase kan deles i flere PR-er. Hver PR testes på telefon før neste starter.
+- **R8 Regresjon i hver fase.** Ytelse og eksisterende funksjon testes i hver fase mot referansemålingene fra fase 0, ikke bare til slutt.
+- **R9 Visuell regresjon.** Ved hver endring som berører rendering eller fullføring tas seks skjermbilder på S24: flatt brett og flersidet lanterne, hver under aktivt spill, på fullføringseffektens høyeste punkt og med resultatarket åpent. Kontroll: glasset beholder dybde, refleksjon og glans, regionfargene er tydelig adskilt, ingen hvitklipping, hele objektet er synlig, kameraet flyttes ikke, fullføringseffekten gjør ikke brettet flatt, og den godkjente CP06-grafikken er bevart. Nye geometrifamilier tas med når de berøres.
+
+### Arbeidsprinsipper
+
+Dokumentet er felles sannhetskilde for GPT og Claude.
+- Ingen utvidelse av omfang uten eiers godkjenning.
+- Ingen endring i godkjent funksjonalitet uten dokumentert behov.
+- Ingen merge til main uten eiers uttrykkelige godkjenning.
+- Ingen fase er ferdig før akseptansekriteriene er verifisert.
+- Detaljer som avklares underveis, føres inn som presiseringer med dato, ikke som ny revisjon.
+
+## 2. Definisjon av «teknisk ferdig»
+
+Spillet er teknisk ferdig når fase 0–7 er godkjent. Da gjelder:
+- Alle krav i fase 0–7 er bestått.
+- CI er grønn på referansecommit.
+- Ingen kjente feil med datatap, kjøp, låsing eller krasj er åpne.
+- Spillnavn, valutanavn og app-ID kan byttes uten kodeendring utover én konfigurasjonsfil og tekstfilene (krav T7.6).
+- Betalingskoden er ferdig og testet med simulert Google Play. Det eneste som gjenstår er verifisering mot ekte Play i fase 9.
+
+Fase 8 og 9 inneholder bare navn og Play-butikk. Feil som eventuelt dukker opp i ekte Play-test i fase 9, rettes som egne feilrettinger, uten nye funksjoner.
+
+## 3. Eierbeslutninger og når de trengs
+
+| Nr | Beslutning | Må være tatt før |
+|---|---|---|
+| B1 | Betyr «én sjanse» i Dagens én belønning, eller ingen ny runde i det hele tatt? | Fase 1 |
+| B2 | Skal dagens økonomimodell E1.3 beholdes, eller erstattes av E3? | Fase 3 |
+| B3 | Kan To lys-brett kreve motsigelsesbevis (prøve et lys og se at det fører til en umulighet)? | Fase 4 |
+| B4 | Skal dine egne løsetider brukes som grov kontroll av vanskelighetsrekkefølgen? | Fase 5 |
+| B5 | Spillnavn, og om valutanavnet lumen skal byttes | Fase 8 |
+| B6 | Ja til at opplastingsnøkkelen (keystore) settes som GitHub-hemmelighet | Fase 9 |
+| B7 | Hvordan håndteres et forbrukt Play-kjøp hvis både telefonens lagring og sikkerhetskopien er tapt? (manuell kompensasjon, eller ingen) | Fase 6 |
+
+GPTs anbefalte utgangspunkt, til eiers vurdering: B1 én belønningsgivende sjanse, senere runder er øving uten belønning. B2 behold E1.3 til E3 er simulert og vist bedre. B3 tillat indirekte deduksjoner som kan gjøres i hodet uten vilkårlig gjetting. B4 ja, som sekundær kontroll, aldri i medaljeberegning. B5 avgjøres i fase 8, lumen kan beholdes inntil videre. B6 avgjøres i fase 9.
+
+## 4. Teknisk utvikling
+
+### Fase 0 – Referansebygg og måleverktøy
+
+**Mål:** Et målt utgangspunkt før første kodeendring, slik at regresjoner kan oppdages.
+
+| ID | Krav | Akseptanse |
+|---|---|---|
+| T0.1 | Commit-SHA og versjon vises i innstillinger. (Flyttet fra T7.7.) | Synlig i test-APK. |
+| T0.2 | Skjult diagnosevisning som måler FPS, median og p95 bildetid, tid fra start til meny, tid fra valg av brett til spillbart, og aktiv grafikkprofil. Resultatet kan eksporteres. (Flyttet fra T7.1.) | Visningen finnes og eksporterer. |
+| T0.3 | Referansemålinger på S24 for flatt brett, flersidet lanterne og en geometri. | Målinger lagret i docs, knyttet til commit-SHA. |
+| T0.4 | De seks referanseskjermbildene etter R9 tas og lagres. | Bildene ligger i docs, knyttet til commit-SHA. |
+| T0.5 | Gjeldende spilleregler dokumenteres som referanse: medaljeregler (T3.7), avsløring, restart, Dagens, arkiv og Mesterprøve. | Dokument godkjent av eier. |
+| T0.6 | Fast regresjonssjekkliste for S24 og testernes telefoner. | Sjekkliste godkjent av eier. |
+
+**Godkjenning:** referansemålinger og skjermbilder fra S24 er dokumentert før fase 1 starter.
+
+### Fase 1 – Dagens dato
+
+**Mål:** Dagens viser alltid riktig dag. Fravær påvirker aldri permanent fremgang, tidligere opptjente belønninger eller tilgang til dagens oppgave. Det eneste fravær kan koste er en aktiv rekke, og frysing beskytter den.
+
+| ID | Krav | Akseptanse |
+|---|---|---|
+| T1.1 | Dagens bruker ekte lokal dato. Dagens hopper fram til riktig dag uansett hvor lenge spilleren har vært borte. | Borte 1, 7 og 30 dager gir dagens dato ved neste åpning. |
+| T1.2 | Dagens følger telefonens dato, også bakover. Retten til belønning registreres per dato og per modus, så Ett lys og To lys på samme dato er hver sin belønning, og en dato og modus som allerede er belønnet, gir aldri ny belønning. Rekken regnes fra belønnede datoer som ikke ligger etter dagens dato. Datoer belønnet mens klokka sto for langt fram, beholder lumen, men teller ikke i rekken før den faktiske datoen er nådd. | Klokke stilt tilbake gir ingen ny belønning. Klokke stilt langt fram ved et uhell og så tilbake, gir riktig Dagens igjen uten at spilleren sitter fast. |
+| T1.3 | Dagsskifte sjekkes ved oppstart, ved retur fra bakgrunn og ved midnatt mens appen er åpen. | Appen åpen over midnatt viser ny Dagens etter midnatt. |
+| T1.4 | Et påbegynt Dagens-forsøk tilhører datoen det ble startet på. | Startet 23.58 og løst 00.03 gir full belønning for gårsdagen. |
+| T1.5 | Samme dato kan bare gi belønning én gang. | Ny runde på samme dato gir ikke ny belønning. Gjelder etter B1. |
+| T1.8 | Fravær fjerner aldri medaljer, lumen, kjøpte rettigheter eller tilgang til dagens oppgave. | Test med 1, 7 og 30 dager borte. |
+| T1.6 | Rekken (streak) regnes fra faktiske datoer, og frysing brukes riktig. | 1 dag borte holder rekken, 2 dager borte bruker én frysing, flere dager uten frysing nullstiller. |
+| T1.7 | Arkivet bruker samme datoregel. | Arkivdager vises med riktige datoer etter fravær. |
+
+**Verifisering:** CI-tester for alle rader, inkludert sommertid, tidssoneskifte og dato stilt fram og så tilbake. S24: åpne appen etter at datoen er endret på telefonen.
+
+### Fase 2 – Lagring og gjenoppretting
+
+**Mål:** All fremgang lagres ett sted og overlever avbrudd, eksport og gjenoppretting.
+
+| ID | Krav | Akseptanse |
+|---|---|---|
+| T2.1 | Geometrifremgang (medaljer, forsøk, åpne kapitler, historikk) ligger i hovedprofilen save35. | Ingen fremgang lagres bare i Glasslight.Geo36. |
+| T2.2 | Geometrifeltet tas eksplisitt med i validering (validSave35), normalisering, eksport, import, gjenoppretting og speil. | Eksport og import på tom installasjon gir identisk geometrifremgang. |
+| T2.3 | Eksisterende Geo36-data migreres én gang. Saldo endres ikke. Gammel nøkkel beholdes til migreringen er bekreftet. | Profil med gammel Geo36 gir samme medaljer og saldo etter oppgradering. |
+| T2.4 | Medalje, forsøk og utbetaling for geometri lagres i samme skriving. Resultatet vises først når lagringen er bekreftet. | Simulert lagringsfeil gir enten full før-tilstand eller full etter-tilstand, aldri medalje uten lumen. |
+| T2.5 | Mislykket utbetaling prøves på nytt automatisk uten at brettet må løses igjen, og uten dobbel utbetaling. | Feil ved første forsøk gir riktig lumen ved neste oppstart, én gang. |
+| T2.6 | Lagringsspeilet skriver én gang om gangen (kø), med stigende revisjonsnummer, via midlertidig fil og navnebytte. | Parallelle lagringer gir aldri eldre revisjon på disk. |
+| T2.7 | Speilet tar også med profiler uten transaksjoner. | En ny spiller som har spilt uten å tjene eller bruke lumen, gjenopprettes. |
+| T2.8 | Når speil og hovedprofil er uenige, velges nyeste gyldige revisjon etter en fast regel. Er de i konflikt, tilbys gjenoppretting, ingen stille overskriving. | Test med eldre hovedprofil og nyere speil gir riktig valg. |
+| T2.9 | Oppstart har fast rekkefølge: gjenopprett, valider, migrer, start betaling, vis meny. | Forsinket fillesing i test gir ingen tap av profil eller kjøp. |
+| T2.10 | De 65 To lys-brettene med ny layout under gamle nøkler får nye ID-er etter T2.11. Gamle forsøk med lys som ikke passer ny layout, nullstilles. Gamle medaljer og opptjente lumen beholdes i historikken etter T2.12. Når en gammel profil ikke viser hvilken brettversjon medaljen ble tatt på, regnes medaljen som tatt på den gamle versjonen. Ingen historiske data konstrueres, og ingen opptjente lumen trekkes. | Testprofil med lys og medaljer på alle 65 nøkler oppgraderes uten feil. |
+| T2.11 | Hvert unike puslespill har en uforanderlig ID og et innholdsfingeravtrykk (regioner og løsningsbetingelser). Kapittelplass lagres separat. Flytting til annet kapittel eller kosmetisk fargeendring beholder ID. Endret regioninndeling eller endrede betingelser gir ny ID. Eksisterende nøkler beholdes som ID for brett som ikke er endret. | CI avviser et brett med endret fingeravtrykk under gammel ID. |
+| T2.12 | Fjernede eller erstattede brett beholder sin historikk. Gamle medaljer og opptjente lumen beholdes i historikken, men et nytt brett registreres aldri som løst på grunn av en gammel medalje. Kjøpte rettigheter forsvinner aldri. | Test med fjernet og erstattet brett. |
+
+**Verifisering:** CI-tester for alle rader. S24: eksporter fra én installasjon, importer på ny.
+
+### Fase 3 – Økonomi
+
+**Mål:** Samme økonomiregler overalt, alle tall fra config.json.
+
+| ID | Krav | Akseptanse |
+|---|---|---|
+| T3.1 | Geometribelønning bruker samme andeler (bronse, sølv, gull) og samme avrunding som de andre familiene, hentet fra config og økonomimotoren. | Test sammenligner utbetaling for alle familier og medaljer mot config. |
+| T3.2 | Fortsett-prisen i Mesterprøve (40) flyttes til config.json uten å endre beløpet. | Ingen tallet 40 som pris i 063.js. |
+| T3.3 | Reserveprisen 320 for To lys i geoAccess.ts fjernes. | Pris vises fra config, eller kjøpet er skjult hvis config mangler. |
+| T3.4 | Saldosjekken «under 10» i avslør-kjøpet erstattes med faktisk pris fra config. | Avslør kan ikke startes med saldo under prisen. |
+| T3.5 | Alle kjøpsflater viser priser fra én produktkatalog. Utgåtte produkter fjernes. | Test sammenligner hver synlig pris i appen med config. |
+| T3.6 | Et kjøpt avslørt lys begrenser medaljen til maks sølv i det aktuelle forsøket, i alle familier og i modusene normal, Dagens, arkiv og geometri. Restart nullstiller avslørte lys, men taket beholdes. Mesterprøve har fortsatt ingen avsløring (sperret i dag, skal ikke innføres). | Matrisetest over alle familier og moduser. Avslør er utilgjengelig i Mesterprøve. |
+| T3.7 | Medaljeregelen er lik i alle familier. Tellende trykk: plassere lys 1, fjerne lys 1, angre lyshandling 1, ugyldig lysplassering 1. Sette eller fjerne kryss 0, angre kryss 0, rotasjon 0, zoom 0, bytte side 0. Med N lys i løsningen: gull ved høyst N + ⌊N/10⌋ tellende trykk, sølv ved høyst N + maks(2, ⌈N × 0,25⌉), bronse ved fullført brett. Restart nullstiller ikke antall tellende trykk. Formelen finnes i dag som pressLimits i 063.js og grade i 117.js, og skal ligge ett sted. | Matrisetest over alle familier. Én felles funksjon for grensene. |
+| T3.8 | Kvitteringen viser grunnbeløp, tidligere medalje, oppgradering, bonus, total og saldoendring. Ved forbedring står «oppgradering fra sølv til gull». | Sum i kvittering er lik bokført endring, også for geometri og feiltilstand. |
+| T3.9 | Simulering av bronse-, sølv- og gullspiller med 5–10 minutter per dag viser at hele kampanjen kan fullføres uten kjøp, og at det ikke oppstår stopp i opptjening. | Simuleringsrapport i CI. Gjelder etter B2. |
+| T3.10 | Opptjent og kjøpt valuta skilles i journalen. | Hver transaksjon har type opptjent eller kjøpt. |
+
+### Fase 4 – Brettkvalitet
+
+**Mål:** Hvert aktive brett er riktig, unikt og oppfyller symmetrikravene. Kontrolleres automatisk.
+
+| ID | Krav | Akseptanse |
+|---|---|---|
+| T4.1 | Egen valideringsjobb i CI kjører på hele aktive brettbank ved hver endring. | Jobben finnes og blokkerer publisering ved feil. |
+| T4.2 | Hvert brett har nøyaktig én løsning, kontrollert av en løser som teller opp til to løsninger. | 100 % av aktive brett. |
+| T4.3 | Hvert brett kan løses deduktivt med godkjente teknikker, uten tilgang til fasit. Høyeste teknikk lagres per brett. | 100 % av aktive brett. Grensen settes etter B3. |
+| T4.4 | Regelmotoren i spillet og løseren er enige om naboskap for alle familier (kanter, wrap, hull, Bikube og 3D-flater). | Test sammenligner naboskap for alle familier. |
+| T4.5 | Ingen identiske brett, heller ikke forkledd med andre farger, rotasjon eller speiling. | Fingeravtrykk gir 0 duplikater. |
+| T4.6 | Maks to brett i samme symmetriklasse per kapittel, og aldri to fra samme klasse på rad. | Kontroll i CI for alle rotasjonsfamilier. |
+| T4.7 | Ingen ugyldige regionsett. | Kontroll i CI. |
+| T4.8 | Steg i optimize.mjs sjekker forventet antall treff, også økonomisteget. CI lagrer hash av genererte data og avviser avvik. | To rene bygg gir identisk hash. |
+
+### Fase 5 – Vanskelighet og første økt
+
+**Mål:** En slak trapp med små pusterom, og en første økt som lærer regelen uten hjelp.
+
+| ID | Krav | Akseptanse |
+|---|---|---|
+| T5.1 | Vanskelighetsmodellen beregner disse målene for hvert brett (se tabell under T5.8). Målene beregnes dynamisk gjennom hele løsningen, ikke bare ved start, fordi en region endrer logisk verdi når kandidater fjernes. | Modellen rangerer et brett med regioner på én akse som lettere enn et like stort brett med regioner over flere akser, når øvrige faktorer er like. |
+| T5.1b | Ingen vekter fastsettes før målene er beregnet for hele brettbanken og fordelingen er analysert. | Fordelingsrapport for hele banken godkjent av eier før vekter settes. |
+| T5.2 | Vanskelighet lagres på tre akser: logikk, arbeidsmengde og orientering. | Alle aktive brett har tre verdier i katalogen. |
+| T5.3 | Kapitler sorteres etter logikk, ikke bare størrelse. Etter analysen i T5.1b fastsetter eier tallgrenser for: største økning mellom kapitler, minste økning over flere kapitler, største andel trivielle brett, største andel svært krevende brett, antall planlagte pusterom og tillatt variasjon i et kapittel. | Rapport per familie med median, p10 og p90 per kapittel. Alle kapitler innenfor grensene. |
+| T5.4 | Flate kapitler fylles eller erstattes med brett som gir ny logikk. | Andel trivielle regionsett per kapittel under en grense eier godkjenner. |
+| T5.5 | Eiers egne løsetider, trykk og feil (lagret i historikken) brukes til å fange åpenbare feilrangeringer, aldri som fasit. | Gjelder etter B4. |
+| T5.6 | Første økt på ny installasjon: velkomst, første 4x4, markert lys, regel for rader og farger, første selvstendige brett, første lumen og første nyttige bruk. Én ny regel om gangen. | Automatisk flyttest fra installasjon til første kjøp. S24-test på ny installasjon. |
+| T5.7 | Hjem viser én tydelig anbefalt neste handling. Hver familie forklarer sin unike regel i én setning. | Fra Hjem til riktig brett med få trykk, aldri til feil familie. |
+| T5.8 | Teknikker introduseres med øvingsbrett før de blir nødvendige. | Ingen brett krever en teknikk som ikke er introdusert. |
+
+**Målemodell for T5.1 (utgangspunkt):**
+
+| Mål | Definisjon |
+|---|---|
+| Enkeltruteandel | Regioner med én rute delt på antall regioner (Ett lys) |
+| Direkte løselige regioner | Andel regioner der kvoten tvinger alle gjenværende kandidater |
+| Akselåsingsandel | Andel regioner der gjenværende kandidater ligger på én akse med tilsvarende kvote |
+| Flerakseandel | Andel regioner som ikke er akselåst |
+| Gjennomsnittlig aksespenn | Antall akser regionene dekker |
+| Enkel løsningsandel | Andel lys som kan utledes med de enkleste teknikkene |
+| Flaskehalser | Antall ganger enkle teknikker er uttømt før neste avanserte slutning |
+| Deduksjonsdybde | Lengste kjede av avhengige slutninger |
+| Avanserte slutninger | Antall avanserte slutninger per lys |
+| Kandidatkonfigurasjoner | Antall gyldige kombinasjoner av lys per gruppe (særlig To lys) |
+| Høyeste teknikknivå | Mest avanserte teknikk som trengs |
+
+### Fase 6 – Betaling (kode)
+
+**Mål:** Kjøp med ekte penger gir nøyaktig én tildeling, også ved avbrudd. Alt bygges og testes her med simulert Google Play. Verifisering mot ekte Play skjer i fase 9.
+
+| ID | Krav | Akseptanse |
+|---|---|---|
+| T6.1 | Varig kjøpsjournal på telefonen, i native fil. Skrivingen kan være asynkron, men kjøpet forbrukes i Play først når journalen er bekreftet lagret. | Prosessdød etter journal, før forbruk, gir riktig tildeling ved neste oppstart. |
+| T6.2 | Full purchaseToken brukes som nøkkel, ikke de første 48 tegnene. | Kode og test. |
+| T6.3 | Én felles vei for kjøpssvar og lytter, slik at samme kjøp aldri krediteres to ganger. | Duplikat-hendelse i test gir én tildeling. |
+| T6.4 | Tilstander: henter, venter, betalt men ikke kreditert, kreditert, forbruker, fullført, kan prøves igjen, kansellert. | Hver tilstand har test. |
+| T6.5 | Avstemming mot Play ved oppstart og ved retur fra bakgrunn. | Simulert kjøp fullført mens appen var i bakgrunnen, krediteres ved retur. |
+| T6.6 | Teksten «Kontrollerer kjøpet» vises når status er ukjent, i stedet for «Ingenting er trukket». | Tekst på norsk og engelsk. |
+| T6.7 | Butikken vises ikke før profilen er gjenopprettet (se T2.9). | Test med forsinket profil. |
+| T6.8 | Feil ved henting av produkter skjuler ikke alt stille. Spilleren ser at butikken ikke er tilgjengelig. | Test med feilende produktliste. |
+| T6.9 | Refusjon endrer aldri opptjente lumen eller spillfremgang. | Policy i kode og dokument. |
+| T6.10 | Gjelder bare hvis B7 velger manuell kompensasjon. Supportrutine: en kode knyttet til ett bestemt kjøp, for manuell kompensasjon. Aldri en generell kode. Begrensning: uten server kan det ikke garanteres at koden bare brukes én gang på tvers av flere telefoner eller reinstallasjoner. Dette dokumenteres. | Koden gjelder bare for det kjøpet, og kan bare løses inn én gang per profil. |
+| T6.11 | Innholdet avhenger av B7. Kjent begrensning dokumenteres: hvis både telefonens lagring og sikkerhetskopien går tapt etter forbruk, kan kjøpet ikke gjenopprettes automatisk. Om det tilbys manuell kompensasjon (T6.10), bestemmes av B7. Dokumentet lover ikke kompensasjon før B7 er tatt. | Tekst i personvern- og supportside. |
+
+**Verifisering:** CI med simulert billing for avbrutt, ventende, kansellert, allerede eid, offline, duplikat og prosessdød.
+
+### Fase 7 – Produksjonskvalitet
+
+**Mål:** Stabilt, raskt og lesbart på telefon, og klart for navnebytte uten kodeendring.
+
+| ID | Krav | Akseptanse |
+|---|---|---|
+| T7.2 | Ytelsesmål målt med T0.2 på S24 og testernes telefoner, og ikke dårligere enn referansen fra T0.3: p95 bildetid under 33 ms under spill, ingen synlig forsinkelse på trykk, ingen flimring. | Målt og godkjent av eier. |
+| T7.3 | WebGL-tap håndteres på alle canvas (hoved, geometri og forhåndsvisning). Fremgang lagres før gjenoppbygging. Gjentatt tap gir redusert grafikkprofil, ikke svart skjerm. | Test med tvunget tap. S24 og testerne bekrefter at flimmerproblemet er borte. |
+| T7.4 | Bildeplanleggeren respekterer kansellering og stopper all tegning når appen er skjult. | Ingen tegning i bakgrunnen. |
+| T7.5 | Hintdata som ikke brukes, fjernes. Data som trengs, lastes uten synkron forespørsel. | Ingen synkron XMLHttpRequest i bygget. |
+| T7.6 | Spillnavn, valutanavn og app-ID ligger bare i app.config.json og tekstfilene. Skriptet android:identity som app.config.json viser til, lages. | Søk i kildekoden finner ikke navnet hardkodet. Navnebytte i test-gren bygges uten andre endringer. |
+| T7.8 | Lokal feillogg som spilleren selv kan dele. Ingen kjøpstoken eller personopplysninger. | Logg kan eksporteres. |
+| T7.9 | Tilgjengelighet: alternativ markering av regioner for fargesvake, store tekster fungerer, trykkflater minst 44 dp, redusert bevegelse respekteres, haptikk uavhengig av lyd. | S24-test med stor skrift og fargefilter. |
+| T7.10 | Den dempede Original-paletten (minste fargeavstand 18,6) vurderes og godkjennes av eier. | Eier godkjenner på telefon. |
+| T7.11 | Full norsk og engelsk gjennomgang. Ingen tekst blandes, klippes eller splittes på en måte som bryter funksjon (dailyLook splitAction erstattes). | Flyttest på begge språk. |
+| T7.12 | Tilbakeknapp, Hjem og dialoger oppfører seg likt i alle familier. | Test over alle familier. |
+| T7.13 | Ingen vekst i lyttere, tidtakere eller observere etter 100 skjermbytter. lumenBalance-polling hvert 250 ms erstattes med hendelser. | Test i CI. |
+| T7.14 | Dagens To lys har innhold planlagt før rotasjonen på 365 dager går rundt. | Plan for dag 366 og videre er godkjent. |
+
+| T7.15 | Visuell gate etter R9 bestått mot referansebildene fra T0.4. | Eier godkjenner de seks bildene. |
+
+**Godkjenning av teknisk ferdig:** alle krav i fase 0–7 bestått, og eier godkjenner etter en full runde på S24.
+
+## 5. Navn og Play-butikk
+
+Starter først når spillet er teknisk ferdig.
+
+### Fase 8 – Navn
+
+| ID | Krav | Akseptanse |
+|---|---|---|
+| N8.1 | Kandidatliste med navn på ett til tre ord som ikke bygger på glass og lys som hovedidé. | Liste godkjent av eier. |
+| N8.2 | Hver kandidat sjekkes i Google Play, App Store, Steam, itch.io og GitHub. Eier søker selv i Play-butikken, fordi den ikke kan søkes automatisk. | Ingen spill med samme eller forvekslbart navn. |
+| N8.3 | Varemerkesjekk i Patentstyret og EUIPO. | Ingen kollisjon i klasse 9 og 41. |
+| N8.4 | Domene sjekket. | Ledig eller bevisst valgt alternativ. |
+| N8.5 | Navnet fungerer på norsk og engelsk og er lett å uttale. | Eier godkjenner. |
+| N8.6 | Eventuelt nytt valutanavn velges samtidig (B5). | Eier godkjenner. |
+| N8.7 | Navnet settes i app.config.json og tekstfilene (T7.6). | Bygget viser nytt navn overalt. Ingen andre kodeendringer. |
+
+### Fase 9 – Play-butikk
+
+| ID | Krav | Akseptanse |
+|---|---|---|
+| P9.1 | Endelig app-ID settes. Den kan aldri endres etter første opplasting. | Ikke com.example. |
+| P9.2 | Opplastingsnøkkel settes som GitHub-hemmelighet etter eiers uttrykkelige ja (B6). Signering skjer i beskyttet miljø, adskilt fra testbygg. | Signert AAB fra tagget commit. |
+| P9.3 | Ekte kontaktadresse i appen og personvernsiden. | Ingen example-adresser. |
+| P9.4 | Personvernside og datasikkerhetsskjema i Play stemmer med faktisk datamodell (offline, ingen sporing, lokal kjøpsjournal). | Eier godkjenner teksten. |
+| P9.5 | Butikkside på norsk og engelsk: kort og lang beskrivelse, ikon, skjermbilder og eventuelt video, tatt fra ekte mobilbygg. | Eier godkjenner. |
+| P9.6 | Produkter (lumenpakkene) opprettes i Play Console med samme produkt-ID som config. config.json bestemmer produkt-ID og antall lumen. Pengeprisen som vises til spilleren, kommer alltid fra Google Play, i lokal valuta. | Appen viser Play-prisen, og riktig antall lumen per pakke. |
+| P9.7 | Intern test med ekte kjøp. Forventet tildeling: bekreftet kjøp én, kansellert ingen, betaling venter ingen før bekreftelse, samme kjøp rapportert på nytt ingen ekstra, bekreftet kjøp etter gjenoppretting én totalt, feilet betaling ingen. Refusjon endrer ikke opptjente lumen (T6.9). | Alle tilfeller gir forventet tildeling. Feil rettes som feilrettinger. |
+| P9.8 | Lukket test med de som allerede har prøvd spillet, med diagnoseeksport (T0.2). | Ingen kritiske feil åpne. Ytelsesmål oppfylt. |
+| P9.9 | Produksjonsutgivelse. | Eiers endelige godkjenning. |
+
+## 6. Utenfor denne planen
+
+Tas bare når et konkret behov oppstår, etter R3:
+- Uttrekk av større legacy-domener og felles spillmotor for alle familier.
+- Én felles Three.js i stedet for to kopier.
+- Typesikkerhet rundt legacy-grensen.
+- Nye familier, nye brett utover T5.4 og nye kosmetiske varer.
+- Navngivning av lydfiler (tas helt til slutt, etter eiers ønske).
