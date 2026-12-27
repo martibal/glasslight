@@ -18,6 +18,7 @@
   "archive": 0.9,
   "minArchive": 10,
   "freeze": 100,
+  "masterContinue": 40,
   "reveal": 20,
   "twoLights": 600,
   "archivePacks": {

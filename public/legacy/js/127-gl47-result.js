@@ -137,7 +137,7 @@ gl33Settle=function(v,...args){
  const x=s.economy45||{},ctx=G13.at.get(boardKey),meta=G13.B.get(boardKey),table=table51(boardKey,save35.medals45?.[boardKey]);
  const f=ctx?.c.family??meta?.family??0,rank=x.attemptMedal||x.record?.medal||(table?s45Grade(table,s):'');
  const earned=s.replayed45?0:(x.earned||0);
- try{create(popup,popup,{family:f,two:f>=8&&f<16||!!glCP13IsTwo(),chapter:ctx?.c.chapter,board:ctx?ctx.i+1:0,rank,ms:s.time,presses:s.presses,hints:s.hints,reveals:s.reveals,perfect:table?.[5],gold:table?.[0],silver:table?.[4],noUpgrade:['daily','daily2','archive','archive2'].includes(x.mode),earned,base:s.replayed45?0:(x.baseEarned??earned),awards:s.replayed45?[]:(x.awards||[]),mode:x.mode},{
+ try{create(popup,popup,{family:f,two:f>=8&&f<16||!!glCP13IsTwo(),chapter:ctx?.c.chapter,board:ctx?ctx.i+1:0,rank,ms:s.time,presses:s.presses,hints:s.hints,reveals:s.reveals,perfect:table?.[5],gold:table?.[0],silver:table?.[4],noUpgrade:['daily','daily2','archive','archive2'].includes(x.mode),earned,base:s.replayed45?0:(x.baseEarned??earned),previous:x.previous||0,awards:s.replayed45?[]:(x.awards||[]),mode:x.mode},{
  next:()=>$('#nextBoard26').onclick(),again:()=>$('#playAgain').onclick(),home:()=>openHome35(),
  collapse:on=>gl33Collapse(on),resize:()=>{dirty=true;}
  });}catch(e){clear(popup);popup.classList.remove('gl47legacy');console.warn('Result fallback',e);}

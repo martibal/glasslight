@@ -153,8 +153,10 @@ export function chapterPrice(c: GeoChapter): number {
   return eco?.engine?.bundleAccessPrice(golds) ?? 0;
 }
 
-export function twoPrice(): number {
-  return (window as unknown as { GLEconomy?: { twoLights?: number } }).GLEconomy?.twoLights || 320;
+export function twoPrice(): number | null {
+  // no fallback number: without a price from config.json there is nothing to buy (T3.3)
+  const n = (window as unknown as { GLEconomy?: { twoLights?: number } }).GLEconomy?.twoLights;
+  return typeof n === 'number' && n > 0 ? n : null;
 }
 
 /** Buys with lumen after a confirmation. Resolves true when the purchase is saved. */

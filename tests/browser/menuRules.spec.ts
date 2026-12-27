@@ -23,6 +23,8 @@ test('prices come from the economy and tabs keep the margin', async ({ page }) =
   expect(rows[1]).toEqual(['Lås opp kapittel', 'Står på kapitlet']);
   expect(rows[2]).toEqual(['Spill arkivbrett', '90 % av gull']);
   expect(rows[3]).toEqual(['Rekkefrys', (await num(eco.freeze)) + ' lumen']);
+  // the Mesterprøve continue price comes from config.json too (T3.2)
+  expect(rows[4]).toEqual(['Fortsett i Mesterprøve', (await num(await js<number>(page, 'return GLEconomy.masterContinue'))) + ' lumen']);
   await js(page, "document.getElementById('glP32BPrices')?.close()");
 
   // the store row for board packs shows the real range

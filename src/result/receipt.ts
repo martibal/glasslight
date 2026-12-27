@@ -18,6 +18,8 @@ export interface ReceiptInput {
   base?: number;
   earned?: number;
   rank?: number | string;
+  /** the medal held before this solve, 0 for none */
+  previous?: number;
   mode?: string;
   awards?: Award[];
 }
@@ -45,6 +47,7 @@ const MEDAL: Record<Lang, string[]> = {
 const T = {
   nb: {
     board: (medal: string) => (medal ? `for ${medal} på dette brettet` : 'for dette brettet'),
+    upgrade: (from: string, to: string) => `oppgradering fra ${from} til ${to}`,
     daily: (medal: string) => (medal ? `for ${medal} på dagens brett` : 'for dagens brett'),
     early: (n: number) => (n === 1 ? 'Første brett løst' : `Milepæl nådd: ${n} brett`),
     nextEarly: (n: number) => `Neste ved ${n} brett`,
@@ -63,6 +66,7 @@ const T = {
   },
   en: {
     board: (medal: string) => (medal ? `for ${medal} on this board` : 'for this board'),
+    upgrade: (from: string, to: string) => `upgrade from ${from} to ${to}`,
     daily: (medal: string) => (medal ? `for ${medal} on the daily board` : 'for the daily board'),
     early: (n: number) => (n === 1 ? 'First board solved' : `Milestone: ${n} boards`),
     nextEarly: (n: number) => `Next at ${n} boards`,
@@ -108,7 +112,10 @@ export function receiptModel(input: ReceiptInput, lang: Lang, early: readonly (r
   }
   const total = base + lines.reduce((s, l) => s + l.amount, 0);
   if (total === 0) return null;
-  return { base, baseNote: daily ? t.daily(medal) : t.board(medal), lines, total };
+  // an improvement pays the difference: say so, so the number is not read as the full medal (T3.8)
+  const before = MEDAL[lang][Math.max(0, Math.min(3, Math.round(input.previous ?? 0)))] ?? '';
+  const upgrade = !daily && !!before && !!medal && rankIndex(input.rank) > (input.previous ?? 0);
+  return { base, baseNote: daily ? t.daily(medal) : upgrade ? t.upgrade(before, medal) : t.board(medal), lines, total };
 }
 
 declare const GL34: { language?: string; number?: (n: number) => string } | undefined;

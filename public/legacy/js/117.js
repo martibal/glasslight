@@ -1,7 +1,7 @@
 window.gl35award=(i,rank,pay)=>{
  const e=gl27E(),prefix='geometry36:'+i+':'
  const previous=e.tx.filter(t=>t.kind==='geometry36'&&t.id.startsWith(prefix)).reduce((sum,t)=>sum+t.amount,0)
- const amount=Math.max(0,Math.round(pay*[0,.65,.85,1][rank])-previous)
+ const amount=Math.max(0,GLEconomy.engine.rewardsFromGold(pay)[rank]-previous)
  if(!amount)return 0
  return GLP36Purchase.run(e,()=>G13.book(e,prefix+rank,amount,'geometry36',String(i)),()=>write35())==='committed'?amount:-1
 };
@@ -4408,7 +4408,7 @@ Object.assign(window.geo36,{chapterData:(f,m)=>{const book=read36(),a=offset(f,m
 function report37(book){
  const rows=(book.history||[]).map(x=>{
  const b=bank[x.i]
- return {...x,family:b.kind,chapter:b.ch,level:b.pos,estimateSec:b.sec,gold:b.pay,modelPay:Math.round(b.pay*[0,.65,.85,1][x.rank])}
+ return {...x,family:b.kind,chapter:b.ch,level:b.pos,estimateSec:b.sec,gold:b.pay,modelPay:GLEconomy.engine.rewardsFromGold(b.pay)[x.rank]}
  })
  const groups=[]
  for(const family of ['rose','hex','mob','tor'])for(const k of [1,2]){
@@ -4427,7 +4427,7 @@ function export37(book){
 function measure37(book,f,k){
  const rows=(book.history||[]).filter(x=>bank[x.i].f===f&&x.k===k&&x.ms>=1000)
  if(!rows.length)return ''
- const sum=fn=>rows.reduce((s,x)=>s+fn(x),0),rate=Math.round(60000*sum(x=>Math.round(bank[x.i].pay*[0,.65,.85,1][x.rank]))/sum(x=>x.ms+5000))
+ const sum=fn=>rows.reduce((s,x)=>s+fn(x),0),rate=Math.round(60000*sum(x=>GLEconomy.engine.rewardsFromGold(bank[x.i].pay)[x.rank])/sum(x=>x.ms+5000))
  return rows.length+' × · '+Math.round(sum(x=>x.ms)/rows.length/1000)+' s · ≈ '+rate+' lm/min'
 }
 function tiles(b,s,abc,flash){
@@ -4460,7 +4460,7 @@ function tiles(b,s,abc,flash){
  })
  return out+(hex?'</g>':'')+'</svg>'
 }
-const grade=(n,p)=>p<=n+Math.floor(n/10)?3:p<=n+Math.max(2,Math.ceil(n*.25))?2:1;
+const grade=(n,p)=>GLEconomy.engine.medalFor(n,p);
 function art(b,s,abc,flash){if(!s.hist)refresh38();if(b.kind!=="rose")return tiles(b,s,abc,flash);
  const n=b.n,step=2*Math.PI/n,dr=146/n,xy=(r,a)=>[200+r*Math.sin(a),200-r*Math.cos(a)].map(x=>x.toFixed(2)).join(' ');
  const arc=(r,a,z)=>'M'+xy(r,a)+' A'+r+' '+r+' 0 0 1 '+xy(r,z)
@@ -4576,7 +4576,7 @@ const p4SVG=k=>`<svg class="p4icon" width="24" height="24" viewBox="0 0 24 24" f
   clearTimeout(result47Timer);result47Pending=false;
   d.classList.add('gl47-geoSolved');
   const n=b.n*b.k,rank=grade(n,s.p);
-  window.GL47Result.create(d,d,{family:b.f+16,two:b.k===2,chapter:b.ch,board:b.pos,rank,ms:s.ms,presses:s.p,earned:reopened?0:s.reward,perfect:n,gold:n+Math.floor(n/10),silver:n+Math.max(2,Math.ceil(n*.25))},{
+  window.GL47Result.create(d,d,{family:b.f+16,two:b.k===2,chapter:b.ch,board:b.pos,rank,ms:s.ms,presses:s.p,earned:reopened?0:s.reward,perfect:n,gold:GLEconomy.engine.pressLimits(n).gold,silver:GLEconomy.engine.pressLimits(n).silver,base:reopened?0:Math.max(0,s.reward||0),previous:s.prev37||0,mode:'normal'},{
    next:()=>{if(book.idx%140<139)load(book.idx+1);else{const [f,m,ch]=book.menu;close();window.glGeoChapter?.(f+16,m,ch);}},
    again:()=>{delete book.saves[book.idx];load(book.idx);},home:()=>close(true)
   });
@@ -4667,7 +4667,7 @@ const p4SVG=k=>`<svg class="p4icon" width="24" height="24" viewBox="0 0 24 24" f
   s.hist.push({on:s.on,x:s.x,light:!tool});s.x=s.x.filter(j=>j!==i)
   if(tool){if(!cross)s.x=[...s.x,i]}else s.on=on?s.on.filter(j=>j!==i):[...s.on,i]
   if(s.on.length===b.n*b.k){
-   pause();s.done=true;book.resume37=null;const first37=!book.medals[book.idx];const medal=grade(b.n*b.k,s.p);book.medals[book.idx]=Math.max(book.medals[book.idx]||0,medal)
+   pause();s.done=true;book.resume37=null;const first37=!book.medals[book.idx];s.prev37=book.medals[book.idx]||0;const medal=grade(b.n*b.k,s.p);book.medals[book.idx]=Math.max(book.medals[book.idx]||0,medal)
    s.hist=[];window.glGeoBook?.stage(key,book);s.reward=window.gl35award?.(book.idx,medal,b.pay)
    if(first37)(book.history??=[]).push({i:book.idx,k:b.k,ms:Math.round(s.ms),rank:medal,presses:s.p,zoom:s.zoom37||0,errors:s.err37||0})
    window.r31log?.({type:b.kind,chapter:b.ch,lights:b.k,level:b.pos,earned:s.reward,totalMs:Math.round(s.ms),presses:s.p,medal})

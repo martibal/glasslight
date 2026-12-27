@@ -298,8 +298,8 @@ export function openFamily(base: number, v: number, chapter?: number): void {
   if (fam.locked) {
     const body = el('div', 'glEx-body');
     body.append(art(base), el('p', 'glEx-status', fam.lockText));
-    if (base >= 16) {
-      const price = twoPrice();
+    const price = twoPrice();
+    if (base >= 16 && price !== null) {
       const go = button('glEx-go', '');
       go.textContent = T(`Åpne To lys for ${price} lumen`, `Open Two lights for ${price} lumen`);
       go.onclick = async () => {

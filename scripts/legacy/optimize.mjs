@@ -367,7 +367,8 @@ const HINT_MODELS32=(()=>{
     ['quiet?go():later(go,1000);}\n return a;', 'quiet?go():later(go,1000);}\n if(receipt)later(()=>receipt.play(quiet,buzz49),1000);\n return a;'],
     [
       "noUpgrade:['daily','daily2','archive','archive2'].includes(x.mode),earned},{",
-      "noUpgrade:['daily','daily2','archive','archive2'].includes(x.mode),earned,base:s.replayed45?0:(x.baseEarned??earned),awards:s.replayed45?[]:(x.awards||[]),mode:x.mode},{",
+      // previous: the medal held before (T3.8, step 26), so an improvement reads as an upgrade
+      "noUpgrade:['daily','daily2','archive','archive2'].includes(x.mode),earned,base:s.replayed45?0:(x.baseEarned??earned),previous:x.previous||0,awards:s.replayed45?[]:(x.awards||[]),mode:x.mode},{",
     ],
   ]);
   if (a + b) console.log('receipt: ' + (a + b) + ' hooks in the result sheet');
@@ -835,7 +836,8 @@ const HINT_MODELS32=(()=>{
   let s = read(f74);
   const from = "const rows=[[glRevealText(\"Avslør et lys\",\"Reveal a light\"),10],[t.chapter,160],[t.archive,40],[t.freeze,60],[t.master,40]];for(const [label,n] of rows){const row=node35('div','glP32BPriceRow');row.append(node35('span','',label),node35('strong','',gl12Num(n)+' '+t.lumen));panel.append(row);}";
   const to = "const rows=[[glRevealText(\"Avslør et lys\",\"Reveal a light\"),GLEconomy.reveal],[t.chapter,t.chapterVaries],[t.archive,t.archiveVaries],[t.freeze,GLEconomy.freeze],[t.master,40]];for(const [label,n] of rows){const row=node35('div','glP32BPriceRow');row.append(node35('span','',label),node35('strong','',typeof n==='number'?gl12Num(n)+' '+t.lumen:n));panel.append(row);}";
-  if (!s.includes(to)) {
+  // step 26 later takes the continue price from config.json; that copy counts as done here too
+  if (!s.includes(to) && !s.includes(to.replace('[t.master,40]', '[t.master,GLEconomy.masterContinue]'))) {
     const parts = s.split(from);
     if (parts.length < 2) throw new Error('price sheet rows not found');
     writeFileSync(f74, parts.join(to));
@@ -1053,4 +1055,62 @@ const HINT_MODELS32=(()=>{
     writeFileSync(f, s);
     console.log('clock back: ' + n + ' edits');
   }
+}
+
+// 26. One economy and one medal rule (kravspesifikasjon fase 3, T3.1–T3.4, T3.7).
+//  a) Geometry pays from the economy engine: the same shares and rounding as every other family
+//     (GLEconomy.engine.rewardsFromGold), not a table typed into 117.js.
+//  b) The medal press limits live in one place, src/economy/engine.ts (pressLimits, medalFor):
+//     the flat and lantern boards (063.js) and the geometry boards (117.js) both call it.
+//  c) The Mesterprøve continue price comes from config.json (masterContinue), in the game and in
+//     the price sheet. Its value is unchanged.
+//  d) Reveal checks the balance against the reveal price, not an old number.
+{
+  const js = (n) => join(root, 'public/legacy/js', n);
+  const files = {
+    '063.js': [
+      ['function pressLimits(n){return {n,gold:n+Math.floor(n/10),silver:n+Math.max(2,Math.ceil(n*.25))}}', 'function pressLimits(n){return GLEconomy.engine.pressLimits(n)}'],
+      ['if(e.balance<10)return false;', 'if(e.balance<GLEconomy.reveal)return false;'],
+      [
+        "GL34.t('master.continuePrice',{n:40}),40,'master:'+k,()=>G13.spend(e,40,'master_continue',k)",
+        "GL34.t('master.continuePrice',{n:GLEconomy.masterContinue}),GLEconomy.masterContinue,'master:'+k,()=>G13.spend(e,GLEconomy.masterContinue,'master_continue',k)",
+      ],
+    ],
+    '117.js': [
+      ['grade=(n,p)=>p<=n+Math.floor(n/10)?3:p<=n+Math.max(2,Math.ceil(n*.25))?2:1;', 'grade=(n,p)=>GLEconomy.engine.medalFor(n,p);'],
+      ['Math.round(pay*[0,.65,.85,1][rank])', 'GLEconomy.engine.rewardsFromGold(pay)[rank]'],
+      ['Math.round(b.pay*[0,.65,.85,1][x.rank])', 'GLEconomy.engine.rewardsFromGold(b.pay)[x.rank]'],
+      ['Math.round(bank[x.i].pay*[0,.65,.85,1][x.rank])', 'GLEconomy.engine.rewardsFromGold(bank[x.i].pay)[x.rank]'],
+    ],
+    '074-glP32BPresentation.js': [['[t.master,40]', '[t.master,GLEconomy.masterContinue]']],
+  };
+  // e) the receipt (T3.8): the result sheet passes the medal held before, so an improvement reads
+  //    as an upgrade; the geometry result passes what it paid and its limits from the engine
+  files['117.js'].push(
+    ['const first37=!book.medals[book.idx];', 'const first37=!book.medals[book.idx];s.prev37=book.medals[book.idx]||0;'],
+    [
+      'gold:n+Math.floor(n/10),silver:n+Math.max(2,Math.ceil(n*.25))},{',
+      "gold:GLEconomy.engine.pressLimits(n).gold,silver:GLEconomy.engine.pressLimits(n).silver,base:reopened?0:Math.max(0,s.reward||0),previous:s.prev37||0,mode:'normal'},{",
+    ],
+  );
+  // (the normal result sheet's previous medal is passed in step 9)
+  let n = 0;
+  for (const [name, edits] of Object.entries(files)) {
+    let s = read(js(name));
+    let m = 0;
+    for (const [from, to] of edits) {
+      if (s.includes(to)) continue;
+      const parts = s.split(from);
+      if (parts.length < 2) throw new Error('step 26 hook not found in ' + name + ': ' + from.slice(0, 60));
+      // the price sheet exists in more than one copy of 074; every copy changes
+      if (parts.length > 2 && name !== '074-glP32BPresentation.js') throw new Error('step 26 hook not unique in ' + name + ': ' + from.slice(0, 60));
+      s = parts.join(to);
+      m++;
+    }
+    if (m) {
+      writeFileSync(js(name), s);
+      n += m;
+    }
+  }
+  if (n) console.log('economy and medals: ' + n + ' edits');
 }

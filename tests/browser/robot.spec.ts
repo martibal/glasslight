@@ -29,6 +29,9 @@ async function check(page: Page, where: string): Promise<Ledger> {
     const m = /^board:(.+?)(?:@\d+)?:(\d)$/.exec(t.id);
     if (m) expect(e.ranks[m[1]!] ?? 0, where + ': stars for ' + t.id).toBeGreaterThanOrEqual(Number(m[2]));
   }
+  // every booking is earned, bought or spent (T3.10): no kind without a decision
+  const unknown = await js<string[]>(page, 'return [...new Set(gl27E().tx.map(t=>t.kind))].filter(k=>!GLEconomy.engine.origin(k))');
+  expect(unknown, where + ': booking kinds without an origin').toEqual([]);
   return e;
 }
 
