@@ -6,6 +6,12 @@ on:
   pull_request:
   workflow_dispatch:
 
+# The commit the build is made from, shown in the app. On a pull request github.sha is a merge
+# commit that exists nowhere else, so the branch head is used.
+env:
+  GL_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  GL_VERSION_CODE: ${{ github.run_number }}
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -148,7 +154,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           cp apk/app-debug.apk glasslight-test.apk
-          notes="Testversjon bygg ${{ github.run_number }} fra ${{ github.head_ref || github.ref_name }} (${GITHUB_SHA::7}). Installeres ved siden av Play-versjonen."
+          notes="Testversjon bygg ${{ github.run_number }} fra ${{ github.head_ref || github.ref_name }} (${GL_SHA::7}). Installeres ved siden av Play-versjonen."
           if gh release view test >/dev/null 2>&1; then
             gh release edit test --notes "$notes"
           else

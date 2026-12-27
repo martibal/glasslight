@@ -23,11 +23,12 @@ import { startDailyLook } from './menu/dailyLook';
 import { startSoundLook } from './menu/soundLook';
 import { startAppearanceLook } from './menu/appearanceLook';
 import { startUnify } from './style/unify';
+import { startDiagnostics } from './diag/diagnostics';
 
 declare global {
   interface Window {
     GLEconomy?: { version?: string };
-    GLBuild?: { version: string; economy: string };
+    GLBuild?: { version: string; economy: string; about?: { version: string; sha: string; run: string; date: string; revision: string } };
   }
 }
 
@@ -56,7 +57,7 @@ try {
   console.error('Glasslight explore', e);
 }
 startPressTick();
-for (const [name, start] of [['curved boards', startCurved], ['frame governor', startFrameGovernor], ['context loss', startContextLoss], ['daily look', startDailyLook], ['sound look', startSoundLook], ['appearance look', startAppearanceLook], ['journey resume', startJourneyResume], ['geometry access', startGeoAccess]] as const) {
+for (const [name, start] of [['curved boards', startCurved], ['frame governor', startFrameGovernor], ['context loss', startContextLoss], ['daily look', startDailyLook], ['sound look', startSoundLook], ['appearance look', startAppearanceLook], ['journey resume', startJourneyResume], ['geometry access', startGeoAccess], ['diagnostics', startDiagnostics]] as const) {
   try {
     start();
   } catch (e) {

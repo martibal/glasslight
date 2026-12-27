@@ -851,3 +851,27 @@ const HINT_MODELS32=(()=>{
     console.log('store: packs price range');
   }
 }
+
+// 21. Build identity and the measurement view (docs/kravspesifikasjon.md T0.1, T0.2).
+//  The About screen showed a version typed into the code. It now shows the real version, commit
+//  and build from window.GLBuild (src/diag/diagnostics.ts), and a long press on the value opens
+//  the hidden measurement view. Five taps for the effects debug stay as they were.
+{
+  const f = join(root, 'public/legacy/js', '076-glP33Module.js');
+  let s = read(f);
+  const edits = [
+    ['const v=GL_P33_BUILD;', 'const v=window.GLBuild?.about||GL_P33_BUILD;'],
+    ["if(label===t('version')){let taps=0;", "if(label===t('version')){window.glDiagAttach?.(val);let taps=0;"],
+  ];
+  let n = 0;
+  for (const [from, to] of edits) {
+    if (s.includes(to)) continue;
+    if (s.split(from).length !== 2) throw new Error('step 21 hook not found once: ' + from.slice(0, 50));
+    s = s.replace(from, to);
+    n++;
+  }
+  if (n) {
+    writeFileSync(f, s);
+    console.log('about: build identity and measurement view, ' + n + ' edits');
+  }
+}
