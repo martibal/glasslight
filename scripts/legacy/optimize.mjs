@@ -970,3 +970,52 @@ const HINT_MODELS32=(()=>{
     console.log('geometry: book in the main save, ' + n + ' edits');
   }
 }
+
+// 24. Permanent board identities (kravspesifikasjon T2.10–T2.12).
+//  The 65 two-light boards that took the keys of surplus easy boards (step 12) are new puzzles.
+//  They get revision 2: their payouts book under board:<key>@2:<medal>, so solving the new puzzle
+//  pays like any new board, and the old puzzle's payout stays in the ledger without paying again.
+//  A save from before (boardRevision < 3) is moved over once, in validSave35, so it also runs for
+//  an imported backup: the old medals go to g13.retired3 (history, no stars), chapters that were
+//  open stay open (g13.unlocked), started attempts on those boards are cleared, lumen is untouched.
+//  The board-revision check of the earlier change (A2) is made to accept a later revision.
+{
+  const f = join(root, 'public/legacy/js', '063.js');
+  let s = read(f);
+  const rev = ['R4k2_form_9_a9abd80312a31fff','R4k2_form_9_f483c1973a6b5e5b','R4k2_form_9_d70484e8e895e35d','R4k2_form_9_f6d7badd7246741f','R4k2_form_9_ab5e0eed98fe8163','R4k2_form_9_94df28216c9cf28e','R4k2_form_9_48517087b1d158f5','R4k2_form_9_f563a35baa54cc64','R4k2_form_9_9856f92ad8c9b2b0','R4k2_form_9_2ed50e0245fe26e8','R4k2_form_10_808e28694f3ebbd7','R4k2_form_10_324ca6e321e30332','R4k2_classic_9_c5d8e29c1895d1b2','R4k2_classic_9_2894b35d08583881','R4k2_classic_9_b06c56a9237abaca','R4k2_classic_9_654e57fadf4d7136','R4k2_classic_9_90f9196bc5ea3665','R4k2_classic_9_fdc2041cfca15807','R4k2_classic_9_31e76d26c9e05f27','R4k2_classic_9_7531e1e539b13cf5','R4k2_cube_4_7e4f37c4f0405b70','R4k2_cube_4_721f6152a84db08c','R4k2_cube_4_b366e6879dcbea93','R4k2_cube_4_3b510317a51ee55e','R4k2_cube_4_9e8f315b02f9e673','R4k2_cube_4_86ccc34d20fe4bbc','R4k2_cube_4_7754cc40350335ea','R4k2_cube_4_3435f9a011037c9b','R4k2_cube_4_27312f592f7d0411','R4k2_cube_4_19211d3f573261ad','R4k2_sphere_6_b882d9ce83bdcb5a','R4k2_sphere_6_83b27cb82f05a9c2','R4k2_sphere_6_b358c27ed250ff09','R4k2_sphere_6_a7fb45a44164c97e','R4k2_sphere_6_26a1368835950417','R4k2_sphere_6_8ef727976ecd01f2','R4k2_sphere_6_b56725a5cec57bff','R4k2_sphere_6_81c38294607aa091','R4k2_sphere_6_39b2720a8aaf0f5f','R4k2_sphere_7_c76c77172495b124','R4k2_sphere_7_705c31684f318608','R4k2_sphere_7_7aec39c47c6cf998','R4k2_sphere_7_a38d752d09fe7051','R4k2_sphere_7_2238c0d880e7330f','R4k2_sphere_7_1a36e962d3460e64','R4k2_sphere_7_02b6a52672690b51','R4k2_sphere_7_160df3917777f639','R4k2_sphere_7_0a2a8dd92b9fe50b','R4k2_sphere_8_78eaaeb2dca63931','R4k2_cyl_6_5283642dd1a7c4aa','R4k2_cyl_6_0c789f6a28c62b2f','R4k2_cyl_6_4e9918c3471666cb','R4k2_cyl_6_4a95897d68520e74','R4k2_cyl_6_49077ad848225214','R4k2_cyl_6_c213a84ea3568065','R4k2_cyl_6_478036932a75a24e','R4k2_cyl_6_169d5b97b949df51','R4k2_cyl_6_df786791564eff79','R4k2_cyl_6_04c65b16e18ef078','R4k2_cyl_7_ed37a03e2f8f6169','R4k2_cyl_7_1d8f6aedadca1f6e','R4k2_cyl_7_ba839897686b84e9_s1','R4k2_cyl_8_c37e597a1e3c81c6','R4k2_cyl_8_4cec715580461de3_s14','R4k2_cyl_8_9bc40b43d6989987'];
+  const helpers =
+    "function glBoardRev3(){return glBoardRev3.s||(glBoardRev3.s=new Set(" + JSON.stringify(rev) + "))}" +
+    "function glBoardId(k){return glBoardRev3().has(k)?k+'@2':k}" +
+    "function glA3Upgrade(raw){const e=raw?.g13;if(!e||typeof e!=='object'||e.boardRevision>=3)return;const rev=glBoardRev3();" +
+    "try{for(const c of G13.D.chapters)if(c.chapter>1&&G13.open({...G13.fresh(e.lastDay),...e,unlocked:e.unlocked||{},entitlements:e.entitlements||{},ranks:e.ranks||{},played:e.played||{}},c))(e.unlocked??={})[c.family+':'+c.chapter]=true;}catch{}" +
+    "e.retired3??={};for(const k of rev){if(e.ranks?.[k]){e.retired3[k]=e.ranks[k];delete e.ranks[k];}if(e.played)delete e.played[k];if(e.master)delete e.master[k];if(raw.attempts)delete raw.attempts[k];if(raw.medals45)delete raw.medals45[k];if(raw.bestTimes)delete raw.bestTimes[k];}" +
+    "for(const id of Object.keys(e.modeAttempts||{}))if(rev.has(id.split(':').at(-1)))delete e.modeAttempts[id];if(rev.has(e.lastBoard))e.lastBoard=null;e.boardRevision=3;}" +
+    "const glA3ValidBase=validSave35;validSave35=function(v){if(v?.g13&&!(v.g13.boardRevision>=3)){const raw=JSON.parse(JSON.stringify(v));glA3Upgrade(raw);return glA3ValidBase(raw);}return glA3ValidBase(v);}; ";
+  const edits = [
+    ['needs=raw.g13?.boardRevision!==2', 'needs=!(raw.g13?.boardRevision>=2)'],
+    ['function glA2Upgrade(e){if(e.boardRevision===2)return e;', 'function glA2Upgrade(e){if(e.boardRevision>=2)return e;'],
+    ['chapterRevision:3,boardRevision:2,boardOrderRevision:4', 'chapterRevision:3,boardRevision:3,boardOrderRevision:4'],
+    ["t.id==='board:'+k+':'+r", "t.id==='board:'+glBoardId(k)+':'+r"],
+    ["'board:'+k+':'+r;if(book(", "'board:'+glBoardId(k)+':'+r;if(book("],
+    ['const glA2ValidBase=validSave35;', helpers + 'const glA2ValidBase=validSave35;'],
+    // the backup check (GLP36Backup.shape) reads the board key from a payout id: strip the revision
+    ['(!!m&&historicalBoard(m[1],boardFor))', "(!!m&&historicalBoard(m[1].replace(/@\\d+$/,''),boardFor))"],
+    // a daily solved after midnight is paid for the day it was started (fase 1, T1.4): the payout is
+    // booked on the day after, so the backup check accepts a payout day after the daily's date
+    // the backup check compares the record before and after loading: it must see the move too
+    ['shape(raw,boardFor);glCP19Migrate(raw);const out=normalize(copy(raw));', 'shape(raw,boardFor);glCP19Migrate(raw);glA3Upgrade(raw);const out=normalize(copy(raw));'],
+    ['(a&&a[1]===t.detail&&a[2]===t.day&&own(e[a[1]],a[2]))', '(a&&a[1]===t.detail&&a[2]<=t.day&&own(e[a[1]],a[2]))'],
+    ['const m=/^board:(.+):[123]$/.exec(t.id);if(m&&at.get(m[1])?.c.family===f)return m[1];', "const m=/^board:(.+?)(?:@\\d+)?:[123]$/.exec(t.id);if(m&&at.get(m[1])?.c.family===f)return m[1];"],
+  ];
+  let n = 0;
+  for (const [from, to] of edits) {
+    if (s.includes(to)) continue;
+    if (s.split(from).length !== 2) throw new Error('step 24 hook not found once: ' + from.slice(0, 60));
+    s = s.replace(from, () => to);
+    n++;
+  }
+  if (n) {
+    writeFileSync(f, s);
+    console.log('board identities: ' + n + ' edits');
+  }
+}

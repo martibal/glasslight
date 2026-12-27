@@ -62,9 +62,10 @@ export function usable(raw: string | null): Record_ | null {
     const tx = s.g13?.tx.length ?? 0;
     // a fresh profile already holds attempts for the boards the start screens show; only one with
     // a press, a hint or a finish is the player's own
+    // (crosses do not count as presses, but a board with only crosses is the player's work too)
     const played = (a: unknown) => {
-      const x = a as { presses?: number; hints?: number; finished?: boolean } | null;
-      return !!x && ((x.presses ?? 0) > 0 || (x.hints ?? 0) > 0 || !!x.finished);
+      const x = a as { presses?: number; hints?: number; finished?: boolean; faces?: { ids?: unknown[]; marks?: unknown[] }[] } | null;
+      return !!x && ((x.presses ?? 0) > 0 || (x.hints ?? 0) > 0 || !!x.finished || !!x.faces?.some((f) => (f.ids?.length ?? 0) > 0 || (f.marks?.length ?? 0) > 0));
     };
     const progress =
       tx > 0 ||

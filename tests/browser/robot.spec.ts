@@ -25,7 +25,8 @@ async function check(page: Page, where: string): Promise<Ledger> {
   const ids = e.tx.map((t) => t.id);
   expect(new Set(ids).size, where + ': a booking id twice').toBe(ids.length);
   for (const t of e.tx) {
-    const m = /^board:(.+):(\d)$/.exec(t.id);
+    // a board with a new puzzle under its key books as <key>@<revision> (optimize.mjs step 24)
+    const m = /^board:(.+?)(?:@\d+)?:(\d)$/.exec(t.id);
     if (m) expect(e.ranks[m[1]!] ?? 0, where + ': stars for ' + t.id).toBeGreaterThanOrEqual(Number(m[2]));
   }
   return e;
