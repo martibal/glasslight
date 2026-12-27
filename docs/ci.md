@@ -1,0 +1,38 @@
+# CI (revidert 28.12.2026)
+
+Alle jobber kjører på standard GitHub-runnere i et offentlig repo, gratis (R1).
+
+## Kjøretyper
+
+| Type | Hvordan | Innhold | APK |
+|---|---|---|---|
+| quick | `[quick]` i commit-meldingen | Kodekontroll, typesjekk, enhetstester, bygg | Nei |
+| full | Standard ved hver push | quick, brettkontrollen og alle nettlesertester | Nei |
+| apk | `[apk]` i commit-meldingen, eller «Run workflow» med mode apk | full, og test-APK fra samme commit | Ja, bare når alle kontroller i samme kjøring er grønne |
+
+`[aab]` bygger i tillegg Play-pakken (bare for Play-testing og utgivelse). En ny push avbryter kjøringen som pågår på samme gren.
+
+## Gjenbruk
+
+- **Brettkontrollen** gjenbrukes når fingeravtrykket av alle inndata er likt et tidligere bestått resultat: brettdata og regelmotor (public/legacy), kontrollen med løser, teknikkstige og symmetrikontroll (tools/validate, tools/difficulty/analyze*.py), spillets geometri (tools/validate/geometry.json), unntakslisten og Python-versjonen. Endres noe av dette, kjøres kontrollen på nytt. En APK-kjøring kjører alltid hele kontrollen.
+- **Nettleser:** testene bruker Chrome som følger med runneren, så Playwright-nedlastingen er borte.
+- **Webbygget** lages fortsatt i hver jobb. Det tar under 2 sekunder, så det sparer ingenting å laste det opp og ned.
+- npm og Gradle bruker hurtigbuffer fra før.
+
+## Fordeling av nettlesertestene
+
+Gruppene står i scripts/ci/test-groups.json, fordelt etter målt kjøretid. Gruppen `rest` tar alle testfiler som ingen annen gruppe nevner, så en ny test blir aldri utelatt. Den lange dagsfilen deles test for test over to grupper.
+
+## Kjøretid
+
+| | Før (kjøring 52185786452, bygg 242) | Etter |
+|---|---|---|
+| Lengste nettlesergruppe | 16,8 min (del 1) | se under |
+| Korteste nettlesergruppe | 4,5 min (del 2) | |
+| Brettkontroll | 7,3 min hver gang | 7,3 min ved endring, ellers under 1 min |
+| Android | 1,8 min ved hver push | bare i APK-kjøringer |
+| Hele kjøringen | 17,2 min | |
+
+## Kvalitetsgaranti
+
+Ingen kontroll er fjernet. Full validering kjører alle obligatoriske tester ved hver push. En APK publiseres bare når alle jobbene i samme kjøring for samme commit er grønne. Brettkontrollen gjenbrukes bare når ingenting den leser er endret, og bare fra et bestått resultat.

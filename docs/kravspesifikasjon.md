@@ -15,7 +15,7 @@ Gjelder alle krav i dokumentet.
 - **R4 Én sannhetskilde for økonomi.** Priser og belønninger finnes bare i src/economy/config.json. Genererte filer redigeres aldri direkte.
 - **R5 Norsk først, engelsk deretter.** All ny tekst finnes på begge språk.
 - **R6 Utkast før implementering.** Hver fase starter med et utkast som eier godkjenner.
-- **R7 Små leveranser.** Én fase kan deles i flere PR-er. Hver PR testes på telefon før neste starter.
+- **R7 Samlede leveranser** (revidert 28.12.2026, se kapittel 7). Kode, tester og dokumentasjon leveres fortløpende i logisk avgrensede commits, men APK bygges bare ved de avtalte milepælene. Fysisk test på telefon skjer per leveranse, ikke per deloppgave.
 - **R8 Regresjon i hver fase.** Ytelse og eksisterende funksjon testes i hver fase mot referansemålingene fra fase 0, ikke bare til slutt.
 - **R9 Visuell regresjon.** Ved hver endring som berører rendering eller fullføring tas seks skjermbilder på S24: flatt brett og flersidet lanterne, hver under aktivt spill, på fullføringseffektens høyeste punkt og med resultatarket åpent. Kontroll: glasset beholder dybde, refleksjon og glans, regionfargene er tydelig adskilt, ingen hvitklipping, hele objektet er synlig, kameraet flyttes ikke, fullføringseffekten gjør ikke brettet flatt, og den godkjente CP06-grafikken er bevart. Nye geometrifamilier tas med når de berøres.
 
@@ -51,6 +51,7 @@ Fase 8 og 9 inneholder bare navn og Play-butikk. Feil som eventuelt dukker opp i
 | B5 | Spillnavn, og om valutanavnet lumen skal byttes | Fase 8 |
 | B6 | Ja til at opplastingsnøkkelen (keystore) settes som GitHub-hemmelighet | Fase 9 |
 | B7 | Hvordan håndteres et forbrukt Play-kjøp hvis både telefonens lagring og sikkerhetskopien er tapt? (manuell kompensasjon, eller ingen) | Fase 6 |
+| B8 | Reklame: leverandør, plassering, frekvens, frivillig belønningsreklame, eventuell reklamefjerning, belønningsmengder og samtykke. Avgjøres etter et samlet forslag (6B). Lagt til 28.12.2026. | Fase 6 |
 
 GPTs anbefalte utgangspunkt, til eiers vurdering: B1 én belønningsgivende sjanse, senere runder er øving uten belønning. B2 behold E1.3 til E3 er simulert og vist bedre. B3 tillat indirekte deduksjoner som kan gjøres i hodet uten vilkårlig gjetting. B4 ja, som sekundær kontroll, aldri i medaljeberegning. B5 avgjøres i fase 8, lumen kan beholdes inntil videre. B6 avgjøres i fase 9.
 
@@ -210,6 +211,8 @@ Prioritet: kjøpekraft de første 30–60 minuttene er kritisk. Balansen mellom 
 
 **Verifisering:** CI med simulert billing for avbrutt, ventende, kansellert, allerede eid, offline, duplikat og prosessdød.
 
+**6B Reklame (lagt til 28.12.2026).** Glasslight lanseres med reklame. Kravene skrives inn her først når eier har godkjent et samlet forslag (B8) som dekker plassering, frekvens, frivillig belønningsreklame, eventuell reklamefjerning, belønningsmengder, manglende nettverk og utilgjengelig reklame, personvern og samtykke, beskyttelse mot dobbeltutbetaling og virkningen på lumen-økonomien. Faste rammer: kjernespillet fungerer uten nett, og reklame er aldri nødvendig for progresjon. Ingen leverandør, frekvens eller belønningsmodell velges uten godkjenning.
+
 ### Fase 7 – Produksjonskvalitet
 
 **Mål:** Stabilt, raskt og lesbart på telefon, og klart for navnebytte uten kodeendring.
@@ -271,3 +274,31 @@ Tas bare når et konkret behov oppstår, etter R3:
 - Typesikkerhet rundt legacy-grensen.
 - Nye familier, nye brett utover T5.4 og nye kosmetiske varer.
 - Navngivning av lydfiler (tas helt til slutt, etter eiers ønske).
+
+## 7. Leveranseplan (revidert 28.12.2026)
+
+Gjelder fase 5–9. Alle tidligere krav og beslutninger står ved lag. Bare leveransefrekvensen er endret.
+
+**Mål:** tre planlagte APK-leveranser og én reserve frem til teknisk produksjonsgodkjenning. Et planleggingsmål, ikke et tak hvis kritiske feil dukker opp. Bygg 242 er fysisk referanse til fase 5 er ferdig, forutsatt at regresjonstesten består.
+
+**Arbeidsmåte**
+- Ingen APK etter hver deloppgave. Kode, målrettede tester og dokumentasjon fortløpende, relaterte endringer samles.
+- Produktavklaringer og analyser før implementering. Arbeidet stopper ikke for mindre avklaringer innenfor allerede godkjente beslutninger.
+- Ikke-kritiske feilrettinger samles til neste planlagte APK.
+- Fullstendige testkjøringer som CI gjør, gjentas ikke lokalt.
+- Eksisterende kvalitetskontroller svekkes, fjernes eller omgås aldri.
+
+**CI-kjøretyper** (docs/ci.md): utvikling (kode, typesjekk, enhetstester, bygg), full validering (alle obligatoriske tester og brettkontrollen, ingen Android-pakke) og APK (full validering og APK fra samme commit, publiseres bare når alt er grønt). Brettkontrollen kan gjenbrukes når fingeravtrykket av alle inndata er uendret. En utgivelseskandidat verifiserer alltid hele banken på nytt.
+
+| Leveranse | Innhold | Godkjenningspunkt |
+|---|---|---|
+| 1 | Fase 5 komplett: 5A analyse (ingen vekter før eier har godkjent modellen), 5B progresjon, 5C økonomi (ingen prisendring uten egen godkjenning), 5D første spilløkt | Full CI, dokumenterte resultater, én APK, målrettet S24-test |
+| 2 | Fase 6 og 7 som separate arbeidsområder, én fysisk leveranse: 6A betaling, 6B reklame (etter B8), 7A ytelse og stabilitet, 7B brukeropplevelse og tilgjengelighet | Én APK, full fysisk regresjon, betaling og reklame med testmekanismer, ytelsesmåling, seks referansebilder mot fase 0, én samlet avviksliste |
+| 3 | Teknisk utgivelseskandidat med funksjonsfrys: ingen nye familier, kosmetiske produkter, mekanikker, arkitekturprosjekter eller større designendringer | Kriteriene under |
+| 4 | Reserve, bare hvis leveranse 3 avdekker feil som må rettes. Behov for flere APK-er begrunnes konkret | Som leveranse 3 |
+
+**Teknisk produksjonsgodkjenning (leveranse 3):** ingen åpne kritiske feil, ingen kjente feil med datatap, dobbeltutbetaling eller progresjonslås. Alle brett har nøyaktig én løsning og tilfredsstiller B3, uten duplikater, symmetribrudd eller ulovlige unntak. Ytelse, visuell kvalitet og fysisk regresjon er godkjent, og alle obligatoriske krav i fase 0–7 er oppfylt. Rapporteres som teknisk utgivelseskandidat, ikke som ferdig kommersiell utgivelse.
+
+**Fase 8 og 9** gjennomføres etter teknisk godkjenning og kommer i tillegg til de tre APK-leveransene. AAB lages bare når Play-testing og utgivelse krever det. Ingen merge til main eller produksjonspublisering uten uttrykkelig godkjenning.
+
+**Omfangskontroll.** Nye forslag klassifiseres: P0 kritisk, rettes umiddelbart. P1 produksjonsblokkerende, rettes før lansering. P2 viktig forbedring, samles der det passer, ellers utsatt. P3 videreutvikling, til veikartet etter lansering.
