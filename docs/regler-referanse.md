@@ -2,8 +2,36 @@
 
 **Kommit:** 458f213, gren receipt, 27.12.2026
 **Formål:** fasit for hvordan spillet faktisk oppfører seg før fase 1. Ingen fiks i senere faser skal endre en regel her uten at endringen står i kravspesifikasjonen og er godkjent av eier.
+**Status:** godkjent og frosset 27.12.2026. Tabellene under endres ikke. Senere regelendringer føres i endringsloggen nederst, med fase, krav-ID og dato.
 
 Hver regel har en kilde. «Kode» betyr kontrollert i koden. «Tekst» betyr hentet fra spillets egne tekster og ikke kontrollert linje for linje.
+
+## 0. Grunnregler per familie
+
+Alle familier: ett lys per gruppe (rad, kolonne eller tilsvarende) og per farge. Kilde: spillets regeltekster. At regelmotoren faktisk følger tekstene for alle kanter og naboskap, kontrolleres automatisk i fase 4 (T4.4).
+
+| Familie | Regel |
+|---|---|
+| Klassisk | Ett lys i hver rad, kolonne og farge. Lys kan ikke berøre hverandre, heller ikke diagonalt |
+| Formet | Som klassisk, men bare eksisterende ruter kan ha lys |
+| Lanterne, uavhengige sider | Hver side er et eget brett |
+| Sylinder, ringer og kolonner | Ett lys per ring, kolonne og farge. Ingen berøring over skjøten |
+| Sylinder, motstående kolonnepar | Ett lys per ring, motstående kolonnepar og farge. Ingen berøring |
+| Lanterne, kantkoblede sider | Ingen berøring over kanten, heller ikke diagonalt |
+| Lanterne, delte farger | En farge kan gå over flere sider, men har bare ett lys |
+| Kube, uavhengige sider | Hver av de seks sidene er et eget brett |
+| Kube, kantkoblede sider | Hver side har egne rader, kolonner og farger. Ingen berøring over kantene |
+| Kube, delte farger | En farge kan gå over flere flater, men har bare ett lys |
+| Kube, lukkede sløyfer | Hver rad rundt kuben er en sløyfe. Ett lys per sløyfe og farge |
+| Sfære, ringer og kolonnepar | Ett lys per ring, par motstående kolonner og farge. Ingen berøring |
+| Sfære, separate flater | Klassiske regler på hver flate |
+| Rosett | Ett lys per ring, sektor og farge. Ingen berøring, heller ikke diagonalt |
+| Bikube | Ett lys per farge. Ingen to lys på samme rette linje i noen av de tre retningene |
+| Möbius | Ett lys per rad, kolonne og farge. Ingen berøring, heller ikke diagonalt. Sidekantene møtes ved like tall, i motsatt rekkefølge |
+| Torus | Ett lys per rad, kolonne og farge. Ingen berøring, heller ikke diagonalt. Topp møter bunn og venstre møter høyre, også i hjørnene |
+| To lys (alle familier) | Som Ett lys, men to lys per gruppe og farge |
+
+Kjent avvik: Rosett har to ulike tekster i 117.js. Den ene sier «heller ikke diagonalt over toppen», den andre «heller ikke diagonalt rundt sirkelen». Hvilken som stemmer med regelmotoren, avgjøres i fase 4.
 
 ## 1. Medaljer
 
@@ -41,8 +69,18 @@ Kjent avvik: saldosjekken i glRevealPurchase sier «under 10», prisen er 20. Re
 | Rekkebonus | 3 lumen per dag på rad, maks 30 | Kode: config.json streakStep og streakCap |
 | Rekkefrys | 100 lumen, maks 2 lagret | Kode: config.json freeze og validering (freeze ≤ 2) |
 | Frys i bruk | Brukes automatisk for hver dag som er hoppet over | Kode: G13.streak |
-| Arkiv | Pris 90 % av gullbelønningen, ingen rekkebonus | Kode: config.json archive. Tekst: daily.archiveDesc |
+| Arkiv, hvilke dager | Bare dager før dagens dato, og bare dager som ikke allerede er spilt som Dagens | Kode: G13.settle (archive) |
+| Arkiv, pris | 90 % av gullbelønningen for dagens brett, betalt én gang per dato | Kode: archivePrice og G13.spend |
+| Arkiv, belønning | Brettbelønning etter medalje, ingen rekkebonus, utbetales bare én gang per dato. Ny runde gir 0 | Kode: G13.settle sjekker tidligere utbetaling |
+| Arkiv, pakker | Flere dager samlet fra de siste 30 dagene til pakkepris | Kode: archivePackQuote |
 | Dagens To lys | 365 brett i rotasjon fra 08.12.2026 | Kode: dailyTwoKey |
+
+### Vedtatt for fase 1 (B1, B1b)
+Ikke innført i koden ennå. Gjelder fra fase 1 er godkjent.
+- Ett offisielt forsøk per dag og modus. Ett lys og To lys hver for seg.
+- Avbrutt forsøk kan gjenopptas. Omstart nullstiller ikke trykk eller forsøkshistorikk.
+- Fullføring låser dagens resultat, medalje og lumen. Senere runder samme dag er trening uten belønning og kan ikke forbedre resultatet.
+- Arkivet beholdes som i dag (B1b alternativ A), med én utbetaling per dato.
 
 ## 4. Mesterprøve
 
@@ -74,7 +112,24 @@ Kjent avvik: saldosjekken i glRevealPurchase sier «under 10», prisen er 20. Re
 | Tidlige milepæler | 20, 30 og 40 lumen ved 1, 5 og 15 brett | Kode: config.json early |
 | Butikkpriser | Materialer og fullføringseffekter 1000, bakgrunner og paletter 750, musikk og seiersmusikk 500, sidelyder 250 | Kode: config.json (E1.3) |
 
+## 6b. Medaljeforbedring og utbetaling
+
+| Regel | Verdi | Kilde |
+|---|---|---|
+| Første fullføring | Full belønning for medaljen | Kode: G13.settle |
+| Bedre medalje senere | Bare differansen mellom ny og tidligere medalje | Kode: G13.settle, gl35award (geometri) |
+| Samme eller dårligere medalje | 0 lumen | Kode: samme |
+| Hver utbetaling | Har en unik ID, så samme belønning kan ikke bokføres to ganger | Kode: G13.book avviser kjente ID-er |
+
 ## 7. Åpne spørsmål som ikke er avklart i koden
 
 - Om dobbel belønning i Mesterprøve gjelder grunnbeløp eller også bonuser.
 - Hvordan restart oppfører seg i geometri sammenlignet med de vanlige familiene. Kontrolleres i fase 3 (T3.6).
+- Hvilken av de to Rosett-tekstene som er riktig. Avgjøres i fase 4.
+
+Disse står som verifikasjonspunkter i fasene som er nevnt, og skal ikke glemmes.
+
+## Endringslogg
+| Dato | Fase | Krav | Endring |
+|---|---|---|---|
+| 27.12.2026 | 0 | T0.5 | Dokumentet godkjent og frosset |

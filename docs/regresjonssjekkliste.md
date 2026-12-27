@@ -19,10 +19,24 @@ Kjøres på S24 for hvert nytt test-bygg. Samme liste sendes til de som tester p
 10. Åpne Lyd i Atelier. Tittelen skal ikke ligge under statuslinjen eller tilbakeknappen.
 11. Tilbakeknappen på telefonen skal ta ett steg tilbake hver gang.
 
+## Navigasjon
+- Hjem-knappen skal alltid være synlig.
+- Tilbakeknappen skal ta deg til riktig meny og riktig kapittel, ikke til starten.
+
+## Fullføring
+- Hele brettet eller lanternen skal være synlig under fullføringen.
+- Kameraet skal ikke flytte seg eller zoome av seg selv under fullføringen.
+- Hopp over skal avslutte fullføringseffekten.
+- Fullførte regioner skal beholde glasset: dybde, glans og refleksjon.
+
 ## Bakgrunn
 12. Legg appen i bakgrunnen midt i et brett, vent litt og åpne den igjen. Brettet skal stå som før.
 
+## Tvungen lukking
+- Lukk appen helt fra oversikten over åpne apper midt i et brett, og start den igjen. Fremdrift, lumensaldo og medaljer skal være som før.
+
 ## Måling og rapport
+- Mål på de samme brettene som i referansen (docs/referanse/fase0): klassisk kapittel 1 brett 1, lanterne kapittel 1 brett 1, et sfærebrett og en lanterne med delte farger. Ikke endre grafikkinnstillinger mellom målingene. Bare da kan tallene sammenlignes.
 13. Åpne Måling igjen og trykk Del resultat. Send teksten sammen med eventuelle skjermbilder.
 
 ## Hva du ser etter
