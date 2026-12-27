@@ -47,7 +47,7 @@ test('a save from before moves the 65 boards over once, and the new puzzles pay'
   expect(r.other).toBe(3);
   expect(r.balance).toBe(r.before);
   expect(r.attempt).toBe(false);
-  expect(r.rev).toBe(4);
+  expect(r.rev).toBe(5);
   expect(r.same).toBe(true);
   for (const c of r.openBefore) expect(r.openAfter, 'chapter ' + c + ' stays open').toContain(c);
   expect(r.imported).toBe('ok');
@@ -105,7 +105,7 @@ test('a save of revision 3 moves the two fase 4 boards over once, and the new pu
   expect(r.other).toBe(3);
   expect(r.balance).toBe(r.before);
   expect(r.attempt).toBe(false);
-  expect(r.revision).toBe(4);
+  expect(r.revision).toBe(5);
   expect(r.same).toBe(true);
   for (const c of r.openBefore) expect(r.openAfter, 'chapter ' + c + ' stays open').toContain(c);
   expect(r.imported).toBe('ok');
@@ -113,5 +113,31 @@ test('a save of revision 3 moves the two fase 4 boards over once, and the new pu
   expect(r.n2).toBe(0);
   expect(r.paidNew).toBe(true);
   expect(r.paidOld).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+// Fase 4: bank41_sphere_012 (Dagens) was the same puzzle as bank41_sphere_002 turned round. It has a
+// new layout, id @3, and a save of revision 4 moves it over the same way (revision 5).
+test('a save of revision 4 moves the replaced sphere over once', async ({ page }) => {
+  test.setTimeout(240_000);
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('./');
+  await page.waitForFunction("typeof G13!=='undefined'&&typeof glBoardRev5==='function'", null, { timeout: 90_000 });
+  await page.waitForTimeout(1500);
+  const r = await js<any>(
+    page,
+    `const G=G13,k='bank41_sphere_012';
+     const v=JSON.parse(JSON.stringify(save35));const e=v.g13;e.boardRevision=4;
+     G.book(e,'board:'+k+':3',G.reward(k,3,'normal'),'board','normal');e.results['board:'+k+':3']={amount:1,day:e.lastDay,doubled:false};e.ranks[k]=3;
+     const balance=e.balance,once=validSave35(v),o=once.g13;
+     return {rev:[...glBoardRev5()],id:glBoardId(k),rank:o.ranks[k]??null,retired:o.retired5?.[k]??null,revision:o.boardRevision,balance:o.balance,before:balance};`
+  );
+  expect(r.rev).toEqual(['bank41_sphere_012']);
+  expect(r.id).toBe('bank41_sphere_012@3');
+  expect(r.rank).toBeNull();
+  expect(r.retired).toBe(3);
+  expect(r.revision).toBe(5);
+  expect(r.balance).toBe(r.before);
   expect(errors).toEqual([]);
 });

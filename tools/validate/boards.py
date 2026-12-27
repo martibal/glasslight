@@ -259,7 +259,11 @@ def self_symmetry(labels, faces, rows, cols):
 # cells and every row, column, ring or diagonal to another one. So a cube gets its rotations and
 # mirror images, a cylinder its turns about the axis, a Möbius band only what it really has.
 
-ENFORCE_PATTERNS = False
+ENFORCE_PATTERNS = True
+# too many boards of one pattern in a chapter can only be fixed with new boards; that waits for
+# the owner's go-ahead (docs/quality/boards.md lists them)
+ENFORCE_CAP = False
+FAST = '--patterns' in sys.argv  # only solutions and patterns, for planning chapter orders
 
 GEOCLASS = {0: 'flat', 1: 'flat', 2: 'lantern', 3: 'cylinder', 4: 'lantern', 5: 'lantern', 6: 'cube', 7: 'sphere'}
 
@@ -403,6 +407,66 @@ def automorphisms_known(n, T, U, lines, cap=20000, budget=3000000):
     return out
 
 
+GEO_CACHE = {}
+_POSSIBLE = {}
+
+
+def possible_classes(x, geo, limit=10):
+    """How many solution patterns (up to the shape's symmetries) the board's shape allows at all:
+    every row, column, ring and loop with its number of lights, diagonals at most theirs, and no
+    two lights touching. Regions are left out, since any pattern can be given regions. Counted up
+    to `limit`, which is all the chapter rule needs."""
+    n, T, perms = GEO_CACHE[geo]
+    k = x['k']
+    exact = sorted({m for key, m in x['lineGroups'] if key[0] != 'diag'})
+    atmost = sorted({m for key, m in x['lineGroups'] if key[0] == 'diag'})
+    key = (geo, tuple(exact), tuple(atmost), x['full'])
+    if key in _POSSIBLE:
+        return _POSSIBLE[key]
+    member = [[gi for gi, m in enumerate(exact) if m >> c & 1] for c in range(n)]
+    amember = [[gi for gi, m in enumerate(atmost) if m >> c & 1] for c in range(n)]
+    found = set()
+    nodes = [0]
+
+    def go(cand, need, aneed, placed):
+        nodes[0] += 1
+        if len(found) >= limit or nodes[0] > 400000:
+            return
+        best = None
+        for gi, m in enumerate(exact):
+            if need[gi] == 0:
+                continue
+            a = cand & m
+            if pop(a) < need[gi]:
+                return
+            if best is None or pop(a) < pop(best[1]):
+                best = (gi, a)
+        if best is None:
+            sol = list(bits(placed))
+            found.add(min(tuple(sorted(p[c] for c in sol)) for p in perms))
+            return
+        c = best[1] & -best[1]
+        i = c.bit_length() - 1
+        n1, a1 = need[:], aneed[:]
+        cand1 = cand & ~c & ~T[i]
+        ok = True
+        for g in member[i]:
+            n1[g] -= 1
+            if n1[g] == 0:
+                cand1 &= ~exact[g]
+        for g in amember[i]:
+            a1[g] -= 1
+            if a1[g] == 0:
+                cand1 &= ~atmost[g]
+        if ok:
+            go(cand1, n1, a1, placed | c)
+        go(cand & ~c, need, aneed, placed)
+
+    go(x['full'], [k] * len(exact), [k] * len(atmost), 0)
+    _POSSIBLE[key] = len(found)
+    return len(found)
+
+
 def solution_classes(results, extra):
     """Class id of every solved board, and the size of each geometry's group."""
     by_geo = {}
@@ -414,6 +478,7 @@ def solution_classes(results, extra):
         n, T, U, lines = geometry_structure([extra[r['id']] for r in rs])
         perms = automorphisms(n, T, U, lines)
         groups[geo] = len(perms)
+        GEO_CACHE[geo] = (n, T, perms)
         for r in rs:
             sol = r['solution']
             r['solutionClass'] = '%s/%s' % ('-'.join(map(str, geo)), min(tuple(sorted(p[c] for c in sol)) for p in perms))
@@ -427,6 +492,7 @@ def solution_classes(results, extra):
                 if best is None or f < best:
                     best = f
             r['layoutClass'] = (geo, best)
+            r['possibleClasses'] = possible_classes(extra[r['id']], geo)
     return groups
 
 
@@ -532,9 +598,9 @@ def check(x):
     if len(sols) != 1:
         errs.append('%d solutions' % len(sols))
     # T4.3 ladder
-    r = ladder(b, x['k'] == 2)
+    r = None if FAST else ladder(b, x['k'] == 2)
     out['deduction'] = r
-    if not r or not r['solved']:
+    if not FAST and (not r or not r['solved']):
         errs.append('not solved by the ladder')
     out['candidates'] = pop(b.full)
     out.update(region_metrics(x))
@@ -603,10 +669,22 @@ def main():
 
     # T4.6 the same solution pattern: at most two per chapter, never two in a row
     sym_issues = check_sequences(results, waived)
+    capped = {w for w, ids, e in sym_issues if 'grensen er' in e}
     for where, ids, e in sym_issues:
         if not all(i in waived for i in ids):
-            (hard if ENFORCE_PATTERNS else pending).append((where + ' ' + ', '.join(ids), e))
+            # in a chapter with too many boards of one pattern, the pairs in a row go with it
+            enforce = ENFORCE_PATTERNS and (ENFORCE_CAP or where not in capped)
+            (hard if enforce else pending).append((where + ' ' + ', '.join(ids), e))
 
+    if FAST:
+        plan = {}
+        for (f, c), lst in sorted(chapters_of(results).items()):
+            if any('på rad' in e for _, e in chapter_rule(lst)):
+                new = reorder(lst)
+                plan['%d:%d' % (f, c)] = [r['id'] for r in new] if new else None
+        json.dump({'issues': [(w, ids, e) for w, ids, e in sym_issues], 'reorder': plan, 'dupes': dupes}, open('/tmp/patterns.json', 'w'), ensure_ascii=False, indent=1)
+        print('%d issues, %d chapters to reorder (%d without a solution), %d dupes' % (len(sym_issues), len(plan), sum(1 for v in plan.values() if v is None), len(dupes)))
+        return
     nested = [r['id'] for r in results if r['deduction'] and r['deduction']['nested']]
     for i in nested:
         if i not in waived:
@@ -620,27 +698,83 @@ def main():
     sys.exit(1 if hard else 0)
 
 
-def check_sequences(results, waived):
-    """Chapters: at most two boards of one solution class, and never two of one class in a row."""
-    chapters = {}
+def chapter_rule(lst):
+    """The owner's rule for one chapter (list of results in order). Returns the problems.
+
+    A solution class may be used at most max(2, ceil(n / C)) times, C being the number of patterns
+    the shape allows at all (the fewest over the boards of that class); with one possible pattern
+    any number is fine. Two boards of one class in a row are wrong whenever an order without them
+    exists for these boards; otherwise only the unavoidable number of such pairs is allowed."""
+    n = len(lst)
+    out = []
+    by = {}
+    for r in lst:
+        by.setdefault(r['solutionClass'], []).append(r)
+    for cls, rs in by.items():
+        C = min(r['possibleClasses'] for r in rs)
+        cap = n if C <= 1 else max(2, -(-n // C))
+        if len(rs) > cap:
+            out.append(([r['id'] for r in rs], '%d brett med samme løsningsmønster, grensen er %d (%d mulige mønstre)' % (len(rs), cap, C)))
+    m = max(len(v) for v in by.values())
+    allowed = max(0, 2 * m - n - 1)
+    pairs = [(a, b) for a, b in zip(lst, lst[1:]) if a['solutionClass'] == b['solutionClass'] and min(a['possibleClasses'], b['possibleClasses']) > 1]
+    if len(pairs) > allowed:
+        for a, b in pairs:
+            out.append(([a['id'], b['id']], 'samme løsningsmønster to brett på rad'))
+    return out
+
+
+def chapters_of(results):
+    ch = {}
     for r in results:
         if r['chapter'] and r.get('solutionClass'):
             f, c, i = r['chapter']
-            chapters.setdefault((f, c), []).append((i, r))
+            ch.setdefault((f, c), []).append((i, r))
+    return {k: [r for _, r in sorted(v, key=lambda t: t[0])] for k, v in ch.items()}
+
+
+def check_sequences(results, waived):
     out = []
-    for (f, c), lst in sorted(chapters.items()):
-        lst.sort(key=lambda t: t[0])
-        where = '%s, kapittel %d:' % (fam(f), c)
-        by = {}
-        for i, r in lst:
-            by.setdefault(r['solutionClass'], []).append(r['id'])
-        for ids in by.values():
-            if len(ids) > 2:
-                out.append((where, ids, '%d brett med samme løsningsmønster' % len(ids)))
-        for (i, a), (j, b) in zip(lst, lst[1:]):
-            if a['solutionClass'] == b['solutionClass']:
-                out.append((where, [a['id'], b['id']], 'samme løsningsmønster to brett på rad'))
+    for (f, c), lst in sorted(chapters_of(results).items()):
+        for ids, e in chapter_rule(lst):
+            out.append(('%s, kapittel %d:' % (fam(f), c), ids, e))
     return out
+
+
+def reorder(lst, reach=2):
+    """An order of the chapter that the rule accepts, moving no board more than `reach` places and
+    as little as possible in total (so the difficulty staircase stays). None if there is none."""
+    n = len(lst)
+    if not chapter_rule(lst) or all('på rad' not in e for _, e in chapter_rule(lst)):
+        return None
+    best = [None, 10 ** 9]
+    order = [None] * n
+    used = [False] * n
+
+    def go(pos, cost):
+        if cost >= best[1]:
+            return
+        if pos == n:
+            if not any('på rad' in e for _, e in chapter_rule(order)):
+                best[0], best[1] = order[:], cost
+            return
+        for i in range(max(0, pos - reach), min(n, pos + reach + 1)):
+            if used[i]:
+                continue
+            # every board must still find a place within reach
+            if any(not used[j] and j < pos - reach + 1 for j in range(n)) and i != min(j for j in range(n) if not used[j]):
+                continue
+            r = lst[i]
+            if pos and order[pos - 1]['solutionClass'] == r['solutionClass'] and r['possibleClasses'] > 1:
+                pass  # allowed only when unavoidable; the full rule decides at the end
+            used[i] = True
+            order[pos] = r
+            go(pos + 1, cost + abs(i - pos))
+            used[i] = False
+        order[pos] = None
+
+    go(0, 0)
+    return best[0]
 
 
 def daily_runs(results):
@@ -698,7 +832,7 @@ def write_report(results, hard, dupes, sym, nested, waived, secs, sample, pendin
             L.append('- %s: %s' % h)
         L.append('')
     if pending:
-        L.extend(['## Like oppgaver og løsningsmønstre (venter på beslutning om omfang)', '', 'Rapporteres, men stopper ikke bygget før regelens omfang er bestemt (ENFORCE_PATTERNS i tools/validate/boards.py).', ''])
+        L.extend(['## For mange brett med samme løsningsmønster (venter på beslutning)', '', 'Kan bare rettes med nye brett. Rapporteres, men stopper ikke bygget før eier har godkjent utskiftingen (ENFORCE_CAP i tools/validate/boards.py).', ''])
         for h in pending:
             L.append('- %s: %s' % h)
         L.append('')

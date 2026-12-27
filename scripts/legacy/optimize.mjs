@@ -432,7 +432,7 @@ const HINT_MODELS32=(()=>{
 //     order. Applied once: a board whose map already matches is left alone.
 {
   const { createHash } = await import('node:crypto');
-  for (const planName of ['two-light-klassisk.json', 'two-light-kuber.json', 'two-light-sylindre.json', 'two-light-sfaerer.json', 'two-light-formbrett.json']) {
+  for (const planName of ['two-light-klassisk.json', 'two-light-kuber.json', 'two-light-sylindre.json', 'two-light-sfaerer.json', 'two-light-formbrett.json', 'one-light-fase4.json']) {
   const plan = JSON.parse(read(join(root, 'scripts/legacy', planName)));
   const cube = plan.kind === 'cube', LIB = cube ? 'LANTERN_LIBRARY' : 'BOARD_LIBRARY', F = plan.family;
   const layoutOf = (b) => (cube ? b.regions : b.map);
@@ -480,7 +480,8 @@ const HINT_MODELS32=(()=>{
   const replaceParsed = (t, p, value) => t.slice(0, p.start) + jsonString(value) + t.slice(p.end);
 
   const todo = Object.entries(plan.boards).filter(([key, b]) => JSON.stringify(layoutOf(entry(s, LIB, key).value)) !== JSON.stringify(layoutOf(b)));
-  const orderStale = !s.includes('"' + F + ':1":' + JSON.stringify(plan.chapters[0]));
+  // every chapter, not only the first: fase 4 changed orders further in
+  const orderStale = !!plan.chapters && plan.chapters.some((keys, i) => !s.includes('"' + F + ':' + (i + 1) + '":' + JSON.stringify(keys)));
   if (todo.length || orderStale) {
     const heavy = JSON.parse(read(fHeavy));
     let s061 = read(f061), cal = read(fCal);
@@ -511,7 +512,9 @@ const HINT_MODELS32=(()=>{
         s = setEntry(s, LIB, key, { ...lib, map, solution: first, solutionIds: sol });
       }
       specs.value[key] = { ...specs.value[key], regions: map, solution: sol };
-      const [groups, conflicts] = heavy[key];
+      // a one-light board lists the cells of its own groups as conflicts, so a new layout brings its own (fase 4)
+      const [groups, conflicts0] = heavy[key];
+      const conflicts = b.conflicts ?? conflicts0;
       const regionGroups = [...new Set(map)].filter((g) => g >= 0).sort((x, y) => x - y).map((g) => [['region', 0, g], map.reduce((m, v, i) => (v === g ? m | (1n << BigInt(i)) : m), 0n).toString(16)]);
       heavy[key] = [[...groups.filter((g) => g[0][0] !== 'region'), ...regionGroups], conflicts];
       // difficulty, copied from the analog
@@ -534,7 +537,9 @@ const HINT_MODELS32=(()=>{
       const a = byId.get(an), own = byId.get(key);
       for (const f of ['score', 'E', 'bottlenecks', 'highestTechnique']) if (f in a) own[f] = a[f]; else delete own[f];
     }
-    // the family's chapters in GL27_DATA, and each board's chapter and level
+    // the family's chapters in GL27_DATA, and each board's chapter and level (a plan without
+    // chapters only brings new layouts)
+    if (plan.chapters) {
     const ch = g27.value.chapters.filter((c) => c.family === F).sort((x, y) => x.chapter - y.chapter);
     if (ch.length !== plan.chapters.length) throw new Error(planName + ': family has ' + ch.length + ' chapters');
     const before = new Set(ch.flatMap((c) => c.keys)), after = new Set(plan.chapters.flat());
@@ -543,10 +548,11 @@ const HINT_MODELS32=(()=>{
       c.keys = plan.chapters[i];
       c.keys.forEach((k, j) => { const x = byId.get(k); x.chapter = c.chapter; x.level = j + 1; });
     });
+    }
     // GL27_DATA was located before the edits above changed 063.js; find it again
     s = replaceParsed(s, parsedTable(s, 'GL27_DATA'), g27.value);
     // the chapter order the game applies at start (const order={"0:1":[...],...})
-    {
+    if (plan.chapters) {
       const head = 'const order={"0:1":';
       const at = s.indexOf(head);
       if (at < 0 || s.indexOf(head, at + 1) >= 0) throw new Error('chapter order table not found once');
@@ -1007,7 +1013,7 @@ const HINT_MODELS32=(()=>{
     ['needs=raw.g13?.boardRevision!==2', 'needs=!(raw.g13?.boardRevision>=2)'],
     ['function glA2Upgrade(e){if(e.boardRevision===2)return e;', 'function glA2Upgrade(e){if(e.boardRevision>=2)return e;'],
     // step 28 raises it again, to 4
-    ['chapterRevision:3,boardRevision:2,boardOrderRevision:4', 'chapterRevision:3,boardRevision:3,boardOrderRevision:4', 'chapterRevision:3,boardRevision:4,boardOrderRevision:4'],
+    ['chapterRevision:3,boardRevision:2,boardOrderRevision:4', 'chapterRevision:3,boardRevision:3,boardOrderRevision:4', 'function glBoardRev4('],
     ["t.id==='board:'+k+':'+r", "t.id==='board:'+glBoardId(k)+':'+r"],
     ["'board:'+k+':'+r;if(book(", "'board:'+glBoardId(k)+':'+r;if(book("],
     // step 28 puts its own helpers between these, so the helpers being there is what counts
@@ -1017,7 +1023,7 @@ const HINT_MODELS32=(()=>{
     // a daily solved after midnight is paid for the day it was started (fase 1, T1.4): the payout is
     // booked on the day after, so the backup check accepts a payout day after the daily's date
     // the backup check compares the record before and after loading: it must see the move too
-    ['shape(raw,boardFor);glCP19Migrate(raw);const out=normalize(copy(raw));', 'shape(raw,boardFor);glCP19Migrate(raw);glA3Upgrade(raw);const out=normalize(copy(raw));', 'glA3Upgrade(raw);glA4Upgrade(raw);const out=normalize(copy(raw));'],
+    ['shape(raw,boardFor);glCP19Migrate(raw);const out=normalize(copy(raw));', 'shape(raw,boardFor);glCP19Migrate(raw);glA3Upgrade(raw);const out=normalize(copy(raw));', 'function glBoardRev4('],
     ['(a&&a[1]===t.detail&&a[2]===t.day&&own(e[a[1]],a[2]))', '(a&&a[1]===t.detail&&a[2]<=t.day&&own(e[a[1]],a[2]))'],
     ['const m=/^board:(.+):[123]$/.exec(t.id);if(m&&at.get(m[1])?.c.family===f)return m[1];', "const m=/^board:(.+?)(?:@\\d+)?:[123]$/.exec(t.id);if(m&&at.get(m[1])?.c.family===f)return m[1];"],
   ];
@@ -1166,24 +1172,32 @@ const HINT_MODELS32=(()=>{
       console.log('daily: duplicate glDailyResumable removed');
     }
   }
-  const helpers =
-    "function glBoardRev4(){return glBoardRev4.s||(glBoardRev4.s=new Set(" + JSON.stringify(rev4) + "))}" +
-    "function glA4Upgrade(raw){const e=raw?.g13;if(!e||typeof e!=='object'||e.boardRevision>=4)return;glA3Upgrade(raw);const rev=glBoardRev4();" +
+  // one move per revision: rev 4 (two B3 boards), rev 5 (the sphere that was a copy of another)
+  const move = (r, keys) =>
+    "function glBoardRev" + r + "(){return glBoardRev" + r + ".s||(glBoardRev" + r + ".s=new Set(" + JSON.stringify(keys) + "))}" +
+    "function glA" + r + "Upgrade(raw){const e=raw?.g13;if(!e||typeof e!=='object'||e.boardRevision>=" + r + ")return;glA" + (r - 1) + "Upgrade(raw);const rev=glBoardRev" + r + "();" +
     "try{for(const c of G13.D.chapters)if(c.chapter>1&&G13.open({...G13.fresh(e.lastDay),...e,unlocked:e.unlocked||{},entitlements:e.entitlements||{},ranks:e.ranks||{},played:e.played||{}},c))(e.unlocked??={})[c.family+':'+c.chapter]=true;}catch{}" +
-    "e.retired4??={};for(const k of rev){if(e.ranks?.[k]){e.retired4[k]=e.ranks[k];delete e.ranks[k];}if(e.played)delete e.played[k];if(e.master)delete e.master[k];if(raw.attempts)delete raw.attempts[k];if(raw.medals45)delete raw.medals45[k];if(raw.bestTimes)delete raw.bestTimes[k];}" +
-    "for(const id of Object.keys(e.modeAttempts||{}))if(rev.has(id.split(':').at(-1)))delete e.modeAttempts[id];if(rev.has(e.lastBoard))e.lastBoard=null;e.boardRevision=4;}" +
+    "e.retired" + r + "??={};for(const k of rev){if(e.ranks?.[k]){e.retired" + r + "[k]=e.ranks[k];delete e.ranks[k];}if(e.played)delete e.played[k];if(e.master)delete e.master[k];if(raw.attempts)delete raw.attempts[k];if(raw.medals45)delete raw.medals45[k];if(raw.bestTimes)delete raw.bestTimes[k];}" +
+    "for(const id of Object.keys(e.modeAttempts||{}))if(rev.has(id.split(':').at(-1)))delete e.modeAttempts[id];if(rev.has(e.lastBoard))e.lastBoard=null;e.boardRevision=" + r + ";}" +
     // no new const here: a lexical name in this block turns the earlier repeated function
     // declarations of 063.js into a syntax error, so the wrapper keeps its base in a closure
-    "validSave35=(base=>function(v){if(v?.g13&&!(v.g13.boardRevision>=4)){const raw=JSON.parse(JSON.stringify(v));glA4Upgrade(raw);return base(raw);}return base(v);})(validSave35); ";
+    "validSave35=(base=>function(v){if(v?.g13&&!(v.g13.boardRevision>=" + r + ")){const raw=JSON.parse(JSON.stringify(v));glA" + r + "Upgrade(raw);return base(raw);}return base(v);})(validSave35); ";
+  const rev5 = ['bank41_sphere_012'];
+  const helpers = move(4, rev4);
   const edits = [
-    ["function glBoardId(k){return glBoardRev3().has(k)?k+'@2':k}", "function glBoardId(k){return glBoardRev4().has(k)?k+'@3':glBoardRev3().has(k)?k+'@2':k}"],
-    ['chapterRevision:3,boardRevision:3,boardOrderRevision:4', 'chapterRevision:3,boardRevision:4,boardOrderRevision:4'],
+    ["function glBoardId(k){return glBoardRev3().has(k)?k+'@2':k}", "function glBoardId(k){return glBoardRev4().has(k)?k+'@3':glBoardRev3().has(k)?k+'@2':k}", 'function glBoardRev5('],
+    ['chapterRevision:3,boardRevision:3,boardOrderRevision:4', 'chapterRevision:3,boardRevision:4,boardOrderRevision:4', 'function glBoardRev5('],
     ['const glA2ValidBase=validSave35;', helpers + 'const glA2ValidBase=validSave35;', 'function glA4Upgrade(raw){'],
-    ['shape(raw,boardFor);glCP19Migrate(raw);glA3Upgrade(raw);const out=normalize(copy(raw));', 'shape(raw,boardFor);glCP19Migrate(raw);glA3Upgrade(raw);glA4Upgrade(raw);const out=normalize(copy(raw));'],
+    ['shape(raw,boardFor);glCP19Migrate(raw);glA3Upgrade(raw);const out=normalize(copy(raw));', 'shape(raw,boardFor);glCP19Migrate(raw);glA3Upgrade(raw);glA4Upgrade(raw);const out=normalize(copy(raw));', 'glA4Upgrade(raw);glA5Upgrade(raw);'],
+    // revision 5
+    ["function glBoardId(k){return glBoardRev4().has(k)?k+'@3':", "function glBoardId(k){return glBoardRev5().has(k)||glBoardRev4().has(k)?k+'@3':"],
+    ['chapterRevision:3,boardRevision:4,boardOrderRevision:4', 'chapterRevision:3,boardRevision:5,boardOrderRevision:4'],
+    ['const glA2ValidBase=validSave35;', move(5, rev5) + 'const glA2ValidBase=validSave35;', 'function glA5Upgrade(raw){'],
+    ['glA3Upgrade(raw);glA4Upgrade(raw);const out=', 'glA3Upgrade(raw);glA4Upgrade(raw);glA5Upgrade(raw);const out='],
   ];
   let n = 0;
-  for (const [from, to] of edits) {
-    if (s.includes(to)) continue;
+  for (const [from, to, later] of edits) {
+    if (s.includes(to) || (later && s.includes(later))) continue;
     once(s, from, 'step 28');
     s = s.replace(from, () => to);
     n++;
