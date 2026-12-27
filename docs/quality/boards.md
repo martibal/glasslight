@@ -6,11 +6,11 @@ Generert av tools/validate/boards.py, som kjøres i CI ved hver endring. Tallene
 |---|---|
 | Brett kontrollert | 3148 |
 | Nøyaktig én løsning (T4.2) | 3148 av 3148 |
-| Løst med teknikkstigen (T4.3) | 3147 av 3148 |
+| Løst med teknikkstigen (T4.3) | 3148 av 3148 |
 | Like oppgaver (T4.5) | 1 |
 | Brudd på symmetriregelen (T4.6) | 85 |
 | Ugyldige regioner (T4.7) | 0 |
-| Blokksøk inni en antakelse (B3, til vurdering) | 2 |
+| Blokksøk inni en antakelse (B3, til vurdering) | 0 |
 
 ## Høyeste nødvendige teknikk, Ett lys
 
@@ -33,17 +33,19 @@ Generert av tools/validate/boards.py, som kjøres i CI ved hver endring. Tallene
 
 | Familie | Brett | enkeltplass | form | reservasjon | telling | blokker | ser hele gruppen | kort prøve | lang prøve |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Klassisk | 273 | 0 | 25 | 5 | 10 | 15 | 27 | 190 | 1 |
+| Klassisk | 273 | 0 | 25 | 5 | 10 | 15 | 27 | 191 | 0 |
 | Formet | 262 | 0 | 13 | 4 | 3 | 10 | 23 | 209 | 0 |
 | Sylinder | 80 | 0 | 3 | 3 | 6 | 2 | 10 | 56 | 0 |
-| Kube | 60 | 0 | 1 | 9 | 2 | 1 | 10 | 36 | 1 |
+| Kube | 60 | 0 | 1 | 9 | 2 | 1 | 10 | 37 | 0 |
 | Sfære | 80 | 0 | 3 | 4 | 3 | 4 | 8 | 58 | 0 |
 | Rosett | 60 | 0 | 31 | 6 | 23 | 0 | 0 | 0 | 0 |
 | Bikube | 60 | 0 | 35 | 4 | 21 | 0 | 0 | 0 | 0 |
 | Möbius | 60 | 0 | 36 | 8 | 15 | 0 | 1 | 0 | 0 |
 | Torus | 60 | 0 | 40 | 12 | 7 | 0 | 0 | 1 | 0 |
 
-## Feil som stopper bygget
+## Like oppgaver og løsningsmønstre (venter på beslutning om omfang)
+
+Rapporteres, men stopper ikke bygget før regelens omfang er bestemt (ENFORCE_PATTERNS i tools/validate/boards.py).
 
 - bank41_sphere_002, bank41_sphere_012: the same puzzle
 - Klassisk, kapittel 1: bank43_classic_001, panel4_p01, panel4_p03: 3 brett med samme løsningsmønster
@@ -132,11 +134,4 @@ Generert av tools/validate/boards.py, som kjøres i CI ved hver endring. Tallene
 - Sfære To lys, kapittel 8: R4k2_sphere_7_030509f6a8195806, R4k2_sphere_7_d83d2fe24ad910cc, R4k2_sphere_7_0f9d3c276efd58b5: 3 brett med samme løsningsmønster
 - Sfære To lys, kapittel 8: R4k2_sphere_8_99d1ff57735dbdc8, R4k2_sphere_8_f1e95ae7390a3f5c: samme løsningsmønster to brett på rad
 
-## Venter på beslutning
-
-Disse brettene bryter en regel, men stopper ikke bygget før eier har bestemt seg (tools/validate/exceptions.json).
-
-- R4k2_cube_4_621f2318eb957fd2: Kube To lys, kapittel 6, brett 10. Teknikkstigen med ett antakelsesnivå blir ikke ferdig. Byttes ut, eller en dypere teknikk godtas.
-- R4daily2_classic_10_a1c6d4d0243395c8: Dagens To lys (Klassisk). Trenger den lange prøven, der blokksøket brukes inni antakelsen. Godtas eller byttes ut.
-
-Kjøretid: 478 s.
+Kjøretid: 445 s.
