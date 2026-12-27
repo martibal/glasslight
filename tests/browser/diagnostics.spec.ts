@@ -39,6 +39,12 @@ test('version line, long press and a measured board', async ({ page }) => {
   await page.waitForTimeout(900);
   await page.mouse.up();
   const sheet = page.locator('#glDiag[open]');
+  // Android's long press arrives as contextmenu, and the value cannot be selected as text
+  await expect(sheet).toBeVisible();
+  await js(page, "document.getElementById('glDiag').close()");
+  await expect(page.locator('#glDiag')).toHaveCount(0);
+  expect(await value.evaluate((e) => getComputedStyle(e).userSelect)).toBe('none');
+  await value.dispatchEvent('contextmenu');
   await expect(sheet).toBeVisible();
   await expect(sheet).toContainText('Måling er av.');
   await expect(sheet.locator('pre')).toContainText('Commit: ' + about.sha);

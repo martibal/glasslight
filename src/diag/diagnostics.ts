@@ -304,6 +304,14 @@ function sheet(): void {
 
 /** Called by the legacy About screen for the version value (optimize.mjs step 21). */
 function attach(el: HTMLElement): void {
+  // Android turns a long press on text into a text selection and cancels the touch. The value is
+  // not selectable, and Android's own long press (contextmenu) opens the view directly.
+  el.style.userSelect = 'none';
+  el.style.setProperty('-webkit-user-select', 'none');
+  el.style.setProperty('-webkit-touch-callout', 'none');
+  const show = () => {
+    if (!document.querySelector('#glDiag[open]')) sheet();
+  };
   let timer: number | undefined;
   const cancel = () => {
     if (timer !== undefined) clearTimeout(timer);
@@ -313,11 +321,15 @@ function attach(el: HTMLElement): void {
     cancel();
     timer = window.setTimeout(() => {
       timer = undefined;
-      sheet();
+      show();
     }, 700);
   });
   for (const type of ['pointerup', 'pointercancel', 'pointerleave']) el.addEventListener(type, cancel);
-  el.addEventListener('contextmenu', (e) => e.preventDefault());
+  el.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+    cancel();
+    show();
+  });
 }
 
 export function startDiagnostics(): void {
