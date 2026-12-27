@@ -251,6 +251,185 @@ def self_symmetry(labels, faces, rows, cols):
     return 1
 
 
+# ---------------------------------------------------------------- solution classes (T4.6)
+#
+# Two boards are in the same symmetry class when the lit cells of one solution can be turned into
+# the lit cells of the other by a transformation the board allows. "Allows" is read from the game's
+# own structure, not from a list per shape: a transformation must map touching cells to touching
+# cells and every row, column, ring or diagonal to another one. So a cube gets its rotations and
+# mirror images, a cylinder its turns about the axis, a Möbius band only what it really has.
+
+ENFORCE_PATTERNS = False
+
+GEOCLASS = {0: 'flat', 1: 'flat', 2: 'lantern', 3: 'cylinder', 4: 'lantern', 5: 'lantern', 6: 'cube', 7: 'sphere'}
+
+
+_GEOMETRY = None
+
+
+def geometry_structure(boards_of):
+    """Touching cells and lines of one shape.
+
+    Touching comes from the game itself: tests/browser/geometry.spec.ts lit every cell of one
+    board of each shape and noted what the game blocks for touching (tools/validate/geometry.json).
+    The geometry boards use the rule in 117.js (geo_board, checked against it by geo_parity) with
+    two lights, where nothing but touching blocks a single light. Lines are the rows, columns,
+    rings and diagonals of the boards given.
+    """
+    global _GEOMETRY
+    first = boards_of[0]
+    kind, size, cols, faces = first['geometry']
+    n = size * faces
+    T = [0] * n
+    if kind.startswith('geo'):
+        f = int(kind[3:])
+        g = {'n': cols, 'k': 2, 'f': f, 'reg': [0] * n}
+        T = list(geo_board(g).conf)
+    else:
+        if _GEOMETRY is None:
+            _GEOMETRY = json.load(open(os.path.join(HERE, 'geometry.json')))
+        key = '%s-%d-%d-%d' % (kind, size, cols, faces)
+        for i, row in enumerate(_GEOMETRY[key]['touch']):
+            for j in row:
+                T[i] |= 1 << j
+        crosses = any(j // size != i // size for i in range(n) for j in bits(T[i]))
+        if kind == 'lantern' and not crosses:
+            # a plain lantern: the faces still stand in a ring, the last column of a face beside
+            # the first column of the next, as on the linked lanterns
+            rows = size // cols
+            for fa in range(faces):
+                fb = (fa + 1) % faces
+                for r in range(rows):
+                    x = fa * size + r * cols + cols - 1
+                    for dr in (-1, 0, 1):
+                        if 0 <= r + dr < rows:
+                            y = fb * size + (r + dr) * cols
+                            T[x] |= 1 << y
+                            T[y] |= 1 << x
+    for i in range(n):
+        for j in bits(T[i]):
+            T[j] |= 1 << i
+    # a shaped board's rows stop at its holes: the full row is the union over the boards
+    lines = {}
+    for x in boards_of:
+        for key, m in x['lineGroups']:
+            lines[key] = lines.get(key, 0) | m
+    return n, T, [0] * n, sorted(set(lines.values()))
+
+
+def automorphisms(n, T, U, lines):
+    """The pairs that were never seen apart from a shared region are read both ways, as touching
+    and as free; the larger group wins. A real geometry is regular, so a wrong reading can only
+    lose symmetries, and the reading that keeps the most is the one the object has."""
+    if not any(U):
+        return automorphisms_known(n, T, U, lines)
+    zero = [0] * n
+    a = automorphisms_known(n, T, zero, lines)
+    b = automorphisms_known(n, [T[i] | U[i] for i in range(n)], zero, lines)
+    return a if len(a) >= len(b) else b
+
+
+def automorphisms_known(n, T, U, lines, cap=20000, budget=3000000):
+    """Every permutation of the cells that keeps touching and lines (up to `cap`).
+
+    Touching pairs must go to pairs that touch or are unknown, free pairs to free or unknown.
+    """
+    line_set = set(lines)
+    member = [[] for _ in range(n)]
+    for m in lines:
+        for c in bits(m):
+            member[c].append(m)
+    inv = [(pop(T[i]) if not U[i] else -1, tuple(sorted(pop(m) for m in member[i]))) for i in range(n)]
+    P = [T[i] | U[i] for i in range(n)]  # may touch
+    order, parent, seen = [], {}, set()
+    for root in range(n):
+        if root in seen:
+            continue
+        seen.add(root)
+        queue = [root]
+        parent[root] = None
+        while queue:
+            v = queue.pop(0)
+            order.append(v)
+            for w in bits(T[v]):
+                if w not in seen:
+                    seen.add(w)
+                    parent[w] = v
+                    queue.append(w)
+    out = []
+    img = [-1] * n
+    used = [False] * n
+    mapped = [0]
+    steps = [0]
+
+    def ok(v, t):
+        if inv[v] != inv[t]:
+            return False
+        for u in bits(mapped[0]):
+            iu = img[u]
+            if T[v] >> u & 1:
+                if not (P[t] >> iu & 1):
+                    return False
+            elif not (U[v] >> u & 1):  # free
+                if T[t] >> iu & 1:
+                    return False
+        return True
+
+    def go(d):
+        steps[0] += 1
+        if len(out) >= cap or steps[0] > budget:
+            return
+        if d == n:
+            perm = img[:]
+            for m in lines:
+                if sum(1 << perm[c] for c in bits(m)) not in line_set:
+                    return
+            out.append(perm)
+            return
+        v = order[d]
+        p = parent[v]
+        cand = bits(P[img[p]]) if p is not None else range(n)
+        for t in cand:
+            if not used[t] and ok(v, t):
+                img[v] = t
+                used[t] = True
+                mapped[0] |= 1 << v
+                go(d + 1)
+                mapped[0] &= ~(1 << v)
+                used[t] = False
+                img[v] = -1
+
+    go(0)
+    return out
+
+
+def solution_classes(results, extra):
+    """Class id of every solved board, and the size of each geometry's group."""
+    by_geo = {}
+    for r in results:
+        if r['solution'] is not None:
+            by_geo.setdefault(extra[r['id']]['geometry'] + (r['k'],), []).append(r)
+    groups = {}
+    for geo, rs in by_geo.items():
+        n, T, U, lines = geometry_structure([extra[r['id']] for r in rs])
+        perms = automorphisms(n, T, U, lines)
+        groups[geo] = len(perms)
+        for r in rs:
+            sol = r['solution']
+            r['solutionClass'] = '%s/%s' % ('-'.join(map(str, geo)), min(tuple(sorted(p[c] for c in sol)) for p in perms))
+            labels = extra[r['id']]['labels']
+            best = None
+            for p in perms:
+                moved = [None] * len(labels)
+                for c, v in enumerate(labels):
+                    moved[p[c]] = v
+                f = canon(moved)
+                if best is None or f < best:
+                    best = f
+            r['layoutClass'] = (geo, best)
+    return groups
+
+
 # ---------------------------------------------------------------- loading
 
 
@@ -293,6 +472,8 @@ def boards():
             'id': key, 'family': bd['family'], 'k': k, 'board': b, 'full': int(full, 16) if isinstance(full, str) else full,
             'regions': regions, 'lines': lines, 'labels': labels, 'faces': faces, 'rows': rows, 'cols': cols,
             'ring': bd['family'] in (3, 7, 11, 15), 'chapter': chapter_of.get(key), 'solution': None,
+            'geometry': (GEOCLASS[bd['family']], size, cols, faces),
+            'lineGroups': [(tuple(g), int(v, 16)) for g, v in groups if g[0] != 'region'],
         }
     for i, g in enumerate(G):
         b = geo_board(g)
@@ -306,6 +487,8 @@ def boards():
             'id': 'geo:%d' % i, 'family': 16 + g['f'], 'k': g['k'], 'board': b, 'full': (1 << n * n) - 1,
             'regions': list(regs.values()), 'lines': lines, 'labels': list(g['reg']), 'faces': 1, 'rows': n, 'cols': n,
             'ring': False, 'chapter': (16 + g['f'] * 2 + (g['k'] - 1), g['ch'], g['pos'] - 1), 'solution': None,
+            'geometry': ('geo%d' % g['f'], n * n, n, 1),
+            'lineGroups': [(('line', i), m) for i, m in enumerate(lines)] + [(('diag', i), m) for i, (m, _) in enumerate(b.atmost)],
         }
 
 
@@ -345,6 +528,7 @@ def check(x):
     # T4.2 solutions
     sols = count_solutions(b, 2)
     out['solutions'] = len(sols)
+    out['solution'] = sorted(bits(sols[0])) if len(sols) == 1 else None
     if len(sols) != 1:
         errs.append('%d solutions' % len(sols))
     # T4.3 ladder
@@ -386,52 +570,42 @@ def main():
         sample = int(sys.argv[sys.argv.index('--sample') + 1])
     t0 = time.time()
     results = []
+    extra = {}
     for i, x in enumerate(boards()):
         if sample and i % max(1, 3148 // sample):
             continue
+        extra[x['id']] = {k: x[k] for k in ('geometry', 'regions', 'lineGroups', 'board', 'labels', 'k', 'full')}
         results.append(check(x))
         if len(results) % 250 == 0:
             print('%d boards, %.0f s' % (len(results), time.time() - t0), file=sys.stderr)
 
     waived = json.load(open(os.path.join(HERE, 'exceptions.json')))['boards']
+    pending = []
     reps, hard = geo_parity()
     print('geometry rules compared on %d boards' % len(reps), file=sys.stderr)
+    group_sizes = solution_classes(results, extra)
+    print('symmetry groups: ' + ', '.join('%s=%d' % ('-'.join(map(str, g)), n) for g, n in sorted(group_sizes.items())), file=sys.stderr)
     waiting = []
     for r in results:
         for e in r['errors']:
             (waiting if r['id'] in waived else hard).append((r['id'], e))
 
-    # T4.5 the same puzzle twice
+    # T4.5 the same puzzle twice: same regions after a transformation the board allows and new colours
     by_fp = {}
     for r in results:
-        by_fp.setdefault((r['k'], r['fingerprint']), []).append(r['id'])
+        if 'layoutClass' in r:
+            by_fp.setdefault((r['k'], r['layoutClass']), []).append(r['id'])
     dupes = [ids for ids in by_fp.values() if len(ids) > 1]
+    # T4.5 and T4.6 are reported and wait for the owner's decision on scope (docs/quality/boards.md);
+    # set to True when it is made, so they stop the build like the other rules
     for ids in dupes:
-        hard.append((', '.join(ids), 'the same puzzle'))
+        (hard if ENFORCE_PATTERNS else pending).append((', '.join(ids), 'the same puzzle'))
 
-    # T4.6 symmetry classes in a chapter: self-symmetric layouts of the same kind
-    chapters = {}
-    for r in results:
-        if r['chapter']:
-            f, c, i = r['chapter']
-            chapters.setdefault((f, c), []).append((i, r))
-    sym_issues = []
-    for (f, c), lst in chapters.items():
-        lst.sort()
-        counts = {}
-        prev = None
-        for i, r in lst:
-            cls = r['selfSymmetry']
-            if cls > 1:
-                counts[cls] = counts.get(cls, 0) + 1
-                if prev == cls:
-                    sym_issues.append((f, c, r['id'], 'two symmetric boards of the same class in a row'))
-            prev = cls if cls > 1 else None
-        for cls, n in counts.items():
-            if n > 2:
-                sym_issues.append((f, c, '', '%d boards with %d-fold symmetry' % (n, cls)))
-    for f, c, i, e in sym_issues:
-        hard.append(('family %d chapter %d %s' % (f, c, i), e))
+    # T4.6 the same solution pattern: at most two per chapter, never two in a row
+    sym_issues = check_sequences(results, waived)
+    for where, ids, e in sym_issues:
+        if not all(i in waived for i in ids):
+            (hard if ENFORCE_PATTERNS else pending).append((where + ' ' + ', '.join(ids), e))
 
     nested = [r['id'] for r in results if r['deduction'] and r['deduction']['nested']]
     for i in nested:
@@ -439,11 +613,45 @@ def main():
             hard.append((i, 'block search inside a hypothesis (B3 review)'))
     metrics = [{k: v for k, v in r.items() if k not in ('fingerprint', 'layout')} for r in results]
     json.dump(metrics, open(os.path.join(HERE, 'metrics.json'), 'w'), separators=(',', ':'))
-    write_report(results, hard, dupes, sym_issues, nested, waived, time.time() - t0, sample)
+    write_report(results, hard, dupes, sym_issues, nested, waived, time.time() - t0, sample, pending)
     print('%d boards in %.0f s, %d hard errors, %d with nested hypothesis' % (len(results), time.time() - t0, len(hard), len(nested)))
     for h in hard[:40]:
         print('  ', *h)
     sys.exit(1 if hard else 0)
+
+
+def check_sequences(results, waived):
+    """Chapters: at most two boards of one solution class, and never two of one class in a row."""
+    chapters = {}
+    for r in results:
+        if r['chapter'] and r.get('solutionClass'):
+            f, c, i = r['chapter']
+            chapters.setdefault((f, c), []).append((i, r))
+    out = []
+    for (f, c), lst in sorted(chapters.items()):
+        lst.sort(key=lambda t: t[0])
+        where = '%s, kapittel %d:' % (fam(f), c)
+        by = {}
+        for i, r in lst:
+            by.setdefault(r['solutionClass'], []).append(r['id'])
+        for ids in by.values():
+            if len(ids) > 2:
+                out.append((where, ids, '%d brett med samme løsningsmønster' % len(ids)))
+        for (i, a), (j, b) in zip(lst, lst[1:]):
+            if a['solutionClass'] == b['solutionClass']:
+                out.append((where, [a['id'], b['id']], 'samme løsningsmønster to brett på rad'))
+    return out
+
+
+def daily_runs(results):
+    """Dagens lists: days in a row with the same solution pattern (reported, not a rule yet)."""
+    D = load()[0]
+    cls = {r['id']: r.get('solutionClass') for r in results}
+    out = {}
+    for name in ('daily', 'dailyTwo', 'master'):
+        keys = D.get(name) or []
+        out[name] = sum(1 for a, b in zip(keys, keys[1:]) if cls.get(a) and cls.get(a) == cls.get(b))
+    return out
 
 
 FAM = ['Klassisk', 'Formet', 'Lanterne', 'Sylinder', 'Kantkoblet lanterne', 'Lanterne delte farger', 'Kube', 'Sfære']
@@ -457,7 +665,7 @@ def fam(f):
     return ['Rosett', 'Bikube', 'Möbius', 'Torus'][(f - 16) % 4]
 
 
-def write_report(results, hard, dupes, sym, nested, waived, secs, sample):
+def write_report(results, hard, dupes, sym, nested, waived, secs, sample, pending=()):
     if sample:
         return
     os.makedirs(os.path.join(ROOT, 'docs/quality'), exist_ok=True)
@@ -487,6 +695,11 @@ def write_report(results, hard, dupes, sym, nested, waived, secs, sample):
     if hard:
         L.extend(['## Feil som stopper bygget', ''])
         for h in hard[:200]:
+            L.append('- %s: %s' % h)
+        L.append('')
+    if pending:
+        L.extend(['## Like oppgaver og løsningsmønstre (venter på beslutning om omfang)', '', 'Rapporteres, men stopper ikke bygget før regelens omfang er bestemt (ENFORCE_PATTERNS i tools/validate/boards.py).', ''])
+        for h in pending:
             L.append('- %s: %s' % h)
         L.append('')
     if waived:

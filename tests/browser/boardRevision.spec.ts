@@ -7,7 +7,7 @@ import { expect, test, type Page } from '@playwright/test';
 // a daily paid after midnight (fase 1) passes the backup check.
 test.use({ locale: 'nb-NO' });
 
-const js = <T,>(page: Page, code: string, arg?: unknown): Promise<T> => page.evaluate(([c, a]) => new Function('a', c)(a), [code, arg] as const) as Promise<T>;
+const js = <T>(page: Page, code: string, arg?: unknown): Promise<T> => page.evaluate(([c, a]) => new Function('a', c)(a), [code, arg] as const) as Promise<T>;
 
 test('a save from before moves the 65 boards over once, and the new puzzles pay', async ({ page }) => {
   test.setTimeout(240_000);
@@ -40,14 +40,14 @@ test('a save from before moves the 65 boards over once, and the new puzzles pay'
      const n1=G.settle(o,k,3,'normal',o.lastDay).earned,n2=G.settle(o,k,3,'normal',o.lastDay).earned;
      return {k,rank,retired:o.retired3?.[k]??null,other:o.ranks[other],balance:balanceAfter,before:balance,
        attempt:k in once.attempts,rev:o.boardRevision,same,openBefore,openAfter,imported,
-       n1,n2,paidNew:o.tx.some(t=>t.id==='board:'+k+'@2:3'),paidOld:o.tx.some(t=>t.id==='board:'+k+':3')};`,
+       n1,n2,paidNew:o.tx.some(t=>t.id==='board:'+k+'@2:3'),paidOld:o.tx.some(t=>t.id==='board:'+k+':3')};`
   );
   expect(r.rank).toBeNull();
   expect(r.retired).toBe(3);
   expect(r.other).toBe(3);
   expect(r.balance).toBe(r.before);
   expect(r.attempt).toBe(false);
-  expect(r.rev).toBe(3);
+  expect(r.rev).toBe(4);
   expect(r.same).toBe(true);
   for (const c of r.openBefore) expect(r.openAfter, 'chapter ' + c + ' stays open').toContain(c);
   expect(r.imported).toBe('ok');
@@ -62,8 +62,56 @@ test('a save from before moves the 65 boards over once, and the new puzzles pay'
     `const v=JSON.parse(JSON.stringify(save35)),e=v.g13;e.lastDay='2026-12-22';
      const k=d=>GL27_DATA.daily[((G13.dayNumber(d)-G13.dayNumber('2026-12-08'))%GL27_DATA.daily.length+GL27_DATA.daily.length)%GL27_DATA.daily.length];
      G13.dayState(e,'2026-12-23');G13.settle(e,k('2026-12-22'),3,'daily','2026-12-22');
-     try{GLP36Backup.parse(GLP36Storage.encode(JSON.stringify(v),9),GLP36Storage.decode,validSave35,glP36BoardFor);return 'ok'}catch(x){return String(x.message||x)}`,
+     try{GLP36Backup.parse(GLP36Storage.encode(JSON.stringify(v),9),GLP36Storage.decode,validSave35,glP36BoardFor);return 'ok'}catch(x){return String(x.message||x)}`
   );
   expect(late).toBe('ok');
+  expect(errors).toEqual([]);
+});
+
+// Fase 4: the two boards replaced for B3 (Kube To lys 6:10 and one Dagens To lys board) move over
+// the same way, from a save of revision 3, and their new puzzles pay under <key>@3.
+test('a save of revision 3 moves the two fase 4 boards over once, and the new puzzles pay', async ({ page }) => {
+  test.setTimeout(240_000);
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('./');
+  await page.waitForFunction("typeof G13!=='undefined'&&typeof glBoardRev4==='function'&&typeof GLP36Backup!=='undefined'", null, { timeout: 90_000 });
+  await page.waitForTimeout(1500);
+  const r = await js<any>(
+    page,
+    `const G=G13,rev=[...glBoardRev4()],k=rev.find(x=>G.at.get(x)),other=G.D.chapters.find(c=>c.family===0&&c.chapter===1).keys[0];
+     const v=JSON.parse(JSON.stringify(save35));const e=v.g13;e.boardRevision=3;
+     const pay=(id,n)=>{G.book(e,id,n,'board','normal');e.results[id]={amount:n,day:e.lastDay,doubled:false};};
+     pay('board:'+k+':3',G.reward(k,3,'normal'));e.ranks[k]=3;e.played[k]=true;
+     pay('board:'+other+':3',G.reward(other,3,'normal'));e.ranks[other]=3;
+     const clean=JSON.parse(JSON.stringify(v));
+     v.attempts[k]=JSON.parse(JSON.stringify(Object.values(v.attempts)[0]));
+     const openBefore=G.D.chapters.filter(c=>G.open(e,c)).map(c=>c.family+':'+c.chapter),balance=e.balance;
+     const once=validSave35(v),twice=validSave35(once),o=once.g13;
+     const F=['ranks','retired4','unlocked','tx','balance','played','modeAttempts','boardRevision'],pick=x=>JSON.stringify([F.map(f=>x.g13[f]),x.attempts]);
+     const openAfter=G.D.chapters.filter(c=>G.open(o,c)).map(c=>c.family+':'+c.chapter);
+     let imported='ok';try{GLP36Backup.parse(GLP36Storage.encode(JSON.stringify(clean),7),GLP36Storage.decode,validSave35,glP36BoardFor)}catch(x){imported=String(x.message||x)}
+     const rank=o.ranks[k]??null,retired=o.retired4?.[k]??null,balanceAfter=o.balance,same=pick(twice)===pick(once);
+     const n1=G.settle(o,k,3,'normal',o.lastDay).earned,n2=G.settle(o,k,3,'normal',o.lastDay).earned;
+     return {rev,k,rank,retired,other:o.ranks[other],balance:balanceAfter,before:balance,
+       attempt:k in once.attempts,revision:o.boardRevision,same,openBefore,openAfter,imported,n1,n2,
+       id:glBoardId(k),paidNew:o.tx.some(t=>t.id==='board:'+k+'@3:3'),paidOld:o.tx.some(t=>t.id==='board:'+k+':3')};`
+  );
+  expect(r.rev).toEqual(['R4k2_cube_4_621f2318eb957fd2', 'R4daily2_classic_10_a1c6d4d0243395c8']);
+  expect(r.k).toBe('R4k2_cube_4_621f2318eb957fd2');
+  expect(r.id).toBe(r.k + '@3');
+  expect(r.rank).toBeNull();
+  expect(r.retired).toBe(3);
+  expect(r.other).toBe(3);
+  expect(r.balance).toBe(r.before);
+  expect(r.attempt).toBe(false);
+  expect(r.revision).toBe(4);
+  expect(r.same).toBe(true);
+  for (const c of r.openBefore) expect(r.openAfter, 'chapter ' + c + ' stays open').toContain(c);
+  expect(r.imported).toBe('ok');
+  expect(r.n1).toBeGreaterThan(0);
+  expect(r.n2).toBe(0);
+  expect(r.paidNew).toBe(true);
+  expect(r.paidOld).toBe(true);
   expect(errors).toEqual([]);
 });

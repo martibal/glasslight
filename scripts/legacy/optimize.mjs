@@ -930,6 +930,8 @@ const HINT_MODELS32=(()=>{
   let n = 0;
   for (const [from, to] of edits) {
     if (s.includes(to)) continue;
+    // step 25 puts its functions between glDailyResumable and gl27Enter: the function being there is what counts
+    if (to.startsWith('function glDailyResumable(') && s.includes('function glDailyResumable(')) continue;
     if (s.split(from).length !== 2) throw new Error('step 22 hook not found once: ' + from.slice(0, 60));
     s = s.replace(from, to);
     n++;
@@ -1004,22 +1006,24 @@ const HINT_MODELS32=(()=>{
   const edits = [
     ['needs=raw.g13?.boardRevision!==2', 'needs=!(raw.g13?.boardRevision>=2)'],
     ['function glA2Upgrade(e){if(e.boardRevision===2)return e;', 'function glA2Upgrade(e){if(e.boardRevision>=2)return e;'],
-    ['chapterRevision:3,boardRevision:2,boardOrderRevision:4', 'chapterRevision:3,boardRevision:3,boardOrderRevision:4'],
+    // step 28 raises it again, to 4
+    ['chapterRevision:3,boardRevision:2,boardOrderRevision:4', 'chapterRevision:3,boardRevision:3,boardOrderRevision:4', 'chapterRevision:3,boardRevision:4,boardOrderRevision:4'],
     ["t.id==='board:'+k+':'+r", "t.id==='board:'+glBoardId(k)+':'+r"],
     ["'board:'+k+':'+r;if(book(", "'board:'+glBoardId(k)+':'+r;if(book("],
-    ['const glA2ValidBase=validSave35;', helpers + 'const glA2ValidBase=validSave35;'],
+    // step 28 puts its own helpers between these, so the helpers being there is what counts
+    ['const glA2ValidBase=validSave35;', helpers + 'const glA2ValidBase=validSave35;', 'function glA3Upgrade(raw){'],
     // the backup check (GLP36Backup.shape) reads the board key from a payout id: strip the revision
     ['(!!m&&historicalBoard(m[1],boardFor))', "(!!m&&historicalBoard(m[1].replace(/@\\d+$/,''),boardFor))"],
     // a daily solved after midnight is paid for the day it was started (fase 1, T1.4): the payout is
     // booked on the day after, so the backup check accepts a payout day after the daily's date
     // the backup check compares the record before and after loading: it must see the move too
-    ['shape(raw,boardFor);glCP19Migrate(raw);const out=normalize(copy(raw));', 'shape(raw,boardFor);glCP19Migrate(raw);glA3Upgrade(raw);const out=normalize(copy(raw));'],
+    ['shape(raw,boardFor);glCP19Migrate(raw);const out=normalize(copy(raw));', 'shape(raw,boardFor);glCP19Migrate(raw);glA3Upgrade(raw);const out=normalize(copy(raw));', 'glA3Upgrade(raw);glA4Upgrade(raw);const out=normalize(copy(raw));'],
     ['(a&&a[1]===t.detail&&a[2]===t.day&&own(e[a[1]],a[2]))', '(a&&a[1]===t.detail&&a[2]<=t.day&&own(e[a[1]],a[2]))'],
     ['const m=/^board:(.+):[123]$/.exec(t.id);if(m&&at.get(m[1])?.c.family===f)return m[1];', "const m=/^board:(.+?)(?:@\\d+)?:[123]$/.exec(t.id);if(m&&at.get(m[1])?.c.family===f)return m[1];"],
   ];
   let n = 0;
-  for (const [from, to] of edits) {
-    if (s.includes(to)) continue;
+  for (const [from, to, later] of edits) {
+    if (s.includes(to) || (later && s.includes(later))) continue;
     if (s.split(from).length !== 2) throw new Error('step 24 hook not found once: ' + from.slice(0, 60));
     s = s.replace(from, () => to);
     n++;
@@ -1135,6 +1139,58 @@ const HINT_MODELS32=(()=>{
     once(s, from, 'step 27 Rosett rule');
     writeFileSync(f, s.replace(from, () => to));
     console.log('Rosett: one rule text');
+  }
+}
+
+// 28. Two boards replaced in fase 4 (B3: every board can be solved with at most one hypothesis
+//     level). Their new layouts come in through step 12 (two-light-kuber.json and
+//     two-light-klassisk.json, marked "fase4"). Like the boards of step 24 they are new puzzles
+//     under an old key, so they get the next revision: payouts book under board:<key>@3:<medal>.
+//     A save from before (boardRevision < 4) is moved over once, as in step 24: the old medals go
+//     to g13.retired4 (history, no stars), open chapters stay open, attempts on those boards are
+//     cleared (an attempt on the old layout would not pass the save check), lumen is untouched.
+{
+  const f = join(root, 'public/legacy/js', '063.js');
+  let s = read(f);
+  const rev4 = ['R4k2_cube_4_621f2318eb957fd2', 'R4daily2_classic_10_a1c6d4d0243395c8'];
+  // an earlier run of step 22 added glDailyResumable a second time (after step 25 had moved its
+  // marker); the second copy, just before gl27Enter, is taken out again
+  {
+    const head = 'function glDailyResumable(d){', tailMark = 'window.glDailyResumable=glDailyResumable; function gl27Enter(';
+    const first = s.indexOf(head), second = s.indexOf(head, first + 1);
+    if (second >= 0) {
+      const end = s.indexOf(tailMark, second);
+      if (end < 0 || s.indexOf(head, second + 1) >= 0) throw new Error('step 28: second glDailyResumable not where expected');
+      s = s.slice(0, second) + s.slice(end + 'window.glDailyResumable=glDailyResumable; '.length);
+      writeFileSync(f, s);
+      console.log('daily: duplicate glDailyResumable removed');
+    }
+  }
+  const helpers =
+    "function glBoardRev4(){return glBoardRev4.s||(glBoardRev4.s=new Set(" + JSON.stringify(rev4) + "))}" +
+    "function glA4Upgrade(raw){const e=raw?.g13;if(!e||typeof e!=='object'||e.boardRevision>=4)return;glA3Upgrade(raw);const rev=glBoardRev4();" +
+    "try{for(const c of G13.D.chapters)if(c.chapter>1&&G13.open({...G13.fresh(e.lastDay),...e,unlocked:e.unlocked||{},entitlements:e.entitlements||{},ranks:e.ranks||{},played:e.played||{}},c))(e.unlocked??={})[c.family+':'+c.chapter]=true;}catch{}" +
+    "e.retired4??={};for(const k of rev){if(e.ranks?.[k]){e.retired4[k]=e.ranks[k];delete e.ranks[k];}if(e.played)delete e.played[k];if(e.master)delete e.master[k];if(raw.attempts)delete raw.attempts[k];if(raw.medals45)delete raw.medals45[k];if(raw.bestTimes)delete raw.bestTimes[k];}" +
+    "for(const id of Object.keys(e.modeAttempts||{}))if(rev.has(id.split(':').at(-1)))delete e.modeAttempts[id];if(rev.has(e.lastBoard))e.lastBoard=null;e.boardRevision=4;}" +
+    // no new const here: a lexical name in this block turns the earlier repeated function
+    // declarations of 063.js into a syntax error, so the wrapper keeps its base in a closure
+    "validSave35=(base=>function(v){if(v?.g13&&!(v.g13.boardRevision>=4)){const raw=JSON.parse(JSON.stringify(v));glA4Upgrade(raw);return base(raw);}return base(v);})(validSave35); ";
+  const edits = [
+    ["function glBoardId(k){return glBoardRev3().has(k)?k+'@2':k}", "function glBoardId(k){return glBoardRev4().has(k)?k+'@3':glBoardRev3().has(k)?k+'@2':k}"],
+    ['chapterRevision:3,boardRevision:3,boardOrderRevision:4', 'chapterRevision:3,boardRevision:4,boardOrderRevision:4'],
+    ['const glA2ValidBase=validSave35;', helpers + 'const glA2ValidBase=validSave35;', 'function glA4Upgrade(raw){'],
+    ['shape(raw,boardFor);glCP19Migrate(raw);glA3Upgrade(raw);const out=normalize(copy(raw));', 'shape(raw,boardFor);glCP19Migrate(raw);glA3Upgrade(raw);glA4Upgrade(raw);const out=normalize(copy(raw));'],
+  ];
+  let n = 0;
+  for (const [from, to] of edits) {
+    if (s.includes(to)) continue;
+    once(s, from, 'step 28');
+    s = s.replace(from, () => to);
+    n++;
+  }
+  if (n) {
+    writeFileSync(f, s);
+    console.log('fase 4 replacements: ' + n + ' edits');
   }
 }
 

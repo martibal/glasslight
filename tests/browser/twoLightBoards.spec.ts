@@ -3,8 +3,15 @@ import { readFileSync } from 'node:fs';
 
 // The generated Klassisk two-light boards (scripts/legacy/two-light-klassisk.json) load in the
 // game with their new layout, and lighting their solution finishes the board.
-type Plan = { family: number; kind: 'flat' | 'cube'; boards: Record<string, { map?: number[]; regions?: number[]; solution: number[] }>; chapters: string[][] };
-const plans = ['two-light-klassisk.json', 'two-light-kuber.json', 'two-light-sylindre.json', 'two-light-sfaerer.json', 'two-light-formbrett.json'].map((f) => JSON.parse(readFileSync('scripts/legacy/' + f, 'utf8')) as Plan);
+type Plan = {
+  family: number;
+  kind: 'flat' | 'cube';
+  boards: Record<string, { map?: number[]; regions?: number[]; solution: number[] }>;
+  chapters: string[][];
+};
+const plans = ['two-light-klassisk.json', 'two-light-kuber.json', 'two-light-sylindre.json', 'two-light-sfaerer.json', 'two-light-formbrett.json'].map(
+  (f) => JSON.parse(readFileSync('scripts/legacy/' + f, 'utf8')) as Plan
+);
 
 test('generated two-light boards play to the end', async ({ page }) => {
   test.setTimeout(240_000);
@@ -15,7 +22,9 @@ test('generated two-light boards play to the end', async ({ page }) => {
   for (const plan of plans) {
     const chapters = await page.evaluate((f) => new Function('f', 'return GL27_DATA.chapters.filter(c=>c.family===f).map(c=>c.keys)')(f), plan.family);
     expect(chapters).toEqual(plan.chapters);
-    for (const [key, b] of Object.entries(plan.boards)) {
+    // a Dagens board in a plan (fase 4) is not opened from a chapter; the daily tests play it
+    const inChapters = new Set(chapters.flat());
+    for (const [key, b] of Object.entries(plan.boards).filter(([k]) => inChapters.has(k))) {
       const r = await page.evaluate(
         ([key, sol]) => {
           const g = (code: string, ...a: unknown[]) => new Function('a', code)(a);
@@ -28,9 +37,13 @@ test('generated two-light boards play to the end', async ({ page }) => {
             regions.push(...(g('return cells.map(c=>c.region)') as number[]));
             for (const id of sol as number[]) if (Math.floor(id / (faces > 1 ? 16 : 1e9)) === f) g('const c=cells[a[0]];if(choose(c,true))commit(c)', faces > 1 ? id - 16 * f : id);
           }
-          return { ok: true, finished: g('return finishLatched') as boolean, regions };
+          return {
+            ok: true,
+            finished: g('return finishLatched') as boolean,
+            regions,
+          };
         },
-        [key, b.solution] as const,
+        [key, b.solution] as const
       );
       expect(r.ok, key).toBe(true);
       expect(r.finished, key).toBe(true);
@@ -46,7 +59,9 @@ test('generated two-light boards play to the end', async ({ page }) => {
 test('Ett lys chapters use the rising order', async ({ page }) => {
   const plan = JSON.parse(readFileSync('scripts/legacy/one-light-order.json', 'utf8')).families as Record<string, string[][]>;
   await page.goto('./');
-  await page.waitForFunction(() => (window as any).GLBuild, null, { timeout: 90_000 });
+  await page.waitForFunction(() => (window as any).GLBuild, null, {
+    timeout: 90_000,
+  });
   const got = await page.evaluate(() => new Function('return GL27_DATA.chapters.filter(c=>c.family<8).map(c=>[c.family,c.chapter,c.keys])')());
   for (const [f, c, keys] of got as [number, number, string[]][]) expect(keys, f + ':' + c).toEqual(plan[String(f)][c - 1]);
 });
@@ -62,19 +77,31 @@ test('Dagens To lys has a year of boards, and the new ones play to the end', asy
   expect(list.list.length).toBe(365);
   expect(list.list.slice(90)).toEqual(extra.map((b) => b.key));
   // day 100 after the start gets the eleventh new board
-  const day100 = await page.evaluate((start) => new Function('s', "const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+100);const x=d.toISOString().slice(0,10);return G13.dailyTwoKey(x)")(start), list.start);
+  const day100 = await page.evaluate(
+    (start) => new Function('s', "const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+100);const x=d.toISOString().slice(0,10);return G13.dailyTwoKey(x)")(start),
+    list.start
+  );
   expect(day100).toBe(extra[10]!.key);
   const bad: string[] = [];
-  for (const b of extra) {
+  // the Dagens board replaced in fase 4 (B3) plays its new layout too
+  const fase4 = Object.entries(plans[0]!.boards)
+    .filter(([k]) => list.list.includes(k))
+    .map(([key, b]) => ({ key, map: b.map!, solution: b.solution }));
+  expect(fase4.map((b) => b.key)).toEqual(['R4daily2_classic_10_a1c6d4d0243395c8']);
+  for (const b of [...extra, ...fase4]) {
     const r = await page.evaluate(
       ([key, sol]) => {
         const g = (code: string, ...a: unknown[]) => new Function('a', code)(a);
         if (!g('return switchBoard(a[0])', key)) return { ok: false, finished: false, regions: [] as number[] };
         const regions = g('return cells.map(c=>c.region)') as number[];
         for (const id of sol as number[]) g('const c=cells[a[0]];if(choose(c,true))commit(c)', id);
-        return { ok: true, finished: g('return finishLatched') as boolean, regions };
+        return {
+          ok: true,
+          finished: g('return finishLatched') as boolean,
+          regions,
+        };
       },
-      [b.key, b.solution] as const,
+      [b.key, b.solution] as const
     );
     const m = b.map;
     const same = r.regions.length === m.length && r.regions.every((v, i) => r.regions.every((w, j) => (v === w) === (m[i] === m[j])));
@@ -102,7 +129,7 @@ test('a new Dagens To lys board is played and paid through the daily flow', asyn
       gl27Enter(k,'daily2',d);
       if(boardKey!==k)return {k,d,opened:false};
       const B=BOARD_LIBRARY[k];for(const id of B.solutionIds){const c=cells[id];if(choose(c,true))commit(c);}
-      return {k,d,opened:true,finished:finishLatched,before};`)(),
+      return {k,d,opened:true,finished:finishLatched,before};`)()
   );
   expect(r.opened, JSON.stringify(r)).toBe(true);
   expect(extra.map((b) => b.key)).toContain(r.k);
