@@ -6,6 +6,9 @@ export default defineConfig({
   testDir: 'tests/browser',
   timeout: 120_000,
   retries: process.env.CI ? 1 : 0,
+  // A CI runner has two cores and no GPU: two tests at once drawing in software starve each other
+  // (a reload in the Atelier test once took over five minutes). One at a time, in five parts.
+  workers: process.env.CI ? 1 : undefined,
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: {
     baseURL: 'http://127.0.0.1:4173',

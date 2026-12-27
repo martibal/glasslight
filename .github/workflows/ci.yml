@@ -45,14 +45,15 @@ jobs:
           path: dist/Glasslight.html
           retention-days: 14
 
-  # The browser tests, split in four parts that run at the same time.
+  # The browser tests, split in five parts that run at the same time, one test at a time in each
+  # part (playwright.config.ts). Runners in a public repository are free.
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
       fail-fast: true
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -62,8 +63,8 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run build
-      - name: Browser tests, part ${{ matrix.shard }} of 4
-        run: npx playwright test --shard=${{ matrix.shard }}/4
+      - name: Browser tests, part ${{ matrix.shard }} of 5
+        run: npx playwright test --shard=${{ matrix.shard }}/5
       - uses: actions/upload-artifact@v4
         if: always()
         with:
