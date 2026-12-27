@@ -15,7 +15,7 @@ Alle jobber kjører på standard GitHub-runnere i et offentlig repo, gratis (R1)
 ## Gjenbruk
 
 - **Brettkontrollen** gjenbrukes når fingeravtrykket av alle inndata er likt et tidligere bestått resultat: brettdata og regelmotor (public/legacy), kontrollen med løser, teknikkstige og symmetrikontroll (tools/validate, tools/difficulty/analyze*.py), spillets geometri (tools/validate/geometry.json), unntakslisten og Python-versjonen. Endres noe av dette, kjøres kontrollen på nytt. En APK-kjøring kjører alltid hele kontrollen.
-- **Nettleser:** testene bruker Chrome som følger med runneren, så Playwright-nedlastingen er borte.
+- **Nettleser:** Playwrights Chromium lagres mellom kjøringer. Chrome fra runneren ble prøvd, men den tegner bilder i et annet tempo, og målingstesten (T0.2) feilet. Det ble derfor ikke tatt i bruk.
 - **Webbygget** lages fortsatt i hver jobb. Det tar under 2 sekunder, så det sparer ingenting å laste det opp og ned.
 - npm og Gradle bruker hurtigbuffer fra før.
 
