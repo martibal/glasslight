@@ -47,11 +47,12 @@ Fase 8 og 9 inneholder bare navn og Play-butikk. Feil som eventuelt dukker opp i
 | B1b | Arkiv: beholdes som i dag. En tidligere dag kjøpes for 90 % av gull og gir brettbelønning uten rekkebonus, én utbetaling per dato. Avklart 27.12.2026. | Fase 1 |
 | B2 | Skal dagens økonomimodell E1.3 beholdes, eller erstattes av E3? | Fase 3 |
 | B3 | Kan To lys-brett kreve motsigelsesbevis (prøve et lys og se at det fører til en umulighet)? | Fase 4 |
-| B4 | Skal dine egne løsetider brukes som grov kontroll av vanskelighetsrekkefølgen? | Fase 5 |
+| B4 | Egne løsetider brukes som sekundær kontroll av vanskelighetsmodellen. De er ikke grunnlag for vanskelighetsscoren, påvirker ikke medaljer, regnes ikke som representative for nye spillere og overstyrer ikke den matematiske analysen uten begrunnelse. Avklart 28.12.2026. | Fase 5 |
 | B5 | Spillnavn, og om valutanavnet lumen skal byttes | Fase 8 |
 | B6 | Ja til at opplastingsnøkkelen (keystore) settes som GitHub-hemmelighet | Fase 9 |
 | B7 | Hvordan håndteres et forbrukt Play-kjøp hvis både telefonens lagring og sikkerhetskopien er tapt? (manuell kompensasjon, eller ingen) | Fase 6 |
-| B8 | Reklame: leverandør, plassering, frekvens, frivillig belønningsreklame, eventuell reklamefjerning, belønningsmengder og samtykke. Avgjøres etter et samlet forslag (6B). Lagt til 28.12.2026. | Fase 6 |
+| B8 | Reklame, retning avklart 28.12.2026: format B, altså frivillig reklame mot lumen og begrenset reklame mellom brett. Ingen banner, ingen reklame under løsning, ved oppstart eller i introduksjonen. Reklamefjerning er et permanent engangskjøp som fjerner all tvungen reklame. Frivillig reklame er fortsatt tilgjengelig, og prisen settes senere. AdMob med UMP-samtykke. Belønningsmengder og endelig frekvens fastsettes i det samlede 6B-forslaget. | Fase 6 |
+| B9 | Målgruppe: primært voksne og eldre ungdom, ikke barn (foreslått 28.12.2026, venter på eiers bekreftelse). Avgjør om Families-kravene til reklame gjelder. | Fase 6 |
 
 GPTs anbefalte utgangspunkt, til eiers vurdering: B1 én belønningsgivende sjanse, senere runder er øving uten belønning. B2 behold E1.3 til E3 er simulert og vist bedre. B3 tillat indirekte deduksjoner som kan gjøres i hodet uten vilkårlig gjetting. B4 ja, som sekundær kontroll, aldri i medaljeberegning. B5 avgjøres i fase 8, lumen kan beholdes inntil videre. B6 avgjøres i fase 9.
 
@@ -155,7 +156,7 @@ GPTs anbefalte utgangspunkt, til eiers vurdering: B1 én belønningsgivende sjan
 | T5.3 | Kapitler sorteres etter logikk, ikke bare størrelse. Etter analysen i T5.1b fastsetter eier tallgrenser for: største økning mellom kapitler, minste økning over flere kapitler, største andel trivielle brett, største andel svært krevende brett, antall planlagte pusterom og tillatt variasjon i et kapittel. | Rapport per familie med median, p10 og p90 per kapittel. Alle kapitler innenfor grensene. |
 | T5.4 | Flate kapitler fylles eller erstattes med brett som gir ny logikk. | Andel trivielle regionsett per kapittel under en grense eier godkjenner. |
 | T5.5 | Eiers egne løsetider, trykk og feil (lagret i historikken) brukes til å fange åpenbare feilrangeringer, aldri som fasit. | Gjelder etter B4. |
-| T5.6 | Første økt på ny installasjon: velkomst, første 4x4, markert lys, regel for rader og farger, første selvstendige brett, første lumen og første nyttige bruk. Én ny regel om gangen. | Automatisk flyttest fra installasjon til første kjøp. S24-test på ny installasjon. |
+| T5.6 | (28.12.2026: rekkefølge, forklaringstekster og introduksjonsbrett kan endres uten godkjenning av hver enkelt endring, innenfor dagens visuelle design, spillmekanikk og navigasjonsprinsipper.) Første økt på ny installasjon: velkomst, første 4x4, markert lys, regel for rader og farger, første selvstendige brett, første lumen og første nyttige bruk. Én ny regel om gangen. | Automatisk flyttest fra installasjon til første kjøp. S24-test på ny installasjon. |
 | T5.7 | Hjem viser én tydelig anbefalt neste handling. Hver familie forklarer sin unike regel i én setning. | Fra Hjem til riktig brett med få trykk, aldri til feil familie. |
 | T5.8 | Teknikker introduseres med øvingsbrett før de blir nødvendige. | Ingen brett krever en teknikk som ikke er introdusert. |
 
@@ -211,6 +212,7 @@ Prioritet: kjøpekraft de første 30–60 minuttene er kritisk. Balansen mellom 
 
 **Verifisering:** CI med simulert billing for avbrutt, ventende, kansellert, allerede eid, offline, duplikat og prosessdød.
 
+**6B Reklame (lagt til 28.12.2026, retning etter B8).** Startverdier for tvungen reklame, alle konfigurerbare og med en bryter som slår den helt av: ingen de første ti aktive spilleminuttene, minst fem minutter og minst fem fullførte brett mellom visninger (begge må være oppfylt), og bare ved en naturlig overgang etter fullføring og resultatark. Verdiene er designforslag som valideres. Samtykke: ingen reklameforespørsel før samtykket er avklart, spilleren kan endre valget, ingen skjult innsamling av spilleratferd fra vår side, ingen egen server. Spillet blokkeres aldri når reklame mangler, reklame-SDK-en skal ikke påvirke stabiliteten, belønninger utbetales aldri dobbelt, og personvernsiden og Plays datasikkerhetsskjema beskriver det SDK-en faktisk behandler.
 **6B Reklame (lagt til 28.12.2026).** Glasslight lanseres med reklame. Kravene skrives inn her først når eier har godkjent et samlet forslag (B8) som dekker plassering, frekvens, frivillig belønningsreklame, eventuell reklamefjerning, belønningsmengder, manglende nettverk og utilgjengelig reklame, personvern og samtykke, beskyttelse mot dobbeltutbetaling og virkningen på lumen-økonomien. Faste rammer: kjernespillet fungerer uten nett, og reklame er aldri nødvendig for progresjon. Ingen leverandør, frekvens eller belønningsmodell velges uten godkjenning.
 
 ### Fase 7 – Produksjonskvalitet
