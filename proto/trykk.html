@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>Trykkrespons, utkast</title>
-<meta name="claude:search" content="Interaktivt utkast av trykkrespons i et rolig logikkspill med glassplater. Et klassisk 6×6-brett med blanke fargede glassknapper i gullramme, der man tenner lys og sammenligner varianter med lysbølger, blink og vibrasjon. Glidebrytere justerer bølgens rekkevidde, fart og styrke.">
+<meta name="claude:search" content="Interaktivt utkast av trykkrespons i et rolig logikkspill med glassplater, tegnet i 3D med fysiske glassmaterialer. Et klassisk 6×6-brett med fargede glassknapper i gullramme der en lysimpuls forplanter seg gjennom glasset når man tenner et lys. Glidebrytere justerer styrke, rekkevidde, fart og kantlys.">
 <style>
 :root{color-scheme:dark;--bg:#0a0f1f;--ink:#f1ead8;--dim:#a3abbd;--sand:#e9c27a;--line:#232c44}
 *{box-sizing:border-box;min-width:0}
@@ -24,7 +24,8 @@ p{margin:0 0 10px;color:var(--dim)}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--sand)}
 #desc{min-height:66px;font-size:15px}
 #wrap{position:relative;width:100%;aspect-ratio:1;touch-action:none;margin-top:4px}
-canvas{width:100%;height:100%;display:block;touch-action:none}
+#wrap canvas{width:100%!important;height:100%!important;display:block;touch-action:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim)}
 .row{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
 .row button{background:#161e35;color:var(--ink);border:1px solid var(--line);border-radius:10px;font:600 15px system-ui,sans-serif;padding:10px 14px;min-height:44px}
 .row button.on{border-color:var(--sand)}
@@ -33,30 +34,29 @@ canvas{width:100%;height:100%;display:block;touch-action:none}
 .meas b{display:block;font-size:24px;font-weight:700}
 .meas span{font-size:13px;color:var(--dim)}
 .tune{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
-.tune label{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:15px;min-height:44px}
+.tune label{display:grid;grid-template-columns:7em minmax(0,1fr) 3.8em;gap:10px;align-items:center;font-size:15px;min-height:44px}
 .tune output{text-align:end;color:var(--dim);font-size:14px}
 input[type=range]{width:100%;accent-color:var(--sand);height:32px}
 #last{font-size:13px;margin-top:10px}
 </style>
 <h1>Klassiske brett</h1>
 <p class="sub">Ett lys, kapittel 4, brett 1</p>
-<div class="tabs" role="tablist" id="tabs"></div>
+<div class="tabs" role="tablist" id="tabs"><button role="tab" data-i="0">I dag</button><button role="tab" data-i="1">Luminal Pulse</button></div>
 <p id="desc"></p>
-<div id="wrap"><canvas id="cv"></canvas></div>
+<div id="wrap"><div id="load">Laster glasset …</div></div>
 <div class="row">
   <button id="clear">Start på nytt</button>
-  <button id="snd">Lyd: av</button>
 </div>
 <div class="meas">
-  <div><b id="m1">–</b><span>fra berøring til lyset synes</span></div>
+  <div><b id="m1">–</b><span>fra berøring til glasset reagerer</span></div>
   <div><b id="m2">–</b><span>fra slipp til fullt lys</span></div>
 </div>
 <div class="tune" id="tune">
-  <p>Juster bølgen selv. Endringer gjelder fanen du står på.</p>
-  <label>Rekkevidde<input type="range" id="reach" min="0" max="10" step=".5"><output id="oreach"></output></label>
-  <label>Fart<input type="range" id="speed" min="8" max="60" step="1"><output id="ospeed"></output></label>
-  <label>Styrke<input type="range" id="amp" min="0" max="1.2" step=".05"><output id="oamp"></output></label>
-  <label>Antall bølger<input type="range" id="waves" min="0" max="4" step="1"><output id="owaves"></output></label>
+  <p>Juster impulsen. Verdiene kan du sende meg som de står.</p>
+  <label>Styrke<input type="range" id="amp" min="0" max="2" step=".05"><output id="oamp"></output></label>
+  <label>Kantlys<input type="range" id="rim" min="0" max="2" step=".05"><output id="orim"></output></label>
+  <label>Rekkevidde<input type="range" id="reach" min=".3" max="1" step=".05"><output id="oreach"></output></label>
+  <label>Spredning<input type="range" id="spread" min="120" max="500" step="10"><output id="ospread"></output></label>
   <label>Glød ved berøring<input type="range" id="pre" min="0" max="1" step=".05"><output id="opre"></output></label>
 </div>
 <p style="margin-top:14px">Kjenn vibrasjonene hver for seg:</p>
@@ -65,131 +65,144 @@ input[type=range]{width:100%;accent-color:var(--sand);height:32px}
   <button data-h='["click"]'>Klikk</button>
   <button data-h='["heavy"]'>Kraftig</button>
   <button data-h='["double"]'>Dobbel</button>
-  <button data-h='["shot",35,255]'>Dunk</button>
 </div>
 <p id="last"></p>
-<div class="row"><button id="back" style="display:none">Tilbake til spillet</button></div>
 </main>
-<script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/RoundedBoxGeometry.js';
 {
-// The real board: classic, one light, 6×6, with the game's own region colours (palette Original).
+// The real board (classic, one light, 6×6) and the game's own colours and glass settings:
+// MeshPhysicalMaterial, transmission .44, thickness .148, ior 1.45, clearcoat 1, roughness .15,
+// emissive in the plate's own colour at .28, the game's key lights and neutral tone mapping.
 const MAP=[0,0,1,1,2,2,0,0,3,1,2,1,0,3,3,1,1,1,0,0,3,5,5,5,4,4,4,4,5,4,4,4,4,4,4,4];
-const HEX=['#00a847','#1976f5','#e9a000','#b24de0','#ef2848','#00a0a1'];
+const HEX=[0x00a847,0x1976f5,0xe9a000,0xb24de0,0xef2848,0x00a0a1];
 const N=6;
-const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
-const css=(c,a=1)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`;
 const V=[
- {id:'A',name:'I dag',desc:'Slik spillet virker nå. Lyset tennes først når fingeren slipper og bruker 120 ms på å nå full styrke. Svak vibrasjon ved berøring, ingen når lyset tennes.',reach:0,speed:20,amp:0,waves:0,pre:0},
- {id:'B',name:'Kraftig',desc:'Forrige sterkeste utkast. Glasset gløder ved berøring, sterkt blink ved slipp, og to bølger går ut over naborutene. Klikk ved berøring, kraftig klikk med et dunk når lyset tennes.',reach:3.5,speed:24,amp:.55,waves:2,pre:.8},
- {id:'C',name:'Bølge',desc:'Sterkest. Glasset gløder nesten fullt ved berøring. Ved slipp blinker lyset kraftig, og tre raske bølger farer ut over hele brettet og får hver plate de passerer til å lyse opp. Klikk ved berøring, kraftig klikk med et dunk når lyset tennes.',reach:9,speed:40,amp:.9,waves:3,pre:.85}
+ {name:'I dag',desc:'Slik spillet virker nå. Glasset tennes først når fingeren slipper og bruker 120 ms på å nå full styrke. Ingen impuls gjennom brettet.'},
+ {name:'Luminal Pulse',desc:'Glasset gløder fra innsiden i det fingeren treffer. Ved slipp tennes lyset kraftig i platen, og én lysimpuls går gjennom glasset i resten av brettet: hver plate lyser opp i sin egen farge og kantene fanger lyset, nærmest først. Rammen fanger lyset når impulsen når den. Kryssede plater forblir mørke.'}
 ];
-const HAP={A:{down:['shot',12,128],up:null},B:{down:['click'],up:['heavy'],after:['shot',35,255]},C:{down:['click'],up:['heavy'],after:['shot',45,255]}};
-const cv=document.getElementById('cv'),g=cv.getContext('2d');
-let vi=2,sound=false,W=0,dpr=1,actx=null;
-const cells=MAP.map((reg,i)=>({r:Math.floor(i/N),c:i%N,reg,lit:false,x:false,auto:false,lv:0,pre:0,preT:0,upAt:-1e9,pulseAt:-1e9,shakeAt:-1e9,dim:0,bad:false,from:0}));
-const waves=[];
-// haptics: the game's bridge when the page runs inside the app, else the browser
+const P={amp:1.1,rim:1.1,reach:1,spread:280,pre:.6};
+const fmt={amp:v=>Math.round(v*100)+' %',rim:v=>Math.round(v*100)+' %',reach:v=>Math.round(v*100)+' %',spread:v=>v+' ms',pre:v=>Math.round(v*100)+' %'};
+let vi=1;
+// haptics: the game's bridge inside the app, else the browser
 const PH=(()=>{try{return window.parent!==window&&window.parent.GLHaptics}catch(e){return null}})();
 const NAT=!!(PH&&PH.native),canVib=typeof navigator.vibrate==='function',FALL={tick:8,click:18,heavy:30,double:[18,35,18]};
 let last='ingen ennå';
 function vib(p){if(!canVib){last='denne visningen har ikke vibrasjon';return}try{last=navigator.vibrate(p)?'sendt via nettleseren':'avvist av nettleseren'}catch(e){last='nettleserfeil'}}
-function hap(h){if(!h)return;const [k,ms,amp]=h;if(NAT)PH.play({kind:k,ms:ms||20,amp:amp||255,usage:'touch'}).then(r=>last=r&&r.ok?'sendt til telefonen':'telefonen har ingen vibrator').catch(e=>{last='feil: '+(e&&e.message||e);vib(k==='shot'?ms:FALL[k])});else vib(k==='shot'?ms:FALL[k])}
-function beep(f,d,gain){if(!sound)return;try{actx=actx||new AudioContext();const t=actx.currentTime,o=actx.createOscillator(),v=actx.createGain();o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(gain,t+.003);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(actx.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+function hap(k){if(!k)return;if(NAT)PH.play({kind:k,usage:'touch'}).then(r=>last=r&&r.ok?'sendt til telefonen':'ingen vibrator').catch(()=>vib(FALL[k]));else vib(FALL[k])}
+setInterval(()=>{document.getElementById('last').textContent=(NAT?'Telefonens vibrasjon er koblet til. ':'Telefonens egen vibrasjon er ikke tilgjengelig her, så nettleseren prøves. ')+'Siste svar: '+last+'.'},300);
+document.getElementById('haps').onclick=e=>{const b=e.target.closest('button');if(b)hap(JSON.parse(b.dataset.h)[0])};
+
+// scene
+const wrap=document.getElementById('wrap');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(2.5,devicePixelRatio||1));
+renderer.toneMapping=THREE.NeutralToneMapping;renderer.toneMappingExposure=1.35;renderer.outputColorSpace=THREE.SRGBColorSpace;
+wrap.append(renderer.domElement);document.getElementById('load').remove();
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(22,1,.1,100);cam.position.set(0,0,19);
+const L=(c,i,x,y,z)=>{const l=new THREE.DirectionalLight(c,i);l.position.set(x,y,z);scene.add(l)};
+L(0xfff7eb,1.9,-3,5,5);L(0xb7ddff,1,4,2,-4);L(0xfff5e8,1.6,-4,5,6);L(0xe4efff,1.15,5,3,1);L(0xd7e6ff,1.15,0,3,-6);L(0xffebce,.85,-5,1,-2);
+scene.add(new THREE.HemisphereLight(0xb9d2e6,0x1a2030,.28));
+// inner LED map: brighter centre, the way the game's emissive map lights a plate from inside
+const ledTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),gr=g.createRadialGradient(64,64,4,64,64,72);gr.addColorStop(0,'#fff');gr.addColorStop(.5,'#9a9a9a');gr.addColorStop(1,'#4a4a4a');g.fillStyle=gr;g.fillRect(0,0,128,128);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t})();
+const board=new THREE.Group();scene.add(board);
+const half=N/2;
+// grout, frame
+const grout=new THREE.Mesh(new THREE.PlaneGeometry(N+.24,N+.24),new THREE.MeshStandardMaterial({color:0x8ea4c2,roughness:.55,metalness:.15}));grout.position.z=-.2;board.add(grout);
+const frameMat=new THREE.MeshStandardMaterial({color:0xe3a841,metalness:.85,roughness:.3,emissive:0xffc860,emissiveIntensity:0});
+for(const [w,h,x,y] of [[N+.6,.2,0,half+.2],[N+.6,.2,0,-half-.2],[.2,N+.6,half+.2,0],[.2,N+.6,-half-.2,0]]){const m=new THREE.Mesh(new RoundedBoxGeometry(w,h,.22,3,.05),frameMat);m.position.set(x,y,-.06);board.add(m)}
+const wellGeo=new RoundedBoxGeometry(.96,.96,.14,3,.1),wellMat=new THREE.MeshStandardMaterial({color:0x0d0f14,roughness:.85});
+const tileGeo=new RoundedBoxGeometry(.86,.86,.2,4,.09);
+const xMat=new THREE.MeshBasicMaterial({color:0xece6d8,transparent:true,opacity:.85});
+const cells=MAP.map((reg,i)=>{
+ const r=Math.floor(i/N),c=i%N,tint=new THREE.Color(HEX[reg]);
+ const well=new THREE.Mesh(wellGeo,wellMat);well.position.set(c-half+.5,half-.5-r,-.12);board.add(well);
+ const u={uRim:{value:0},uRimTint:{value:tint.clone()}};
+ const mat=new THREE.MeshPhysicalMaterial({color:tint,emissive:tint,emissiveIntensity:.28,emissiveMap:ledTex,roughness:.15,metalness:0,transmission:.44,thickness:.148,ior:1.45,clearcoat:1,clearcoatRoughness:.1,attenuationDistance:1.15,attenuationColor:tint});
+ // edge light: the glass rims catch the pulse in the plate's own colour, with a little white
+ mat.onBeforeCompile=sh=>{sh.uniforms.uRim=u.uRim;sh.uniforms.uRimTint=u.uRimTint;
+  sh.fragmentShader='uniform float uRim;uniform vec3 uRimTint;\n'+sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n float glFres=pow(1.0-clamp(abs(dot(normalize(vNormal),normalize(vViewPosition))),0.0,1.0),1.6);\n totalEmissiveRadiance+=uRim*(uRimTint*(.35+1.6*glFres)+vec3(1.,.95,.86)*.55*glFres);')};
+ const m=new THREE.Mesh(tileGeo,mat);m.position.set(c-half+.5,half-.5-r,0);board.add(m);
+ const x=new THREE.Group();for(const a of [1,-1]){const b=new THREE.Mesh(new THREE.BoxGeometry(.42,.035,.01),xMat);b.rotation.z=a*Math.PI/4;x.add(b)}x.position.set(m.position.x,m.position.y,.13);x.visible=false;board.add(x);
+ return {r,c,reg,tint,m,mat,u,x,lit:false,cross:false,auto:false,lv:0,pre:0,preT:0,upAt:-1e9,dim:0,shakeAt:-1e9,from:0};
+});
 const conflicts=(a,b)=>a!==b&&(a.r===b.r||a.c===b.c||a.reg===b.reg||(Math.abs(a.r-b.r)<=1&&Math.abs(a.c-b.c)<=1));
 const invalid=c=>cells.some(o=>o.lit&&conflicts(o,c));
-function autoMarks(){for(const c of cells)c.auto=!c.lit&&cells.some(o=>o.lit&&conflicts(o,c))}
+const autoMarks=()=>{for(const c of cells)c.auto=!c.lit&&cells.some(o=>o.lit&&conflicts(o,c))};
+const pulses=[];
+function size(){const w=wrap.clientWidth;renderer.setSize(w,w,false);cam.aspect=1;cam.updateProjectionMatrix();kick()}
+new ResizeObserver(size).observe(wrap);
 // tabs and tuning
-const P={};
-const tabs=document.getElementById('tabs');
-tabs.innerHTML=V.map((v,i)=>`<button role="tab" data-i="${i}">${v.name}</button>`).join('');
-const ids=['reach','speed','amp','waves','pre'];
-const fmt={reach:v=>v+' ruter',speed:v=>v,amp:v=>Math.round(v*100)+' %',waves:v=>v,pre:v=>Math.round(v*100)+' %'};
-function show(){for(const k of ids){document.getElementById(k).value=P[vi][k];document.getElementById('o'+k).textContent=fmt[k](P[vi][k])}}
-V.forEach((v,i)=>P[i]={reach:v.reach,speed:v.speed,amp:v.amp,waves:v.waves,pre:v.pre});
-for(const k of ids)document.getElementById(k).oninput=e=>{P[vi][k]=+e.target.value;document.getElementById('o'+k).textContent=fmt[k](P[vi][k])};
-function reset(){for(const c of cells){c.lit=false;c.x=false;c.auto=false;c.lv=0;c.pre=0;c.preT=0;c.dim=0}waves.length=0;kick()}
-const m1=document.getElementById('m1'),m2=document.getElementById('m2');
-function setV(i){vi=i;[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));document.getElementById('desc').textContent=V[i].desc;document.getElementById('tune').style.display=V[i].id==='A'?'none':'block';show();reset();m1.textContent='–';m2.textContent='–'}
+const tabs=document.getElementById('tabs'),m1=document.getElementById('m1'),m2=document.getElementById('m2');
+const ids=Object.keys(P);for(const k of ids){const el=document.getElementById(k);el.value=P[k];document.getElementById('o'+k).textContent=fmt[k](P[k]);el.oninput=()=>{P[k]=+el.value;document.getElementById('o'+k).textContent=fmt[k](P[k])}}
+function reset(){for(const c of cells){c.lit=false;c.cross=false;c.auto=false;c.lv=0;c.pre=0;c.preT=0;c.dim=0}pulses.length=0;kick()}
+function setV(i){vi=i;[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));document.getElementById('desc').textContent=V[i].desc;document.getElementById('tune').style.display=i?'block':'none';reset();m1.textContent='–';m2.textContent='–'}
 tabs.onclick=e=>{const b=e.target.closest('button');if(b)setV(+b.dataset.i)};
 document.getElementById('clear').onclick=reset;
-const sb=document.getElementById('snd');sb.onclick=()=>{sound=!sound;sb.textContent='Lyd: '+(sound?'på':'av');sb.classList.toggle('on',sound)};
-document.getElementById('haps').onclick=e=>{const b=e.target.closest('button');if(b)hap(JSON.parse(b.dataset.h))};
-const bk=document.getElementById('back');if(PH){bk.style.display='inline-block';bk.onclick=()=>{try{window.parent.GLCloseProto()}catch(e){}}}
-setInterval(()=>{document.getElementById('last').textContent=(NAT?'Telefonens vibrasjon er koblet til. ':'Telefonens egen vibrasjon er ikke tilgjengelig her, så nettleseren prøves. ')+'Siste svar: '+last+'.'},300);
-// geometry
-function size(){const r=cv.getBoundingClientRect();dpr=Math.min(3,devicePixelRatio||1);W=r.width;cv.width=Math.round(W*dpr);cv.height=Math.round(W*dpr);kick()}
-new ResizeObserver(size).observe(cv);
-const IN=()=>W*.055,S=()=>(W-2*IN())/N;
-function cellAt(x,y){const s=S(),c=Math.floor((x-IN())/s),r=Math.floor((y-IN())/s);return r>=0&&r<N&&c>=0&&c<N?cells[r*N+c]:null}
-// input: the same rules as the game (light on release, hold 350 ms for a cross, drag cancels)
+// input, the game's rules: light on release, hold 350 ms for a cross, drag cancels
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+function cellAt(e){const r=renderer.domElement.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,cam);const h=ray.intersectObjects(cells.map(c=>c.m))[0];return h?cells.find(c=>c.m===h.object):null}
 let press=null,meas=null;
-cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const b=cv.getBoundingClientRect(),c=cellAt(e.clientX-b.left,e.clientY-b.top);if(!c)return;const now=performance.now(),v=V[vi].id;
- press={id:e.pointerId,c,sx:e.clientX,sy:e.clientY,at:now,hold:setTimeout(holdFire,350)};
- meas={down:now,c,seen:false,up:0,full:false};
- hap(HAP[v].down);
- if(v!=='A'&&!c.lit&&!c.x){if(invalid(c))c.bad=true;else c.preT=1}
- beep(2350,.05,.03);kick()});
-cv.addEventListener('pointermove',e=>{if(press&&press.id===e.pointerId&&Math.hypot(e.clientX-press.sx,e.clientY-press.sy)>8)cancel()});
-cv.addEventListener('pointercancel',cancel);
-function cancel(){if(!press)return;clearTimeout(press.hold);press.c.preT=0;press.c.bad=false;press=null;kick()}
-function holdFire(){if(!press)return;const c=press.c;c.preT=0;c.bad=false;if(!c.lit){c.x=!c.x;hap(V[vi].id==='A'?['shot',10,128]:['tick'])}press.held=true;kick()}
-cv.addEventListener('pointerup',e=>{if(!press||press.id!==e.pointerId)return;clearTimeout(press.hold);const c=press.c,now=performance.now(),v=V[vi].id,held=press.held;press=null;c.preT=0;c.bad=false;
+const el=renderer.domElement;
+el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);const c=cellAt(e);if(!c)return;const now=performance.now();
+ press={id:e.pointerId,c,sx:e.clientX,sy:e.clientY,at:now,hold:setTimeout(holdFire,350)};meas={down:now,c,seen:false,up:0,full:false};
+ hap(vi?'tick':null);if(!vi&&canVib)vib(12);
+ if(vi&&!c.lit&&!c.cross&&!invalid(c))c.preT=1;kick()});
+el.addEventListener('pointermove',e=>{if(press&&press.id===e.pointerId&&Math.hypot(e.clientX-press.sx,e.clientY-press.sy)>8)cancel()});
+el.addEventListener('pointercancel',cancel);
+function cancel(){if(!press)return;clearTimeout(press.hold);press.c.preT=0;press=null;kick()}
+function holdFire(){if(!press)return;const c=press.c;c.preT=0;if(!c.lit){c.cross=!c.cross;if(vi)hap(null)}press.held=true;kick()}
+el.addEventListener('pointerup',e=>{if(!press||press.id!==e.pointerId)return;clearTimeout(press.hold);const c=press.c,now=performance.now(),held=press.held;press=null;c.preT=0;
  if(held){kick();return}
- if(c.x){c.x=false;hap(['tick']);kick();return}
- if(c.lit){c.lit=false;autoMarks();kick();return}
- if(invalid(c)){c.shakeAt=now;hap(['double']);beep(220,.12,.04);kick();return}
- c.lit=true;c.upAt=now;c.pulseAt=now;c.from=c.pre;meas.up=now;autoMarks();
- const p=P[vi];for(let k=0;k<p.waves;k++)waves.push({r:c.r,c:c.c,at:now+k*85,reach:p.reach,speed:p.speed,amp:p.amp*(1-k*.18)});
- hap(HAP[v].up);if(HAP[v].after)setTimeout(()=>hap(HAP[v].after),45);
- beep(1320,.18,.05);kick()});
-// drawing in the game's look: dark wells, glossy glass buttons, gold frame, light grout
+ if(c.cross){c.cross=false;kick();return}
+ if(c.lit){c.lit=false;autoMarks();if(vi)hap('tick');kick();return}
+ if(invalid(c)){c.shakeAt=now;hap(vi?'double':null);if(!vi&&canVib)vib([18,35,18]);kick();return}
+ c.lit=true;c.upAt=now;c.from=c.pre;meas.up=now;autoMarks();
+ if(vi){pulses.push({r:c.r,c:c.c,at:now});hap('click')}
+ kick()});
+// pulse: one impulse, nearest plates first (70 ms), the far side at 70 ms + spread, each lit for 170 ms
+const dmax=Math.hypot(N-1,N-1),SL=window.__slow||1;
+function pulseAt(c,now){let e=0;for(const p of pulses){const t=(now-p.at)/SL,d=Math.hypot(c.r-p.r,c.c-p.c);
+ if(d===0){if(t<140)e+=.6*P.amp*Math.sin(Math.PI*t/140);continue}
+ if(d>P.reach*dmax+.01)continue;const k=(d-1)/Math.max(1,dmax-1),u=(t-70-k*P.spread)/170;if(u>0&&u<1)e+=P.amp*(1-.55*k)*Math.pow(Math.sin(Math.PI*u),1.5)}
+ return e}
 let raf=0;function kick(){if(!raf)raf=requestAnimationFrame(frame)}
-function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
-function frame(){raf=0;const now=performance.now(),v=V[vi].id;let busy=!!press;
- g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,W);
- const s=S(),I=IN(),B=I*.55,BW=W-I*1.1;
- g.fillStyle='#9fb3cf';g.fillRect(B,B,BW,BW);
- const gr=g.createLinearGradient(0,0,W,W);gr.addColorStop(0,'rgba(255,255,255,.35)');gr.addColorStop(1,'rgba(40,60,90,.35)');g.fillStyle=gr;g.fillRect(B,B,BW,BW);
- g.strokeStyle='#e3a841';g.lineWidth=W*.016;g.strokeRect(B,B,BW,BW);
- for(let i=waves.length-1;i>=0;i--){const w=waves[i],R=(now-w.at)/1000*w.speed;if(R>w.reach+1.5){waves.splice(i,1);continue}busy=true}
- const energy=c=>{let e=0;for(const w of waves){const R=(now-w.at)/1000*w.speed;if(R<0)continue;const d=Math.hypot(c.r-w.r,c.c-w.c);if(d===0||d>w.reach)continue;e+=w.amp*(1-d/(w.reach+1))*Math.exp(-((R-d)**2)/.5)}return Math.min(1.2,e)};
+const tmp=new THREE.Color(),white=new THREE.Color(1,1,1);
+function frame(){raf=0;const now=performance.now();let busy=!!press;
+ for(let i=pulses.length-1;i>=0;i--)if((now-pulses[i].at)/SL>70+P.spread+200)pulses.splice(i,1);else busy=true;
+ let edge=0;
  for(const c of cells){
-  if(c.lit){const u=now-c.upAt;c.lv=v==='A'?Math.min(1,u/120):c.from+(1-c.from)*Math.min(1,u/45);if(c.lv<1)busy=true}else if(c.lv>0){c.lv=Math.max(0,c.lv-.09);busy=true}
-  const tgt=c.lit?0:c.preT*P[vi].pre;if(Math.abs(tgt-c.pre)>.004){c.pre+=(tgt-c.pre)*(tgt>c.pre?.9:.3);busy=true}else c.pre=tgt;
-  const dimT=c.auto||c.x?1:0;if(Math.abs(c.dim-dimT)>.01){c.dim+=(dimT-c.dim)*.25;busy=true}else c.dim=dimT;
-  const level=Math.max(c.lv,c.pre),en=energy(c);
+  if(c.lit){const u=now-c.upAt;c.lv=vi?c.from+(1-c.from)*Math.min(1,u/45):Math.min(1,u/120);if(c.lv<1)busy=true}else if(c.lv>0){c.lv=Math.max(0,c.lv-.08);busy=true}
+  const tgt=c.lit?0:c.preT*P.pre;if(Math.abs(tgt-c.pre)>.004){c.pre+=(tgt-c.pre)*(tgt>c.pre?.9:.3);busy=true}else c.pre=tgt;
+  const crossed=c.cross||c.auto,dt=crossed?1:0;if(Math.abs(c.dim-dt)>.01){c.dim+=(dt-c.dim)*.25;busy=true}else c.dim=dt;
+  let pu=vi?pulseAt(c,now):0;if(crossed)pu*=.3;
+  if(pu>0&&(c.r===0||c.c===0||c.r===N-1||c.c===N-1))edge=Math.max(edge,pu);
+  const level=Math.max(c.lv,c.pre);
+  // flash as the light comes on
+  const fl=c.lit?(vi?.9*Math.max(0,1-Math.abs(now-c.upAt-35)/90):.25*Math.max(0,1-Math.abs(now-c.upAt-120)/120)):0;if(fl>0)busy=true;
+  tmp.copy(c.tint).lerp(white,Math.min(.7,.38*level+.26*pu)).multiplyScalar(1-.45*c.dim);
+  c.mat.color.copy(tmp);c.mat.emissive.copy(c.tint).lerp(white,Math.min(.6,.25*level+.2*fl+.3*pu));
+  c.mat.emissiveIntensity=(.28+2.2*level+1.6*fl+1.1*pu)*(1-.6*c.dim);
+  c.u.uRim.value=(P.rim*pu*.9+.25*fl)*(1-.5*c.dim);
+  // press and spring
+  let k=1-.1*c.dim+.05*level,z=0,dx=0;
   const pressed=press&&press.c===c&&!press.held;
-  let k=1-.12*c.dim+.06*level,dx=0;
-  if(pressed)k=v==='A'?k-.07*Math.min(1,(now-press.at)/50):k-.12;
-  if(c.lit&&now-c.upAt<260){const u=now-c.upAt;busy=true;if(v==='A')k*=u<=60?1-.06*u/60:u<=150?.94+.10*(u-60)/90:1+.04*Math.max(0,1-(u-150)/90);else k*=u<=60?.88+(1.12-.88)*u/60:1.12-.12*Math.min(1,(u-60)/200)}
-  k*=1+.05*en;
-  if(now-c.shakeAt<180){const u=(now-c.shakeAt)/180;dx=Math.sin(u*4*Math.PI)*(1-u)*s*.06;busy=true}
-  const cx=I+c.c*s+s/2+dx,cy=I+c.r*s+s/2;
-  g.fillStyle='#0d0f14';rr(cx-s*.47,cy-s*.47,s*.94,s*.94,s*.12);g.fill();
-  const base=rgb(HEX[c.reg]);
-  let col=mix(base,[0,0,0],.35*c.dim);col=mix(col,[255,255,255],Math.min(.75,.42*level+.35*en));
-  const w=s*.86*k,x0=cx-w/2,y0=cy-w/2,rad=w*.14;
-  g.fillStyle=css(mix(col,[0,0,0],.45));rr(x0,y0+w*.04,w,w,rad);g.fill();
-  const bg=g.createLinearGradient(0,y0,0,y0+w);bg.addColorStop(0,css(mix(col,[255,255,255],.18)));bg.addColorStop(.55,css(col));bg.addColorStop(1,css(mix(col,[0,0,0],.18)));
-  g.fillStyle=bg;rr(x0,y0,w,w*.96,rad);g.fill();
-  const glow=Math.min(1,level+en*.8);
-  if(glow>0){const rg=g.createRadialGradient(cx,cy,0,cx,cy,w*.6);rg.addColorStop(0,`rgba(255,255,255,${.75*glow})`);rg.addColorStop(.45,css(mix(col,[255,255,255],.5),.45*glow));rg.addColorStop(1,css(col,0));g.fillStyle=rg;rr(x0,y0,w,w*.96,rad);g.fill()}
-  g.fillStyle=`rgba(255,255,255,${.28-.12*c.dim})`;g.beginPath();g.moveTo(x0+w*.12,y0+w*.12);g.lineTo(x0+w*.82,y0+w*.08);g.lineTo(x0+w*.8,y0+w*.2);g.lineTo(x0+w*.11,y0+w*.36);g.closePath();g.fill();
-  if(c.lit){const peak=v==='A'?120:30,amp=v==='A'?.25:v==='C'?.95:.8,wid=v==='A'?120:150,p=amp*Math.max(0,1-Math.abs(now-c.pulseAt-peak)/wid);if(p>0){busy=true;g.fillStyle=`rgba(255,253,244,${p})`;rr(x0,y0,w,w*.96,rad);g.fill()}}
-  if(c.bad&&pressed){g.fillStyle='rgba(255,70,80,.35)';rr(x0,y0,w,w*.96,rad);g.fill()}
-  if(pressed&&v==='A'){g.fillStyle='rgba(255,226,176,.22)';g.beginPath();g.arc(cx,cy,w*.36,0,7);g.fill()}
-  if(c.x||c.auto){g.strokeStyle='rgba(240,236,226,.85)';g.lineWidth=Math.max(2,s*.035);g.lineCap='round';const q=w*.17;g.beginPath();g.moveTo(cx-q,cy-q);g.lineTo(cx+q,cy+q);g.moveTo(cx+q,cy-q);g.lineTo(cx-q,cy+q);g.stroke()}
-  if(meas&&meas.c===c){if(!meas.seen&&level>=.3){meas.seen=true;m1.textContent=Math.max(1,Math.round(now-meas.down))+' ms'}if(meas.up&&!meas.full&&c.lit&&c.lv>=1){meas.full=true;m2.textContent=Math.round(now-meas.up)+' ms'}}
+  if(pressed){k-=vi?.05:.07*Math.min(1,(now-press.at)/50);z=vi?-.05:-.03*Math.min(1,(now-press.at)/50)}
+  if(c.lit&&now-c.upAt<260){busy=true;const u=now-c.upAt;k*=vi?(u<=50?.95+.09*u/50:1.04-.04*Math.min(1,(u-50)/200)):(u<=60?1-.06*u/60:u<=150?.94+.10*(u-60)/90:1+.04*Math.max(0,1-(u-150)/90))}
+  k*=1+.025*pu;z+=.02*pu;
+  if(now-c.shakeAt<180){busy=true;const u=(now-c.shakeAt)/180;dx=Math.sin(u*4*Math.PI)*(1-u)*.06}
+  c.m.scale.set(k,k,1);c.m.position.set(c.c-half+.5+dx,half-.5-c.r,z);
+  c.x.visible=crossed;c.x.position.x=c.m.position.x;
+  if(pu>.002)busy=true;
+  if(meas&&meas.c===c){if(!meas.seen&&(level>=.25||(pressed&&!vi&&now-press.at>=16))){meas.seen=true;m1.textContent=Math.max(1,Math.round(now-meas.down))+' ms'}if(meas.up&&!meas.full&&c.lit&&c.lv>=1){meas.full=true;m2.textContent=Math.round(now-meas.up)+' ms'}}
  }
- g.save();g.beginPath();g.rect(B,B,BW,BW);g.clip();
- for(const w of waves){const R=(now-w.at)/1000*w.speed;if(R<0)continue;const cx=I+w.c*s+s/2,cy=I+w.r*s+s/2,u=R/(w.reach+1.5),a=Math.max(0,w.amp*(1-u));
-  g.strokeStyle=`rgba(255,240,205,${.85*a})`;g.lineWidth=s*.16*(1-u*.6);g.beginPath();g.arc(cx,cy,R*s,0,7);g.stroke();
-  g.strokeStyle=`rgba(255,255,255,${.6*a})`;g.lineWidth=s*.04;g.beginPath();g.arc(cx,cy,R*s,0,7);g.stroke()}
- for(const c of cells)if(c.lit&&v==='A'){const u=(now-c.upAt)/260;if(u<1){busy=true;const cx=I+c.c*s+s/2,cy=I+c.r*s+s/2;g.strokeStyle=`rgba(255,226,176,${.46*(1-u)})`;g.lineWidth=1.2;g.beginPath();g.arc(cx,cy,s*.43*Math.max(.05,3.2*u),0,7);g.stroke()}}
- g.restore();
+ frameMat.emissiveIntensity=.35*edge;
+ renderer.render(scene,cam);
  if(busy)kick()}
-setV(2);size();
+setV(1);size();
 }
 </script>
 </body>
