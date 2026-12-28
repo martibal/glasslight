@@ -55,13 +55,26 @@ def orth_of(x, T):
     return out
 
 
+def real_touch(x, T):
+    """The touching the game rules for this board. A plain lantern (family 2) is four separate
+    faces: the shape's ring of faces (used for symmetry) does not make cells on two faces touch."""
+    kind, size, cols, faces = x['geometry']
+    if kind != 'lantern' or x['family'] != 2:
+        return T
+    out = []
+    for i, t in enumerate(T):
+        f = i // size
+        out.append(t & (((1 << size) - 1) << (f * size)))
+    return out
+
+
 def describe(x, regions, sol):
     """The checks' form of a candidate: board (with diagonal limits on Bikube), and its measure."""
     k, live = x['k'], x['full']
     n = len(x['labels'])
     exact = sorted({m for key, m in x['lineGroups'] if key[0] != 'diag'})
     atmost = [(m, k) for key, m in x['lineGroups'] if key[0] == 'diag']
-    T = B.GEO_CACHE[x['geometry'] + (k,)][1]
+    T = real_touch(x, B.GEO_CACHE[x['geometry'] + (k,)][1])
     groups = [(m, k) for m in exact] + [(m, k) for m in regions]
     conf = [0] * n
     for i in bits(live):

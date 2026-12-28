@@ -106,6 +106,8 @@ export const ORIGIN: Readonly<Record<string, 'purchased' | 'earned' | 'spent'>> 
   reveal: 'spent',
   geo_chapter: 'spent',
   geo_two: 'spent',
+  // a lumen refund for a bought chapter that left the campaign (fase 5B): it gives back a spend
+  geo_refund: 'spent',
 });
 
 export function origin(kind: string): 'purchased' | 'earned' | 'spent' | undefined {

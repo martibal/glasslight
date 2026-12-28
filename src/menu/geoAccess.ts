@@ -96,7 +96,8 @@ declare const GL34: { language?: string } | undefined;
 const BOARDS = 140;
 const layout = (f: number): [GeoChapter[], GeoChapter[]] => {
   const one = Array.from({ length: 8 }, (_, j) => ({ chapter: j + 1, keys: Array.from({ length: 10 }, (_, k) => f * BOARDS + j * 10 + k) }));
-  const two = Array.from({ length: 6 }, (_, j) => ({ chapter: j + 1, keys: Array.from({ length: 10 }, (_, k) => f * BOARDS + 80 + j * 10 + k) }));
+  // To lys has four chapters since fase 5B; places 120-139 of a family hold the boards left out
+  const two = Array.from({ length: 4 }, (_, j) => ({ chapter: j + 1, keys: Array.from({ length: 10 }, (_, k) => f * BOARDS + 80 + j * 10 + k) }));
   return [one, two];
 };
 

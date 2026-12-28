@@ -552,7 +552,7 @@ def boards():
         yield {
             'id': 'geo:%d' % i, 'family': 16 + g['f'], 'k': g['k'], 'board': b, 'full': (1 << n * n) - 1,
             'regions': list(regs.values()), 'lines': lines, 'labels': list(g['reg']), 'faces': 1, 'rows': n, 'cols': n,
-            'ring': False, 'chapter': (16 + g['f'] * 2 + (g['k'] - 1), g['ch'], g['pos'] - 1), 'solution': None,
+            'ring': False, 'chapter': (16 + g['f'] * 2 + (g['k'] - 1), g['ch'], g['pos'] - 1) if g.get('ch') else None, 'solution': None,
             'geometry': ('geo%d' % g['f'], n * n, n, 1),
             'lineGroups': [(('line', i), m) for i, m in enumerate(lines)] + [(('diag', i), m) for i, (m, _) in enumerate(b.atmost)],
         }

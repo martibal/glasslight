@@ -432,10 +432,15 @@ const HINT_MODELS32=(()=>{
 //     order. Applied once: a board whose map already matches is left alone.
 {
   const { createHash } = await import('node:crypto');
-  for (const planName of ['two-light-klassisk.json', 'two-light-kuber.json', 'two-light-sylindre.json', 'two-light-sfaerer.json', 'two-light-formbrett.json', 'one-light-fase4.json']) {
+  for (const planName of ['two-light-klassisk.json', 'two-light-kuber.json', 'two-light-sylindre.json', 'two-light-sfaerer.json', 'two-light-formbrett.json', 'one-light-fase4.json', 'one-light-fase5.json']) {
   const plan = JSON.parse(read(join(root, 'scripts/legacy', planName)));
   const cube = plan.kind === 'cube', LIB = cube ? 'LANTERN_LIBRARY' : 'BOARD_LIBRARY', F = plan.family;
   const layoutOf = (b) => (cube ? b.regions : b.map);
+  // a "mixed" plan (fase 5) holds flat boards (BOARD_LIBRARY) and lanterns or cubes with one light
+  // (LANTERN_LIBRARY, a map per face); a lantern keeps its whole map in layout5 for the next run
+  const mixed = plan.kind === 'mixed';
+  const libOf = (t, key) => (mixed && entryOr(t, 'LANTERN_LIBRARY', key) ? 'LANTERN_LIBRARY' : LIB);
+  const libLayout = (lib) => (mixed && lib.faces ? lib.layout5 ?? null : layoutOf(lib));
   const js = (n) => join(root, 'public/legacy/js', n);
   const f063 = js('063.js'), f061 = js('061-glCP13Quota.js'), fCal = join(dataDir, 'CALIBRATION38.js'), fHeavy = join(dataDir, 'hint-models-heavy.json');
   let s = read(f063);
@@ -466,6 +471,13 @@ const HINT_MODELS32=(()=>{
     const a = i + k.length, b = valueEnd(t, a);
     return { a, b, value: JSON.parse(t.slice(a, b)) };
   };
+  const entryOr = (t, name, key) => {
+    try {
+      return entry(t, name, key);
+    } catch {
+      return null;
+    }
+  };
   const setEntry = (t, name, key, value) => {
     const e = entry(t, name, key);
     return t.slice(0, e.a) + JSON.stringify(value) + t.slice(e.b);
@@ -479,7 +491,7 @@ const HINT_MODELS32=(()=>{
   };
   const replaceParsed = (t, p, value) => t.slice(0, p.start) + jsonString(value) + t.slice(p.end);
 
-  const todo = Object.entries(plan.boards).filter(([key, b]) => JSON.stringify(layoutOf(entry(s, LIB, key).value)) !== JSON.stringify(layoutOf(b)));
+  const todo = Object.entries(plan.boards).filter(([key, b]) => JSON.stringify(libLayout(entry(s, libOf(s, key), key).value)) !== JSON.stringify(mixed ? b.map : layoutOf(b)));
   // every chapter, not only the first: fase 4 changed orders further in
   const orderStale = !!plan.chapters && plan.chapters.some((keys, i) => !s.includes('"' + F + ':' + (i + 1) + '":' + JSON.stringify(keys)));
   if (todo.length || orderStale) {
@@ -495,8 +507,21 @@ const HINT_MODELS32=(()=>{
     const specs = parsedTable(s061, 'GLCP13_SPECS');
     const byId = new Map(g27.value.boards.map((b) => [b.id, b]));
     for (const [key, b] of todo) {
-      const map = layoutOf(b), an = b.analog, sol = b.solution, lib = entry(s, LIB, key).value;
-      if (cube) {
+      const L = libOf(s, key);
+      const map = mixed ? b.map : layoutOf(b), an = b.analog, sol = b.solution, lib = entry(s, L, key).value;
+      if (mixed && lib.faces) {
+        // a lantern or cube with one light: each face its own map with region ids 0..n-1 by first
+        // appearance, its row-by-row solution and ids; regions stay inside a face
+        const size = b.faceSize, n = lib.faces[0].n;
+        if (lib.faces.length * size !== map.length) throw new Error('lantern size mismatch ' + key);
+        const faces = lib.faces.map((f, i) => {
+          const part = map.slice(size * i, size * i + size), ids = new Map();
+          const local = part.map((v) => (v < 0 ? v : (ids.has(v) ? ids.get(v) : (ids.set(v, ids.size), ids.size - 1))));
+          const own = sol.filter((c) => Math.floor(c / size) === i).map((c) => c - size * i).sort((x, y) => x - y);
+          return { ...f, map: local, solution: own.map((c) => c % n), solutionIds: own };
+        });
+        s = setEntry(s, L, key, { ...lib, faces, proof: sol, layout5: map });
+      } else if (cube) {
         if (!key.startsWith('R4k2_cube_4_') || !an.startsWith('R4k2_cube_4_') || map.length !== 96 || lib.faces?.length !== 6) throw new Error('cube mismatch ' + key);
         // global ids are face*16+row*4+col
         const faces = lib.faces.map((f, i) => {
@@ -509,14 +534,15 @@ const HINT_MODELS32=(()=>{
         const n = lib.n, prefix = (k) => k.split('_').slice(0, 3).join('_');
         if (prefix(key) !== prefix(an) || lib.map.length !== map.length) throw new Error('size mismatch ' + key);
         const first = Array.from({ length: map.length / n }, (_, r) => sol.find((c) => Math.floor(c / n) === r) % n);
-        s = setEntry(s, LIB, key, { ...lib, map, solution: first, solutionIds: sol });
+        s = setEntry(s, L, key, { ...lib, map, solution: first, solutionIds: sol });
       }
       // only two-light boards have a CP13 spec; a one-light board must not get one (fase 4)
       if (specs.value[key]) specs.value[key] = { ...specs.value[key], regions: map, solution: sol };
       // a one-light board lists the cells of its own groups as conflicts, so a new layout brings its own (fase 4)
       const [groups, conflicts0] = heavy[key];
       const conflicts = b.conflicts ?? conflicts0;
-      const regionGroups = [...new Set(map)].filter((g) => g >= 0).sort((x, y) => x - y).map((g) => [['region', 0, g], map.reduce((m, v, i) => (v === g ? m | (1n << BigInt(i)) : m), 0n).toString(16)]);
+      const faceOf = (g) => (mixed && lib.faces ? Math.floor(map.indexOf(g) / b.faceSize) : 0);
+      const regionGroups = [...new Set(map)].filter((g) => g >= 0).sort((x, y) => x - y).map((g) => [['region', faceOf(g), g], map.reduce((m, v, i) => (v === g ? m | (1n << BigInt(i)) : m), 0n).toString(16)]);
       heavy[key] = [[...groups.filter((g) => g[0][0] !== 'region'), ...regionGroups], conflicts];
       // difficulty, copied from the analog
       for (const name of ['S45_FEATURES', 'PRESS_REWARDS', 'REWARDS_LEGACY51', 'REWARDS45', 'awards27old', 'awards27', 'seconds']) {
@@ -566,7 +592,7 @@ const HINT_MODELS32=(()=>{
       s = s.slice(0, start) + JSON.stringify(order) + s.slice(end);
     }
     // bygg 241 gave the replaced one-light sphere a CP13 spec by mistake; one-light plans have none
-    if (planName === 'one-light-fase4.json') for (const key of Object.keys(plan.boards)) delete specs.value[key];
+    if (planName === 'one-light-fase4.json' || planName === 'one-light-fase5.json') for (const key of Object.keys(plan.boards)) delete specs.value[key];
     s061 = replaceParsed(s061, specs, specs.value);
     writeFileSync(f063, s);
     writeFileSync(f061, s061);
@@ -593,9 +619,12 @@ const HINT_MODELS32=(()=>{
   const order = JSON.parse(s.slice(start, end));
   let changed = 0;
   for (const [f, rows] of Object.entries(plan)) {
+    // fase 5B may move a board to the chapter before or after: the family keeps its boards
+    const had = rows.map((_, i) => order[f + ':' + (i + 1)]);
+    if (had.some((x) => !x) || [...had.flat()].sort().join() !== [...rows.flat()].sort().join()) throw new Error('one-light order of family ' + f + ' does not use the same boards');
     rows.forEach((keys, i) => {
       const k = f + ':' + (i + 1), old = order[k];
-      if (!old || old.length !== keys.length || [...keys].sort().join() !== [...old].sort().join()) throw new Error('one-light order ' + k + ' does not match the chapter');
+      if (old.length !== keys.length) throw new Error('one-light order ' + k + ' changes the chapter size');
       if (old.join() !== keys.join()) { order[k] = keys; changed++; }
     });
   }
@@ -606,7 +635,7 @@ const HINT_MODELS32=(()=>{
     const byId = new Map(g.boards.map((x) => [x.id, x]));
     for (const c of g.chapters) {
       const keys = order[c.family + ':' + c.chapter];
-      if (plan[c.family] && keys) { c.keys = keys; keys.forEach((k, j) => { const x = byId.get(k); if (x) x.level = j + 1; }); }
+      if (plan[c.family] && keys) { c.keys = keys; keys.forEach((k, j) => { const x = byId.get(k); if (x) { x.level = j + 1; x.chapter = c.chapter; } }); }
     }
     s = s.slice(0, a - "JSON.parse('".length) + jsonString(g) + s.slice(b + 2);
     writeFileSync(f063, s);
@@ -1186,8 +1215,18 @@ const HINT_MODELS32=(()=>{
     // declarations of 063.js into a syntax error, so the wrapper keeps its base in a closure
     "validSave35=(base=>function(v){if(v?.g13&&!(v.g13.boardRevision>=" + r + ")){const raw=JSON.parse(JSON.stringify(v));glA" + r + "Upgrade(raw);return base(raw);}return base(v);})(validSave35); ";
   const rev5 = ['bank41_sphere_012'];
+  // fase 5B (tools/difficulty/rev7-keys.json)
+  const rev7 = ["A2_bank41_shaped_008", "A2_bank42_sphere_014", "A2_bank43_sphere_021", "A2_final51_cylinder_10_1_5102_034", "A2_final51_cylinder_12_1_5111_005", "A2_final51_easy_shaped_8_1_5217_008", "A2_final51_linked_7_4_5112_037", "A2_final51_shaped_10_1_5108_028", "bank41_cylinder_005", "bank41_cylinder_009", "bank41_sphere_015", "bank42_cube_044", "bank43_linked_031", "bank43_shaped_008", "final51_fresh_independent_9_4_5191_061", "final51_linked_6_6_5105_015", "final51_linked_6_6_5105_031", "final51_shaped_10_1_5108_009"];
   const rev6 = ['R4gen_0_823228824a627a602378', 'R4gen_0_a33bdebaceada3862446', 'R4gen_0_e484acb319cc04e60273', 'R4k2_cyl_7_4652689e809d35ff_s3', 'R4k2_cyl_7_f8f79ce7ce42d5d4', 'R4k2_sphere_7_0f9d3c276efd58b5', 'bank42_shaped_002', 'bank42_shaped_019', 'bank42_shaped_024', 'bank43_shaped_015', 'bank43_shaped_021', 'bank43_shaped_025', 'cal38_classic_003', 'cal38_shaped_024', 'cal39_shaped_024', 'small_p02'];
   const helpers = move(4, rev4);
+  // revision 7 also moved boards between chapters: which chapters were open is worked out with the
+  // chapters as they were (tools/difficulty/rev7-oldchapters.json), so nothing open closes
+  const old7 = JSON.parse(read(join(root, 'tools/difficulty/rev7-oldchapters.json')));
+  const move7 = move(7, rev7).replace(
+    "try{for(const c of G13.D.chapters)",
+    "const keep7=G13.D.chapters.map(c=>c.keys),old7=" + JSON.stringify(old7) + ";try{G13.D.chapters.forEach(c=>{const k=old7[c.family+':'+c.chapter];if(k)c.keys=k});for(const c of G13.D.chapters)",
+  ).replace("(e.unlocked??={})[c.family+':'+c.chapter]=true;}catch{}", "(e.unlocked??={})[c.family+':'+c.chapter]=true;}catch{}finally{G13.D.chapters.forEach((c,i)=>c.keys=keep7[i])}");
+  if (!move7.includes('finally{G13.D.chapters')) throw new Error('step 28: revision 7 chapter swap not applied');
   const edits = [
     ["function glBoardId(k){return glBoardRev3().has(k)?k+'@2':k}", "function glBoardId(k){return glBoardRev4().has(k)?k+'@3':glBoardRev3().has(k)?k+'@2':k}", 'function glBoardRev5('],
     ['chapterRevision:3,boardRevision:3,boardOrderRevision:4', 'chapterRevision:3,boardRevision:4,boardOrderRevision:4', 'function glBoardRev5('],
@@ -1200,10 +1239,15 @@ const HINT_MODELS32=(()=>{
     ['glA3Upgrade(raw);glA4Upgrade(raw);const out=', 'glA3Upgrade(raw);glA4Upgrade(raw);glA5Upgrade(raw);const out=', 'function glBoardRev6('],
     // revision 6: the 16 boards that repeated a solution pattern too often in their chapter. Some of
     // them were @2 already (step 24), so these get @4.
-    ["function glBoardId(k){return glBoardRev5()", "function glBoardId(k){return glBoardRev6().has(k)?k+'@4':glBoardRev5()"],
-    ['chapterRevision:3,boardRevision:5,boardOrderRevision:4', 'chapterRevision:3,boardRevision:6,boardOrderRevision:4'],
+    ["function glBoardId(k){return glBoardRev5()", "function glBoardId(k){return glBoardRev6().has(k)?k+'@4':glBoardRev5()", 'function glBoardRev7('],
+    ['chapterRevision:3,boardRevision:5,boardOrderRevision:4', 'chapterRevision:3,boardRevision:6,boardOrderRevision:4', 'function glBoardRev7('],
     ['const glA2ValidBase=validSave35;', move(6, rev6) + 'const glA2ValidBase=validSave35;', 'function glA6Upgrade(raw){'],
-    ['glA4Upgrade(raw);glA5Upgrade(raw);const out=', 'glA4Upgrade(raw);glA5Upgrade(raw);glA6Upgrade(raw);const out='],
+    ['glA4Upgrade(raw);glA5Upgrade(raw);const out=', 'glA4Upgrade(raw);glA5Upgrade(raw);glA6Upgrade(raw);const out=', 'function glBoardRev7('],
+    // revision 7 (fase 5B): one-light boards replaced for difficulty model v1; @5 (some had @4)
+    ["function glBoardId(k){return glBoardRev6()", "function glBoardId(k){return glBoardRev7().has(k)?k+'@5':glBoardRev6()"],
+    ['chapterRevision:3,boardRevision:6,boardOrderRevision:4', 'chapterRevision:3,boardRevision:7,boardOrderRevision:4'],
+    ['const glA2ValidBase=validSave35;', move7 + 'const glA2ValidBase=validSave35;', 'function glA7Upgrade(raw){'],
+    ['glA5Upgrade(raw);glA6Upgrade(raw);const out=', 'glA5Upgrade(raw);glA6Upgrade(raw);glA7Upgrade(raw);const out='],
   ];
   let n = 0;
   for (const [from, to, later] of edits) {
@@ -1215,6 +1259,76 @@ const HINT_MODELS32=(()=>{
   if (n) {
     writeFileSync(f, s);
     console.log('fase 4 replacements: ' + n + ' edits');
+  }
+}
+
+// 29. Geometry boards by permanent id (fase 5B, approved 28.12.2026). Until now a geometry board was
+//     its place in the bank: chapter and number came from the index, and medals and payouts were
+//     keyed by it, so no board could move. Every entry gets an id (its index in the original bank,
+//     so payouts keep exactly their old names); the bank is put in campaign order from
+//     scripts/legacy/geo-bank-5b.json, new puzzles get ids from 1000 and the puzzles they replace
+//     stay after the 560 campaign places. The two-light campaign of each family has four chapters.
+//     Payouts book under geometry36:<id>:<medal>; src/save/geoBook.ts moves a saved book over once.
+{
+  const f = join(root, 'public/legacy/js', '117.js');
+  let s = read(f);
+  const head = "const bank=JSON.parse('";
+  const a = s.indexOf(head);
+  if (a < 0 || s.indexOf(head, a + 1) >= 0) throw new Error('117.js: bank not found once');
+  const b = s.indexOf("')", a);
+  const bank = JSON.parse(s.slice(a + head.length, b).replace(/\\u([0-9a-f]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16))).replace(/\\'/g, "'"));
+  const plan = JSON.parse(read(join(root, 'scripts/legacy/geo-bank-5b.json')));
+  let changed = false;
+  if (!bank.every((x) => x.id !== undefined)) {
+    // first run: ids from the original order, and the estimated seconds baked in from the table
+    // that was indexed by place
+    const sa = s.indexOf('bank.forEach((b,i)=>b.sec=[');
+    const se = s.indexOf('][i])', sa);
+    if (sa < 0 || se < 0) throw new Error('117.js: seconds table not found');
+    const secs = JSON.parse(s.slice(sa + 'bank.forEach((b,i)=>b.sec='.length, se + 1));
+    bank.forEach((x, i) => { x.id = String(i); x.sec = secs[i]; });
+    const byId = new Map(bank.map((x) => [x.id, x]));
+    for (const [id, n] of Object.entries(plan.new)) byId.set(id, { ...byId.get(n.from), id, reg: n.reg, logic: n.logic });
+    const next = plan.order.map((id) => {
+      const x = byId.get(String(id));
+      if (!x) throw new Error('geo-bank-5b.json: no board ' + id);
+      return x;
+    });
+    if (new Set(plan.order).size !== plan.order.length) throw new Error('geo-bank-5b.json: an id twice');
+    // chapter and number from the place: Ett lys 8 chapters of 10, To lys 4; the rest is outside
+    next.forEach((x, i) => {
+      if (i < 560) {
+        const p = i % 140, two = p >= 80, q = two ? p - 80 : p;
+        x.ch = two && q >= 40 ? 0 : Math.floor(q / 10) + 1;
+        x.pos = x.ch ? (q % 10) + 1 : 0;
+      } else {
+        x.ch = 0;
+        x.pos = 0;
+      }
+    });
+    const text = JSON.stringify(next).replace(/'/g, "\\'");
+    s = s.slice(0, a + head.length) + text + s.slice(b);
+    changed = true;
+  }
+  const edits = [
+    ['bank.forEach((b,i)=>b.sec=[', 'bank.forEach((b,i)=>b.sec??=['],
+    ['l=m?60:80,medals=read36()', 'l=m?40:80,medals=read36()'],
+    ['const a=offset(f,mode),end=a+(mode?60:80)', 'const a=offset(f,mode),end=a+(mode?40:80)'],
+    ['chapters:Array.from({length:m?6:8}', 'chapters:Array.from({length:m?4:8}'],
+    ['max=m?6:8', 'max=m?4:8'],
+    ["const e=gl27E(),prefix='geometry36:'+i+':'", "const e=gl27E(),gid=window.glGeoIdOf?window.glGeoIdOf(i):String(i),prefix='geometry36:'+gid+':'"],
+    ["G13.book(e,prefix+rank,amount,'geometry36',String(i))", "G13.book(e,prefix+rank,amount,'geometry36',gid)"],
+    ["bank.forEach(b=>{b.pay=Math.max(GLEconomy.minBoard,Math.round(GLEconomy.rate*b.sec/60))})", "bank.forEach(b=>{b.pay=Math.max(GLEconomy.minBoard,Math.round(GLEconomy.rate*b.sec/60))});window.glGeoIdOf=i=>bank[i]?.id??String(i);window.glGeoIds=()=>bank.map(b=>b.id);"],
+  ];
+  for (const [from, to] of edits) {
+    if (s.includes(to)) continue;
+    once(s, from, 'step 29');
+    s = s.replace(from, () => to);
+    changed = true;
+  }
+  if (changed) {
+    writeFileSync(f, s);
+    console.log('geometry: permanent ids, campaign order, four two-light chapters');
   }
 }
 

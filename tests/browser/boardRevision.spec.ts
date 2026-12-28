@@ -47,7 +47,7 @@ test('a save from before moves the 65 boards over once, and the new puzzles pay'
   expect(r.other).toBe(3);
   expect(r.balance).toBe(r.before);
   expect(r.attempt).toBe(false);
-  expect(r.rev).toBe(6);
+  expect(r.rev).toBe(7);
   expect(r.same).toBe(true);
   for (const c of r.openBefore) expect(r.openAfter, 'chapter ' + c + ' stays open').toContain(c);
   expect(r.imported).toBe('ok');
@@ -105,7 +105,7 @@ test('a save of revision 3 moves the two fase 4 boards over once, and the new pu
   expect(r.other).toBe(3);
   expect(r.balance).toBe(r.before);
   expect(r.attempt).toBe(false);
-  expect(r.revision).toBe(6);
+  expect(r.revision).toBe(7);
   expect(r.same).toBe(true);
   for (const c of r.openBefore) expect(r.openAfter, 'chapter ' + c + ' stays open').toContain(c);
   expect(r.imported).toBe('ok');
@@ -137,7 +137,7 @@ test('a save of revision 4 moves the replaced sphere over once', async ({ page }
   expect(r.id).toBe('bank41_sphere_012@3');
   expect(r.rank).toBeNull();
   expect(r.retired).toBe(3);
-  expect(r.revision).toBe(6);
+  expect(r.revision).toBe(7);
   expect(r.balance).toBe(r.before);
   expect(errors).toEqual([]);
 });
@@ -166,9 +166,37 @@ test('a save of revision 5 moves the 16 pattern boards over once', async ({ page
   expect(r.two).toBe('R4k2_cyl_7_f8f79ce7ce42d5d4@4');
   expect(r.rank).toBeNull();
   expect(r.retired).toBe(3);
-  expect(r.revision).toBe(6);
+  expect(r.revision).toBe(7);
   expect(r.balance).toBe(r.before);
   expect(r.n1).toBeGreaterThan(0);
   expect(r.paid).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+// Fase 5B: one-light boards replaced for difficulty model v1 (revision 7, id @5). Boards also moved
+// between chapters; which chapters were open is worked out with the chapters as they were.
+test('a save of revision 6 moves the fase 5B boards over once and keeps open chapters open', async ({ page }) => {
+  test.setTimeout(240_000);
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('./');
+  await page.waitForFunction("typeof G13!=='undefined'&&typeof glBoardRev7==='function'", null, { timeout: 90_000 });
+  await page.waitForTimeout(1500);
+  const r = await js<any>(
+    page,
+    `const G=G13,k="A2_bank41_shaped_008";
+     const v=JSON.parse(JSON.stringify(save35));const e=v.g13;e.boardRevision=6;
+     G.book(e,'board:'+k+':3',G.reward(k,3,'normal'),'board','normal');e.results['board:'+k+':3']={amount:1,day:e.lastDay,doubled:false};e.ranks[k]=3;
+     const balance=e.balance,once=validSave35(v),o=once.g13,rank=o.ranks[k]??null,retired=o.retired7?.[k]??null,after=o.balance;
+     const twice=validSave35(once);
+     return {n:glBoardRev7().size,id:glBoardId(k),rank,retired,revision:o.boardRevision,balance:after,before:balance,same:JSON.stringify(twice.g13.unlocked)===JSON.stringify(o.unlocked)};`
+  );
+  expect(r.n).toBe(18);
+  expect(r.id).toBe('A2_bank41_shaped_008' + '@5');
+  expect(r.rank).toBeNull();
+  expect(r.retired).toBe(3);
+  expect(r.revision).toBe(7);
+  expect(r.balance).toBe(r.before);
+  expect(r.same).toBe(true);
   expect(errors).toEqual([]);
 });

@@ -4,9 +4,9 @@ Generert av tools/validate/boards.py, som kjøres i CI ved hver endring. Tallene
 
 | Kontroll | Resultat |
 |---|---|
-| Brett kontrollert | 3148 |
-| Nøyaktig én løsning (T4.2) | 3148 av 3148 |
-| Løst med teknikkstigen (T4.3) | 3148 av 3148 |
+| Brett kontrollert | 3175 |
+| Nøyaktig én løsning (T4.2) | 3175 av 3175 |
+| Løst med teknikkstigen (T4.3) | 3175 av 3175 |
 | Like oppgaver (T4.5) | 0 |
 | Brudd på symmetriregelen (T4.6) | 0 |
 | Ugyldige regioner (T4.7) | 0 |
@@ -17,17 +17,17 @@ Generert av tools/validate/boards.py, som kjøres i CI ved hver endring. Tallene
 | Familie | Brett | enkeltplass | reservasjon | ser hele gruppen | par | prøve |
 |---|---:|---:|---:|---:|---:|---:|
 | Klassisk | 185 | 14 | 40 | 109 | 22 | 0 |
-| Formet | 130 | 14 | 43 | 70 | 3 | 0 |
-| Lanterne | 231 | 9 | 70 | 134 | 18 | 0 |
-| Sylinder | 197 | 16 | 79 | 79 | 23 | 0 |
-| Kantkoblet lanterne | 331 | 15 | 97 | 191 | 28 | 0 |
+| Formet | 130 | 14 | 41 | 72 | 3 | 0 |
+| Lanterne | 231 | 9 | 69 | 135 | 18 | 0 |
+| Sylinder | 197 | 17 | 77 | 80 | 23 | 0 |
+| Kantkoblet lanterne | 331 | 15 | 96 | 192 | 28 | 0 |
 | Lanterne delte farger | 285 | 16 | 87 | 166 | 16 | 0 |
-| Kube | 279 | 15 | 81 | 149 | 34 | 0 |
+| Kube | 279 | 15 | 80 | 150 | 34 | 0 |
 | Sfære | 195 | 12 | 50 | 76 | 57 | 0 |
-| Rosett | 80 | 1 | 20 | 50 | 9 | 0 |
-| Bikube | 80 | 1 | 21 | 34 | 24 | 0 |
-| Möbius | 80 | 1 | 22 | 46 | 11 | 0 |
-| Torus | 80 | 1 | 21 | 49 | 9 | 0 |
+| Rosett | 83 | 1 | 20 | 53 | 9 | 0 |
+| Bikube | 83 | 1 | 21 | 37 | 24 | 0 |
+| Möbius | 83 | 2 | 23 | 47 | 11 | 0 |
+| Torus | 83 | 1 | 24 | 49 | 9 | 0 |
 
 ## Høyeste nødvendige teknikk, To lys
 
@@ -40,7 +40,7 @@ Generert av tools/validate/boards.py, som kjøres i CI ved hver endring. Tallene
 | Sfære | 80 | 0 | 3 | 4 | 3 | 4 | 8 | 58 | 0 |
 | Rosett | 60 | 0 | 31 | 6 | 23 | 0 | 0 | 0 | 0 |
 | Bikube | 60 | 0 | 35 | 4 | 21 | 0 | 0 | 0 | 0 |
-| Möbius | 60 | 0 | 36 | 8 | 15 | 0 | 1 | 0 | 0 |
-| Torus | 60 | 0 | 40 | 12 | 7 | 0 | 0 | 1 | 0 |
+| Möbius | 64 | 0 | 38 | 9 | 16 | 0 | 1 | 0 | 0 |
+| Torus | 71 | 0 | 45 | 17 | 8 | 0 | 0 | 1 | 0 |
 
-Kjøretid: 517 s.
+Kjøretid: 736 s.

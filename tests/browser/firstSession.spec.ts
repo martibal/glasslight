@@ -25,7 +25,12 @@ test('a new player goes from the welcome to the first purchase with lumen', asyn
   for (const id of sol) {
     seen.push(((await welcome.locator('h2').first().textContent()) || '').trim());
     const label = new RegExp('^(Row|Rad) ' + (Math.floor(id / 4) + 1) + ', (column|kolonne) ' + ((id % 4) + 1) + ',');
-    await welcome.locator('button').filter({ has: page.locator(':scope') }).and(page.getByRole('button', { name: label })).first().click();
+    await welcome
+      .locator('button')
+      .filter({ has: page.locator(':scope') })
+      .and(page.getByRole('button', { name: label }))
+      .first()
+      .click();
     await page.waitForTimeout(700);
   }
   expect(new Set(seen).size, 'a new message for each step').toBe(sol.length);
@@ -34,11 +39,17 @@ test('a new player goes from the welcome to the first purchase with lumen', asyn
   await expect(welcome).toHaveCount(0);
 
   // Home: one clear next step, and it leads to the first board of the first family
-  const next = page.locator('button:visible, a:visible').filter({ hasText: /Continue your journey|Fortsett reisen/ }).first();
+  const next = page
+    .locator('button:visible, a:visible')
+    .filter({ hasText: /Continue your journey|Fortsett reisen/ })
+    .first();
   await expect(next).toBeVisible();
   await next.click();
   await page.waitForFunction("typeof screen35!=='undefined'&&screen35==='game'", null, { timeout: 30_000 });
-  const first = await js<{ key: string; family: number; chapter: string }>(page, "const c=G13.D.chapters.find(c=>c.family===0&&c.chapter===1);return {key:boardKey,family:G13.at.get(boardKey)?.family??-1,first:c.keys[0]}");
+  const first = await js<{ key: string; family: number; chapter: string }>(
+    page,
+    'const c=G13.D.chapters.find(c=>c.family===0&&c.chapter===1);return {key:boardKey,family:G13.at.get(boardKey)?.family??-1,first:c.keys[0]}'
+  );
   expect(first.key, 'the recommended board is board 1 of Klassisk chapter 1').toBe(await js<string>(page, 'return G13.D.chapters.find(c=>c.family===0&&c.chapter===1).keys[0]'));
 
   // solve it by tapping the cells of its solution
@@ -57,7 +68,10 @@ test('a new player goes from the welcome to the first purchase with lumen', asyn
   await page.waitForFunction("typeof screen35!=='undefined'&&screen35==='game'", null, { timeout: 30_000 });
   const lit = await js<number>(page, 'return selectedIds().length');
   await js(page, 'glRevealPurchase()');
-  const confirm = page.locator('dialog[open] button:visible').filter({ hasText: /Reveal|Avslør|Yes|Ja/ }).first();
+  const confirm = page
+    .locator('dialog[open] button:visible')
+    .filter({ hasText: /Reveal|Avslør|Yes|Ja/ })
+    .first();
   if (await confirm.count()) await confirm.click();
   await page.waitForTimeout(1500);
   const r = await js<{ balance: number; lit: number }>(page, 'return {balance:gl27E().balance,lit:selectedIds().length}');

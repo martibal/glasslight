@@ -100,6 +100,12 @@ def main():
         orth = GB.orth_of(x, T)
         target = (lo + hi) / 2
         regions = list(regions_of(x))
+        seed = os.environ.get('GL_SEED_HEAVY')  # start from an older layout (a hint-models-heavy.json)
+        if seed:
+            groups = json.load(open(seed)).get(key, [[]])[0]
+            old = [int(v, 16) for g, v in groups if g[0] == 'region']
+            if old:
+                regions = old
         cur = evaluate(x, regions, meas[key])
         found = None
         for step in range(4000):
