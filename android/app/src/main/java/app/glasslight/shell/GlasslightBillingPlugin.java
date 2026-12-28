@@ -29,7 +29,7 @@ import org.json.JSONException;
  *
  * The game grants a purchase first and consumes it afterwards, so nothing is lost if the app
  * dies in between: on the next start `owned()` returns the purchase again, the game sees it has
- * already booked it, and consumes it. Grant and consume are keyed by the Play order id.
+ * already booked it, and consumes it. Grant and consume are keyed by the full purchase token.
  */
 @CapacitorPlugin(name = "GlasslightBilling")
 public class GlasslightBillingPlugin extends Plugin implements PurchasesUpdatedListener {
@@ -174,10 +174,12 @@ public class GlasslightBillingPlugin extends Plugin implements PurchasesUpdatedL
 
     @Override
     public void onPurchasesUpdated(BillingResult result, List<Purchase> purchases) {
+        // The answer to a buy() call goes to that call only, so the game handles it once (T6.3).
+        boolean answered = pendingBuy != null;
         finishBuy(result, purchases);
         // A purchase that completes later (pending payment) or outside a buy() call is
-        // announced to the game, which books and consumes it.
-        if (result.getResponseCode() == BillingClient.BillingResponseCode.OK && purchases != null) {
+        // announced to the game, which books and finishes it.
+        if (!answered && result.getResponseCode() == BillingClient.BillingResponseCode.OK && purchases != null) {
             JSArray list = new JSArray();
             for (Purchase p : purchases) list.put(toJs(p));
             JSObject ev = new JSObject();

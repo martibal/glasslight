@@ -6,5 +6,12 @@
   "versionCode": 1,
   "developer": "Martin (enkeltmannsforetak)",
   "contactEmail": "kontakt@example.com",
-  "privacyUrl": "https://martibal.github.io/glasslight/privacy/"
+  "privacyUrl": "https://martibal.github.io/glasslight/privacy/",
+  "admob": {
+    "_comment": "Google's public test ids until the real AdMob app and ad units exist. testing=true always shows test ads.",
+    "appId": "ca-app-pub-3940256099942544~3347511713",
+    "rewarded": "ca-app-pub-3940256099942544/5224354917",
+    "interstitial": "ca-app-pub-3940256099942544/1033173712",
+    "testing": true
+  }
 }

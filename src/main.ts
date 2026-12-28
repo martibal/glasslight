@@ -6,6 +6,7 @@
 import './style/dailyFreeze.css';
 import './style/ui.css';
 import { startPlayBilling } from './billing/play';
+import { startAdsWhenReady } from './ads/ads';
 import { config } from './economy/engine';
 import { startSaveMirror } from './native/saveMirror';
 import { startGeoBook } from './save/geoBook';
@@ -58,7 +59,7 @@ void startSaveMirror()
     console.error('Glasslight save mirror', e);
     return false;
   })
-  .then((reloading) => (reloading ? undefined : startPlayBilling()))
+  .then((reloading) => (reloading ? undefined : startPlayBilling().then(() => startAdsWhenReady())))
   .catch((e) => console.error('Glasslight billing', e));
 try {
   startLumenIntro();

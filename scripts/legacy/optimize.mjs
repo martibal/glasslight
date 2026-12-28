@@ -1332,6 +1332,52 @@ const HINT_MODELS32=(()=>{
   }
 }
 
+// 30. Ads (B8, format B): G13.canAd takes its limits from the economy config through window.GLAds
+//     (src/ads/ads.ts) and asks it whether an ad is loaded. gl27Ad shows the real ad instead of
+//     the test dialog. Without GLAds (a browser without the fake) the game behaves as before.
+{
+  const f = join(root, 'public/legacy/js', '063.js');
+  let s = read(f);
+  let changed = false;
+  const dialog = "yes=await gl19Dialog({title:GL34.t('hintMenu.testAdTitle'),text:GL34.t('hintMenu.testAdText',{reward:GL34.t('hintMenu.testAd'+({double:'Double',hint:'Hint',master:'Master',inter:'Inter'}[kind]))}),primary:GL34.t('hintMenu.testAdConfirm')});";
+  const edits = [
+    [
+      "function canAd(e,session,kind,mode='normal',id=null){if(GLP36_PLAYER||!e.testAds||session.pending",
+      "function canAd(e,session,kind,mode='normal',id=null){const ads=window.GLAds,R=ads?.rules||{first:900,gap:360,boards:2,double:5,hint:5};if(!(ads?ads.available(kind):!GLP36_PLAYER&&e.testAds)||session.pending",
+    ],
+    ["if(kind==='double')return a.double<5&&", "if(kind==='double')return a.double<R.double&&"],
+    ["if(kind==='hint')return a.hint<5;", "if(kind==='hint')return a.hint<R.hint;"],
+    [
+      "session.active>=900&&session.active-session.lastInter>=360&&session.boards-session.lastBoard>=2",
+      "session.active>=R.first&&session.active-session.lastInter>=R.gap&&session.boards-session.lastBoard>=R.boards",
+    ],
+    [dialog, 'yes=window.GLAds?await window.GLAds.show(kind):await ' + dialog.slice('yes=await '.length)],
+    ['async function gl27Ad(kind,id=null){', "function glAdT(nb,en){return GL34.language==='en'?en:nb;} async function gl27Ad(kind,id=null){"],
+    [
+      "if(!GLP36_PLAYER&&x.adId){const b=gl27Button(GL34.t('result.testDouble'),async()=>{if(await gl27Ad('double',x.adId)){b.textContent=GL34.t('result.testDoubleReceived');",
+      "if((window.GLAds||!GLP36_PLAYER)&&x.adId&&G13.canAd(e,gl27Session,'double',gl27Mode,x.adId)){const b=gl27Button(glAdT('Se en reklame og doble lumen','Watch an ad to double your lumen'),async()=>{if(await gl27Ad('double',x.adId)){b.textContent=glAdT('Lumen doblet','Lumen doubled');",
+    ],
+    [
+      `if(!PRODUCTION&&G13.canAd(gl27E(),gl27Session,'hint',gl27Mode))x.panel.append(gl27Button(GL34.t("hintMenu.testAd")`,
+      `if((window.GLAds||!PRODUCTION)&&G13.canAd(gl27E(),gl27Session,'hint',gl27Mode))x.panel.append(gl27Button(window.GLAds?glAdT('Se en reklame for et gratis hint','Watch an ad for a free hint'):GL34.t("hintMenu.testAd")`,
+    ],
+    [
+      "x.panel.append(gl27Button(GL34.t('hintMenu.testMasterButton'),",
+      "x.panel.append(gl27Button(window.GLAds?glAdT('Se en reklame for tre nye liv','Watch an ad for three new lives'):GL34.t('hintMenu.testMasterButton'),",
+    ],
+  ];
+  for (const [from, to] of edits) {
+    if (s.includes(to)) continue;
+    once(s, from, 'step 30');
+    s = s.replace(from, () => to);
+    changed = true;
+  }
+  if (changed) {
+    writeFileSync(f, s);
+    console.log('ads: limits from the config, real ads through GLAds');
+  }
+}
+
 // T4.8: fingerprints of everything this script produces. scripts/legacy/check.mjs (run in CI)
 // compares them, so a hand edit to a generated file, or a step that changed nothing it should
 // have, shows up as a failed check instead of a silent difference.

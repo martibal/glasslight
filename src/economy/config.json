@@ -124,5 +124,18 @@
     "pack_flat": 350,
     "pack_edges": 2350,
     "pack_curves": 650
+  },
+  "ads": {
+    "_comment": "B8 format B. Ads between boards only after the result sheet, never in Dagens, Arkiv, Mester or the intro. Set interstitial.enabled to false to switch them off.",
+    "interstitial": {
+      "enabled": true,
+      "firstAfterSeconds": 600,
+      "minSeconds": 300,
+      "minBoards": 5
+    },
+    "rewarded": {
+      "doublePerDay": 5,
+      "hintPerDay": 5
+    }
   }
 }

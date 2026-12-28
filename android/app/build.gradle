@@ -25,6 +25,7 @@ android {
         resValue "string", "title_activity_main", appConfig.appName
         resValue "string", "package_name", appConfig.appId
         resValue "string", "custom_url_scheme", appConfig.appId
+        resValue "string", "admob_app_id", appConfig.admob.appId
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

@@ -306,3 +306,39 @@ Gjelder fase 5–9. Alle tidligere krav og beslutninger står ved lag. Bare leve
 **Fase 8 og 9** gjennomføres etter teknisk godkjenning og kommer i tillegg til de tre APK-leveransene. AAB lages bare når Play-testing og utgivelse krever det. Ingen merge til main eller produksjonspublisering uten uttrykkelig godkjenning.
 
 **Omfangskontroll.** Nye forslag klassifiseres: P0 kritisk, rettes umiddelbart. P1 produksjonsblokkerende, rettes før lansering. P2 viktig forbedring, samles der det passer, ellers utsatt. P3 videreutvikling, til veikartet etter lansering.
+
+## 8. Produksjonsfrys (28.12.2026)
+
+Eier har vedtatt funksjonsfrys og en samlet produksjonskandidat. Det betyr ingen nye brett, familier, mekanikker, kosmetiske produkter, modeller, designkonsepter eller utviklingsverktøy. Leveranseplanen i kapittel 7 erstattes av denne:
+
+- Leveranse 1 er samlet produksjonskandidat med fase 5, betaling, reklame og nødvendige rettinger. Den får full CI og én APK.
+- Leveranse 2 lages bare hvis produksjonsblokkerende feil må reverifiseres fysisk.
+- Signert AAB og intern test i Play kommer deretter.
+
+Eier har organisasjonskonto i Play Console, så kravet om lukket test med 12 testere gjelder ikke.
+
+**Gjennomført under frysen**
+- T6.1–T6.8: native kjøpsjournal før forbruk, full kjøpstoken som nøkkel (eldre nøkler godtas, så ingenting betales to ganger), én kø for alle kjøpssvar, tilstander, avstemming ved oppstart og ved retur, teksten «Kontrollerer kjøpet» og synlig feil når butikken ikke kan hentes. T6.7 er dekket av den faste oppstartsrekkefølgen fra T2.9.
+- 6B: AdMob og UMP. Frivillig reklame gir dobbel lumen, et gratis hint eller nye liv i Mester. Reklame mellom brett vises bare etter resultatarket og aldri i Dagens, Arkiv eller Mester. Grensene ligger i config.json under ads: ingen reklame før 10 aktive minutter i økten, minst 5 minutter og 5 brett mellom visninger, og en bryter som slår den av. Reklamefjerning er et engangskjøp (remove_ads) som bekreftes, ikke forbrukes, og som gjenopprettes fra Play. Samtykkeskjema og første reklameforespørsel kommer først etter tre løste brett, så introduksjonen er fri for begge. Personvernvalg ligger i Innstillinger. Personvernsiden er oppdatert.
+- T5.8: teknikkrekkefølgen er sjekket mot brettmålingene. Ingen teknikk står i veien for progresjon. Seks steder hopper over et nivå i rekkefølgen, men alle er løsbare med teknikker spilleren har møtt i andre familier.
+- T7.5: ingen synkrone forespørsler i bygget (verifisert).
+
+**Utsatt til versjon 1.1 eller senere**
+- T5.3 veiledende grenser (minste økning over tre kapitler, spredning) og de seks hoppene i T5.8.
+- T5.9 justering av økonomien. E1.3 beholdes til reelle spillerdata finnes.
+- T6.10 supportkode for manuell kompensasjon. T6.11 dokumenteres som kjent begrensning uten løfte om kompensasjon.
+- T7.9 nye tilgjengelighetsfunksjoner (alternativ regionmarkering). Bare problemer som hindrer grunnleggende bruk, rettes nå.
+- T7.11 full språkgjennomgang. Bare feil som påvirker forståelse eller funksjon, rettes nå.
+- T7.13 polling hvert 250 ms i to legacy-moduler (ingen målt praktisk konsekvens).
+- T7.14 innhold for Dagens To lys etter dag 365. Rotasjonen varer til desember 2027.
+- Generell opprydding, arkitekturharmonisering og kosmetisk finsliping.
+
+**Gjenstår før leveranse 1:** full CI og én APK.
+
+**Gjenstår før Play:**
+- Navn og app-ID (B5).
+- Opplastingsnøkkel (B6).
+- Ekte AdMob-ID-er (app.config.json) og kontaktadresse.
+- Produktene lumen_small, lumen_medium, lumen_large og remove_ads i Play Console.
+- Butikktekster og datasikkerhetsskjema.
+- Intern test med ekte kjøp og reklame.
