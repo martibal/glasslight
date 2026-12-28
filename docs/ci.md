@@ -27,7 +27,7 @@ Gruppene står i scripts/ci/test-groups.json, fordelt etter målt kjøretid. Gru
 
 | | Før (kjøring 52185786452, bygg 242) | Etter, første fordeling (52190852723) | Etter, justert fordeling |
 |---|---|---|---|
-| Lengste nettlesergruppe | 16,8 min (del 1) | 12,4 min | 10,2 min (52193496069) |
+| Lengste nettlesergruppe | 16,8 min (del 1) | 12,4 min | 10,2 min (52193399090) |
 | Korteste nettlesergruppe | 4,5 min (del 2) | 7,9 min | 4,0 min, den langsomme økonomisimuleringen flyttes dit |
 | Brettkontroll | 7,3 min hver gang | 8,3 min (nytt fingeravtrykk) | under 1 min når ingenting den leser er endret |
 | Android og APK | 1,8 min ved hver push | bare i APK-kjøringer | |
