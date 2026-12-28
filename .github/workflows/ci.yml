@@ -79,6 +79,8 @@ jobs:
       - run: npm ci
       - name: Legacy layout
         run: npm run check:legacy
+      - name: Patch layer is idempotent
+        run: npm run check:patches
       - name: Typecheck
         run: npm run typecheck
       - name: Unit tests

@@ -23,7 +23,9 @@
     "check:legacy": "node scripts/legacy/check.mjs",
     "android": "npm run build && cap sync android",
     "android:open": "cap open android",
-    "verify": "npm run check:legacy && npm run typecheck && npm test && npm run build && npm run test:browser"
+    "verify": "npm run check:legacy && npm run typecheck && npm test && npm run build && npm run test:browser",
+    "check:patches": "node scripts/legacy/idempotence.mjs",
+    "test:local": "vite build && playwright test"
   },
   "devDependencies": {
     "@capacitor/assets": "^4.0.0",
