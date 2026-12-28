@@ -52,11 +52,12 @@ input[type=range]{width:100%;accent-color:var(--sand);height:32px}
   <p>Juster bølgen. Send meg verdiene som de står.</p>
   <label>Nedslag<input type="range" id="impact" min="0" max="4" step=".05"><output id="oimpact"></output></label>
   <label>Styrke<input type="range" id="amp" min="0" max="3" step=".05"><output id="oamp"></output></label>
-  <label>Skarp front<input type="range" id="sharp" min="0" max="3" step=".05"><output id="osharp"></output></label>
+  <label>Optisk kam<input type="range" id="sharp" min="0" max="3" step=".05"><output id="osharp"></output></label>
+  <label>Bølgedal<input type="range" id="trough" min="0" max="1" step=".02"><output id="otrough"></output></label>
   <label>Bredde ved start<input type="range" id="front" min=".1" max="1.2" step=".02"><output id="ofront"></output></label>
   <label>Demping<input type="range" id="decay" min=".5" max="8" step=".1"><output id="odecay"></output></label>
   <label>Dybde<input type="range" id="depth" min="0" max=".5" step=".01"><output id="odepth"></output></label>
-  <label>Bølge i overflaten<input type="range" id="surf" min="0" max="2" step=".05"><output id="osurf"></output></label>
+  <label>Overflate<input type="range" id="surf" min="0" max="3" step=".05"><output id="osurf"></output></label>
   <label>Varighet<input type="range" id="dur" min="250" max="700" step="10"><output id="odur"></output></label>
 </div>
 <p id="last"></p>
@@ -74,10 +75,10 @@ const N=5;
 const MAPS=['0011200112333124442444444','1122311223004230044400444','2233422334115341155511555','3344033440220402200022000','4400144001331013311133111','5511051100221022200522555'];
 const V=[
  {name:'I dag',desc:'Slik spillet virker nå. Lyset tennes først når fingeren slipper og bruker 120 ms på å nå full styrke. Ingen bølge.'},
- {name:'Luminal Pulse',desc:'Et kort, kraftig nedslag der platen tennes, med en liten mørk fordypning i glasset. Så går én lysbølge i platens egen farge utover: en skarp, lys front med en mykere kam bak, bredest og sterkest ved nedslaget, tynnere og svakere utover. Den går gjennom glasset og videre rundt kubens kanter til de andre sidene.'}
+ {name:'Luminal Pulse',desc:'Én dempet bølge med tre deler på samme front: farget energi inne i glasset, en optisk kam som bøyer refleksjonene i overflaten, og en smal, mørkere dal rett bak. Den er tykk og dyp ved treffpunktet, blir tynnere og svakere utover, og går rundt kubens kanter.'}
 ];
-const P={impact:1.65,amp:1.5,sharp:1.4,front:.6,decay:3,depth:.25,surf:.55,dur:430};
-const fmt={impact:v=>Math.round(v*100)+' %',amp:v=>Math.round(v*100)+' %',sharp:v=>Math.round(v*100)+' %',front:v=>v.toFixed(2),decay:v=>v.toFixed(1),depth:v=>v.toFixed(2),surf:v=>Math.round(v*100)+' %',dur:v=>v+' ms'};
+const P={impact:1.4,amp:1.5,sharp:1.6,trough:.6,front:.55,decay:3.4,depth:.3,surf:1.4,dur:430};
+const fmt={trough:v=>Math.round(v*100)+' %',impact:v=>Math.round(v*100)+' %',amp:v=>Math.round(v*100)+' %',sharp:v=>Math.round(v*100)+' %',front:v=>v.toFixed(2),decay:v=>v.toFixed(1),depth:v=>v.toFixed(2),surf:v=>Math.round(v*100)+' %',dur:v=>v+' ms'};
 let vi=1;
 const PH=(()=>{try{return window.parent!==window&&window.parent.GLHaptics}catch(e){return null}})();
 const NAT=!!(PH&&PH.native),canVib=typeof navigator.vibrate==='function',FALL={tick:8,click:18};
@@ -102,25 +103,28 @@ const half=N/2,S=half+.14;
 const WU={uWo:{value:new THREE.Vector4()},uWb:{value:new THREE.Vector4()},uWc:{value:new THREE.Vector4()},uWd:{value:new THREE.Vector4()},uInv:{value:new THREE.Matrix4()},uCamL:{value:new THREE.Vector3()},uBV:{value:new THREE.Matrix3()}};
 // uWo: origin xyz, radius. uWb: width, strength, impact, sharp front. uWc: colour, impact radius. uWd: depth, surface wave, trough, edge light.
 const GLSL=`uniform vec4 uWo,uWb,uWc,uWd;uniform mat4 uInv;uniform vec3 uCamL;uniform mat3 uBV;varying vec3 vL;
-// a sharp crest with a softer shoulder, a darker trough behind it, and the impact at the origin
-// with a small depression in its centre; light is the bright part, h the surface height
-float glH(vec3 q,out float light,out float dh){float d=length(q-uWo.xyz),x=d-uWo.w,w=max(.03,uWb.x);
- float sh=exp(-x*x/(w*w*.06)),cr=exp(-x*x/(w*w)),tr=x<0.?exp(-pow((x+w*1.5)/(w*.9),2.)):0.;
- float r=uWc.w,im=exp(-d*d/(r*r)),dep=exp(-d*d/(r*r*.25));
- light=uWb.y*(uWb.w*sh+.6*cr)+uWb.z*(im-.55*dep);
- float h=uWb.y*(cr+.5*sh-.7*tr)+uWb.z*(im-1.2*dep);
- dh=uWb.y*(-2.*x/(w*w)*cr-.5*2.*x/(w*w*.06)*sh+(x<0.?.7*2.*(x+w*1.5)/(w*w*.81)*tr:0.))+uWb.z*(-2.*d/(r*r)*im+1.2*2.*d/(r*r*.25)*dep);
- return h;}
+// One damped radial wave with three synchronised parts on the same front:
+//  crest  (positive, at the front)  -> concentrated optics on the surface
+//  trough (negative, just behind)   -> a narrow darker band
+//  energy (the crest, inside)       -> saturated coloured light through the thickness
+// At the impact the wave is thick and deep; it thins and weakens as it travels.
+float glProf(float d,out float crest,out float trough,out float dh){float x=d-uWo.w,w=max(.03,uWb.x);
+ crest=exp(-x*x/(w*w));float tx=x+1.35*w,tw=.55*w;trough=exp(-tx*tx/(tw*tw));
+ float r=uWc.w,im=exp(-d*d/(r*r));crest=uWb.y*crest+uWb.z*im;trough*=uWb.y;
+ dh=uWb.y*(-2.*x/(w*w)*exp(-x*x/(w*w))+uWd.z*2.*tx/(tw*tw)*exp(-tx*tx/(tw*tw)))+uWb.z*(-2.*d/(r*r)*im);
+ return crest-uWd.z*trough;}
 `;
 function waveShader(sh,kind){Object.assign(sh.uniforms,WU);
  sh.vertexShader='uniform mat4 uInv;varying vec3 vL;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n vL=(uInv*modelMatrix*vec4(transformed,1.0)).xyz;');
  let f=GLSL+(kind==='glass'?'uniform float uK;uniform vec3 uTint;\n':'')+sh.fragmentShader;
  if(kind==='glass'){
-  f=f.replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n float glLs,glDs;float glHs=glH(vL,glLs,glDs);vec3 glDir=normalize(uBV*normalize(vL-uWo.xyz+vec3(1e-4)));vec3 glT=glDir-normal*dot(glDir,normal);normal=normalize(normal-glT*glDs*uWd.y*.06);');
-  f=f.replace('#include <clearcoat_normal_fragment_maps>','#include <clearcoat_normal_fragment_maps>\n clearcoatNormal=normalize(clearcoatNormal-glT*glDs*uWd.y*.09);');
-  f=f.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n float glF=pow(1.0-clamp(abs(dot(normalize(normal),normalize(vViewPosition))),0.0,1.0),1.4);\n vec3 glV=vL-uCamL;vec3 glQ=vL+glV/max(.5,length(glV))*uWd.x;float glLi,glDi;glH(glQ,glLi,glDi);\n totalEmissiveRadiance+=max(glLi,0.)*uWc.rgb*(.75+1.7*uWd.w*glF)*uK+min(glLi,0.)*uTint*.35*uK;');
+  // surface: the slope of crest and trough tilts the normal, so reflections ride on the front
+  f=f.replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n float glC0,glT0,glD0;float glDist=length(vL-uWo.xyz);glProf(glDist,glC0,glT0,glD0);vec3 glDir=normalize(uBV*normalize(vL-uWo.xyz+vec3(1e-4)));vec3 glTn=glDir-normal*dot(glDir,normal);vec3 glN0=normal;normal=normalize(normal-glTn*glD0*uWd.y*.045);');
+  f=f.replace('#include <clearcoat_normal_fragment_maps>','#include <clearcoat_normal_fragment_maps>\n clearcoatNormal=normalize(clearcoatNormal-glTn*glD0*uWd.y*.07);');
+  // inside: the crest sampled through the thickness along the view ray, saturated colour of the lit plate
+  f=f.replace('#include <opaque_fragment>','vec3 glV=normalize(vL-uCamL);float glIn=0.;for(int i=0;i<4;i++){float c,t,dd;glProf(length(vL+glV*uWd.x*(float(i)+.5)/4.-uWo.xyz),c,t,dd);glIn+=c;}glIn*=.25;\n float glF=pow(1.0-clamp(abs(dot(glN0,normalize(vViewPosition))),0.0,1.0),1.3);\n vec3 glE=uWc.rgb*glIn*(.55+1.1*uWd.w*glF)*uK;\n outgoingLight=outgoingLight*(1.-.6*clamp(glT0*uWd.z,0.,1.))*(1.+.0*glIn)+glE*mix(vec3(1.),uWc.rgb,.5);\n vec3 glR=reflect(-normalize(vViewPosition),normal),glR0=reflect(-normalize(vViewPosition),glN0);float glGl=clamp(length(glR-glR0)*9.,0.,1.)*exp(-pow((glDist-uWo.w)/max(.03,uWb.x*.45),2.));\n outgoingLight+=mix(vec3(1.,.97,.92),uWc.rgb,.35)*glGl*uWb.w*uWb.y*.55*(.35+glF)*uK;\n#include <opaque_fragment>');
  }else{
-  f=f.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n float glL,glD;glH(vL,glL,glD);totalEmissiveRadiance+=max(glL,0.)*uWc.rgb*'+(kind==='metal'?'.5':'.12')+';');
+  f=f.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n float glC,glT,glD;glProf(length(vL-uWo.xyz),glC,glT,glD);totalEmissiveRadiance+=glC*uWc.rgb*'+(kind==='metal'?'.45':'.1')+';');
  }
  sh.fragmentShader=f}
 const core=new THREE.Mesh(new RoundedBoxGeometry(N+.12,N+.12,N+.12,4,.12),new THREE.MeshStandardMaterial({color:0x8ea4c2,roughness:.55,metalness:.15}));core.material.onBeforeCompile=sh=>waveShader(sh,'grout');cube.add(core);
@@ -168,8 +172,8 @@ function frame(now){raf=0;let busy=!!press||!!drag;
  WU.uWb.value.set(0,0,0,0);
  if(vi&&pulse){const ms=now-pulse.at,t=ms/P.dur;if(t>1.1)pulse=null;else{busy=true;const u=Math.min(1,t),R=pulse.rEnd*(1-Math.pow(1-u,2.1)),f=R/pulse.rEnd;
   WU.uWo.value.set(pulse.o.x,pulse.o.y,pulse.o.z,R);
-  WU.uWb.value.set(P.front*Math.max(.22,1-.78*f),P.amp*Math.exp(-R/P.decay)*Math.pow(Math.max(0,1-t/1.1),.8),P.impact*Math.exp(-ms/90),P.sharp);
-  WU.uWc.value.set(pulse.col.r,pulse.col.g,pulse.col.b,.45+.35*Math.min(1,ms/160));WU.uWd.value.set(P.depth,P.surf,1,1.3)}}
+  WU.uWb.value.set(P.front*Math.max(.2,1-.8*f),P.amp*Math.exp(-R/P.decay)/(1+.25*R)*Math.pow(Math.max(0,1-t/1.1),.8),P.impact*Math.exp(-ms/80),P.sharp);
+  WU.uWc.value.set(pulse.col.r,pulse.col.g,pulse.col.b,.35+.3*Math.min(1,ms/140));WU.uWd.value.set(P.depth,P.surf,P.trough,1.3)}}
  else if(vi&&press&&!press.c.lit){const ms=now-press.at;WU.uWo.value.set(press.pt.x,press.pt.y,press.pt.z,0);WU.uWb.value.set(.3,0,.5*Math.min(1,ms/25),0);const s=sat(press.c.tint);WU.uWc.value.set(s.r,s.g,s.b,.4);WU.uWd.value.set(P.depth,0,0,1.3)}
  for(const c of cells){
   if(c.lit){const u=now-c.upAt;c.lv=vi?c.from+(1-c.from)*Math.min(1,u/45):Math.min(1,u/120);if(c.lv<1)busy=true}else if(c.lv>0){c.lv=Math.max(0,c.lv-.08);busy=true}
