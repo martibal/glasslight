@@ -4,47 +4,62 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>Trykkrespons, utkast</title>
-<meta name="claude:search" content="Interaktivt utkast av trykkrespons i et rolig logikkspill med glassplater. Man trykker på fargede glassruter for å tenne lys og sammenligner tre varianter av visuell og taktil respons. Mørk nattebakgrunn med varme lys.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Interaktivt utkast av trykkrespons i et rolig logikkspill med glassplater. Et klassisk 6×6-brett med blanke fargede glassknapper i gullramme, der man tenner lys og sammenligner varianter med lysbølger, blink og vibrasjon. Glidebrytere justerer bølgens rekkevidde, fart og styrke.">
 <style>
-:root{color-scheme:dark;--bg:#0b1322;--ink:#ece6d8;--dim:#9aa3b5;--sand:#e9cf9b;--line:#26324a}
+:root{color-scheme:dark;--bg:#0a0f1f;--ink:#f1ead8;--dim:#a3abbd;--sand:#e9c27a;--line:#232c44}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#1a2742 0%,var(--bg) 60%);background-color:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#1b2340 0%,var(--bg) 62%);background-color:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;min-height:100vh;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-main{max-width:520px;margin:0 auto;padding:18px 16px 40px}
-h1{font-size:28px;line-height:1.1;margin:4px 0 6px;font-weight:800}
-p{margin:0 0 12px;color:var(--dim)}
+main{max-width:520px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:26px;line-height:1.1;margin:2px 0 4px;font-weight:700;text-align:center}
+.sub{text-align:center;color:var(--dim);margin:0 0 6px;font-size:15px}
+p{margin:0 0 10px;color:var(--dim)}
 </style>
 </head>
 <body>
 <main>
 <style>
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:14px 0 10px}
-.tabs button{flex:1;background:none;border:0;color:var(--dim);font:600 15px Nunito,sans-serif;padding:12px 4px 10px;min-height:44px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin:10px 0 8px}
+.tabs button{flex:1;background:none;border:0;color:var(--dim);font:600 15px system-ui,sans-serif;padding:12px 2px 10px;min-height:44px;border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--sand)}
-#desc{min-height:48px;font-size:15px}
-#wrap{position:relative;width:100%;aspect-ratio:1;touch-action:none}
+#desc{min-height:66px;font-size:15px}
+#wrap{position:relative;width:100%;aspect-ratio:1;touch-action:none;margin-top:4px}
 canvas{width:100%;height:100%;display:block;touch-action:none}
-.row{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
-.row button{background:#18233a;color:var(--ink);border:1px solid var(--line);border-radius:10px;font:600 15px Nunito,sans-serif;padding:10px 14px;min-height:44px}
+.row{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.row button{background:#161e35;color:var(--ink);border:1px solid var(--line);border-radius:10px;font:600 15px system-ui,sans-serif;padding:10px 14px;min-height:44px}
 .row button.on{border-color:var(--sand)}
 .meas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
 .meas div{border-top:1px solid var(--line);padding-top:8px}
-.meas b{display:block;font-size:26px;font-weight:800;color:var(--ink)}
+.meas b{display:block;font-size:24px;font-weight:700}
 .meas span{font-size:13px;color:var(--dim)}
-#vib{font-size:13px;color:var(--dim);margin-top:12px}
+.tune{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
+.tune label{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:15px;min-height:44px}
+.tune output{text-align:end;color:var(--dim);font-size:14px}
+input[type=range]{width:100%;accent-color:var(--sand);height:32px}
+#last{font-size:13px;margin-top:10px}
 </style>
-<h1>Trykkrespons</h1>
-<p>Fire utkast på et ekte 6×6-brett. Trykk for lys, hold for kryss, dra for å avbryte. Lyden er av, slik mange spiller.</p>
+<h1>Klassiske brett</h1>
+<p class="sub">Ett lys, kapittel 4, brett 1</p>
 <div class="tabs" role="tablist" id="tabs"></div>
 <p id="desc"></p>
 <div id="wrap"><canvas id="cv"></canvas></div>
 <div class="row">
-  <button id="clear">Tøm brettet</button>
+  <button id="clear">Start på nytt</button>
   <button id="snd">Lyd: av</button>
 </div>
-<p style="margin-top:16px">Kjenn vibrasjonene hver for seg:</p>
+<div class="meas">
+  <div><b id="m1">–</b><span>fra berøring til lyset synes</span></div>
+  <div><b id="m2">–</b><span>fra slipp til fullt lys</span></div>
+</div>
+<div class="tune" id="tune">
+  <p>Juster bølgen selv. Endringer gjelder fanen du står på.</p>
+  <label>Rekkevidde<input type="range" id="reach" min="0" max="10" step=".5"><output id="oreach"></output></label>
+  <label>Fart<input type="range" id="speed" min="8" max="60" step="1"><output id="ospeed"></output></label>
+  <label>Styrke<input type="range" id="amp" min="0" max="1.2" step=".05"><output id="oamp"></output></label>
+  <label>Antall bølger<input type="range" id="waves" min="0" max="4" step="1"><output id="owaves"></output></label>
+  <label>Glød ved berøring<input type="range" id="pre" min="0" max="1" step=".05"><output id="opre"></output></label>
+</div>
+<p style="margin-top:14px">Kjenn vibrasjonene hver for seg:</p>
 <div class="row" id="haps">
   <button data-h='["tick"]'>Tikk</button>
   <button data-h='["click"]'>Klikk</button>
@@ -52,142 +67,129 @@ canvas{width:100%;height:100%;display:block;touch-action:none}
   <button data-h='["double"]'>Dobbel</button>
   <button data-h='["shot",35,255]'>Dunk</button>
 </div>
-<p style="margin-top:16px">Feilsøking:</p>
-<div class="row" id="diag">
-  <button data-d="web">Nettleser 300 ms</button>
-  <button data-d="touch">Telefon 300 ms, berøring</button>
-  <button data-d="media">Telefon 300 ms, medier</button>
-</div>
-<p id="last" style="font-size:13px;margin-top:8px"></p>
+<p id="last"></p>
 <div class="row"><button id="back" style="display:none">Tilbake til spillet</button></div>
-<div class="meas">
-  <div><b id="m1">–</b><span>fra berøring til lyset synes</span></div>
-  <div><b id="m2">–</b><span>fra slipp til fullt lys</span></div>
-</div>
-<p id="vib"></p>
 </main>
 <script>
 {
+// The real board: classic, one light, 6×6, with the game's own region colours (palette Original).
+const MAP=[0,0,1,1,2,2,0,0,3,1,2,1,0,3,3,1,1,1,0,0,3,5,5,5,4,4,4,4,5,4,4,4,4,4,4,4];
+const HEX=['#00a847','#1976f5','#e9a000','#b24de0','#ef2848','#00a0a1'];
+const N=6;
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+const css=(c,a=1)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`;
 const V=[
- {id:'A',name:'I dag',desc:'Slik spillet virker nå. Lyset tennes først når fingeren slipper, og bruker 120 ms på å nå full styrke. Svak vibrasjon ved berøring, ingen når lyset tennes.'},
- {id:'B',name:'Forhåndslys',desc:'Glasset begynner å gløde med en gang fingeren treffer. Ved slipp går lyset til full styrke på 50 ms med et kort blink. Tikk ved berøring og klikk når lyset tennes.'},
- {id:'C',name:'Sterk',desc:'Som Forhåndslys, men platen senker seg dypere, blinket er sterkere og en lysbølge går ut over nabo­rutene. Klikk ved berøring, kraftig klikk når lyset tennes.'},
- {id:'D',name:'Kraftig',desc:'Det sterkeste. Platen trykkes tydelig ned, glasset gløder nesten fullt allerede ved berøring, hele fargeregionen lyser kort opp, og to lysbølger går ut over brettet. Kraftig klikk med et ekstra dunk når lyset tennes.'}
+ {id:'A',name:'I dag',desc:'Slik spillet virker nå. Lyset tennes først når fingeren slipper og bruker 120 ms på å nå full styrke. Svak vibrasjon ved berøring, ingen når lyset tennes.',reach:0,speed:20,amp:0,waves:0,pre:0},
+ {id:'B',name:'Kraftig',desc:'Forrige sterkeste utkast. Glasset gløder ved berøring, sterkt blink ved slipp, og to bølger går ut over naborutene. Klikk ved berøring, kraftig klikk med et dunk når lyset tennes.',reach:3.5,speed:24,amp:.55,waves:2,pre:.8},
+ {id:'C',name:'Bølge',desc:'Sterkest. Glasset gløder nesten fullt ved berøring. Ved slipp blinker lyset kraftig, og tre raske bølger farer ut over hele brettet og får hver plate de passerer til å lyse opp. Klikk ved berøring, kraftig klikk med et dunk når lyset tennes.',reach:9,speed:40,amp:.9,waves:3,pre:.85}
 ];
-const HAP={A:{down:['shot',12,128],up:null},B:{down:['tick'],up:['click']},C:{down:['click'],up:['heavy']},D:{down:['click'],up:['heavy'],after:['shot',35,255]}};
-const MAP=['aaabbb','acabbb','ccdddb','cedddf','eeeedf','eeefff'];
-const COL={a:[96,122,186],b:[176,104,128],c:[92,150,120],d:[190,150,88],e:[128,108,176],f:[86,138,170]};
-const N=6,cv=document.getElementById('cv'),g=cv.getContext('2d');
-let vi=1,sound=false,W=0,dpr=1,actx=null;
-const cells=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)cells.push({r,c,reg:MAP[r][c],lit:false,x:false,lv:0,pre:0,dip:0,pulseAt:-1e9,shakeAt:-1e9,bad:0,ring:[],wave:0});
-const at=(r,c)=>cells[r*N+c];
-const canVib=typeof navigator.vibrate==='function';
-let vibWorked=false;
+const HAP={A:{down:['shot',12,128],up:null},B:{down:['click'],up:['heavy'],after:['shot',35,255]},C:{down:['click'],up:['heavy'],after:['shot',45,255]}};
+const cv=document.getElementById('cv'),g=cv.getContext('2d');
+let vi=2,sound=false,W=0,dpr=1,actx=null;
+const cells=MAP.map((reg,i)=>({r:Math.floor(i/N),c:i%N,reg,lit:false,x:false,auto:false,lv:0,pre:0,preT:0,upAt:-1e9,pulseAt:-1e9,shakeAt:-1e9,dim:0,bad:false,from:0}));
+const waves=[];
+// haptics: the game's bridge when the page runs inside the app, else the browser
 const PH=(()=>{try{return window.parent!==window&&window.parent.GLHaptics}catch(e){return null}})();
-const NAT=!!(PH&&PH.native);
-const FALL={tick:8,click:18,heavy:30,double:[18,35,18]};
-let usage='touch',last='ingen ennå';
-function vib(p){if(!canVib){last='nettleseren har ikke vibrasjon';return}try{const ok=navigator.vibrate(p);last=ok?'nettleser: sendt':'nettleser: avvist';if(ok)vibWorked=true}catch(e){last='nettleser: feil'}}
-function hap(h){if(!h)return;const [kind,ms,amp]=h;if(NAT){PH.play({kind,ms:ms||20,amp:amp||255,usage}).then(r=>{last=r&&r.ok?'telefon: sendt ('+usage+')':'telefon: ingen vibrator';if(r&&r.ok)vibWorked=true}).catch(e=>{last='telefon: feil '+(e&&e.message||e);vib(kind==='shot'?ms:FALL[kind])})}else vib(kind==='shot'?ms:FALL[kind])}
-function beep(f,d,gain){if(!sound)return;try{actx=actx||new AudioContext();const t=actx.currentTime,o=actx.createOscillator(),v=actx.createGain();o.frequency.value=f;o.type='sine';v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(gain,t+.003);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(actx.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
-function invalid(cell){for(const o of cells){if(!o.lit||o===cell)continue;if(o.r===cell.r||o.c===cell.c||o.reg===cell.reg||(Math.abs(o.r-cell.r)<=1&&Math.abs(o.c-cell.c)<=1))return true}return false}
+const NAT=!!(PH&&PH.native),canVib=typeof navigator.vibrate==='function',FALL={tick:8,click:18,heavy:30,double:[18,35,18]};
+let last='ingen ennå';
+function vib(p){if(!canVib){last='denne visningen har ikke vibrasjon';return}try{last=navigator.vibrate(p)?'sendt via nettleseren':'avvist av nettleseren'}catch(e){last='nettleserfeil'}}
+function hap(h){if(!h)return;const [k,ms,amp]=h;if(NAT)PH.play({kind:k,ms:ms||20,amp:amp||255,usage:'touch'}).then(r=>last=r&&r.ok?'sendt til telefonen':'telefonen har ingen vibrator').catch(e=>{last='feil: '+(e&&e.message||e);vib(k==='shot'?ms:FALL[k])});else vib(k==='shot'?ms:FALL[k])}
+function beep(f,d,gain){if(!sound)return;try{actx=actx||new AudioContext();const t=actx.currentTime,o=actx.createOscillator(),v=actx.createGain();o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(gain,t+.003);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(actx.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+const conflicts=(a,b)=>a!==b&&(a.r===b.r||a.c===b.c||a.reg===b.reg||(Math.abs(a.r-b.r)<=1&&Math.abs(a.c-b.c)<=1));
+const invalid=c=>cells.some(o=>o.lit&&conflicts(o,c));
+function autoMarks(){for(const c of cells)c.auto=!c.lit&&cells.some(o=>o.lit&&conflicts(o,c))}
+// tabs and tuning
+const P={};
 const tabs=document.getElementById('tabs');
 tabs.innerHTML=V.map((v,i)=>`<button role="tab" data-i="${i}">${v.name}</button>`).join('');
-function setV(i){vi=i;[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));document.getElementById('desc').textContent=V[i].desc;for(const c of cells){c.lit=false;c.x=false;c.lv=0;c.pre=0;c.ring=[]}m1.textContent='–';m2.textContent='–';kick()}
-tabs.onclick=e=>{const b=e.target.closest('button');if(b)setV(+b.dataset.i)};
+const ids=['reach','speed','amp','waves','pre'];
+const fmt={reach:v=>v+' ruter',speed:v=>v,amp:v=>Math.round(v*100)+' %',waves:v=>v,pre:v=>Math.round(v*100)+' %'};
+function show(){for(const k of ids){document.getElementById(k).value=P[vi][k];document.getElementById('o'+k).textContent=fmt[k](P[vi][k])}}
+V.forEach((v,i)=>P[i]={reach:v.reach,speed:v.speed,amp:v.amp,waves:v.waves,pre:v.pre});
+for(const k of ids)document.getElementById(k).oninput=e=>{P[vi][k]=+e.target.value;document.getElementById('o'+k).textContent=fmt[k](P[vi][k])};
+function reset(){for(const c of cells){c.lit=false;c.x=false;c.auto=false;c.lv=0;c.pre=0;c.preT=0;c.dim=0}waves.length=0;kick()}
 const m1=document.getElementById('m1'),m2=document.getElementById('m2');
-document.getElementById('clear').onclick=()=>{for(const c of cells){c.lit=false;c.x=false;c.lv=0;c.pre=0}kick()};
+function setV(i){vi=i;[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));document.getElementById('desc').textContent=V[i].desc;document.getElementById('tune').style.display=V[i].id==='A'?'none':'block';show();reset();m1.textContent='–';m2.textContent='–'}
+tabs.onclick=e=>{const b=e.target.closest('button');if(b)setV(+b.dataset.i)};
+document.getElementById('clear').onclick=reset;
 const sb=document.getElementById('snd');sb.onclick=()=>{sound=!sound;sb.textContent='Lyd: '+(sound?'på':'av');sb.classList.toggle('on',sound)};
-function size(){const r=cv.getBoundingClientRect();dpr=Math.min(3,devicePixelRatio||1);W=r.width;cv.width=Math.round(W*dpr);cv.height=Math.round(W*dpr);kick()}
-new ResizeObserver(size).observe(cv);
-const pad=()=>W*.04,cs=()=>(W-2*pad())/N;
-function cellAt(x,y){const s=cs(),c=Math.floor((x-pad())/s),r=Math.floor((y-pad())/s);return r>=0&&r<N&&c>=0&&c<N?at(r,c):null}
-let press=null,meas=null;
-cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const b=cv.getBoundingClientRect(),cell=cellAt(e.clientX-b.left,e.clientY-b.top);if(!cell)return;const now=performance.now(),v=V[vi].id;
- press={id:e.pointerId,cell,sx:e.clientX,sy:e.clientY,at:now,hold:setTimeout(()=>holdFire(),350),valid:!cell.lit&&!cell.x&&!invalid(cell)};
- meas={down:now,cell,seen:false,up:0,full:false};
- cell.dipAt=now;
- hap(HAP[v].down);
- if(v!=='A'){if(press.valid)cell.preTarget=1;else if(!cell.lit&&!cell.x)cell.bad=1}
- beep(2350,.05,.03);kick()});
-cv.addEventListener('pointermove',e=>{if(!press||press.id!==e.pointerId)return;if(Math.hypot(e.clientX-press.sx,e.clientY-press.sy)>8)cancel()});
-function cancel(){if(!press)return;clearTimeout(press.hold);press.cell.preTarget=0;press.cell.bad=0;press.cell.dipAt=-1e9;press=null;kick()}
-function holdFire(){if(!press)return;const c=press.cell;press.cell.preTarget=0;c.bad=0;c.dipAt=-1e9;if(!c.lit){c.x=!c.x;c.markAt=performance.now();hap(V[vi].id==='A'?['shot',10,128]:['tick']);beep(1800,.04,.025)}press.held=true;kick()}
-cv.addEventListener('pointerup',e=>{if(!press||press.id!==e.pointerId)return;clearTimeout(press.hold);const c=press.cell,now=performance.now(),v=V[vi].id,held=press.held;press=null;c.preTarget=0;c.bad=0;
- if(held){kick();return}
- if(c.x){c.x=false;c.markAt=now;hap(['tick']);kick();return}
- if(c.lit){c.lit=false;c.dipAt=-1e9;kick();return}
- if(invalid(c)){c.shakeAt=now;c.dipAt=-1e9;hap(['double']);if(v==='D')setTimeout(()=>hap(['shot',60,255]),90);beep(220,.12,.04);kick();return}
- c.lit=true;c.pulseAt=now;c.upAt=now;c.from=c.pre;meas.up=now;
- c.ring.push({at:now});
- if(v==='D')c.ring.push({at:now+90});
- if(v==='C'||v==='D'){const reach=v==='D'?3.5:2.5;for(const o of cells){const d=Math.hypot(o.r-c.r,o.c-c.c);if(d>0&&d<reach)o.waveAt=now+d*(v==='D'?40:45)}}
- if(v==='D')for(const o of cells)if(o.reg===c.reg&&o!==c)o.regAt=now;
- hap(HAP[v].up);if(HAP[v].after)setTimeout(()=>hap(HAP[v].after),45);
- beep(1320,.18,.05);kick()});
-cv.addEventListener('pointercancel',cancel);
-let raf=0;function kick(){if(!raf)raf=requestAnimationFrame(frame)}
-function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
-function frame(t){raf=0;const now=performance.now(),v=V[vi].id;let busy=false;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,W);
- const s=cs(),P=pad(),gap=s*.08;
- // frame
- rr(P-gap,P-gap,s*N+2*gap,s*N+2*gap,s*.18);g.fillStyle='#121b2e';g.fill();g.strokeStyle='rgba(233,207,155,.18)';g.lineWidth=1.5;g.stroke();
- for(const c of cells){
-  // light level
-  let target=0;
-  if(c.lit){const u=(now-c.upAt);
-   if(v==='A'){c.lv=Math.min(1,Math.max(0,u/120))}
-   else{const k=Math.min(1,u/50);c.lv=c.from+(1-c.from)*k}
-   if(c.lv<1)busy=true}
-  else{c.lv=Math.max(0,c.lv-(1/180)*16);if(c.lv>0)busy=true}
-  const pt=(c.preTarget||0)*(v==='D'?.8:.6);
-  if(!c.lit){const k=v==='A'?0:1;const tgt=pt*k;c.pre+= (tgt-c.pre)*(tgt>c.pre?.85:.25);if(Math.abs(tgt-c.pre)>.002)busy=true;else c.pre=tgt}else c.pre=0;
-  const level=Math.max(c.lv,c.pre);
-  // press depth / scale
-  let k=1,dx=0;const pd=now-(c.dipAt??-1e9);
-  const pressed=press&&press.cell===c&&!press.held;
-  if(pressed){if(v==='A')k=1-.07*Math.min(1,pd/50);else k=v==='D'?.86:v==='C'?.9:.93;busy=true}
-  if(c.lit&&now-c.upAt<240){const u=now-c.upAt;busy=true;
-   if(v==='A'){k=u<=60?1-.06*u/60:u<=150?.94+.10*(u-60)/90:1+.04*Math.max(0,1-(u-150)/90)}
-   else{const from=v==='D'?.86:v==='C'?.9:.93,peak=v==='D'?1.1:v==='C'?1.07:1.045;k=u<=70?from+(peak-from)*(u/70):peak-(peak-1)*Math.min(1,(u-70)/170)}}
-  if(now-c.shakeAt<180){const u=(now-c.shakeAt)/180;dx=Math.sin(u*4*Math.PI)*(1-u)*s*.06;busy=true}
-  let wave=0;if(c.waveAt&&now>=c.waveAt){const u=(now-c.waveAt)/(v==='D'?320:260);if(u<1){wave=(v==='D'?.5:.35)*Math.sin(Math.PI*u);busy=true}else c.waveAt=0}else if(c.waveAt)busy=true;
-  if(c.regAt){const u=(now-c.regAt)/380;if(u<1){wave=Math.max(wave,.3*Math.sin(Math.PI*u));busy=true}else c.regAt=0}
-  const cx=P+c.c*s+s/2+dx,cy=P+c.r*s+s/2,w=(s-gap)*k,x0=cx-w/2,y0=cy-w/2,[R,G,B]=COL[c.reg];
-  // glass
-  const base=.42+.5*level+wave*.5;
-  const gr=g.createLinearGradient(x0,y0,x0+w,y0+w);
-  gr.addColorStop(0,`rgba(${R+40},${G+40},${B+40},${.55+.35*level})`);gr.addColorStop(1,`rgba(${R*.55|0},${G*.55|0},${B*.55|0},${.75})`);
-  rr(x0,y0,w,w,w*.16);g.fillStyle=gr;g.fill();
-  g.fillStyle=`rgba(${R},${G},${B},${.15*base})`;g.fill();
-  if(level>0||wave>0){const rg=g.createRadialGradient(cx,cy,0,cx,cy,w*.62);const a=Math.min(1,level+wave*.6);
-   rg.addColorStop(0,`rgba(255,246,222,${.95*a})`);rg.addColorStop(.35,`rgba(255,226,176,${.55*a})`);rg.addColorStop(1,`rgba(${R},${G},${B},0)`);g.fillStyle=rg;rr(x0,y0,w,w,w*.16);g.fill()}
-  // pulse flash
-  if(c.lit){const peakAt=v==='A'?120:v==='D'?30:40,amp=v==='A'?.25:v==='D'?.85:v==='C'?.6:.4,u=now-c.pulseAt-peakAt;const p=amp*Math.max(0,1-Math.abs(u)/(v==='A'?120:v==='D'?140:90));if(p>0){busy=true;g.fillStyle=`rgba(255,250,236,${p})`;rr(x0,y0,w,w,w*.16);g.fill()}}
-  // invalid tint on down (B, C)
-  if(c.bad&&pressed){g.fillStyle='rgba(255,90,96,.22)';rr(x0,y0,w,w,w*.16);g.fill()}
-  // A press disc
-  if(pressed&&v==='A'){g.fillStyle='rgba(255,226,176,.22)';g.beginPath();g.arc(cx,cy,w*.36,0,7);g.fill()}
-  // highlight
-  g.strokeStyle=`rgba(255,255,255,${.12+.2*level})`;g.lineWidth=1;rr(x0+.5,y0+.5,w-1,w-1,w*.16);g.stroke();
-  // cross
-  if(c.x){g.strokeStyle='rgba(236,230,216,.75)';g.lineWidth=Math.max(2,s*.05);g.lineCap='round';const q=w*.2;g.beginPath();g.moveTo(cx-q,cy-q);g.lineTo(cx+q,cy+q);g.moveTo(cx+q,cy-q);g.lineTo(cx-q,cy+q);g.stroke()}
-  // rings
-  c.ring=c.ring.filter(r=>{const life=v==='A'?260:v==='D'?460:v==='C'?380:300,u=(now-r.at)/life;if(u>=1)return false;busy=true;if(u<0)return true;
-   const r0=v==='A'?.05:.5,r1=v==='A'?1.6:v==='D'?2.6:v==='C'?1.9:1.5,rad=w*(r0+(r1-r0)*u),al=(v==='A'?.46:v==='D'?.95:v==='C'?.8:.62)*(1-u);
-   g.strokeStyle=`rgba(255,226,176,${al})`;g.lineWidth=v==='A'?1.2:v==='D'?4:v==='C'?3:2;g.beginPath();g.arc(cx,cy,rad,0,7);g.stroke();
-   if((v==='C'||v==='D')&&u<.7){g.strokeStyle=`rgba(255,246,222,${al*.6})`;g.lineWidth=1.5;g.beginPath();g.arc(cx,cy,rad*.7,0,7);g.stroke()}return true});
-  if(meas&&meas.cell===c){if(!meas.seen&&level>=.3){meas.seen=true;m1.textContent=Math.max(1,Math.round(now-meas.down))+' ms'}
-   if(meas.up&&!meas.full&&c.lit&&c.upAt===meas.up&&c.lv>=1){meas.full=true;m2.textContent=Math.round(now-meas.up)+' ms'}}
- }
- if(press)busy=true;
- document.getElementById('vib').textContent=canVib?(vibWorked?'Vibrasjon virker i denne visningen.':(NAT?'Vibrasjon er ikke bekreftet. Sjekk at vibrasjon er slått på i telefonens innstillinger.':'Vibrasjon er ikke bekreftet i denne visningen. I Claude-appen kan den være blokkert. Test-APK-en bruker telefonens egne vibrasjonseffekter.')):'Denne visningen støtter ikke vibrasjon. I spillet brukes telefonens egne vibrasjonseffekter.';
- if(busy)kick()}
 document.getElementById('haps').onclick=e=>{const b=e.target.closest('button');if(b)hap(JSON.parse(b.dataset.h))};
 const bk=document.getElementById('back');if(PH){bk.style.display='inline-block';bk.onclick=()=>{try{window.parent.GLCloseProto()}catch(e){}}}
-document.getElementById('diag').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.d;if(d==='web')vib(300);else{const u=usage;usage=d;hap(['shot',300,255]);usage=u}};
-setInterval(()=>{document.getElementById('last').textContent='Telefonens vibrasjon: '+(NAT?'tilgjengelig':'ikke tilgjengelig her')+'. Siste svar: '+last+'.'},300);
-setV(3);size();
+setInterval(()=>{document.getElementById('last').textContent=(NAT?'Telefonens vibrasjon er koblet til. ':'Telefonens egen vibrasjon er ikke tilgjengelig her, så nettleseren prøves. ')+'Siste svar: '+last+'.'},300);
+// geometry
+function size(){const r=cv.getBoundingClientRect();dpr=Math.min(3,devicePixelRatio||1);W=r.width;cv.width=Math.round(W*dpr);cv.height=Math.round(W*dpr);kick()}
+new ResizeObserver(size).observe(cv);
+const IN=()=>W*.055,S=()=>(W-2*IN())/N;
+function cellAt(x,y){const s=S(),c=Math.floor((x-IN())/s),r=Math.floor((y-IN())/s);return r>=0&&r<N&&c>=0&&c<N?cells[r*N+c]:null}
+// input: the same rules as the game (light on release, hold 350 ms for a cross, drag cancels)
+let press=null,meas=null;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const b=cv.getBoundingClientRect(),c=cellAt(e.clientX-b.left,e.clientY-b.top);if(!c)return;const now=performance.now(),v=V[vi].id;
+ press={id:e.pointerId,c,sx:e.clientX,sy:e.clientY,at:now,hold:setTimeout(holdFire,350)};
+ meas={down:now,c,seen:false,up:0,full:false};
+ hap(HAP[v].down);
+ if(v!=='A'&&!c.lit&&!c.x){if(invalid(c))c.bad=true;else c.preT=1}
+ beep(2350,.05,.03);kick()});
+cv.addEventListener('pointermove',e=>{if(press&&press.id===e.pointerId&&Math.hypot(e.clientX-press.sx,e.clientY-press.sy)>8)cancel()});
+cv.addEventListener('pointercancel',cancel);
+function cancel(){if(!press)return;clearTimeout(press.hold);press.c.preT=0;press.c.bad=false;press=null;kick()}
+function holdFire(){if(!press)return;const c=press.c;c.preT=0;c.bad=false;if(!c.lit){c.x=!c.x;hap(V[vi].id==='A'?['shot',10,128]:['tick'])}press.held=true;kick()}
+cv.addEventListener('pointerup',e=>{if(!press||press.id!==e.pointerId)return;clearTimeout(press.hold);const c=press.c,now=performance.now(),v=V[vi].id,held=press.held;press=null;c.preT=0;c.bad=false;
+ if(held){kick();return}
+ if(c.x){c.x=false;hap(['tick']);kick();return}
+ if(c.lit){c.lit=false;autoMarks();kick();return}
+ if(invalid(c)){c.shakeAt=now;hap(['double']);beep(220,.12,.04);kick();return}
+ c.lit=true;c.upAt=now;c.pulseAt=now;c.from=c.pre;meas.up=now;autoMarks();
+ const p=P[vi];for(let k=0;k<p.waves;k++)waves.push({r:c.r,c:c.c,at:now+k*85,reach:p.reach,speed:p.speed,amp:p.amp*(1-k*.18)});
+ hap(HAP[v].up);if(HAP[v].after)setTimeout(()=>hap(HAP[v].after),45);
+ beep(1320,.18,.05);kick()});
+// drawing in the game's look: dark wells, glossy glass buttons, gold frame, light grout
+let raf=0;function kick(){if(!raf)raf=requestAnimationFrame(frame)}
+function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function frame(){raf=0;const now=performance.now(),v=V[vi].id;let busy=!!press;
+ g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,W);
+ const s=S(),I=IN(),B=I*.55,BW=W-I*1.1;
+ g.fillStyle='#9fb3cf';g.fillRect(B,B,BW,BW);
+ const gr=g.createLinearGradient(0,0,W,W);gr.addColorStop(0,'rgba(255,255,255,.35)');gr.addColorStop(1,'rgba(40,60,90,.35)');g.fillStyle=gr;g.fillRect(B,B,BW,BW);
+ g.strokeStyle='#e3a841';g.lineWidth=W*.016;g.strokeRect(B,B,BW,BW);
+ for(let i=waves.length-1;i>=0;i--){const w=waves[i],R=(now-w.at)/1000*w.speed;if(R>w.reach+1.5){waves.splice(i,1);continue}busy=true}
+ const energy=c=>{let e=0;for(const w of waves){const R=(now-w.at)/1000*w.speed;if(R<0)continue;const d=Math.hypot(c.r-w.r,c.c-w.c);if(d===0||d>w.reach)continue;e+=w.amp*(1-d/(w.reach+1))*Math.exp(-((R-d)**2)/.5)}return Math.min(1.2,e)};
+ for(const c of cells){
+  if(c.lit){const u=now-c.upAt;c.lv=v==='A'?Math.min(1,u/120):c.from+(1-c.from)*Math.min(1,u/45);if(c.lv<1)busy=true}else if(c.lv>0){c.lv=Math.max(0,c.lv-.09);busy=true}
+  const tgt=c.lit?0:c.preT*P[vi].pre;if(Math.abs(tgt-c.pre)>.004){c.pre+=(tgt-c.pre)*(tgt>c.pre?.9:.3);busy=true}else c.pre=tgt;
+  const dimT=c.auto||c.x?1:0;if(Math.abs(c.dim-dimT)>.01){c.dim+=(dimT-c.dim)*.25;busy=true}else c.dim=dimT;
+  const level=Math.max(c.lv,c.pre),en=energy(c);
+  const pressed=press&&press.c===c&&!press.held;
+  let k=1-.12*c.dim+.06*level,dx=0;
+  if(pressed)k=v==='A'?k-.07*Math.min(1,(now-press.at)/50):k-.12;
+  if(c.lit&&now-c.upAt<260){const u=now-c.upAt;busy=true;if(v==='A')k*=u<=60?1-.06*u/60:u<=150?.94+.10*(u-60)/90:1+.04*Math.max(0,1-(u-150)/90);else k*=u<=60?.88+(1.12-.88)*u/60:1.12-.12*Math.min(1,(u-60)/200)}
+  k*=1+.05*en;
+  if(now-c.shakeAt<180){const u=(now-c.shakeAt)/180;dx=Math.sin(u*4*Math.PI)*(1-u)*s*.06;busy=true}
+  const cx=I+c.c*s+s/2+dx,cy=I+c.r*s+s/2;
+  g.fillStyle='#0d0f14';rr(cx-s*.47,cy-s*.47,s*.94,s*.94,s*.12);g.fill();
+  const base=rgb(HEX[c.reg]);
+  let col=mix(base,[0,0,0],.35*c.dim);col=mix(col,[255,255,255],Math.min(.75,.42*level+.35*en));
+  const w=s*.86*k,x0=cx-w/2,y0=cy-w/2,rad=w*.14;
+  g.fillStyle=css(mix(col,[0,0,0],.45));rr(x0,y0+w*.04,w,w,rad);g.fill();
+  const bg=g.createLinearGradient(0,y0,0,y0+w);bg.addColorStop(0,css(mix(col,[255,255,255],.18)));bg.addColorStop(.55,css(col));bg.addColorStop(1,css(mix(col,[0,0,0],.18)));
+  g.fillStyle=bg;rr(x0,y0,w,w*.96,rad);g.fill();
+  const glow=Math.min(1,level+en*.8);
+  if(glow>0){const rg=g.createRadialGradient(cx,cy,0,cx,cy,w*.6);rg.addColorStop(0,`rgba(255,255,255,${.75*glow})`);rg.addColorStop(.45,css(mix(col,[255,255,255],.5),.45*glow));rg.addColorStop(1,css(col,0));g.fillStyle=rg;rr(x0,y0,w,w*.96,rad);g.fill()}
+  g.fillStyle=`rgba(255,255,255,${.28-.12*c.dim})`;g.beginPath();g.moveTo(x0+w*.12,y0+w*.12);g.lineTo(x0+w*.82,y0+w*.08);g.lineTo(x0+w*.8,y0+w*.2);g.lineTo(x0+w*.11,y0+w*.36);g.closePath();g.fill();
+  if(c.lit){const peak=v==='A'?120:30,amp=v==='A'?.25:v==='C'?.95:.8,wid=v==='A'?120:150,p=amp*Math.max(0,1-Math.abs(now-c.pulseAt-peak)/wid);if(p>0){busy=true;g.fillStyle=`rgba(255,253,244,${p})`;rr(x0,y0,w,w*.96,rad);g.fill()}}
+  if(c.bad&&pressed){g.fillStyle='rgba(255,70,80,.35)';rr(x0,y0,w,w*.96,rad);g.fill()}
+  if(pressed&&v==='A'){g.fillStyle='rgba(255,226,176,.22)';g.beginPath();g.arc(cx,cy,w*.36,0,7);g.fill()}
+  if(c.x||c.auto){g.strokeStyle='rgba(240,236,226,.85)';g.lineWidth=Math.max(2,s*.035);g.lineCap='round';const q=w*.17;g.beginPath();g.moveTo(cx-q,cy-q);g.lineTo(cx+q,cy+q);g.moveTo(cx+q,cy-q);g.lineTo(cx-q,cy+q);g.stroke()}
+  if(meas&&meas.c===c){if(!meas.seen&&level>=.3){meas.seen=true;m1.textContent=Math.max(1,Math.round(now-meas.down))+' ms'}if(meas.up&&!meas.full&&c.lit&&c.lv>=1){meas.full=true;m2.textContent=Math.round(now-meas.up)+' ms'}}
+ }
+ g.save();g.beginPath();g.rect(B,B,BW,BW);g.clip();
+ for(const w of waves){const R=(now-w.at)/1000*w.speed;if(R<0)continue;const cx=I+w.c*s+s/2,cy=I+w.r*s+s/2,u=R/(w.reach+1.5),a=Math.max(0,w.amp*(1-u));
+  g.strokeStyle=`rgba(255,240,205,${.85*a})`;g.lineWidth=s*.16*(1-u*.6);g.beginPath();g.arc(cx,cy,R*s,0,7);g.stroke();
+  g.strokeStyle=`rgba(255,255,255,${.6*a})`;g.lineWidth=s*.04;g.beginPath();g.arc(cx,cy,R*s,0,7);g.stroke()}
+ for(const c of cells)if(c.lit&&v==='A'){const u=(now-c.upAt)/260;if(u<1){busy=true;const cx=I+c.c*s+s/2,cy=I+c.r*s+s/2;g.strokeStyle=`rgba(255,226,176,${.46*(1-u)})`;g.lineWidth=1.2;g.beginPath();g.arc(cx,cy,s*.43*Math.max(.05,3.2*u),0,7);g.stroke()}}
+ g.restore();
+ if(busy)kick()}
+setV(2);size();
 }
 </script>
 </body>
