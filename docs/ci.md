@@ -25,13 +25,15 @@ Gruppene står i scripts/ci/test-groups.json, fordelt etter målt kjøretid. Gru
 
 ## Kjøretid
 
-| | Før (kjøring 52185786452, bygg 242) | Etter |
-|---|---|---|
-| Lengste nettlesergruppe | 16,8 min (del 1) | se under |
-| Korteste nettlesergruppe | 4,5 min (del 2) | |
-| Brettkontroll | 7,3 min hver gang | 7,3 min ved endring, ellers under 1 min |
-| Android | 1,8 min ved hver push | bare i APK-kjøringer |
-| Hele kjøringen | 17,2 min | |
+| | Før (kjøring 52185786452, bygg 242) | Etter, første fordeling (52190852723) | Etter, justert fordeling |
+|---|---|---|---|
+| Lengste nettlesergruppe | 16,8 min (del 1) | 12,4 min | se neste kjøring |
+| Korteste nettlesergruppe | 4,5 min (del 2) | 7,9 min | |
+| Brettkontroll | 7,3 min hver gang | 8,3 min (nytt fingeravtrykk) | under 1 min når ingenting den leser er endret |
+| Android og APK | 1,8 min ved hver push | bare i APK-kjøringer | |
+| Hele kjøringen | 17,2 min | 12,7 min | |
+
+Eliminert dobbeltarbeid: Android-bygg og AAB ved hver push (nå bare ved APK, AAB bare med [aab]), brettkontroll uten endringer (gjenbrukes), og en publisering per push (nå bare ved milepæler).
 
 ## Kvalitetsgaranti
 

@@ -1,11 +1,62 @@
 {
- "note": "Browser test groups for CI, balanced by measured run time (CI run 52185786452, bygg 242). Each group runs on its own runner. 'rest' takes every spec file not named here, so a new test file is never left out. 'shard' splits one long file test by test.",
+ "note": "Browser test groups for CI, balanced by measured run time (CI runs 52185786452 and 52190852723). Each group runs on its own runner. 'rest' takes every spec file not named here, so a new test file is never left out. 'shard' splits one long file test by test.",
  "groups": [
-  { "name": "robot", "files": ["robot.spec.ts", "ruleParity.spec.ts"], "minutes": 9.0 },
-  { "name": "daily-a", "files": ["dailyDate.spec.ts"], "shard": "1/2", "also": ["geometry.spec.ts"], "minutes": 8.3 },
-  { "name": "daily-b", "files": ["dailyDate.spec.ts"], "shard": "2/2", "minutes": 8.5 },
-  { "name": "boards", "files": ["twoLightBoards.spec.ts", "storage.spec.ts", "stability.spec.ts", "economySim.spec.ts"], "minutes": 9.2 },
-  { "name": "smoke", "files": ["smoke.spec.ts", "menuLook.spec.ts", "boardRevision.spec.ts", "boardIds.spec.ts", "billing.spec.ts"], "minutes": 8.5 },
-  { "name": "rest", "files": [], "minutes": 7.2 }
+  {
+   "name": "robot",
+   "files": [
+    "robot.spec.ts",
+    "ruleParity.spec.ts"
+   ],
+   "minutes": 9.3
+  },
+  {
+   "name": "daily-a",
+   "files": [
+    "dailyDate.spec.ts"
+   ],
+   "shard": "1/2",
+   "minutes": 7.5
+  },
+  {
+   "name": "daily-b",
+   "files": [
+    "dailyDate.spec.ts"
+   ],
+   "shard": "2/2",
+   "minutes": 9.2
+  },
+  {
+   "name": "geometry",
+   "files": [
+    "geometry.spec.ts",
+    "economySim.spec.ts",
+    "stability.spec.ts"
+   ],
+   "minutes": 8.7
+  },
+  {
+   "name": "boards",
+   "files": [
+    "twoLightBoards.spec.ts",
+    "storage.spec.ts"
+   ],
+   "minutes": 9.2
+  },
+  {
+   "name": "smoke",
+   "files": [
+    "smoke.spec.ts",
+    "menuLook.spec.ts",
+    "boardRevision.spec.ts",
+    "boardIds.spec.ts",
+    "billing.spec.ts"
+   ],
+   "minutes": 8.3
+  },
+  {
+   "name": "rest",
+   "files": [],
+   "minutes": 7.9
+  }
  ]
 }
