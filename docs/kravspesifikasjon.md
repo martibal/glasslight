@@ -52,7 +52,7 @@ Fase 8 og 9 inneholder bare navn og Play-butikk. Feil som eventuelt dukker opp i
 | B6 | Ja til at opplastingsnøkkelen (keystore) settes som GitHub-hemmelighet | Fase 9 |
 | B7 | Hvordan håndteres et forbrukt Play-kjøp hvis både telefonens lagring og sikkerhetskopien er tapt? (manuell kompensasjon, eller ingen) | Fase 6 |
 | B8 | Reklame, retning avklart 28.12.2026: format B, altså frivillig reklame mot lumen og begrenset reklame mellom brett. Ingen banner, ingen reklame under løsning, ved oppstart eller i introduksjonen. Reklamefjerning er et permanent engangskjøp som fjerner all tvungen reklame. Frivillig reklame er fortsatt tilgjengelig, og prisen settes senere. AdMob med UMP-samtykke. Belønningsmengder og endelig frekvens fastsettes i det samlede 6B-forslaget. | Fase 6 |
-| B9 | Målgruppe: primært voksne og eldre ungdom, ikke barn (foreslått 28.12.2026, venter på eiers bekreftelse). Avgjør om Families-kravene til reklame gjelder. | Fase 6 |
+| B9 | Besluttet 28.12.2026 av eier: målgruppen er primært voksne, sekundært eldre ungdom, ikke barn. Spillet meldes ikke inn i Families-programmet. I Play Console oppgis målalder 16 år og eldre (endelig aldersgruppe velges ved innsending). | Fase 6 |
 
 GPTs anbefalte utgangspunkt, til eiers vurdering: B1 én belønningsgivende sjanse, senere runder er øving uten belønning. B2 behold E1.3 til E3 er simulert og vist bedre. B3 tillat indirekte deduksjoner som kan gjøres i hodet uten vilkårlig gjetting. B4 ja, som sekundær kontroll, aldri i medaljeberegning. B5 avgjøres i fase 8, lumen kan beholdes inntil videre. B6 avgjøres i fase 9.
 
