@@ -109,7 +109,7 @@ def main():
     json.dump(out, sys.stdout)
 
 
-def make(rng, x, T, perms):
+def make(rng, x, T, perms, orth=None):
     """A random board of the same shape: a pattern first, then regions around its lights."""
     k = x['k']
     live = x['full']
@@ -123,8 +123,10 @@ def make(rng, x, T, perms):
     nreg = len([m for m in x['regions'] if m])
     # side neighbours: touching cells on one line. With one light the game reports side neighbours as
     # row or column, not as touching, so on a flat board they come from the grid itself
-    orth = [[j for j in bits(T[i]) if (live >> j & 1) and sum(1 for m in exact if m >> i & 1 and m >> j & 1) > 0] for i in range(n)]
-    if x['geometry'][0] == 'flat':
+    given = orth is not None  # side neighbours of the shape, from the caller
+    if not given:
+        orth = [[j for j in bits(T[i]) if (live >> j & 1) and sum(1 for m in exact if m >> i & 1 and m >> j & 1) > 0] for i in range(n)]
+    if not given and x['geometry'][0] == 'flat':
         cols = x['geometry'][2]
         for i in range(n):
             r, c = divmod(i, cols)
