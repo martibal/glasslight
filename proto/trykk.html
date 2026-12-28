@@ -54,8 +54,10 @@ input[type=range]{width:100%;accent-color:var(--sand);height:32px}
 <div class="tune" id="tune">
   <p>Juster impulsen. Verdiene kan du sende meg som de står.</p>
   <label>Styrke<input type="range" id="amp" min="0" max="3" step=".05"><output id="oamp"></output></label>
-  <label>Forkant<input type="range" id="front" min=".06" max=".6" step=".01"><output id="ofront"></output></label>
+  <label>Bredde ved start<input type="range" id="front" min=".1" max=".8" step=".01"><output id="ofront"></output></label>
+  <label>Demping<input type="range" id="decay" min="1" max="10" step=".25"><output id="odecay"></output></label>
   <label>Hale<input type="range" id="tail" min=".1" max="2.5" step=".05"><output id="otail"></output></label>
+  <label>Dybde<input type="range" id="depth" min="0" max=".5" step=".01"><output id="odepth"></output></label>
   <label>Lysbrytning<input type="range" id="refr" min="0" max="2" step=".05"><output id="orefr"></output></label>
   <label>Varighet<input type="range" id="dur" min="200" max="500" step="10"><output id="odur"></output></label>
   <label>Glød ved berøring<input type="range" id="pre" min="0" max="1" step=".05"><output id="opre"></output></label>
@@ -82,10 +84,10 @@ const HEX=[0x00a847,0x1976f5,0xe9a000,0xb24de0,0xef2848,0x00a0a1];
 const N=6;
 const V=[
  {name:'I dag',desc:'Slik spillet virker nå. Glasset tennes først når fingeren slipper og bruker 120 ms på å nå full styrke. Ingen impuls gjennom brettet.'},
- {name:'Luminal Pulse',desc:'Glasset gløder fra innsiden i det fingeren treffer. Ved slipp tennes lyset, og én optisk bølge brer seg ut fra punktet der fingeren traff, gjennom glasset over hele brettet på omtrent en tredjedels sekund. Forkanten er lys og konsentrert, halen bredere og mykere, og refleksjonene i glasset bølger idet den passerer. Kryssede plater fanger refleksjonen, men forblir mørke.'}
+ {name:'Luminal Pulse',desc:'Glasset gløder fra innsiden i det fingeren treffer. Ved slipp tennes lyset, og en energibølge i lysets egen farge brer seg ut fra treffpunktet, inne i glasset. Ved treffpunktet er den bred og kraftig, så blir den tynnere og svakere til den løses opp. Den lyser opp platenes tykkelse og sidekanter, får refleksjonene til å bølge, og fanges av fugene og rammen. Kryssede plater fanger refleksjonen, men forblir mørke.'}
 ];
-const P={amp:1.4,front:.18,tail:.8,refr:.9,dur:340,pre:.6};
-const fmt={amp:v=>Math.round(v*100)+' %',front:v=>v.toFixed(2),tail:v=>v.toFixed(2),refr:v=>Math.round(v*100)+' %',dur:v=>v+' ms',pre:v=>Math.round(v*100)+' %'};
+const P={amp:2,front:.42,decay:3.5,tail:.9,depth:.22,refr:1,dur:360,pre:.6};
+const fmt={amp:v=>Math.round(v*100)+' %',front:v=>v.toFixed(2),decay:v=>v.toFixed(2),depth:v=>v.toFixed(2),tail:v=>v.toFixed(2),refr:v=>Math.round(v*100)+' %',dur:v=>v+' ms',pre:v=>Math.round(v*100)+' %'};
 let vi=1;
 // haptics: the game's bridge inside the app, else the browser
 const PH=(()=>{try{return window.parent!==window&&window.parent.GLHaptics}catch(e){return null}})();
@@ -124,7 +126,7 @@ const cells=MAP.map((reg,i)=>{
  const u={uRim:{value:0},uRimTint:{value:tint.clone()},uWK:{value:1}};
  const mat=new THREE.MeshPhysicalMaterial({color:tint,emissive:tint,emissiveIntensity:.28,emissiveMap:ledTex,roughness:.15,metalness:0,transmission:.44,thickness:.148,ior:1.45,clearcoat:1,clearcoatRoughness:.1,attenuationDistance:1.15,attenuationColor:tint});
  // edge light: the glass rims catch the pulse in the plate's own colour, with a little white
- mat.onBeforeCompile=sh=>{sh.uniforms.uRim=u.uRim;sh.uniforms.uRimTint=u.uRimTint;sh.uniforms.uWK=u.uWK;waveShader(sh,true)};
+ mat.onBeforeCompile=sh=>{sh.uniforms.uRim=u.uRim;sh.uniforms.uRimTint=u.uRimTint;sh.uniforms.uWK=u.uWK;waveShader(sh,true,false)};
  const m=new THREE.Mesh(tileGeo,mat);m.position.set(c-half+.5,half-.5-r,0);board.add(m);
  const x=new THREE.Group();for(const a of [1,-1]){const b=new THREE.Mesh(new THREE.BoxGeometry(.42,.035,.01),xMat);b.rotation.z=a*Math.PI/4;x.add(b)}x.position.set(m.position.x,m.position.y,.13);x.visible=false;board.add(x);
  return {r,c,reg,tint,m,mat,u,x,lit:false,cross:false,auto:false,lv:0,pre:0,preT:0,upAt:-1e9,dim:0,shakeAt:-1e9,from:0};
@@ -136,22 +138,28 @@ const pulses=[];
 // The optical wave, per pixel in the glass: a bright front with a softer tail, starting exactly
 // where the finger touched. Its slope bends the surface normal, so reflections and refraction
 // ripple as it passes; the light it carries takes on each plate's own colour. Shared by all plates.
-const WU={uW:{value:[0,1,2].map(()=>new THREE.Vector4())},uWP:{value:new THREE.Vector3(.18,.8,.9)}};
-const WAVE_GLSL=`uniform vec4 uW[3];uniform vec3 uWP;varying vec3 vGlW;
-float glWave(out vec2 grad){float L=0.;grad=vec2(0.);for(int i=0;i<3;i++){vec4 w=uW[i];if(w.w<=0.)continue;vec2 dv=vGlW.xy-w.xy;float d=length(dv);float x=d-w.z;float f=exp(-(x*x)/(uWP.x*uWP.x));float tl=x<0.?.42*exp(x/uWP.y):0.;L+=(f+tl)*w.w;float dh=(-2.*x/(uWP.x*uWP.x)*f+(x<0.?tl/uWP.y:0.))*w.w;grad+=(d>1e-4?dv/d:vec2(0.))*dh;}return L;}
+const WU={uW:{value:[0,1,2].map(()=>new THREE.Vector4())},uWc:{value:[0,1,2].map(()=>new THREE.Vector4())},uWP:{value:new THREE.Vector3(.9,1,.22)},uCam:{value:new THREE.Vector3()}};
+// uW: origin x, y, radius, strength. uWc: the wave's colour (from the plate that was lit), front width.
+// uWP: tail length, refraction, depth of the light inside the glass.
+const WAVE_GLSL=`uniform vec4 uW[3];uniform vec4 uWc[3];uniform vec3 uWP;uniform vec3 uCam;varying vec3 vGlW;
+float glWave(vec2 pos,float widthK,out vec2 grad,out vec3 col){float L=0.;grad=vec2(0.);col=vec3(0.);for(int i=0;i<3;i++){vec4 w=uW[i];if(w.w<=0.)continue;float fw=uWc[i].w*widthK;vec2 dv=pos-w.xy;float d=length(dv);float x=d-w.z;float f=exp(-(x*x)/(fw*fw));float tl=x<0.?.5*exp(x/uWP.x):0.;float h=(f+tl)*w.w;L+=h;col+=uWc[i].rgb*h;float dh=(-2.*x/(fw*fw)*f+(x<0.?tl/uWP.x:0.))*w.w;grad+=(d>1e-4?dv/d:vec2(0.))*dh;}col=L>1e-4?col/L:vec3(1.);return L;}
+vec2 glInner(float depth){vec3 v=vGlW-uCam;return vGlW.xy+v.xy/max(.5,-v.z)*depth;}
 `;
-function waveShader(sh,glass){Object.assign(sh.uniforms,WU);
+function waveShader(sh,glass,metal){Object.assign(sh.uniforms,WU);
  sh.vertexShader='varying vec3 vGlW;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n vGlW=(modelMatrix*vec4(transformed,1.0)).xyz;');
  let f=(glass?'uniform float uRim;uniform vec3 uRimTint;uniform float uWK;\n':'')+WAVE_GLSL+sh.fragmentShader;
  if(glass){
-  f=f.replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n vec2 glG;float glL=glWave(glG);normal=normalize(normal+vec3(-glG*uWP.z*.35,0.));');
-  f=f.replace('#include <clearcoat_normal_fragment_maps>','#include <clearcoat_normal_fragment_maps>\n clearcoatNormal=normalize(clearcoatNormal+vec3(-glG*uWP.z*.5,0.));');
-  f=f.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n float glFres=pow(1.0-clamp(abs(dot(normalize(normal),normalize(vViewPosition))),0.0,1.0),1.6);\n totalEmissiveRadiance+=glL*(uRimTint*(.55*uWK)+vec3(1.,.96,.88)*(.22*uWK+.5*glFres))+uRim*(uRimTint*(.35+1.6*glFres)+vec3(1.,.95,.86)*.55*glFres);');
+  // surface: a thinner ripple that bends the normals, so reflections and refraction move with it
+  f=f.replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n vec2 glG;vec3 glCs;float glLs=glWave(vGlW.xy,.6,glG,glCs);normal=normalize(normal+vec3(-glG*uWP.y*.3,0.));');
+  f=f.replace('#include <clearcoat_normal_fragment_maps>','#include <clearcoat_normal_fragment_maps>\n clearcoatNormal=normalize(clearcoatNormal+vec3(-glG*uWP.y*.45,0.));');
+  // inside: the light itself, deeper in the glass (parallax), in the colour of the lit plate;
+  // it fills the thickness and the side walls, mixed only lightly with the plate's own colour
+  f=f.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n float glFres=pow(1.0-clamp(abs(dot(normalize(normal),normalize(vViewPosition))),0.0,1.0),1.4);\n vec2 glG2;vec3 glCi;float glLi=glWave(glInner(uWP.z),1.,glG2,glCi);\n vec3 glLight=mix(glCi,uRimTint,.25);\n totalEmissiveRadiance+=glLi*glLight*(.75+1.9*glFres)*uWK+glLs*mix(glCs,vec3(1.),.55)*.32*(.4+glFres)+uRim*(uRimTint*(.35+1.6*glFres)+vec3(1.,.95,.86)*.55*glFres);');
  }else{
-  f=f.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n vec2 glG;float glL=glWave(glG);totalEmissiveRadiance+=glL*vec3(1.,.94,.84)*.22;');
+  f=f.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n vec2 glG;vec3 glC;float glL=glWave(vGlW.xy,1.2,glG,glC);totalEmissiveRadiance+=glL*mix(glC,vec3(1.,.9,.7),.4)*'+(metal?'.55':'.18')+';');
  }
  sh.fragmentShader=f}
-grout.material.onBeforeCompile=sh=>waveShader(sh,false);
+grout.material.onBeforeCompile=sh=>waveShader(sh,false,false);frameMat.onBeforeCompile=sh=>waveShader(sh,false,true);
 function size(){const w=wrap.clientWidth;renderer.setSize(w,w,false);cam.aspect=1;cam.updateProjectionMatrix();kick()}
 new ResizeObserver(size).observe(wrap);
 // tabs and tuning
@@ -180,13 +188,15 @@ el.addEventListener('pointerup',e=>{if(!press||press.id!==e.pointerId)return;cle
  if(c.lit){c.lit=false;autoMarks();if(vi)hap('tick');kick();return}
  if(invalid(c)){c.shakeAt=now;hap(vi?'double':null);if(!vi&&canVib)vib([18,35,18]);kick();return}
  c.lit=true;c.upAt=now;c.from=c.pre;meas.up=now;autoMarks();
- if(vi){const o=c.downPt||c.m.position;const ex=[half+.2-o.x,o.x+half+.2,half+.2-o.y,o.y+half+.2];pulses.push({x:o.x,y:o.y,at:now,Rend:Math.max(...[[-half,-half],[half,-half],[-half,half],[half,half]].map(([a,b])=>Math.hypot(a-o.x,b-o.y)))+.3,edge:Math.min(...ex)});if(pulses.length>3)pulses.shift();hap('click')}
+ if(vi){const o=c.downPt||c.m.position;const ex=[half+.2-o.x,o.x+half+.2,half+.2-o.y,o.y+half+.2];pulses.push({x:o.x,y:o.y,at:now,col:c.tint.clone().lerp(new THREE.Color(1,1,1),.12),Rend:Math.max(...[[-half,-half],[half,-half],[-half,half],[half,half]].map(([a,b])=>Math.hypot(a-o.x,b-o.y)))+.3,edge:Math.min(...ex)});if(pulses.length>3)pulses.shift();hap('click')}
  kick()});
 const SL=window.__slow||1;
-function waves(now){let edge=0;const arr=WU.uW.value;arr.forEach(v=>v.set(0,0,0,0));WU.uWP.value.set(P.front,P.tail,P.refr);
- pulses.forEach((p,i)=>{const t=(now-p.at)/SL/P.dur;if(t<0||t>1.15)return;const R=p.Rend*(1-Math.pow(1-Math.min(1,t),1.7));const a=P.amp*Math.pow(Math.max(0,1-t/1.15),.9);arr[i].set(p.x,p.y,R,a);edge=Math.max(edge,a*Math.exp(-((R-p.edge)**2)/.35))});
+function waves(now){let edge=0;const arr=WU.uW.value,col=WU.uWc.value;arr.forEach(v=>v.set(0,0,0,0));WU.uWP.value.set(P.tail,P.refr,P.depth);WU.uCam.value.copy(cam.position);
+ pulses.forEach((p,i)=>{const t=(now-p.at)/SL/P.dur;if(t<0||t>1.15)return;const R=p.Rend*(1-Math.pow(1-Math.min(1,t),1.7));
+  const a=P.amp*Math.exp(-R/P.decay)*Math.pow(Math.max(0,1-t/1.15),.7),wd=P.front*Math.max(.25,1-.75*R/p.Rend);
+  arr[i].set(p.x,p.y,R,a);col[i].set(p.col.r,p.col.g,p.col.b,wd);edge=Math.max(edge,a*Math.exp(-((R-p.edge)**2)/.35))});
  for(let i=pulses.length-1;i>=0;i--)if((now-pulses[i].at)/SL>P.dur*1.2)pulses.splice(i,1);
- return edge}
+ return 0}
 let raf=0;function kick(){if(!raf)raf=requestAnimationFrame(frame)}
 const tmp=new THREE.Color(),white=new THREE.Color(1,1,1);
 function frame(){raf=0;const now=performance.now();let busy=!!press;
