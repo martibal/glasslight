@@ -54,9 +54,10 @@ input[type=range]{width:100%;accent-color:var(--sand);height:32px}
 </div>
 <div class="tune" id="tune">
   <p>Juster impulsen. Verdiene kan du sende meg som de står.</p>
-  <label>Styrke<input type="range" id="amp" min="0" max="3" step=".05"><output id="oamp"></output></label>
-  <label>Bredde ved start<input type="range" id="front" min=".1" max=".8" step=".01"><output id="ofront"></output></label>
-  <label>Demping<input type="range" id="decay" min="1" max="10" step=".25"><output id="odecay"></output></label>
+  <label>Nedslag<input type="range" id="impact" min="0" max="4" step=".05"><output id="oimpact"></output></label>
+  <label>Ringstyrke<input type="range" id="amp" min="0" max="4" step=".05"><output id="oamp"></output></label>
+  <label>Ringbredde<input type="range" id="front" min=".1" max=".8" step=".01"><output id="ofront"></output></label>
+  <label>Demping<input type="range" id="decay" min=".4" max="5" step=".05"><output id="odecay"></output></label>
   <label>Hale<input type="range" id="tail" min=".1" max="2.5" step=".05"><output id="otail"></output></label>
   <label>Dybde<input type="range" id="depth" min="0" max=".5" step=".01"><output id="odepth"></output></label>
   <label>Lysbrytning<input type="range" id="refr" min="0" max="2" step=".05"><output id="orefr"></output></label>
@@ -85,10 +86,10 @@ const HEX=[0x00a847,0x1976f5,0xe9a000,0xb24de0,0xef2848,0x00a0a1];
 const N=6;
 const V=[
  {name:'I dag',desc:'Slik spillet virker nå. Glasset tennes først når fingeren slipper og bruker 120 ms på å nå full styrke. Ingen impuls gjennom brettet.'},
- {name:'Luminal Pulse',desc:'Glasset gløder fra innsiden i det fingeren treffer. Ved slipp tennes lyset, og en energibølge i lysets egen farge brer seg ut fra treffpunktet, inne i glasset. Den er tydeligst ved treffpunktet og blir raskt tynnere, svakere og mer gjennomsiktig til den løses opp. Den lyser opp platenes tykkelse og sidekanter, får refleksjonene til å bølge, og fanges av fugene og rammen. Kryssede plater fanger refleksjonen, men forblir mørke.'}
+ {name:'Luminal Pulse',desc:'Glasset gløder fra innsiden i det fingeren treffer. Ved slipp tennes lyset, og en energibølge i lysets egen farge brer seg ut fra treffpunktet, inne i glasset. Som en dråpe i vann: et kraftig, kort nedslag der fingeren traff, så noen få ringer som brer seg ut, blir bredere og raskt svakere til de nesten ikke synes. Den lyser opp platenes tykkelse og sidekanter, får refleksjonene til å bølge, og fanges av fugene og rammen. Kryssede plater fanger refleksjonen, men forblir mørke.'}
 ];
-const P={amp:.85,front:.34,decay:2.2,tail:.7,depth:.3,refr:1.6,dur:380,pre:.5};
-const fmt={amp:v=>Math.round(v*100)+' %',front:v=>v.toFixed(2),decay:v=>v.toFixed(2),depth:v=>v.toFixed(2),tail:v=>v.toFixed(2),refr:v=>Math.round(v*100)+' %',dur:v=>v+' ms',pre:v=>Math.round(v*100)+' %'};
+const P={amp:1.7,impact:2.2,front:.32,decay:1.4,tail:.5,depth:.3,refr:1.5,dur:420,pre:.5};
+const fmt={impact:v=>Math.round(v*100)+' %',amp:v=>Math.round(v*100)+' %',front:v=>v.toFixed(2),decay:v=>v.toFixed(2),depth:v=>v.toFixed(2),tail:v=>v.toFixed(2),refr:v=>Math.round(v*100)+' %',dur:v=>v+' ms',pre:v=>Math.round(v*100)+' %'};
 let vi=1;
 // haptics: the game's bridge inside the app, else the browser
 const PH=(()=>{try{return window.parent!==window&&window.parent.GLHaptics}catch(e){return null}})();
@@ -139,11 +140,18 @@ const pulses=[];
 // The optical wave, per pixel in the glass: a bright front with a softer tail, starting exactly
 // where the finger touched. Its slope bends the surface normal, so reflections and refraction
 // ripple as it passes; the light it carries takes on each plate's own colour. Shared by all plates.
-const WU={uW:{value:[0,1,2].map(()=>new THREE.Vector4())},uWc:{value:[0,1,2].map(()=>new THREE.Vector4())},uWP:{value:new THREE.Vector3(.9,1,.22)},uCam:{value:new THREE.Vector3()},uBoardInv:{value:new THREE.Matrix4()}};
+const WU={uW:{value:[0,1,2].map(()=>new THREE.Vector4())},uWc:{value:[0,1,2].map(()=>new THREE.Vector4())},uWk:{value:[0,1,2].map(()=>new THREE.Vector4())},uWP:{value:new THREE.Vector3(.9,1,.22)},uCam:{value:new THREE.Vector3()},uBoardInv:{value:new THREE.Matrix4()}};
 // uW: origin x, y, radius, strength. uWc: the wave's colour (from the plate that was lit), front width.
 // uWP: tail length, refraction, depth of the light inside the glass.
-const WAVE_GLSL=`uniform vec4 uW[3];uniform vec4 uWc[3];uniform vec3 uWP;uniform vec3 uCam;varying vec3 vGlW;
-float glWave(vec2 pos,float widthK,out vec2 grad,out vec3 col){float L=0.;grad=vec2(0.);col=vec3(0.);for(int i=0;i<3;i++){vec4 w=uW[i];if(w.w<=0.)continue;float fw=uWc[i].w*widthK;vec2 dv=pos-w.xy;float d=length(dv);float x=d-w.z;float f=exp(-(x*x)/(fw*fw));float tl=x<0.?.5*exp(x/uWP.x):0.;float h=(f+tl)*w.w;L+=h;col+=uWc[i].rgb*h;float dh=(-2.*x/(fw*fw)*f+(x<0.?tl/uWP.x:0.))*w.w;grad+=(d>1e-4?dv/d:vec2(0.))*dh;}col=L>1e-4?col/L:vec3(1.);return L;}
+const WAVE_GLSL=`uniform vec4 uW[3];uniform vec4 uWc[3];uniform vec4 uWk[3];uniform vec3 uWP;uniform vec3 uCam;varying vec3 vGlW;
+// a drop on water: a short train of ripples (crests and troughs) whose height falls off fast with
+// distance, plus the impact itself at the touch point, strong and brief
+float glWave(vec2 pos,float widthK,out vec2 grad,out vec3 col){float L=0.;grad=vec2(0.);col=vec3(0.);for(int i=0;i<3;i++){vec4 w=uW[i];vec4 q=uWk[i];if(w.w<=0.&&q.y<=0.)continue;vec2 dv=pos-w.xy;float d=length(dv);vec2 dir=d>1e-4?dv/d:vec2(0.);
+ float pw=uWc[i].w*widthK,x=d-w.z,env=exp(-(x*x)/(pw*pw))*(x<0.?exp(x/uWP.x):1.),cr=cos(x*q.x);float h=w.w*env*cr;
+ float dh=w.w*env*(-q.x*sin(x*q.x)-2.*x/(pw*pw)*cr);
+ float im=q.y*exp(-(d*d)/(q.z*q.z));float dim=-2.*d/(q.z*q.z)*im;
+ float lit=max(h,0.)+.6*im;L+=lit;col+=uWc[i].rgb*lit;grad+=dir*(dh+dim);}
+ col=L>1e-4?col/L:vec3(1.);return L;}
 vec2 glInner(float depth){vec3 v=vGlW-uCam;return vGlW.xy+v.xy/max(.5,-v.z)*depth;}
 `;
 function waveShader(sh,glass,metal){Object.assign(sh.uniforms,WU);
@@ -194,11 +202,15 @@ el.addEventListener('pointerup',e=>{if(!press||press.id!==e.pointerId)return;cle
  if(vi){const o=c.downPt||c.m.position;const ex=[half+.2-o.x,o.x+half+.2,half+.2-o.y,o.y+half+.2];pulses.push({x:o.x,y:o.y,at:now,col:c.tint.clone().lerp(new THREE.Color(1,1,1),.12),Rend:Math.max(...[[-half,-half],[half,-half],[-half,half],[half,half]].map(([a,b])=>Math.hypot(a-o.x,b-o.y)))+.3,edge:Math.min(...ex)});if(pulses.length>3)pulses.shift();hap('click')}
  kick()});
 const SL=window.__slow||1;
-function waves(now){let edge=0;const arr=WU.uW.value,col=WU.uWc.value;arr.forEach(v=>v.set(0,0,0,0));WU.uWP.value.set(P.tail,P.refr,P.depth);board.updateMatrixWorld();WU.uBoardInv.value.copy(board.matrixWorld).invert();WU.uCam.value.copy(cam.position).applyMatrix4(WU.uBoardInv.value);
- pulses.forEach((p,i)=>{const t=(now-p.at)/SL/P.dur;if(t<0||t>1.15)return;const R=p.Rend*(1-Math.pow(1-Math.min(1,t),1.7));
-  const a=P.amp*Math.exp(-R/P.decay)*Math.pow(Math.max(0,1-t/1.15),.9),wd=P.front*Math.max(.25,1-.75*R/p.Rend);
-  arr[i].set(p.x,p.y,R,a);col[i].set(p.col.r,p.col.g,p.col.b,wd);edge=Math.max(edge,a*Math.exp(-((R-p.edge)**2)/.35))});
- for(let i=pulses.length-1;i>=0;i--)if((now-pulses[i].at)/SL>P.dur*1.2)pulses.splice(i,1);
+function waves(now){const arr=WU.uW.value,col=WU.uWc.value,kk=WU.uWk.value;arr.forEach(v=>v.set(0,0,0,0));kk.forEach(v=>v.set(0,0,0,0));WU.uWP.value.set(P.tail,P.refr,P.depth);board.updateMatrixWorld();WU.uBoardInv.value.copy(board.matrixWorld).invert();WU.uCam.value.copy(cam.position).applyMatrix4(WU.uBoardInv.value);
+ pulses.forEach((p,i)=>{const ms=(now-p.at)/SL,t=ms/P.dur;if(t<0||t>1.2)return;
+  // decelerating like a ripple on water; height falls off steeply with distance and time
+  const R=p.Rend*(1-Math.pow(1-Math.min(1,t),2.2)),f=R/p.Rend;
+  const a=P.amp*Math.exp(-R/P.decay)*Math.pow(Math.max(0,1-t/1.2),1.2);
+  const lam=.3+.45*f,pw=P.front*(.7+1.1*f);
+  arr[i].set(p.x,p.y,R,a);col[i].set(p.col.r,p.col.g,p.col.b,pw);
+  kk[i].set(2*Math.PI/lam,P.impact*Math.exp(-ms/55),.28+.25*Math.min(1,ms/120),0)});
+ for(let i=pulses.length-1;i>=0;i--)if((now-pulses[i].at)/SL>P.dur*1.25)pulses.splice(i,1);
  return 0}
 let raf=0;function kick(){if(!raf)raf=requestAnimationFrame(frame)}
 const tmp=new THREE.Color(),white=new THREE.Color(1,1,1);
