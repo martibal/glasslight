@@ -25,6 +25,7 @@ import { startSoundLook } from './menu/soundLook';
 import { startAppearanceLook } from './menu/appearanceLook';
 import { startUnify } from './style/unify';
 import { startDiagnostics } from './diag/diagnostics';
+import { startPlayTime } from './diag/playtime';
 import { startDayChange } from './daily/dayChange';
 
 declare global {
@@ -71,7 +72,7 @@ try {
   console.error('Glasslight explore', e);
 }
 startPressTick();
-for (const [name, start] of [['curved boards', startCurved], ['frame governor', startFrameGovernor], ['context loss', startContextLoss], ['daily look', startDailyLook], ['sound look', startSoundLook], ['appearance look', startAppearanceLook], ['journey resume', startJourneyResume], ['geometry access', startGeoAccess], ['diagnostics', startDiagnostics], ['day change', startDayChange]] as const) {
+for (const [name, start] of [['curved boards', startCurved], ['frame governor', startFrameGovernor], ['context loss', startContextLoss], ['daily look', startDailyLook], ['sound look', startSoundLook], ['appearance look', startAppearanceLook], ['journey resume', startJourneyResume], ['geometry access', startGeoAccess], ['diagnostics', startDiagnostics], ['play time', startPlayTime], ['day change', startDayChange]] as const) {
   try {
     start();
   } catch (e) {

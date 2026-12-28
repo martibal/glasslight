@@ -14,6 +14,7 @@
 
 import './diagnostics.css';
 import { reportText, summarize, type Frame, type Segment, type SegmentSummary } from './stats';
+import { playTimeReport } from './playtime';
 
 declare const screen35: string | undefined;
 declare const boardKey: string | undefined;
@@ -224,7 +225,8 @@ export function head(): Record<string, string | number | null> {
 export function report(): string {
   // the segment still running is shown too, so what was just played is never missing
   const live = state.current ? [{ ...summarize({ ...state.current, end: performance.now() }), label: state.current.label + t(' (pågår)', ' (running)') }] : [];
-  return reportText(head(), state.startMs, [...state.rows, ...live], en());
+  // T5.10: measured play time goes in the same shared text
+  return reportText(head(), state.startMs, [...state.rows, ...live], en()) + '\n\n' + playTimeReport(en());
 }
 
 function sheet(): void {
