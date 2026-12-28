@@ -43,7 +43,8 @@ input[type=range]{width:100%;accent-color:var(--sand);height:32px}
 <div class="tabs" role="tablist" id="tabs"><button role="tab" data-i="0">I dag</button><button role="tab" data-i="1">Luminal Pulse</button></div>
 <p id="desc"></p>
 <div id="wrap"><div id="load">Laster glasset …</div></div>
-<div class="row"><button id="clear">Slukk alle</button></div>
+<div class="tabs" id="modes" style="margin-top:12px"><button data-m="0">Kun optisk</button><button data-m="1">Kun lys</button><button data-m="2">Begge</button></div>
+<div class="row"><button id="slow">Sakte film: av</button><button id="clear">Slukk alle</button></div>
 <div class="meas">
   <div><b id="m1">–</b><span>fra berøring til glasset reagerer</span></div>
   <div><b id="m2">–</b><span>fra slipp til fullt lys</span></div>
@@ -75,9 +76,9 @@ const N=5;
 const MAPS=['0011200112333124442444444','1122311223004230044400444','2233422334115341155511555','3344033440220402200022000','4400144001331013311133111','5511051100221022200522555'];
 const V=[
  {name:'I dag',desc:'Slik spillet virker nå. Lyset tennes først når fingeren slipper og bruker 120 ms på å nå full styrke. Ingen bølge.'},
- {name:'Luminal Pulse',desc:'Én dempet bølge med tre deler på samme front: farget energi inne i glasset, en optisk kam som bøyer refleksjonene i overflaten, og en smal, mørkere dal rett bak. Den er tykk og dyp ved treffpunktet, blir tynnere og svakere utover, og går rundt kubens kanter.'}
+ {name:'Luminal Pulse',desc:'Glassoverflaten beveger seg optisk: en kam og en dypere dal bak den, og ved treffpunktet en ring med en fordypning i midten. Refleksjonene og lyset inne i platen forvrenges når bølgen passerer. Farget lys i glasset følger samme front, men er bare støttende. Velg «Kun optisk» for å se bølgen uten ekstra lys.'}
 ];
-const P={impact:1.4,amp:1.5,sharp:1.6,trough:.6,front:.55,decay:3.4,depth:.3,surf:1.4,dur:430};
+const P={impact:1.6,amp:1.6,sharp:1.2,trough:.8,front:.5,decay:3,depth:.3,surf:1.4,dur:450};
 const fmt={trough:v=>Math.round(v*100)+' %',impact:v=>Math.round(v*100)+' %',amp:v=>Math.round(v*100)+' %',sharp:v=>Math.round(v*100)+' %',front:v=>v.toFixed(2),decay:v=>v.toFixed(1),depth:v=>v.toFixed(2),surf:v=>Math.round(v*100)+' %',dur:v=>v+' ms'};
 let vi=1;
 const PH=(()=>{try{return window.parent!==window&&window.parent.GLHaptics}catch(e){return null}})();
@@ -92,6 +93,11 @@ renderer.setPixelRatio(Math.min(2.5,devicePixelRatio||1));
 renderer.toneMapping=THREE.NeutralToneMapping;renderer.toneMappingExposure=1.3;renderer.outputColorSpace=THREE.SRGBColorSpace;
 wrap.append(renderer.domElement);document.getElementById('load').remove();
 const scene=new THREE.Scene();
+// a dark studio with a few softboxes to reflect, so the moving surface shows in the reflections
+scene.environment=(()=>{const st=new THREE.Scene();st.background=new THREE.Color(0x05070c);
+ const box=(w,h,c,i,x,y,z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);st.add(m)};
+ box(14,2.2,0xffffff,3.2,0,9,4);box(2,10,0xe8f0ff,2.4,-9,1,5);box(2,10,0xfff1dc,2.0,9,2,4);box(10,1.4,0xffe2b8,1.6,0,-7,6);box(4,4,0xbfd6ff,1.2,0,3,-10);
+ return new THREE.PMREMGenerator(renderer).fromScene(st,0).texture})();
 const cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,0,17);
 const L=(c,i,x,y,z)=>{const l=new THREE.DirectionalLight(c,i);l.position.set(x,y,z);scene.add(l)};
 L(0xfff7eb,1.9,-3,5,5);L(0xb7ddff,1,4,2,-4);L(0xfff5e8,1.4,-4,5,6);L(0xe4efff,1.1,5,3,1);L(0xd7e6ff,1.0,0,3,-6);L(0xffebce,.8,-5,1,-2);
@@ -100,9 +106,9 @@ const ledTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128
 const cube=new THREE.Group();scene.add(cube);cube.rotation.set(.5,-.65,0);
 const half=N/2,S=half+.14;
 // the wave, shared by every surface, in cube space so it follows the cube when it turns
-const WU={uWo:{value:new THREE.Vector4()},uWb:{value:new THREE.Vector4()},uWc:{value:new THREE.Vector4()},uWd:{value:new THREE.Vector4()},uInv:{value:new THREE.Matrix4()},uCamL:{value:new THREE.Vector3()},uBV:{value:new THREE.Matrix3()}};
+const WU={uMode:{value:new THREE.Vector2(1,1)},uWo:{value:new THREE.Vector4()},uWb:{value:new THREE.Vector4()},uWc:{value:new THREE.Vector4()},uWd:{value:new THREE.Vector4()},uInv:{value:new THREE.Matrix4()},uCamL:{value:new THREE.Vector3()},uBV:{value:new THREE.Matrix3()}};
 // uWo: origin xyz, radius. uWb: width, strength, impact, sharp front. uWc: colour, impact radius. uWd: depth, surface wave, trough, edge light.
-const GLSL=`uniform vec4 uWo,uWb,uWc,uWd;uniform mat4 uInv;uniform vec3 uCamL;uniform mat3 uBV;varying vec3 vL;
+const GLSL=`uniform vec2 uMode;uniform vec4 uWo,uWb,uWc,uWd;uniform mat4 uInv;uniform vec3 uCamL;uniform mat3 uBV;varying vec3 vL;
 // One damped radial wave with three synchronised parts on the same front:
 //  crest  (positive, at the front)  -> concentrated optics on the surface
 //  trough (negative, just behind)   -> a narrow darker band
@@ -113,18 +119,26 @@ float glProf(float d,out float crest,out float trough,out float dh){float x=d-uW
  float r=uWc.w,im=exp(-d*d/(r*r));crest=uWb.y*crest+uWb.z*im;trough*=uWb.y;
  dh=uWb.y*(-2.*x/(w*w)*exp(-x*x/(w*w))+uWd.z*2.*tx/(tw*tw)*exp(-tx*tx/(tw*tw)))+uWb.z*(-2.*d/(r*r)*im);
  return crest-uWd.z*trough;}
+// the moving surface: a crest at the front, a deeper trough just behind, and at the impact a ring
+// with a dimple in its centre; returns the slope along the wave direction
+float glOpt(float d,out float tr){float x=d-uWo.w,w=max(.03,uWb.x),tx=x+1.35*w,tw=.6*w;
+ float cr=exp(-x*x/(w*w)),t=exp(-tx*tx/(tw*tw));tr=uWb.y*t;
+ float r=uWc.w,a=exp(-d*d/(r*r)),b=exp(-d*d/(r*r*.09));
+ return uWb.y*(-2.*x/(w*w)*cr+uWd.z*2.*tx/(tw*tw)*t)+uWb.z*(-2.*d/(r*r)*a+1.6*2.*d/(r*r*.09)*b);}
 `;
 function waveShader(sh,kind){Object.assign(sh.uniforms,WU);
  sh.vertexShader='uniform mat4 uInv;varying vec3 vL;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n vL=(uInv*modelMatrix*vec4(transformed,1.0)).xyz;');
  let f=GLSL+(kind==='glass'?'uniform float uK;uniform vec3 uTint;\n':'')+sh.fragmentShader;
  if(kind==='glass'){
-  // surface: the slope of crest and trough tilts the normal, so reflections ride on the front
-  f=f.replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n float glC0,glT0,glD0;float glDist=length(vL-uWo.xyz);glProf(glDist,glC0,glT0,glD0);vec3 glDir=normalize(uBV*normalize(vL-uWo.xyz+vec3(1e-4)));vec3 glTn=glDir-normal*dot(glDir,normal);vec3 glN0=normal;normal=normalize(normal-glTn*glD0*uWd.y*.045);');
-  f=f.replace('#include <clearcoat_normal_fragment_maps>','#include <clearcoat_normal_fragment_maps>\n clearcoatNormal=normalize(clearcoatNormal-glTn*glD0*uWd.y*.07);');
-  // inside: the crest sampled through the thickness along the view ray, saturated colour of the lit plate
-  f=f.replace('#include <opaque_fragment>','vec3 glV=normalize(vL-uCamL);float glIn=0.;for(int i=0;i<4;i++){float c,t,dd;glProf(length(vL+glV*uWd.x*(float(i)+.5)/4.-uWo.xyz),c,t,dd);glIn+=c;}glIn*=.25;\n float glF=pow(1.0-clamp(abs(dot(glN0,normalize(vViewPosition))),0.0,1.0),1.3);\n vec3 glE=uWc.rgb*glIn*(.55+1.1*uWd.w*glF)*uK;\n outgoingLight=outgoingLight*(1.-.6*clamp(glT0*uWd.z,0.,1.))*(1.+.0*glIn)+glE*mix(vec3(1.),uWc.rgb,.5);\n vec3 glR=reflect(-normalize(vViewPosition),normal),glR0=reflect(-normalize(vViewPosition),glN0);float glGl=clamp(length(glR-glR0)*9.,0.,1.)*exp(-pow((glDist-uWo.w)/max(.03,uWb.x*.45),2.));\n outgoingLight+=mix(vec3(1.,.97,.92),uWc.rgb,.35)*glGl*uWb.w*uWb.y*.55*(.35+glF)*uK;\n#include <opaque_fragment>');
+  // OPTICS: the slope of the moving surface tilts the normals strongly near the impact, so the
+  // studio reflections and highlights ride on the crest; the trough behind it turns darker
+  f=f.replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n float glDist=length(vL-uWo.xyz),glTr;float glS=glOpt(glDist,glTr)*uMode.x;vec3 glDirL=normalize(vL-uWo.xyz+vec3(1e-4));vec3 glDir=normalize(uBV*glDirL);vec3 glTn=glDir-normal*dot(glDir,normal);vec3 glN0=normal;normal=normalize(normal-glTn*glS*uWd.y*.1);');
+  f=f.replace('#include <clearcoat_normal_fragment_maps>','#include <clearcoat_normal_fragment_maps>\n clearcoatNormal=normalize(clearcoatNormal-glTn*glS*uWd.y*.14);');
+  // refraction of what is inside the plate: its inner light is seen displaced along the slope
+  f=f.replace('#include <emissivemap_fragment>','#ifdef USE_EMISSIVEMAP\n vec3 glP1=dFdx(vL),glP2=dFdy(vL);vec2 glU1=dFdx(vEmissiveMapUv),glU2=dFdy(vEmissiveMapUv);float g11=dot(glP1,glP1),g12=dot(glP1,glP2),g22=dot(glP2,glP2),gdt=g11*g22-g12*g12;vec2 glAB=gdt>1e-14?vec2(g22*dot(glDirL,glP1)-g12*dot(glDirL,glP2),g11*dot(glDirL,glP2)-g12*dot(glDirL,glP1))/gdt:vec2(0.);vec2 glDuv=glAB.x*glU1+glAB.y*glU2;\n vec4 emissiveColor=texture2D(emissiveMap,vEmissiveMapUv-glDuv*glS*uWd.y*.012);totalEmissiveRadiance*=emissiveColor.rgb;\n #endif');
+  f=f.replace('#include <opaque_fragment>','vec3 glVv=normalize(vViewPosition);float glF=pow(1.0-clamp(abs(dot(glN0,glVv)),0.0,1.0),1.3);\n vec3 glR=reflect(-glVv,normal),glR0=reflect(-glVv,glN0);float glGl=clamp(length(glR-glR0)*5.,0.,1.);\n outgoingLight*=1.-.55*clamp(glTr*uWd.z,0.,1.)*uMode.x;\n outgoingLight+=vec3(1.,.97,.93)*glGl*glGl*uWb.w*.35*(.4+glF)*uMode.x*uK;\n vec3 glV=normalize(vL-uCamL);float glIn=0.;for(int i=0;i<4;i++){float c,t,dd;glProf(length(vL+glV*uWd.x*(float(i)+.5)/4.-uWo.xyz),c,t,dd);glIn+=c;}glIn*=.25;\n outgoingLight+=uWc.rgb*glIn*(.35+.8*uWd.w*glF)*uK*uMode.y;\n#include <opaque_fragment>');
  }else{
-  f=f.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n float glC,glT,glD;glProf(length(vL-uWo.xyz),glC,glT,glD);totalEmissiveRadiance+=glC*uWc.rgb*'+(kind==='metal'?'.45':'.1')+';');
+  f=f.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n float glC,glT,glD;glProf(length(vL-uWo.xyz),glC,glT,glD);totalEmissiveRadiance+=glC*uWc.rgb*uMode.y*'+(kind==='metal'?'.45':'.1')+';');
  }
  sh.fragmentShader=f}
 const core=new THREE.Mesh(new RoundedBoxGeometry(N+.12,N+.12,N+.12,4,.12),new THREE.MeshStandardMaterial({color:0x8ea4c2,roughness:.55,metalness:.15}));core.material.onBeforeCompile=sh=>waveShader(sh,'grout');cube.add(core);
@@ -138,33 +152,38 @@ FACES.forEach(([rx,ry],fi)=>{const face=new THREE.Group();face.rotation.set(rx,r
   const x=c-half+.5,y=half-.5-r;
   const well=new THREE.Mesh(wellGeo,wellMat);well.position.set(x,y,S-.06);face.add(well);
   const u={uK:{value:1},uTint:{value:tint}};
-  const mat=new THREE.MeshPhysicalMaterial({color:tint,emissive:tint,emissiveIntensity:.28,emissiveMap:ledTex,roughness:.15,metalness:0,clearcoat:1,clearcoatRoughness:.1});
+  const mat=new THREE.MeshPhysicalMaterial({color:tint,emissive:tint,emissiveIntensity:.28,emissiveMap:ledTex,roughness:.15,metalness:0,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:.7});
   mat.onBeforeCompile=sh=>{sh.uniforms.uK=u.uK;sh.uniforms.uTint=u.uTint;waveShader(sh,'glass')};
   const m=new THREE.Mesh(tileGeo,mat);m.position.set(x,y,S+.05);face.add(m);
   cells.push({fi,r,c,tint,m,mat,u,lit:false,lv:0,pre:0,preT:0,upAt:-1e9,from:0});}});
 let pulse=null;
+// a virtual clock, so slow motion slows the wave and the light alike
+let slow=false,vt=0,lastReal=performance.now();const clock=()=>{const r=performance.now();vt+=(r-lastReal)*(slow?.25:1);lastReal=r;return vt};
+let mode=2;
 function size(){const w=wrap.clientWidth;renderer.setSize(w,w,false);kick()}
 new ResizeObserver(size).observe(wrap);
 const tabs=document.getElementById('tabs'),m1=document.getElementById('m1'),m2=document.getElementById('m2');
 for(const k of Object.keys(P)){const el=document.getElementById(k);el.value=P[k];document.getElementById('o'+k).textContent=fmt[k](P[k]);el.oninput=()=>{P[k]=+el.value;document.getElementById('o'+k).textContent=fmt[k](P[k])}}
 function setV(i){vi=i;[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));document.getElementById('desc').textContent=V[i].desc;document.getElementById('tune').style.display=i?'block':'none';pulse=null;kick()}
 tabs.onclick=e=>{const b=e.target.closest('button');if(b)setV(+b.dataset.i)};
+const mb=document.getElementById('modes');const setMode=m=>{mode=m;[...mb.children].forEach((b,j)=>b.setAttribute('aria-selected',j===m));WU.uMode.value.set(m!==1?1:0,m!==0?1:0);kick()};mb.onclick=e=>{const b=e.target.closest('button');if(b)setMode(+b.dataset.m)};
+const sl=document.getElementById('slow');sl.onclick=()=>{clock();slow=!slow;sl.textContent='Sakte film: '+(slow?'25 %':'av');kick()};
 document.getElementById('clear').onclick=()=>{for(const c of cells)c.lit=false;kick()};
 // input: tap lights on release, drag rotates the cube
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),el=renderer.domElement;
 function hit(e){const r=el.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,cam);const h=ray.intersectObjects(cells.map(c=>c.m))[0];if(!h)return null;const c=cells.find(c=>c.m===h.object);return {c,pt:cube.worldToLocal(h.point.clone())}}
 let press=null,drag=null,meas=null;
-el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);const now=performance.now(),h=hit(e);drag={x:e.clientX,y:e.clientY,rx:cube.rotation.x,ry:cube.rotation.y,moved:false};
+el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);const now=clock(),h=hit(e);drag={x:e.clientX,y:e.clientY,rx:cube.rotation.x,ry:cube.rotation.y,moved:false};
  if(h){press={...h,at:now};meas={down:now,c:h.c,seen:false,up:0,full:false};if(vi){hap('tick');if(!h.c.lit)h.c.preT=1}}kick()});
 el.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)>8){drag.moved=true;if(press){press.c.preT=0;press=null}}if(drag.moved){cube.rotation.y=drag.ry+dx*.01;cube.rotation.x=Math.max(-1.3,Math.min(1.3,drag.rx+dy*.01));kick()}});
-el.addEventListener('pointerup',()=>{const now=performance.now(),p=press;drag=null;press=null;if(!p){kick();return}const c=p.c;c.preT=0;
+el.addEventListener('pointerup',()=>{const now=clock(),p=press;drag=null;press=null;if(!p){kick();return}const c=p.c;c.preT=0;
  if(c.lit){c.lit=false;if(vi)hap('tick');kick();return}
  c.lit=true;c.upAt=now;c.from=c.pre;meas.up=now;
  if(vi){const far=Math.max(...cells.map(x=>cube.worldToLocal(x.m.getWorldPosition(new THREE.Vector3())).distanceTo(p.pt)));pulse={o:p.pt,at:now,col:sat(c.tint),rEnd:far+.6};hap('click')}
  kick()});
 el.addEventListener('pointercancel',()=>{drag=null;if(press){press.c.preT=0;press=null}kick()});
 function sat(t){const a=[t.r,t.g,t.b],m=(a[0]+a[1]+a[2])/3,s=a.map(v=>Math.max(0,m+(v-m)*1.25)),k=Math.max(.12,...s);return new THREE.Color(s[0]/k,s[1]/k,s[2]/k)}
-let raf=0;function kick(){if(!raf)raf=requestAnimationFrame(()=>frame(performance.now()))}
+let raf=0;function kick(){if(!raf)raf=requestAnimationFrame(()=>frame(clock()))}
 const white=new THREE.Color(1,1,1),tmp=new THREE.Color(),bv=new THREE.Matrix4();
 function frame(now){raf=0;let busy=!!press||!!drag;
  cube.updateMatrixWorld();cam.updateMatrixWorld();WU.uInv.value.copy(cube.matrixWorld).invert();WU.uCamL.value.copy(cam.position).applyMatrix4(WU.uInv.value);
@@ -172,7 +191,7 @@ function frame(now){raf=0;let busy=!!press||!!drag;
  WU.uWb.value.set(0,0,0,0);
  if(vi&&pulse){const ms=now-pulse.at,t=ms/P.dur;if(t>1.1)pulse=null;else{busy=true;const u=Math.min(1,t),R=pulse.rEnd*(1-Math.pow(1-u,2.1)),f=R/pulse.rEnd;
   WU.uWo.value.set(pulse.o.x,pulse.o.y,pulse.o.z,R);
-  WU.uWb.value.set(P.front*Math.max(.2,1-.8*f),P.amp*Math.exp(-R/P.decay)/(1+.25*R)*Math.pow(Math.max(0,1-t/1.1),.8),P.impact*Math.exp(-ms/80),P.sharp);
+  WU.uWb.value.set(P.front*Math.max(.2,1-.8*f),P.amp*Math.exp(-R/P.decay)/(1+.3*R)*Math.pow(Math.max(0,1-t/1.1),1.1),P.impact*Math.exp(-ms/80),P.sharp);
   WU.uWc.value.set(pulse.col.r,pulse.col.g,pulse.col.b,.35+.3*Math.min(1,ms/140));WU.uWd.value.set(P.depth,P.surf,P.trough,1.3)}}
  else if(vi&&press&&!press.c.lit){const ms=now-press.at;WU.uWo.value.set(press.pt.x,press.pt.y,press.pt.z,0);WU.uWb.value.set(.3,0,.5*Math.min(1,ms/25),0);const s=sat(press.c.tint);WU.uWc.value.set(s.r,s.g,s.b,.4);WU.uWd.value.set(P.depth,0,0,1.3)}
  for(const c of cells){
@@ -187,7 +206,7 @@ function frame(now){raf=0;let busy=!!press||!!drag;
   if(meas&&meas.c===c){if(!meas.seen&&(level>=.25||(pressed&&!vi&&now-press.at>=16))){meas.seen=true;m1.textContent=Math.max(1,Math.round(now-meas.down))+' ms'}if(meas.up&&!meas.full&&c.lit&&c.lv>=1){meas.full=true;m2.textContent=Math.round(now-meas.up)+' ms'}}
  }
  renderer.render(scene,cam);if(busy)kick()}
-setV(1);size();
+setMode(2);setV(1);size();
 }
 </script>
 </body>
