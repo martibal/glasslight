@@ -7,6 +7,7 @@ import './style/dailyFreeze.css';
 import './style/ui.css';
 import { startPlayBilling } from './billing/play';
 import { startAdsWhenReady } from './ads/ads';
+import { startProtoLink } from './diag/protoLink';
 import { config } from './economy/engine';
 import { startSaveMirror } from './native/saveMirror';
 import { startGeoBook } from './save/geoBook';
@@ -73,7 +74,7 @@ try {
   console.error('Glasslight explore', e);
 }
 startPressTick();
-for (const [name, start] of [['curved boards', startCurved], ['frame governor', startFrameGovernor], ['context loss', startContextLoss], ['daily look', startDailyLook], ['sound look', startSoundLook], ['appearance look', startAppearanceLook], ['journey resume', startJourneyResume], ['geometry access', startGeoAccess], ['diagnostics', startDiagnostics], ['play time', startPlayTime], ['day change', startDayChange]] as const) {
+for (const [name, start] of [['curved boards', startCurved], ['frame governor', startFrameGovernor], ['context loss', startContextLoss], ['daily look', startDailyLook], ['sound look', startSoundLook], ['appearance look', startAppearanceLook], ['journey resume', startJourneyResume], ['geometry access', startGeoAccess], ['diagnostics', startDiagnostics], ['play time', startPlayTime], ['day change', startDayChange], ['press drafts', startProtoLink]] as const) {
   try {
     start();
   } catch (e) {
