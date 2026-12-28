@@ -19,9 +19,11 @@ test('daily and sound lists follow the menu rules', async ({ page }) => {
   await js(page, 'gl12Daily()');
   const d = page.locator('#browseContent35[data-glui-route="daily"]');
   await expect(d.locator('.glUIBFlame[data-gl-lantern]')).toHaveCount(1);
-  await expect(d.locator('.glUIBDayMark[data-state="done"]')).toHaveCount(1);
-  await expect(d.locator('.glDl-freeze .gl-link')).toHaveText(/^Kjøp for 100/);
+  // the day marks show this week from Monday: on a Monday, yesterday belongs to last week
   const yesterday = await js<string>(page, 'return G13.date(gl27E().lastDay,-1)');
+  const monday = await js<boolean>(page, "return new Date(gl27E().lastDay+'T12:00:00').getDay()===1");
+  await expect(d.locator('.glUIBDayMark[data-state="done"]')).toHaveCount(monday ? 0 : 1);
+  await expect(d.locator('.glDl-freeze .gl-link')).toHaveText(/^Kjøp for 100/);
   await expect(d.locator(`.glUIBCalendarGrid button[data-day="${yesterday}"]`)).toHaveAttribute('data-state', 'done');
   const today = await js<string>(page, 'return gl27E().lastDay');
   await expect(d.locator(`.glUIBCalendarGrid button[data-day="${today}"]`)).toHaveAttribute('data-today', '1');

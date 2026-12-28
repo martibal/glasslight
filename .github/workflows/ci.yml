@@ -111,8 +111,9 @@ jobs:
       # code (tools/validate, tools/difficulty/analyze*.py), the game's geometry
       # (tools/validate/geometry.json) and the Python version. Any change there means a new check.
       # An APK run always checks the whole bank again.
+      # computed once, before the check writes its result into tools/validate
       - id: fp
-        run: echo "py=$(python3 --version | tr -d ' ')" >> "$GITHUB_OUTPUT"
+        run: echo "key=boards-$(python3 --version | tr -d ' ')-${{ hashFiles('public/legacy/js/**', 'public/legacy/data/**', 'tools/validate/**', '!tools/validate/metrics.json', 'tools/difficulty/analyze*.py') }}" >> "$GITHUB_OUTPUT"
       - id: cache
         if: needs.plan.outputs.mode != 'apk'
         uses: actions/cache/restore@v4
@@ -120,7 +121,7 @@ jobs:
           path: |
             tools/validate/metrics.json
             docs/quality/boards.md
-          key: boards-${{ steps.fp.outputs.py }}-${{ hashFiles('public/legacy/js/**', 'public/legacy/data/**', 'tools/validate/**', 'tools/difficulty/analyze*.py') }}
+          key: ${{ steps.fp.outputs.key }}
       - name: Board quality
         if: steps.cache.outputs.cache-hit != 'true'
         run: python3 tools/validate/boards.py
@@ -135,7 +136,7 @@ jobs:
           path: |
             tools/validate/metrics.json
             docs/quality/boards.md
-          key: boards-${{ steps.fp.outputs.py }}-${{ hashFiles('public/legacy/js/**', 'public/legacy/data/**', 'tools/validate/**', 'tools/difficulty/analyze*.py') }}
+          key: ${{ steps.fp.outputs.key }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
