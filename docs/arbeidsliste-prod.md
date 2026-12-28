@@ -4,17 +4,9 @@ Status 28.12.2026, etter fase 5B. Grunnlaget er kravspesifikasjonen (fase 5–9)
 
 Tidsanslagene gjelder min arbeidstid, inkludert tester og CI. De er anslag, ikke løfter. Jeg melder fra med en gang hvis et punkt går mer enn 50 % over.
 
-## Det viktigste funnet: Play krever 14 dager lukket test
+## Play-krav
 
-En personlig Play-utviklerkonto opprettet etter 13.11.2023 må kjøre en lukket test før appen kan publiseres. Testen krever minst 12 testere, og de må ha vært påmeldt sammenhengende i 14 dager. Dette er den lengste enkeltposten frem mot lansering, og den kan ikke kortes ned med arbeid.
-
-Det får tre følger for planen:
-
-1. **Den lukkede testen må starte så tidlig som mulig.** Det betyr ved leveranse 2, ikke etter at alt annet er ferdig. Resten av arbeidet gjøres mens testen pågår.
-2. **Navn og app-ID må bestemmes før første opplasting.** App-ID kan aldri endres etterpå. Fase 8 (navn) må derfor flyttes frem og gjøres parallelt med fase 6–7, ikke etter.
-3. **Du trenger 12 testere.** Alternativene er venner og familie, en testerbørs (gjensidig testing), eller en betalt testtjeneste. En organisasjonskonto er unntatt kravet, men krever D-U-N-S-nummer og verifisering.
-
-Hvis kontoen din er en organisasjonskonto, eller en personlig konto fra før 13.11.2023, faller kravet bort.
+Eier har organisasjonskonto (bekreftet 28.12.2026). Kravet om lukket test med 12 testere i 14 dager gjelder derfor ikke. Intern test med ekte kjøp (P9.7) kjøres fortsatt før produksjon. Navn og app-ID må være bestemt før første opplasting, fordi app-ID aldri kan endres etterpå.
 
 ## Samlet arbeidsliste
 
@@ -31,10 +23,9 @@ Hvis kontoen din er en organisasjonskonto, eller en personlig konto fra før 13.
 | # | Beslutning | Hvorfor nå |
 |---|---|---|
 | B5 | Spillnavn (og eventuelt valutanavn) | App-ID låses ved første opplasting |
-| B6 | Ja til opplastingsnøkkel som GitHub-hemmelighet | Nødvendig for signert AAB til lukket test |
+| B6 | Ja til opplastingsnøkkel som GitHub-hemmelighet | Nødvendig for signert AAB til intern test |
 | B7 | Tapt kjøp når både telefon og sikkerhetskopi er tapt: manuell kompensasjon eller ingen | Avgjør T6.10 og T6.11 |
 | B8b | Pris på reklamefjerning og antall lumen per frivillig reklame | Kan settes i config senere, men økonomisimuleringen trenger et utgangspunkt |
-| K1 | Kontotype i Play Console (personlig eller organisasjon, og opprettelsesdato) | Avgjør om kravet om 14 dagers test gjelder |
 | K2 | AdMob-konto | Ekte reklame-ID-er. Til da brukes Googles test-ID-er |
 | K3 | Ekte kontaktadresse (P9.3) | Personvernside og butikkside |
 
@@ -105,15 +96,15 @@ Du må selv søke i Play-butikken.
 |---|---|---|
 | H1 | App-ID, signering og AAB (etter B5 og B6) | 45 min |
 | H2 | Butikktekster på norsk og engelsk, og skjermbilder fra ekte bygg | 1,5 t |
-| H3 | Produkter i Play Console, intern test med ekte kjøp, lukket test i 14 dager | din tid, pluss 14 dager kalender |
+| H3 | Produkter i Play Console og intern test med ekte kjøp | din tid |
 
 ## Leveranser
 
 | Leveranse | Innhold | APK-er |
 |---|---|---|
 | 1 | Fase 5 (A1–A3) | 1 |
-| 2 | Fase 6, fase 7, navn og signering. **Den lukkede testen starter her** | 1 AAB og 1 APK fra samme commit |
-| 3 | Rettinger fra lukket test, utgivelseskandidat | 1 |
+| 2 | Fase 6, fase 7, navn og signering | 1 APK, og AAB til intern test fra samme commit |
+| 3 | Rettinger fra intern test, utgivelseskandidat og produksjon | 1 |
 
 ## Samlet anslag
 
@@ -127,12 +118,12 @@ Min arbeidstid: **ca. 20–25 timer** over leveranse 1–3, fordelt omtrent slik
 | G og H (navn og Play) | 4 timer |
 | CI, APK og rettinger | 2–3 timer |
 
-Kalendertid: bestemmes av den lukkede testen (14 dager) og av når du tar beslutningene i B.
+Kalendertid: bestemmes av arbeidet og av når du tar beslutningene i B. Det er ingen ventetid fra Play utover vanlig gjennomgang av appen.
 
 ## Effektivisering uten tap av kvalitet
 
 1. **Hurtigfil i CI.** Endringer som ikke rører brett, lagring eller betaling, kjører bare sjekker og APK-bygg, ca. 8 minutter. Full validering kjøres når slike filer endres, og alltid for utgivelseskandidaten. CI avgjør dette selv ut fra hvilke filer som er endret, ikke ut fra commit-meldingen. Da kan ingen hoppe over valideringen ved en feil.
 2. **Sjekk der feilen oppstår.** Nye brett valideres enkeltvis i det øyeblikket de lages. Lagrings- og betalingskode får enhetstest før noe annet kjøres. Det var dette som kostet tid i 5B.
 3. **Beslutninger samles.** Alt i B besvares i én runde, så arbeidet ikke stopper underveis.
-4. **Parallelle spor.** Navn og Play-oppsett går mens jeg koder fase 6–7. Den lukkede testen går mens leveranse 3 gjøres.
+4. **Parallelle spor.** Navn og Play-oppsett går mens jeg koder fase 6–7.
 5. **Ingen APK uten innhold du skal teste.** Fortsatt tre leveranser.
