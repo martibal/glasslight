@@ -15,7 +15,10 @@
     "dailyDate.spec.ts"
    ],
    "shard": "1/2",
-   "minutes": 7.5
+   "minutes": 5.4,
+   "also": [
+    "economySim.spec.ts"
+   ]
   },
   {
    "name": "daily-b",
@@ -29,10 +32,9 @@
    "name": "geometry",
    "files": [
     "geometry.spec.ts",
-    "economySim.spec.ts",
     "stability.spec.ts"
    ],
-   "minutes": 8.7
+   "minutes": 8.8
   },
   {
    "name": "boards",
