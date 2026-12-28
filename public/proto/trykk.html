@@ -52,7 +52,14 @@ canvas{width:100%;height:100%;display:block;touch-action:none}
   <button data-h='["double"]'>Dobbel</button>
   <button data-h='["shot",35,255]'>Dunk</button>
 </div>
-<div class="row"><a id="back" href="../" style="color:var(--sand);font-weight:600;padding:10px 0;display:none">Tilbake til spillet</a></div>
+<p style="margin-top:16px">Feilsøking:</p>
+<div class="row" id="diag">
+  <button data-d="web">Nettleser 300 ms</button>
+  <button data-d="touch">Telefon 300 ms, berøring</button>
+  <button data-d="media">Telefon 300 ms, medier</button>
+</div>
+<p id="last" style="font-size:13px;margin-top:8px"></p>
+<div class="row"><button id="back" style="display:none">Tilbake til spillet</button></div>
 <div class="meas">
   <div><b id="m1">–</b><span>fra berøring til lyset synes</span></div>
   <div><b id="m2">–</b><span>fra slipp til fullt lys</span></div>
@@ -76,10 +83,12 @@ const cells=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)cells.push({r,c,reg:MAP[r
 const at=(r,c)=>cells[r*N+c];
 const canVib=typeof navigator.vibrate==='function';
 let vibWorked=false;
-const NAT=window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform();
+const PH=(()=>{try{return window.parent!==window&&window.parent.GLHaptics}catch(e){return null}})();
+const NAT=!!(PH&&PH.native);
 const FALL={tick:8,click:18,heavy:30,double:[18,35,18]};
-function vib(p){if(!canVib)return;try{if(navigator.vibrate(p))vibWorked=true}catch(e){}}
-function hap(h){if(!h)return;const [kind,ms,amp]=h;if(NAT){try{window.Capacitor.nativePromise('GlasslightHaptics','play',{kind,ms:ms||20,amp:amp||255}).then(r=>{if(r&&r.ok)vibWorked=true}).catch(()=>vib(kind==='shot'?ms:FALL[kind]))}catch(e){vib(kind==='shot'?ms:FALL[kind])}}else vib(kind==='shot'?ms:FALL[kind])}
+let usage='touch',last='ingen ennå';
+function vib(p){if(!canVib){last='nettleseren har ikke vibrasjon';return}try{const ok=navigator.vibrate(p);last=ok?'nettleser: sendt':'nettleser: avvist';if(ok)vibWorked=true}catch(e){last='nettleser: feil'}}
+function hap(h){if(!h)return;const [kind,ms,amp]=h;if(NAT){PH.play({kind,ms:ms||20,amp:amp||255,usage}).then(r=>{last=r&&r.ok?'telefon: sendt ('+usage+')':'telefon: ingen vibrator';if(r&&r.ok)vibWorked=true}).catch(e=>{last='telefon: feil '+(e&&e.message||e);vib(kind==='shot'?ms:FALL[kind])})}else vib(kind==='shot'?ms:FALL[kind])}
 function beep(f,d,gain){if(!sound)return;try{actx=actx||new AudioContext();const t=actx.currentTime,o=actx.createOscillator(),v=actx.createGain();o.frequency.value=f;o.type='sine';v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(gain,t+.003);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(actx.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
 function invalid(cell){for(const o of cells){if(!o.lit||o===cell)continue;if(o.r===cell.r||o.c===cell.c||o.reg===cell.reg||(Math.abs(o.r-cell.r)<=1&&Math.abs(o.c-cell.c)<=1))return true}return false}
 const tabs=document.getElementById('tabs');
@@ -175,7 +184,9 @@ function frame(t){raf=0;const now=performance.now(),v=V[vi].id;let busy=false;g.
  document.getElementById('vib').textContent=canVib?(vibWorked?'Vibrasjon virker i denne visningen.':(NAT?'Vibrasjon er ikke bekreftet. Sjekk at vibrasjon er slått på i telefonens innstillinger.':'Vibrasjon er ikke bekreftet i denne visningen. I Claude-appen kan den være blokkert. Test-APK-en bruker telefonens egne vibrasjonseffekter.')):'Denne visningen støtter ikke vibrasjon. I spillet brukes telefonens egne vibrasjonseffekter.';
  if(busy)kick()}
 document.getElementById('haps').onclick=e=>{const b=e.target.closest('button');if(b)hap(JSON.parse(b.dataset.h))};
-if(NAT)document.getElementById('back').style.display='inline-block';
+const bk=document.getElementById('back');if(PH){bk.style.display='inline-block';bk.onclick=()=>{try{window.parent.GLCloseProto()}catch(e){}}}
+document.getElementById('diag').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.d;if(d==='web')vib(300);else{const u=usage;usage=d;hap(['shot',300,255]);usage=u}};
+setInterval(()=>{document.getElementById('last').textContent='Telefonens vibrasjon: '+(NAT?'tilgjengelig':'ikke tilgjengelig her')+'. Siste svar: '+last+'.'},300);
 setV(3);size();
 }
 </script>

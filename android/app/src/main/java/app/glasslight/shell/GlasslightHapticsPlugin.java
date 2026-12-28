@@ -2,6 +2,7 @@ package app.glasslight.shell;
 
 import android.content.Context;
 import android.os.Build;
+import android.os.VibrationAttributes;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.os.VibratorManager;
@@ -52,7 +53,15 @@ public class GlasslightHapticsPlugin extends Plugin {
             int a = v.hasAmplitudeControl() ? Math.max(1, Math.min(255, amp)) : VibrationEffect.DEFAULT_AMPLITUDE;
             e = VibrationEffect.createOneShot(Math.max(1, ms), a);
         }
-        v.vibrate(e);
+        // usage: "touch" (haptic feedback, follows the phone's touch-vibration setting), "media"
+        // (follows media vibration), or none. The drafts compare them on the owner's phone.
+        String usage = call.getString("usage", "touch");
+        if (Build.VERSION.SDK_INT >= 33 && !"none".equals(usage)) {
+            int u = "media".equals(usage) ? VibrationAttributes.USAGE_MEDIA : VibrationAttributes.USAGE_TOUCH;
+            v.vibrate(e, new VibrationAttributes.Builder().setUsage(u).build());
+        } else {
+            v.vibrate(e);
+        }
         call.resolve(info(true, v.hasAmplitudeControl()));
     }
 
