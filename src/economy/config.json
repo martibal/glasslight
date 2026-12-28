@@ -135,7 +135,8 @@
     },
     "rewarded": {
       "doublePerDay": 5,
-      "hintPerDay": 5
+      "hintPerDay": 5,
+      "masterLives": false
     }
   }
 }

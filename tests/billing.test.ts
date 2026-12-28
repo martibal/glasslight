@@ -139,6 +139,17 @@ describe('the purchase queue (T6.1, T6.3, T6.4)', () => {
     expect(play.calls).toEqual(['ack:tok']);
   });
 
+  it('a purchase booked under an older key is journaled under that key and never paid again', async () => {
+    for (const old of ['play:GPA.1234-5678', 'play:' + 'tok'.repeat(16)]) {
+      const l = memoryLedger(), j = memoryJournal();
+      l.booked.set(old, 3000);
+      expect(await processor(l, j, fakePlay())([purchase()])).toBe(0);
+      expect(j.entries.map((e) => e.key)).toEqual([old]);
+      expect((await recover(l, j)).length).toBe(0);
+      expect(l.booked.size).toBe(1);
+    }
+  });
+
   it('the journal books a purchase again when the save lost it, once', async () => {
     const j = memoryJournal();
     j.entries.push({ key: 'play:abc', sku: 'lumen_small', lumen: 1000, at: 1 });

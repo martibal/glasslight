@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ads, rules, type Provider } from '../src/ads/ads';
 
-const provider = (o: { consent?: boolean; load?: boolean; earn?: boolean } = {}) => {
+const provider = (o: { consent?: boolean; load?: boolean; earn?: boolean; consentAfter?: boolean } = {}) => {
   const calls: string[] = [];
   const p: Provider & { calls: string[] } = {
     calls,
@@ -14,13 +14,14 @@ const provider = (o: { consent?: boolean; load?: boolean; earn?: boolean } = {})
     },
     privacyOptions: async () => true,
     hasPrivacyOptions: () => false,
+    consent: async () => o.consentAfter ?? true,
   };
   return p;
 };
 
 describe('ads (B8)', () => {
   it('take their limits from the economy config', () => {
-    expect(rules()).toEqual({ enabled: true, first: 600, gap: 300, boards: 5, double: 5, hint: 5 });
+    expect(rules()).toEqual({ enabled: true, first: 600, gap: 300, boards: 5, double: 5, hint: 5, master: false });
   });
 
   it('request nothing before consent', async () => {
@@ -61,5 +62,20 @@ describe('ads (B8)', () => {
     await a.start();
     expect(a.available('inter')).toBe(false);
     expect(p.calls).not.toContain('load:inter');
+  });
+
+  it('stop at once when the player withdraws consent in the privacy choices', async () => {
+    const a = ads(provider({ consentAfter: false }), rules());
+    await a.start();
+    expect(a.available('double')).toBe(true);
+    expect(await a.privacyOptions()).toBe(false);
+    expect(a.available('double')).toBe(false);
+    expect(a.available('inter')).toBe(false);
+  });
+
+  it('give no extra lives in Mester at launch', async () => {
+    const a = ads(provider(), rules());
+    await a.start();
+    expect(a.available('master')).toBe(false);
   });
 });

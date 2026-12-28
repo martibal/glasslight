@@ -4,7 +4,6 @@
 
 import { App } from '@capacitor/app';
 import { Capacitor, registerPlugin, type PluginListenerHandle } from '@capacitor/core';
-import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
 import {
   ENTITLEMENTS,
   isEntitlement,
@@ -32,6 +31,8 @@ interface BillingPlugin {
   owned(): Promise<{ purchases: PlayPurchase[] }>;
   consume(o: { token: string }): Promise<void>;
   acknowledge(o: { token: string }): Promise<void>;
+  readJournal(): Promise<{ data: string }>;
+  writeJournal(o: { data: string }): Promise<void>;
   addListener(event: 'purchases', fn: (e: { purchases: PlayPurchase[] }) => void): Promise<PluginListenerHandle>;
 }
 
@@ -78,9 +79,8 @@ const ledger: Ledger = {
   },
 };
 
-// The journal: a file in the app's own storage on the phone, in localStorage in a browser test.
-const JOURNAL = 'billing/journal.json';
-const JOURNAL_NEXT = 'billing/journal.next.json';
+// The journal: a file in the app's own storage on the phone, written and synced to disk by the
+// native plugin (AtomicFile), in localStorage in a browser test.
 const JOURNAL_KEY = 'Glasslight.PlayJournal';
 const parse = (raw: string | null): JournalEntry[] => {
   try {
@@ -96,23 +96,14 @@ const journal: Journal = {
   async list() {
     if (entries) return entries;
     if (!native) return (entries = parse(localStorage.getItem(JOURNAL_KEY)));
-    const read = (path: string) =>
-      Filesystem.readFile({ path, directory: Directory.Data, encoding: Encoding.UTF8 })
-        .then((r) => String(r.data))
-        .catch(() => null);
-    const a = parse(await read(JOURNAL)), b = parse(await read(JOURNAL_NEXT));
-    return (entries = [...a, ...b.filter((x) => !a.some((y) => y.key === x.key))]);
+    return (entries = parse((await Billing.readJournal()).data));
   },
   async add(entry) {
     const list = [...(await journal.list()), entry];
     const raw = JSON.stringify(list);
     try {
       if (!native) localStorage.setItem(JOURNAL_KEY, raw);
-      else {
-        await Filesystem.writeFile({ path: JOURNAL_NEXT, data: raw, directory: Directory.Data, encoding: Encoding.UTF8, recursive: true });
-        await Filesystem.deleteFile({ path: JOURNAL, directory: Directory.Data }).catch(() => undefined);
-        await Filesystem.rename({ from: JOURNAL_NEXT, to: JOURNAL, directory: Directory.Data, toDirectory: Directory.Data });
-      }
+      else await Billing.writeJournal({ data: raw });
       entries = list;
       return true;
     } catch {

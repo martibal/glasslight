@@ -18,6 +18,11 @@ import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import android.util.AtomicFile;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -248,5 +253,47 @@ public class GlasslightBillingPlugin extends Plugin implements PurchasesUpdatedL
             if (result.getResponseCode() == BillingClient.BillingResponseCode.OK) call.resolve();
             else reject(call, result);
         }));
+    }
+
+    /**
+     * The purchase journal (T6.1): app storage, written with AtomicFile, which writes a new file,
+     * syncs it to disk (fsync) and only then replaces the old one. A write cut off by a crash or
+     * power loss leaves the previous journal intact. Resolves only when the data is on disk.
+     */
+    private AtomicFile journalFile() {
+        File dir = new File(getContext().getFilesDir(), "billing");
+        if (!dir.exists()) dir.mkdirs();
+        return new AtomicFile(new File(dir, "journal.json"));
+    }
+
+    @PluginMethod
+    public void readJournal(PluginCall call) {
+        JSObject ret = new JSObject();
+        try {
+            ret.put("data", new String(journalFile().readFully(), StandardCharsets.UTF_8));
+        } catch (IOException e) {
+            ret.put("data", "[]"); // no journal yet
+        }
+        call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void writeJournal(PluginCall call) {
+        String data = call.getString("data");
+        if (data == null) {
+            call.reject("data missing");
+            return;
+        }
+        AtomicFile f = journalFile();
+        FileOutputStream out = null;
+        try {
+            out = f.startWrite();
+            out.write(data.getBytes(StandardCharsets.UTF_8));
+            f.finishWrite(out); // flushes and fsyncs before the rename
+            call.resolve();
+        } catch (IOException e) {
+            if (out != null) f.failWrite(out);
+            call.reject("journal not written", "io");
+        }
     }
 }

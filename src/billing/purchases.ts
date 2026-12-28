@@ -109,6 +109,9 @@ export function processor(ledger: Ledger, journal: Journal, play: Play, onState:
       return 0;
     }
     onState(key, outcome === 'granted' ? 'credited' : 'paid');
+    // the journal holds the key the save actually booked, also when that is a key from before
+    // T6.2, so recover() never sees a journal entry missing from the save
+    const bookedKey = [key, ...olderKeys(p)].find((k) => ledger.has(k)) ?? key;
     const sku = p.products[0]!;
     const entitlement = isEntitlement(sku);
     // Kept products already acknowledged need nothing more from Play.
@@ -116,9 +119,10 @@ export function processor(ledger: Ledger, journal: Journal, play: Play, onState:
       onState(key, 'done');
       return 0;
     }
-    const known = (await journal.list().catch(() => [] as JournalEntry[])).some((j) => j.key === key);
+    const keys = [key, ...olderKeys(p)];
+    const known = (await journal.list().catch(() => [] as JournalEntry[])).some((j) => keys.includes(j.key));
     const lumen = entitlement ? 0 : (lumenFor(sku) ?? 0);
-    if (!known && !(await journal.add({ key, sku, lumen, at: Date.now() }).catch(() => false))) {
+    if (!known && !(await journal.add({ key: bookedKey, sku, lumen, at: Date.now() }).catch(() => false))) {
       // Not on disk: Play is not told, so it reports the purchase again next time.
       onState(key, 'retry');
       return outcome === 'granted' ? lumen : 0;

@@ -10,6 +10,7 @@ const fakeAds = () => {
     show: async (k: string) => (calls.push('show:' + k), true),
     privacyOptions: async () => true,
     hasPrivacyOptions: () => true,
+    consent: async () => true,
   };
 };
 const js = <T>(page: Page, code: string): Promise<T> => page.evaluate((c) => new Function(c)(), code) as Promise<T>;

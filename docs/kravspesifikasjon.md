@@ -323,6 +323,18 @@ Eier har organisasjonskonto i Play Console, så kravet om lukket test med 12 tes
 - T5.8: teknikkrekkefølgen er sjekket mot brettmålingene. Ingen teknikk står i veien for progresjon. Seks steder hopper over et nivå i rekkefølgen, men alle er løsbare med teknikker spilleren har møtt i andre familier.
 - T7.5: ingen synkrone forespørsler i bygget (verifisert).
 
+**Rettet etter gjennomgang 28.12.2026**
+- Et kjøp som er bokført under en nøkkel fra før T6.2, journalføres nå under samme nøkkel. Gjenopprettingen kan dermed aldri kreditere det på nytt.
+- Samtykke (UMP) avklares før AdMob startes. Trekker spilleren samtykket i personvernvalgene, tilbys ingen reklame lenger.
+- Kjøpsjournalen skrives av den native pluginen med AtomicFile. Den skriver en ny fil, synker den til disk (fsync) og bytter først da ut den gamle.
+
+**Produktbeslutninger 28.12.2026**
+- Reklamefjerning har foreløpig norsk pris 99 kr, som settes i Play Console.
+- Dobbel lumen mot reklame beholdes med dagens grenser.
+- Gratis hint mot reklame har samme medaljekonsekvens som et kjøpt hint, fordi det går gjennom samme hintfunksjon.
+- Ekstra liv mot reklame i Mesterprøve er slått av ved lansering (ads.rewarded.masterLives = false).
+- Manuell kompensasjon utsettes. Kontaktmuligheten beholdes.
+
 **Utsatt til versjon 1.1 eller senere**
 - T5.3 veiledende grenser (minste økning over tre kapitler, spredning) og de seks hoppene i T5.8.
 - T5.9 justering av økonomien. E1.3 beholdes til reelle spillerdata finnes.

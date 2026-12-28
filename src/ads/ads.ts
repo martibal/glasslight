@@ -19,11 +19,12 @@ export interface AdRules {
   boards: number;
   double: number;
   hint: number;
+  master: boolean;
 }
 
 interface AdsConfig {
   interstitial: { enabled: boolean; firstAfterSeconds: number; minSeconds: number; minBoards: number };
-  rewarded: { doublePerDay: number; hintPerDay: number };
+  rewarded: { doublePerDay: number; hintPerDay: number; masterLives: boolean };
 }
 
 export function rules(c: AdsConfig = (config as unknown as { ads: AdsConfig }).ads): AdRules {
@@ -34,6 +35,7 @@ export function rules(c: AdsConfig = (config as unknown as { ads: AdsConfig }).a
     boards: c.interstitial.minBoards,
     double: c.rewarded.doublePerDay,
     hint: c.rewarded.hintPerDay,
+    master: !!c.rewarded.masterLives,
   };
 }
 
@@ -45,6 +47,8 @@ export interface Provider {
   show(kind: 'reward' | 'inter'): Promise<boolean>;
   privacyOptions(): Promise<boolean>;
   hasPrivacyOptions(): boolean;
+  /** Whether ads may still be requested under the player's current choice. */
+  consent(): Promise<boolean>;
 }
 
 /** Ads as the game uses them. One show at a time; a reward is reported once per show. */
@@ -72,6 +76,7 @@ export function ads(p: Provider, r: AdRules) {
       if (shown === k) return true;
       if (!started || showing) return false;
       if (k === 'inter' && !r.enabled) return false;
+      if (k === 'master' && !r.master) return false;
       return ready[slot(k)];
     },
     async show(k: Kind): Promise<boolean> {
@@ -94,7 +99,18 @@ export function ads(p: Provider, r: AdRules) {
       }
       return ok;
     },
-    privacyOptions: () => p.privacyOptions().catch(() => false),
+    /** The player's changed choice applies at once: no ad is offered again without consent. */
+    async privacyOptions() {
+      await p.privacyOptions().catch(() => false);
+      const allowed = await p.consent().catch(() => false);
+      if (!allowed) {
+        started = false;
+        ready.reward = ready.inter = false;
+      } else if (!started) {
+        await this.start();
+      }
+      return allowed;
+    },
     hasPrivacyOptions: () => started && p.hasPrivacyOptions(),
   };
 }
@@ -105,10 +121,17 @@ async function admob(): Promise<Provider> {
   let privacy = false;
   return {
     async start() {
-      await AdMob.initialize({ initializeForTesting: id.testing });
-      // Consent first (UMP). The adult audience (B9) means no under-age tag.
+      // Consent first (UMP), before the Mobile Ads SDK is started, so it cannot load anything
+      // ahead of the player's choice. The adult audience (B9) means no under-age tag.
       let info = await AdMob.requestConsentInfo();
       if (info.status === AdmobConsentStatus.REQUIRED && info.isConsentFormAvailable) info = await AdMob.showConsentForm();
+      privacy = String(info.privacyOptionsRequirementStatus) === 'REQUIRED';
+      if (!info.canRequestAds) return false;
+      await AdMob.initialize({ initializeForTesting: id.testing });
+      return true;
+    },
+    async consent() {
+      const info = await AdMob.requestConsentInfo();
       privacy = String(info.privacyOptionsRequirementStatus) === 'REQUIRED';
       return info.canRequestAds;
     },
