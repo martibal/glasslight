@@ -26,7 +26,7 @@ export interface Governor {
 }
 
 /** The scheduler itself, with the browser's frame functions passed in (tested in isolation). */
-export function governor(native: Native, busy: () => boolean, clock: () => number): Governor {
+export function governor(native: Native, busy: () => boolean, clock: () => number, maxMs: () => number = () => MAX_INTERVAL_MS): Governor {
   let queue = new Map<number, FrameRequestCallback>();
   let next = 1;
   let pending = 0;
@@ -36,7 +36,7 @@ export function governor(native: Native, busy: () => boolean, clock: () => numbe
     pending = 0;
     if (!queue.size) return;
     const idle = clock() - lastInput > IDLE_AFTER_MS && !busy();
-    if (t - lastRun < (idle ? IDLE_INTERVAL_MS : MAX_INTERVAL_MS) - 1) {
+    if (t - lastRun < (idle ? Math.max(IDLE_INTERVAL_MS, maxMs()) : maxMs()) - 1) {
       pending = native.request(pump);
       return;
     }
@@ -88,7 +88,9 @@ export function startFrameGovernor(): void {
       return false;
     }
   };
-  const g = governor(native, busy, () => performance.now());
+  // the ceiling can be changed in the hidden measurement view (src/diag/power.ts)
+  const ceiling = () => (window as unknown as { GLPower?: { frameMs(): number } }).GLPower?.frameMs() ?? MAX_INTERVAL_MS;
+  const g = governor(native, busy, () => performance.now(), ceiling);
   w.requestAnimationFrame = (cb) => g.request(cb);
   // The game lowers its resolution when it draws fewer than 52 frames a second. Frames spaced out
   // on purpose must not count, or every rest reads as a slow phone (see optimize.mjs step 19).

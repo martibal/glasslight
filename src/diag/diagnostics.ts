@@ -15,6 +15,7 @@
 import './diagnostics.css';
 import { reportText, summarize, type Frame, type Segment, type SegmentSummary } from './stats';
 import { playTimeReport } from './playtime';
+import { powerView } from './power';
 
 declare const screen35: string | undefined;
 declare const boardKey: string | undefined;
@@ -226,7 +227,9 @@ export function report(): string {
   // the segment still running is shown too, so what was just played is never missing
   const live = state.current ? [{ ...summarize({ ...state.current, end: performance.now() }), label: state.current.label + t(' (pågår)', ' (running)') }] : [];
   // T5.10: measured play time goes in the same shared text
-  return reportText(head(), state.startMs, [...state.rows, ...live], en()) + '\n\n' + playTimeReport(en());
+  // the power profile and the battery session go with it
+  const power = (window as unknown as { GLPower?: { report(): string } }).GLPower?.report();
+  return reportText(head(), state.startMs, [...state.rows, ...live], en()) + '\n\n' + playTimeReport(en()) + (power ? '\n\n' + power : '');
 }
 
 function sheet(): void {
@@ -301,6 +304,8 @@ function sheet(): void {
   d.append(top, p, status, primary, share, pre, links);
   // vibration calibration (src/game/tactile.ts)
   const tac = (window as unknown as { GLTactile?: { tuner?: (tr: typeof t) => HTMLElement } }).GLTactile;
+  const pw = powerView(t);
+  if (pw) d.append(pw);
   if (tac?.tuner) d.append(tac.tuner(t));
   document.body.append(d);
   paint();

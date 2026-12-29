@@ -1470,7 +1470,8 @@ const HINT_MODELS32=(()=>{
 //     b) A completed side kept the game busy for good; now only through its 400 ms transition.
 //     c) The old sky (sky36) went on moving its layers and drawing its stars every frame behind
 //        the new atmosphere (glAtm11), which hides it; it now rests while the new one is shown.
-//     d) The new atmosphere draws 15 times a second during play (30 in the menus).
+//     d) The new atmosphere draws 15 times a second during play (30 in the menus), or as set in the
+//        hidden measurement view; its drawings are counted there.
 //     e) Rosette, honeycomb, Möbius and torus boards (their own renderer) draw only when something
 //        changes, and no longer turn by themselves during play (still on the result screen).
 {
@@ -1503,7 +1504,9 @@ function busy(F,now){if(F.won>0&&now-F.won<1500)return true;if(window.GLWave?.st
     ['function tick(now){raf=0;if(!animated||!ready||document.hidden||theme===4)return;', "function tick(now){raf=0;if(!animated||!ready||document.hidden||theme===4)return;if(container.classList.contains('glAtm11')){setTimeout(()=>{if(!raf&&animated)raf=requestAnimationFrame(tick);},500);return;}"],
   ], '063');
   const b = patch('109-glAtm11.js', [
-    ['if(!changed&&(!anim||now-lastDraw<33))return;', "if(!changed&&(!anim||now-lastDraw<(typeof screen35!=='undefined'&&screen35==='game'?66:33)))return;"],
+    // the interval can be set in the hidden measurement view (src/diag/power.ts): static, 15 or 30
+    ['if(!changed&&(!anim||now-lastDraw<33))return;', "if(!changed&&(!anim||now-lastDraw<(window.GLPower?window.GLPower.atmMs(typeof screen35!=='undefined'&&screen35==='game'):typeof screen35!=='undefined'&&screen35==='game'?66:33)))return;"],
+    ['R.draw(w,h,t/1000,st.theme);drawn=st.theme;', 'R.draw(w,h,t/1000,st.theme);window.glAtmDraws=(window.glAtmDraws||0)+1;drawn=st.theme;'],
   ], 'atmosphere');
   const c = patch('123-glGeo46.js', [
     ['if(now>V.idle)V.q.premultiply', "if(now>V.idle&&V.el.closest('dialog')?.classList.contains('gl47-open'))V.q.premultiply"],

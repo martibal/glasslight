@@ -113,3 +113,36 @@ html body dialog#glDiag .glDiag-row small {
   grid-column: 1 / -1;
   color: var(--gl-gold);
 }
+
+/* power: plain choices, the chosen one in gold */
+html body dialog#glDiag .glDiag-power {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+html body dialog#glDiag .glDiag-power h3 {
+  margin: 0;
+  font: 700 20px var(--glui-title, Nunito, system-ui, sans-serif);
+}
+html body dialog#glDiag .glDiag-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+html body dialog#glDiag .glDiag-choice button {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--gl-muted);
+  font: 500 16px var(--glui-body, Inter, system-ui, sans-serif);
+}
+html body dialog#glDiag .glDiag-choice button[aria-checked='true'] {
+  color: var(--gl-gold);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+html body dialog#glDiag .glDiag-power small {
+  color: var(--gl-muted);
+}
