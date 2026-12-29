@@ -8463,7 +8463,7 @@ function build(root,cs,k){
  const original=cs;cs=cs.filter(c=>!c.missing);
 const g=new jt();g.name='CP15 brikker';root.add(g);const GE=geos(),TX=texs();
  const rows=Math.max(...cs.map(c=>c.row))+1,cols=Math.max(...cs.map(c=>c.col))+1;
- const F={cp15:true,classic:true,lit:[],g,root,cs:original,curved,k,rows,cols,tiles:[],won:-1e9,solved:new Map(),full:false};if(window.GLWave&&!curved)GLWave.board(F);
+ const F={cp15:true,classic:true,lit:[],g,root,cs:original,curved,k,rows,cols,tiles:[],won:-1e9,solved:new Map(),full:false};if(window.GLWave)GLWave.board(F);
  // sockets (or the wooden lattice for washi) merged into one mesh
  const offs=cs.map(c=>c.anchor?[c.anchor.position.x,c.anchor.position.y,c.anchor.position.z+H-.04]:[c.x,c.y,H-.04]);
  if(curved){}else if(k==='washi'&&!masked){const wood=new Dt({color:0x5a3c22,roughness:.62,metalness:0,bumpMap:TX.fibre,bumpScale:.02});const xs=new Set(),ys=new Set();for(const [x,y] of offs){xs.add(Math.round((x-.5)*1000)/1000);xs.add(Math.round((x+.5)*1000)/1000);ys.add(Math.round((y-.5)*1000)/1000);ys.add(Math.round((y+.5)*1000)/1000);}

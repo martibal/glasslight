@@ -15,19 +15,33 @@ interface M4 {
   copy(m: M4): M4;
   invert(): M4;
   clone(): M4;
+  multiply(m: unknown): M4;
+  elements: number[];
 }
 interface Mesh {
   position: V3;
   rotation: V3;
 }
 interface Tile {
-  x: number;
-  y: number;
   col: { r: number; g: number; b: number };
-  me: Mesh;
+  me: Mesh & { matrixWorld: { elements: number[] }; updateMatrixWorld?(force?: boolean): void };
+  /** place and axes of the plate in board space, taken when a wave starts */
+  glF?: Frame;
+}
+type Vec = [number, number, number];
+interface Frame {
+  p: Vec;
+  ex: Vec;
+  ey: Vec;
+  ez: Vec;
+}
+interface Space {
+  matrixWorld: M4;
 }
 interface Board {
-  g: { matrixWorld: M4 };
+  g: { matrixWorld: M4; parent: unknown };
+  /** the board's root; the six faces of a cube are six boards, whose roots share one parent */
+  root: Space & { parent?: Space | null };
   tiles: Tile[];
   curved?: boolean;
 }
@@ -49,6 +63,25 @@ export function damp(f: number): number {
       return a0 + ((a1 - a0) * (f - f0)) / (f1 - f0);
     }
   return 0;
+}
+
+const dot = (a: Vec, b: Vec) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const sub = (a: Vec, b: Vec): Vec => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const len = (a: Vec) => Math.hypot(a[0], a[1], a[2]);
+const unit = (a: Vec): Vec => {
+  const l = len(a) || 1;
+  return [a[0] / l, a[1] / l, a[2] / l];
+};
+/** Distance over the surface: on the touched face a straight line, on a face beside it the
+ *  neighbour is unfolded flat across the shared edge, so the ring runs on over the edge. */
+export function surfaceDist(q: Vec, n1: Vec, o: Vec, n0: Vec): number {
+  const c = dot(n0, n1);
+  if (c > 0.5 || c < -0.5) return len(sub(q, o));
+  const S0 = dot(o, n0),
+    S1 = dot(q, n1),
+    t = dot(q, n0);
+  const u: Vec = [0, 1, 2].map((i) => q[i] - t * n0[i] - S1 * n1[i] + S0 * n0[i] + (S1 + S0 - t) * n1[i]) as Vec;
+  return len(sub(u, o));
 }
 
 export const SHAPE = { dur: 450, front: 1.4, trough: 0.6, impact: 1, optical: 0.55, colour: 1 };
@@ -81,10 +114,12 @@ export function heightAt(d: number, W: Wave): [number, number] {
   return [h, s];
 }
 
-const GLSL_HEAD = `uniform mat4 glWm;uniform vec4 glWo,glWb,glWc;varying vec3 glWP;
-// glWo: touch x, y and front radius in board units, on/off. glWb: width, strength, impact, optical tilt.
-// glWc: the lit plate's colour and its gain.
-float glWs(float d){float x=d-glWo.z,w=max(.05,glWb.x),tx=x+1.35*w,tw=.6*w;
+const GLSL_HEAD = `uniform mat4 glWm;uniform vec4 glWo,glWn,glWb,glWc;varying vec3 glWP,glWN;
+// In board units. glWo: touch point and front radius. glWn: the touched face's normal and plane.
+// glWb: width, strength, impact, optical tilt. glWc: the lit plate's colour and its gain.
+float glWg(vec3 q,vec3 n1){float c=dot(glWn.xyz,n1);if(abs(c)>.5)return length(q-glWo.xyz);
+ float t=dot(q,glWn.xyz),S1=dot(q,n1);vec3 u=q-t*glWn.xyz-S1*n1+glWn.w*glWn.xyz+(S1+glWn.w-t)*n1;return length(u-glWo.xyz);}
+float glWs(float d){float x=d-glWo.w,w=max(.05,glWb.x),tx=x+1.35*w,tw=.6*w;
  return glWb.y*(-2.*x/(w*w)*exp(-x*x/(w*w))+${SHAPE.trough.toFixed(2)}*2.*tx/(tw*tw)*exp(-tx*tx/(tw*tw)))+glWb.z*4.*d*exp(-d*d/.25);}
 `;
 
@@ -96,15 +131,17 @@ function frag(src: string): string {
   s = s.replace(
     '#include <normal_fragment_maps>',
     `#include <normal_fragment_maps>
- if(glWo.w>0.){vec2 glWv=glWP.xy-glWo.xy;float glWd=length(glWv);vec2 glWdir=glWv/max(glWd,1e-3);
-  vec3 glWg=(viewMatrix*glWm*vec4(glWdir*glWs(glWd),0.,0.)).xyz;normal=normalize(normal-glWb.w*glWg);}`,
+ if(glWb.y+glWb.z>0.){vec3 glWn1=normalize(glWN);float glWd=glWg(glWP,glWn1);
+  vec3 glWa=normalize(abs(glWn1.z)<.9?cross(glWn1,vec3(0.,0.,1.)):cross(glWn1,vec3(1.,0.,0.))),glWb2=cross(glWn1,glWa);
+  vec3 glWdir=(glWg(glWP+glWa*.02,glWn1)-glWd)/.02*glWa+(glWg(glWP+glWb2*.02,glWn1)-glWd)/.02*glWb2;
+  vec3 glWgr=(viewMatrix*glWm*vec4(glWdir*glWs(glWd),0.)).xyz;normal=normalize(normal-glWb.w*glWgr);}`,
   );
   // light carried through the glass: a thin line of the source colour on the crest, strongest
   // in the bevels and along the rim, a little less light in the trough behind it
   s = s.replace(
     'outgoingLight+=hot*focus*(',
-    `if(glWo.w>0.){float glWd=length(glWP.xy-glWo.xy),glWx=glWd-glWo.z,glWw=max(.05,glWb.x),glWn=.65*glWw;
-     float glWcr=exp(-glWx*glWx/(glWn*glWn)),glWl=exp(-pow((glWx-.45*glWn)/(.45*glWn),2.)),glWt=exp(-pow((glWx+1.35*glWw)/(.6*glWw),2.));
+    `if(glWb.y+glWb.z>0.){float glWd=glWg(glWP,normalize(glWN)),glWx=glWd-glWo.w,glWw=max(.05,glWb.x),glWk=.65*glWw;
+     float glWcr=exp(-glWx*glWx/(glWk*glWk)),glWl=exp(-pow((glWx-.45*glWk)/(.45*glWk),2.)),glWt=exp(-pow((glWx+1.35*glWw)/(.6*glWw),2.));
      outgoingLight*=1.-.12*glWt*glWb.y;
      outgoingLight+=glWc.rgb*glWc.w*glWb.y*(glWcr*(.16+.55*bevel+.45*rim)+.22*glWl);}
     outgoingLight+=hot*focus*(`,
@@ -113,8 +150,11 @@ function frag(src: string): string {
 }
 function vert(src: string): string {
   return (
-    'uniform mat4 glWi;varying vec3 glWP;\n' +
-    src.replace('#include <project_vertex>', '#include <project_vertex>\n glWP=(glWi*modelMatrix*vec4(transformed,1.)).xyz;')
+    'uniform mat4 glWi;varying vec3 glWP,glWN;\n' +
+    src.replace(
+      '#include <project_vertex>',
+      '#include <project_vertex>\n glWP=(glWi*modelMatrix*vec4(transformed,1.)).xyz;glWN=(glWi*modelMatrix*vec4(0.,0.,1.,0.)).xyz;',
+    )
   );
 }
 
@@ -124,49 +164,65 @@ export function startGlassWave(): void {
     glWm: { value: null as M4 | null },
     glWi: { value: null as M4 | null },
     glWo: { value: [0, 0, 0, 0] },
+    glWn: { value: [0, 0, 1, 0] },
     glWb: { value: [1, 0, 0, 0] },
     glWc: { value: [1, 1, 1, 1] },
   };
   const st = {
     lift: 10, // % of plate width; 0 = the game as it is today
     slow: 1,
-    pulse: null as null | { F: Board; x: number; y: number; at: number; col: Tile['col']; rEnd: number },
+    pulse: null as null | { root: Space; o: Vec; n0: Vec; at: number; col: Tile['col']; rEnd: number },
     W: null as Wave | null,
   };
   const PLATE = 0.9; // plate width in board units
+  // the space the wave runs in: the parent shared by all faces of a cube (the scene for a flat board)
+  const sp = (F: Board): Space => F.root.parent || F.root;
+  const boards = new Set<Board>();
+  // where a plate is in board space, and its own axes (z = out of its face), from its matrices
+  const frameOf = (F: Board, t: Tile): Frame => {
+    const m = sp(F).matrixWorld.clone().invert().multiply(t.me.matrixWorld).elements;
+    return { ex: unit([m[0], m[1], m[2]]), ey: unit([m[4], m[5], m[6]]), ez: unit([m[8], m[9], m[10]]), p: [m[12], m[13], m[14]] };
+  };
   const api = {
     U,
     st,
     frag,
     vert,
     board(F: Board) {
-      U.glWm.value = F.g.matrixWorld;
-      U.glWi.value = F.g.matrixWorld.clone();
+      boards.add(F);
+      U.glWm.value = sp(F).matrixWorld;
+      U.glWi.value = sp(F).matrixWorld.clone();
     },
     hit(F: Board, t: Tile, now: number) {
-      if (!st.lift || F.curved) return;
+      if (!st.lift) return;
+      // every board on the same root takes part: the six faces of a cube are six boards
+      const all = [...boards].filter((b) => (b.g.parent ? sp(b) === sp(F) : (boards.delete(b), false)));
+      for (const b of all) for (const o of b.tiles) o.glF = frameOf(b, o);
+      const f = t.glF!;
       let far = 0;
-      for (const o of F.tiles) far = Math.max(far, Math.hypot(o.x - t.x, o.y - t.y));
-      st.pulse = { F, x: t.x, y: t.y, at: now, col: t.col, rEnd: far + 0.6 };
+      for (const b of all) for (const o of b.tiles) far = Math.max(far, surfaceDist(o.glF!.p, o.glF!.ez, f.p, f.ez));
+      st.pulse = { root: sp(F), o: f.p, n0: f.ez, at: now, col: t.col, rEnd: far + 0.6 };
     },
     frame(F: Board, now: number, off: boolean) {
       const p = st.pulse;
-      st.W = null;
-      if (p && p.F === F && !off) {
-        st.W = waveAt((now - p.at) * st.slow, p.rEnd);
-        if (!st.W) st.pulse = null;
-      }
+      if (!p || p.root !== sp(F)) return;
+      st.W = off ? null : waveAt((now - p.at) * st.slow, p.rEnd);
+      if (!st.W) st.pulse = null;
       const W = st.W;
-      if (U.glWi.value && U.glWm.value) U.glWi.value.copy(U.glWm.value).invert();
-      if (!W || !p) {
-        U.glWo.value[3] = 0;
+      U.glWm.value = sp(F).matrixWorld;
+      if (!U.glWi.value) U.glWi.value = sp(F).matrixWorld.clone();
+      U.glWi.value.copy(sp(F).matrixWorld).invert();
+      if (!W) {
+        U.glWb.value = [1, 0, 0, 0];
         return;
       }
-      U.glWo.value = [p.x, p.y, W.R, 1];
+      U.glWo.value = [p.o[0], p.o[1], p.o[2], W.R];
+      U.glWn.value = [p.n0[0], p.n0[1], p.n0[2], dot(p.o, p.n0)];
       U.glWb.value = [W.w, W.a, W.imp, SHAPE.optical];
       U.glWc.value = [p.col.r, p.col.g, p.col.b, SHAPE.colour];
     },
-    // each plate rides the wave: lifted by the height at its centre and tilted along the slope
+    // each plate rides the wave: lifted out of its face by the height at its centre, and tilted
+    // along the slope, measured over the surface so it also works across the edges of a cube
     pose(F: Board, t: Tile, k: string) {
       // the legacy code sets these angles each frame for some styles; the rest start from zero
       if (k !== 'krystall') {
@@ -174,18 +230,18 @@ export function startGlassWave(): void {
         t.me.rotation.y = 0;
       }
       const W = st.W,
-        p = st.pulse;
-      if (!W || !p || p.F !== F) return;
+        p = st.pulse,
+        f = t.glF;
+      if (!W || !p || p.root !== sp(F) || !f) return;
       const H = (st.lift / 100) * PLATE,
-        dx = t.x - p.x,
-        dy = t.y - p.y,
-        d = Math.hypot(dx, dy);
+        e = 0.05;
+      const D = (q: Vec) => surfaceDist(q, f.ez, p.o, p.n0);
+      const d = D(f.p);
+      const at = (ax: Vec) => (D([f.p[0] + ax[0] * e, f.p[1] + ax[1] * e, f.p[2] + ax[2] * e]) - d) / e;
       const [h, s] = heightAt(d, W);
-      const gx = d > 1e-3 ? (s * dx) / d : 0,
-        gy = d > 1e-3 ? (s * dy) / d : 0;
       t.me.position.z += h * H;
-      t.me.rotation.x += gy * H;
-      t.me.rotation.y -= gx * H;
+      t.me.rotation.x += s * at(f.ey) * H;
+      t.me.rotation.y -= s * at(f.ex) * H;
     },
   };
   w.GLWave = api;

@@ -1388,7 +1388,7 @@ const HINT_MODELS32=(()=>{
   const edits = [
     [
       "const F={cp15:true,classic:true,lit:[],g,root,cs:original,curved,k,rows,cols,tiles:[],won:-1e9,solved:new Map(),full:false};",
-      "const F={cp15:true,classic:true,lit:[],g,root,cs:original,curved,k,rows,cols,tiles:[],won:-1e9,solved:new Map(),full:false};if(window.GLWave&&!curved)GLWave.board(F);",
+      "const F={cp15:true,classic:true,lit:[],g,root,cs:original,curved,k,rows,cols,tiles:[],won:-1e9,solved:new Map(),full:false};if(window.GLWave)GLWave.board(F);",
     ],
     ["m.customProgramCacheKey=()=>'glasslight18-'+k;", "const glW=window.GLWave;m.customProgramCacheKey=()=>'glasslight18-'+k+(glW?'w':'');"],
     ["sh.uniforms.gl18State=state;", "sh.uniforms.gl18State=state;if(glW)Object.assign(sh.uniforms,glW.U);"],
