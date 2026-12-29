@@ -84,7 +84,7 @@ export function surfaceDist(q: Vec, n1: Vec, o: Vec, n0: Vec): number {
   return len(sub(u, o));
 }
 
-export const SHAPE = { dur: 450, front: 1.4, trough: 0.6, impact: 1, optical: 0.55, colour: 1 };
+export const SHAPE = { dur: 450, front: 1.4, trough: 0.6, impact: 2, optical: 0.55, colour: 1 };
 
 export interface Wave {
   R: number;
@@ -98,7 +98,7 @@ export function waveAt(ms: number, rEnd: number): Wave | null {
   if (t > 1 || t < 0) return null;
   const R = rEnd * (1 - (1 - t) ** 1.8),
     f = R / rEnd;
-  return { R, w: SHAPE.front * Math.max(0.35, 1 - 0.6 * f), a: damp(f), imp: SHAPE.impact * Math.exp(-ms / 45) };
+  return { R, w: SHAPE.front * Math.max(0.35, 1 - 0.6 * f), a: damp(f) * Math.min(1, R / 0.5), imp: SHAPE.impact * Math.exp(-ms / 70) };
 }
 /** Height (1 = full crest) and its slope along the wave, at distance d from the touch. */
 export function heightAt(d: number, W: Wave): [number, number] {
@@ -131,21 +131,23 @@ function frag(src: string): string {
   s = s.replace(
     '#include <normal_fragment_maps>',
     `#include <normal_fragment_maps>
- if(glWb.y+glWb.z>0.){vec3 glWn1=normalize(glWN);float glWd=glWg(glWP,glWn1);
+ vec2 glWoff=vec2(0.);
+ if(glWb.y+glWb.z>0.){vec3 glWn1=normalize(glWN);vec3 glWn0=normal;float glWd=glWg(glWP,glWn1);
   vec3 glWa=normalize(abs(glWn1.z)<.9?cross(glWn1,vec3(0.,0.,1.)):cross(glWn1,vec3(1.,0.,0.))),glWb2=cross(glWn1,glWa);
   vec3 glWdir=(glWg(glWP+glWa*.02,glWn1)-glWd)/.02*glWa+(glWg(glWP+glWb2*.02,glWn1)-glWd)/.02*glWb2;
-  vec3 glWgr=(viewMatrix*glWm*vec4(glWdir*glWs(glWd),0.)).xyz;normal=normalize(normal-glWb.w*glWgr);}`,
+  vec3 glWgr=(viewMatrix*glWm*vec4(glWdir*glWs(glWd),0.)).xyz;normal=normalize(normal-glWb.w*glWgr);glWoff=(normal-glWn0).xy*.6;}`,
   );
   // light carried through the glass: a thin line of the source colour on the crest, strongest
   // in the bevels and along the rim, a little less light in the trough behind it
   s = s.replace(
     'outgoingLight+=hot*focus*(',
-    `if(glWb.y+glWb.z>0.){float glWd=glWg(glWP,normalize(glWN)),glWx=glWd-glWo.w,glWw=max(.05,glWb.x),glWk=.65*glWw;
-     float glWcr=exp(-glWx*glWx/(glWk*glWk)),glWl=exp(-pow((glWx-.45*glWk)/(.45*glWk),2.)),glWt=exp(-pow((glWx+1.35*glWw)/(.6*glWw),2.));
-     outgoingLight*=1.-.12*glWt*glWb.y;
-     outgoingLight+=glWc.rgb*glWc.w*glWb.y*(glWcr*(.16+.55*bevel+.45*rim)+.22*glWl);}
+    `if(glWb.y+glWb.z>0.){float glWd=glWg(glWP,normalize(glWN)),glWx=glWd-glWo.w,glWw=max(.05,glWb.x),glWk=.45*glWw;
+     float glWcr=exp(-glWx*glWx/(glWk*glWk)),glWl=exp(-pow((glWx-.45*glWk)/(.45*glWk),2.)),glWt=exp(-pow((glWx+1.0*glWw)/(.4*glWw),2.));
+     outgoingLight*=1.-.3*glWt*glWb.y;
+     outgoingLight+=glWc.rgb*glWc.w*(glWb.y*(glWcr*(.08+.35*bevel+.3*rim)+.5*glWl)+glWb.z*exp(-glWd*glWd/.1)*(.06+.2*bevel+.2*rim));}
     outgoingLight+=hot*focus*(`,
   );
+  s = s.replace('vec2 p=gl18P;', 'vec2 p=gl18P+glWoff;');
   return s;
 }
 function vert(src: string): string {
@@ -169,7 +171,7 @@ export function startGlassWave(): void {
     glWc: { value: [1, 1, 1, 1] },
   };
   const st = {
-    lift: 10, // % of plate width; 0 = the game as it is today
+    lift: 15, // % of plate width; 0 = the game as it is today
     slow: 1,
     pulse: null as null | { root: Space; o: Vec; n0: Vec; at: number; col: Tile['col']; rEnd: number },
     W: null as Wave | null,
@@ -263,7 +265,7 @@ function controls(st: { lift: number; slow: number }): void {
     };
     return b;
   };
-  const steps = [0, 10, 15];
+  const steps = [15, 0, 10];
   box.append(
     btn(
       () => (st.lift ? `Bølge ${st.lift} %` : 'Bølge av (i dag)'),
