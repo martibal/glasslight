@@ -4449,7 +4449,7 @@ function mesh(parent,g,m,x=0,y=0,z=0){let o=new Qe(g,m);o.position.set(x,y,z);pa
 var glP36HapticScope=0;
 function glP36TrustedHaptic(){const e=window.event;if(!e?.isTrusted||!['pointerdown','pointerup','click','keydown'].includes(e.type))return false;const t=e.target;return t===canvas||!!t?.closest?.('#p4open,#p4light,#p4mark,#s2center,#a5hintBuy,#guideMore32,#guideFocus32,#glMainCanvas');}
 function glP36HapticAction(trusted,fn){if(trusted)glP36HapticScope++;try{return fn();}finally{if(trusted)glP36HapticScope--;}}
-function haptic(ms){if(!s4Restoring&&!document.hidden&&(glP36HapticScope>0||glP36TrustedHaptic())&&$('#haptic').checked)try{navigator.vibrate?.(ms)}catch{}}
+function haptic(ms){if(!s4Restoring&&!document.hidden&&(glP36HapticScope>0||glP36TrustedHaptic())&&$('#haptic').checked)try{const glH=window.GLHaptics;if(glH&&glH.native)glH.play({kind:Array.isArray(ms)?'double':ms<=12?'tick':ms<=25?'click':'heavy'});else navigator.vibrate?.(ms)}catch{}}
 let glFxBus=null,glFxContext=null;
 function glEffectVolume(){return !$('#sound').checked?0:Math.max(0,Math.min(1,Number.isFinite(save35.effectVolume)?save35.effectVolume:.8));}
 function glEffectBus(a){if(glFxContext!==a){glFxContext=a;glFxBus=a.createGain();const hp=a.createBiquadFilter(),lp=a.createBiquadFilter(),lim=a.createDynamicsCompressor();hp.type='highpass';hp.frequency.value=150;hp.Q.value=.707;lp.type='lowpass';lp.frequency.value=9000;lp.Q.value=.707;lim.threshold.value=-9;lim.knee.value=8;lim.ratio.value=12;lim.attack.value=.003;lim.release.value=.12;glFxBus.connect(hp);hp.connect(lp);lp.connect(lim);lim.connect(a.destination);}glFxBus.gain.value=glEffectVolume();return glFxBus;}

@@ -1,9 +1,10 @@
-// Glass wave (press response, test build only). When a plate is lit, one wave runs out from it
+// Glass wave (press response, approved 29.12.2026 as production candidate). When a plate is lit, one wave runs out from it
 // through the game's own CP15 plates: each plate rides the wave a little (lift and tilt, so its
 // sides and bevels catch the light), and the glass itself bends the light per pixel, so the
 // reflections, the bevels and a thin line of the plate's colour move with the crest.
 // Height: 10 or 15 % of a plate's width at the crest, falling with distance by the damping table.
 // Hooks live in step 31 of scripts/legacy/optimize.mjs and do nothing unless window.GLWave exists.
+// The comparison buttons exist only in the test build (VITE_WAVE_TEST=1).
 // Rules, presses and medals are untouched: the light is still placed on release.
 
 interface V3 {
@@ -126,7 +127,8 @@ float glWs(float d){float x=d-glWo.w,w=max(.05,glWb.x),tx=x+1.35*w,tw=.6*w;
 /** Adds the wave to a CP15 plate shader (called from optics18 in the legacy code). */
 function frag(src: string): string {
   let s = GLSL_HEAD + src;
-  // the bent glass: the normal follows the slope of the wave, so lighting, the studio reflections
+  // the bent glass: the normal follows the slope of the wave (its tilt held below 0.45, so a
+  // steep impact can never turn the normal away from the eye and leave the glass black), so lighting, the studio reflections
   // and the plate's own highlight strips all move with the crest
   s = s.replace(
     '#include <normal_fragment_maps>',
@@ -135,14 +137,14 @@ function frag(src: string): string {
  if(glWb.y+glWb.z>0.){vec3 glWn1=normalize(glWN);vec3 glWn0=normal;float glWd=glWg(glWP,glWn1);
   vec3 glWa=normalize(abs(glWn1.z)<.9?cross(glWn1,vec3(0.,0.,1.)):cross(glWn1,vec3(1.,0.,0.))),glWb2=cross(glWn1,glWa);
   vec3 glWdir=(glWg(glWP+glWa*.02,glWn1)-glWd)/.02*glWa+(glWg(glWP+glWb2*.02,glWn1)-glWd)/.02*glWb2;
-  vec3 glWgr=(viewMatrix*glWm*vec4(glWdir*glWs(glWd),0.)).xyz;normal=normalize(normal-glWb.w*glWgr);glWoff=(normal-glWn0).xy*.6;}`,
+  vec3 glWgr=(viewMatrix*glWm*vec4(glWdir*glWs(glWd),0.)).xyz;vec3 glWt0=glWb.w*glWgr;float glWtl=length(glWt0);if(glWtl>.45)glWt0*=.45/glWtl;normal=normalize(normal-glWt0);glWoff=(normal-glWn0).xy*.6;}`,
   );
   // light carried through the glass: a thin line of the source colour on the crest, strongest
   // in the bevels and along the rim, a little less light in the trough behind it
   s = s.replace(
     'outgoingLight+=hot*focus*(',
     `if(glWb.y+glWb.z>0.){float glWd=glWg(glWP,normalize(glWN)),glWx=glWd-glWo.w,glWw=max(.05,glWb.x),glWk=.45*glWw;
-     float glWcr=exp(-glWx*glWx/(glWk*glWk)),glWl=exp(-pow((glWx-.45*glWk)/(.45*glWk),2.)),glWt=exp(-pow((glWx+1.0*glWw)/(.4*glWw),2.));
+     float glWcr=exp(-glWx*glWx/(glWk*glWk)),glWq=(glWx-.45*glWk)/(.45*glWk),glWr=(glWx+1.0*glWw)/(.4*glWw),glWl=exp(-glWq*glWq),glWt=exp(-glWr*glWr);
      outgoingLight*=1.-.3*glWt*glWb.y;
      outgoingLight+=glWc.rgb*glWc.w*(glWb.y*(glWcr*(.08+.35*bevel+.3*rim)+.5*glWl)+glWb.z*exp(-glWd*glWd/.1)*(.06+.2*bevel+.2*rim));}
     outgoingLight+=hot*focus*(`,
@@ -160,7 +162,7 @@ function vert(src: string): string {
   );
 }
 
-export function startGlassWave(): void {
+export function startGlassWave(test = false): void {
   const w = window as unknown as Record<string, unknown>;
   const U = {
     glWm: { value: null as M4 | null },
@@ -188,6 +190,7 @@ export function startGlassWave(): void {
   const api = {
     U,
     st,
+    boards,
     frag,
     vert,
     board(F: Board) {
@@ -241,13 +244,13 @@ export function startGlassWave(): void {
       const d = D(f.p);
       const at = (ax: Vec) => (D([f.p[0] + ax[0] * e, f.p[1] + ax[1] * e, f.p[2] + ax[2] * e]) - d) / e;
       const [h, s] = heightAt(d, W);
-      t.me.position.z += h * H;
+      t.me.position.z += Math.max(h * H, -0.02);
       t.me.rotation.x += s * at(f.ey) * H;
       t.me.rotation.y -= s * at(f.ex) * H;
     },
   };
   w.GLWave = api;
-  controls(st);
+  if (test) controls(st);
 }
 
 // Two quiet text buttons over the game screen, for comparing in the test build only.

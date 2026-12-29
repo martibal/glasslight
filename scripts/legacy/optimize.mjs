@@ -1415,6 +1415,23 @@ const HINT_MODELS32=(()=>{
   }
 }
 
+// 32. Vibration in the app: the game's haptic() went to navigator.vibrate, which the Android app
+//     does not carry out. With the native plugin present (window.GLHaptics.native) it now plays the
+//     phone's own effects: a tick for 10 ms, a click for the light (22 ms, the same frame as the
+//     glass wave), a firm one above that, a double for patterns. The setting and guards are unchanged.
+{
+  const f = join(root, 'public/legacy/js', '063.js');
+  let s = read(f);
+  const from = "$('#haptic').checked)try{navigator.vibrate?.(ms)}catch{}}";
+  const to = "$('#haptic').checked)try{const glH=window.GLHaptics;if(glH&&glH.native)glH.play({kind:Array.isArray(ms)?'double':ms<=12?'tick':ms<=25?'click':'heavy'});else navigator.vibrate?.(ms)}catch{}}";
+  if (!s.includes(to)) {
+    once(s, from, 'step 32');
+    s = s.replace(from, () => to);
+    writeFileSync(f, s);
+    console.log('vibration: the phone\'s own effects in the app');
+  }
+}
+
 // T4.8: fingerprints of everything this script produces. scripts/legacy/check.mjs (run in CI)
 // compares them, so a hand edit to a generated file, or a step that changed nothing it should
 // have, shows up as a failed check instead of a silent difference.
