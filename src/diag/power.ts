@@ -342,7 +342,9 @@ export function powerView(t: T): HTMLElement | null {
     paint();
     box.append(l, row);
   }
-  const live = document.createElement('pre');
+  // not a pre: the measurement report above is the view's one pre
+  const live = document.createElement('div');
+  live.className = 'glDiag-live';
   const start = document.createElement('button');
   start.type = 'button';
   start.className = 'gl-secondary';
