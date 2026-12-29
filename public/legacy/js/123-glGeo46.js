@@ -134,18 +134,29 @@ function tick(now){if(!V||!V.run)return;if(!V.canvas.isConnected){V.run=false;re
  const dt=V.last?Math.min(64,now-V.last):16;V.last=now;
  const s=V.s,b=V.b,ctx=V.ctx,A=api();if(!s||!b||!A){requestAnimationFrame(tick);return;}
  if(V.style!==styleKey())rebuild(b,ctx);
- if(V.L.spin){if(now>V.idle&&V.el.closest('dialog')?.classList.contains('gl47-open'))V.q.premultiply(new ti().setFromAxisAngle(new P(0,1,0),dt*.00006));V.root.quaternion.copy(V.q);}
+ const spin=!!V.L.spin&&now>V.idle&&!!V.el.closest('dialog')?.classList.contains('gl47-open');
+ if(V.L.spin){if(spin)V.q.premultiply(new ti().setFromAxisAngle(new P(0,1,0),dt*.00006));V.root.quaternion.copy(V.q);}
  else{V.root.rotation.order='YXZ';V.root.rotation.set(V.pitch,V.yaw,0);}
- const on=new Set(s.on),xs=new Set(s.x),bad=V.bad,badLeft=1600-(now-bad.at);
- const getS=c=>{const i=c.id,o=on.has(i);const blk=!o&&ctx.blocked(b,s.on,i);return {on:o,complete:false,cross:xs.has(i)||blk,inv:i===bad.id&&badLeft>0?Math.min(1,badLeft/300):0,dim:!o&&(xs.has(i)||ctx.blocked(b,s.on,i))?1:0,hold:V.press===i};};
+ const bad=V.bad,badLeft=1600-(now-bad.at);
  if(s.done&&!V.doneSeen){V.doneSeen=true;celebrate();}if(!s.done)V.doneSeen=false;
+ let g=1;try{g=GLR4Brightness.gain(glR4BrightnessValue()/100,false)}catch(e){}
+ // step 36: the board's place is read at most twice a second, not in every frame
+ if(!V.rect||now-V.rectAt>500){V.rect=V.el.getBoundingClientRect();V.rectAt=now;}const r=V.rect;
+ const sig=[V.q.x,V.q.y,V.q.z,V.q.w,V.pitch,V.yaw,V.zk,V.pan.x,V.pan.y,innerWidth,innerHeight,r.left,r.top,r.width,r.height,s.on.join(),s.x.join(),bad.id,V.press,!!s.done,g,V.style].join('|');
+ // nothing changed and nothing animates: no update, no camera, no drawing
+ if(sig===V.sig&&!spin&&!V.cel&&badLeft<=0&&!A.busy?.(V.F,now)){requestAnimationFrame(tick);return;}
+ V.sig=sig;
+ // which cells the lights block, worked out once per set of lights
+ const key=s.on.join();if(V.blkKey!==key||V.blkB!==b){V.blkKey=key;V.blkB=b;V.blk=new Map();}
+ const blocked=i=>{let v=V.blk.get(i);if(v===undefined){v=!!ctx.blocked(b,s.on,i);V.blk.set(i,v);}return v;};
+ const on=new Set(s.on),xs=new Set(s.x);
+ const getS=c=>{const i=c.id,o=on.has(i),blk=!o&&blocked(i);return {on:o,complete:false,cross:xs.has(i)||blk,inv:i===bad.id&&badLeft>0?Math.min(1,badLeft/300):0,dim:!o&&(xs.has(i)||blk)?1:0,hold:V.press===i};};
  try{A.update(V.F,now,dt,getS,!!s.done,false);}catch(e){console.warn('geo46',e);}
  V.glow.intensity=s.done?3:0;
  const pr=Math.min(devicePixelRatio,1.5),W=Math.round(innerWidth*pr),Hh=Math.round(innerHeight*pr);if(V.canvas.width!==W||V.canvas.height!==Hh){V.R.setSize(W,Hh,false);}
- {let g=1;try{g=GLR4Brightness.gain(glR4BrightnessValue()/100,false)}catch(e){}V.R.toneMappingExposure=1.15*g;}
+ V.R.toneMappingExposure=1.15*g;
  frameCam();
- const r=V.el.getBoundingClientRect(),sig=[V.q.x,V.q.y,V.q.z,V.q.w,V.pitch,V.yaw,V.zk,V.pan.x,V.pan.y,innerWidth,innerHeight,r.left,r.top,r.width,r.height,s.on.join(),s.x.join(),bad.id,badLeft>0,V.press,!!s.done,V.R.toneMappingExposure,V.style].join('|');
- if(sig!==V.sig||V.cel||A.busy?.(V.F,now)){V.sig=sig;if(V.comp)V.comp.render();else V.R.render(V.scene,V.cam);}
+ if(V.comp)V.comp.render();else V.R.render(V.scene,V.cam);
  requestAnimationFrame(tick);}
 function show(el,b,s,zoom,ctx){
  if(!api()||!window.WebGL2RenderingContext)return false;

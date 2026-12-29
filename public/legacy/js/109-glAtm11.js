@@ -147,7 +147,7 @@ function boot(){const box=document.getElementById('ambient36');if(!box||typeof s
  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();dead=true;box.classList.remove('glAtm11');});
  raf=requestAnimationFrame(loop);}
 function loop(now){raf=requestAnimationFrame(loop);const box=cv.parentElement;let st;try{st=sky36.state();}catch(e){return;}
- const on=!dead&&st.theme!==4&&!box.hidden;box.classList.toggle('glAtm11',on);if(!on){last=now;return;}
+ const on=!dead&&st.theme!==4&&!box.hidden;if(on&&document.querySelector('dialog[open] > canvas.sky38')){last=now;return;}box.classList.toggle('glAtm11',on);if(!on){last=now;return;}
  const anim=st.animated&&!document.hidden;const dt=last?Math.min(100,now-last):0;
  const w=Math.max(2,Math.round(innerWidth*SCALE())),h=Math.max(2,Math.round(innerHeight*SCALE()));
  const changed=drawn!==st.theme||w!==dw||h!==dh;

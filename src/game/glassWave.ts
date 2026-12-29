@@ -203,6 +203,15 @@ export function startGlassWave(test = false): void {
     W: null as Wave | null,
   };
   const PLATE = 0.9; // plate width in board units
+  // the wave ends: no board, no plate and no uniform keeps anything of it
+  const stop = () => {
+    st.pulse = null;
+    st.W = null;
+    U.glWb.value = [1, 0, 0, 0];
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop();
+  });
   // the space the wave runs in: the parent shared by all faces of a cube (the scene for a flat board)
   const sp = (F: Board): Space => F.root.parent || F.root;
   const boards = new Set<Board>();
@@ -218,9 +227,11 @@ export function startGlassWave(test = false): void {
     frag,
     vert,
     board(F: Board) {
-      // boards that left the scene are forgotten, so their plates can be freed
+      // boards that left the scene are forgotten, so their plates can be freed; a new board ends
+      // any wave of the one before
       for (const b of boards) if (!b.g.parent) boards.delete(b);
       boards.add(F);
+      stop();
       U.glWm.value = sp(F).matrixWorld;
       U.glWi.value = sp(F).matrixWorld.clone();
     },
@@ -234,11 +245,17 @@ export function startGlassWave(test = false): void {
       for (const b of all) for (const o of b.tiles) far = Math.max(far, surfaceDist(o.glF!.p, o.glF!.ez, f.p, f.ez));
       st.pulse = { root: sp(F), o: f.p, n0: f.ez, at: now, col: t.col, rEnd: far + 0.6 };
     },
+    /** true only while a wave runs on this board: an ended or stopped wave never keeps it drawing */
+    active(F: Board, now: number) {
+      const p = st.pulse;
+      return !!p && p.root === sp(F) && (now - p.at) * st.slow <= SHAPE.dur;
+    },
     frame(F: Board, now: number, off: boolean) {
       const p = st.pulse;
-      if (!p || p.root !== sp(F)) return;
-      st.W = off ? null : waveAt((now - p.at) * st.slow, p.rEnd);
-      if (!st.W) st.pulse = null;
+      if (p && (now - p.at) * st.slow > SHAPE.dur) stop();
+      if (!st.pulse || st.pulse.root !== sp(F)) return;
+      st.W = off ? null : waveAt((now - st.pulse.at) * st.slow, st.pulse.rEnd);
+      if (!st.W) stop();
       const W = st.W;
       U.glWm.value = sp(F).matrixWorld;
       if (!U.glWi.value) U.glWi.value = sp(F).matrixWorld.clone();
@@ -247,10 +264,11 @@ export function startGlassWave(test = false): void {
         U.glWb.value = [1, 0, 0, 0];
         return;
       }
-      U.glWo.value = [p.o[0], p.o[1], p.o[2], W.R];
-      U.glWn.value = [p.n0[0], p.n0[1], p.n0[2], dot(p.o, p.n0)];
+      const q = st.pulse!;
+      U.glWo.value = [q.o[0], q.o[1], q.o[2], W.R];
+      U.glWn.value = [q.n0[0], q.n0[1], q.n0[2], dot(q.o, q.n0)];
       U.glWb.value = [W.w, W.a, W.imp, SHAPE.optical];
-      U.glWc.value = [p.col.r, p.col.g, p.col.b, SHAPE.colour];
+      U.glWc.value = [q.col.r, q.col.g, q.col.b, SHAPE.colour];
     },
     // each plate rides the wave: lifted out of its face by the height at its centre, and tilted
     // along the slope, measured over the surface so it also works across the edges of a cube

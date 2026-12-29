@@ -103,6 +103,7 @@ export function startPower(): void {
     lastA = 0,
     lastT = performance.now();
   setInterval(() => {
+    if (document.hidden) return;
     const now = performance.now(),
       s = (now - lastT) / 1000,
       a = (w.glAtmDraws as number) || 0;
@@ -171,7 +172,9 @@ export function startPower(): void {
     if (b.temp != null) session.tempMax = Math.max(session.tempMax ?? -Infinity, b.temp);
     safeSet(SESSION, JSON.stringify(session));
   };
-  setInterval(() => void sample(), 20000);
+  setInterval(() => {
+    if (!document.hidden) void sample();
+  }, 20000);
 
   const api = {
     frameMs: () => 1000 / p.fps,

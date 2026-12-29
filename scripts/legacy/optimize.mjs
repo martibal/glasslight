@@ -1404,7 +1404,7 @@ const HINT_MODELS32=(()=>{
     ["else if(k==='knapp'||k==='sjo')t.me.rotation.x=.038*t.pd;", "else if(k==='knapp'||k==='sjo')t.me.rotation.x=.038*t.pd;if(window.GLWave)GLWave.pose(F,t,k);"],
   ];
   for (const [from, to] of edits) {
-    if (s.includes(to)) continue;
+    if (s.includes(to) && (to.includes(from) || !s.includes(from))) continue; // done (a copy of "to" elsewhere does not count while "from" is still there)
     once(s, from, 'step 31');
     s = s.replace(from, () => to);
     changed = true;
@@ -1453,7 +1453,7 @@ const HINT_MODELS32=(()=>{
     ],
   ];
   for (const [from, to] of edits) {
-    if (s.includes(to)) continue;
+    if (s.includes(to) && (to.includes(from) || !s.includes(from))) continue; // done (a copy of "to" elsewhere does not count while "from" is still there)
     once(s, from, 'step 33');
     s = s.replace(from, () => to);
     changed = true;
@@ -1480,7 +1480,7 @@ const HINT_MODELS32=(()=>{
     let s = read(f);
     let changed = false;
     for (const [from, to] of edits) {
-      if (s.includes(to)) continue;
+      if (s.includes(to) && (to.includes(from) || !s.includes(from))) continue; // done (a copy of "to" elsewhere does not count while "from" is still there)
       once(s, from, 'step 34 ' + label);
       s = s.replace(from, () => to);
       changed = true;
@@ -1490,7 +1490,7 @@ const HINT_MODELS32=(()=>{
   };
   const busy = `// step 34: true while any animation of a board's plates still runs; when none does, the frame
 // it gives is final and need not be drawn again
-function busy(F,now){if(F.won>0&&now-F.won<1500)return true;if(window.GLWave?.st?.W)return true;for(const r of F.solved.values())if(now-r.at<700)return true;
+function busy(F,now){if(F.won>0&&now-F.won<1500)return true;if(window.GLWave?.active?.(F,now))return true;for(const r of F.solved.values())if(now-r.at<700)return true;
  for(const t of F.tiles){if(t.lit?now-t.lAt<700:now-t.offAt<400)return true;if(now-(t.xAt??-1e9)<250||now-(t.xOff??-1e9)<250)return true;if(t.inv>.05||t.hold)return true;
   if(Math.abs(t.pd)>.01&&t.pd<.99)return true;if(Math.abs(t.blk-(t.st?.dim||0)*(F.won>0?0:1))>.01)return true;if(t.completeAt!=null&&now-t.completeAt<700)return true;
   if(t.rips?.some(r=>now-r.at<900))return true;if((t.c.winWave?.value?.[0]||0)>.001)return true;}return false;}
@@ -1500,15 +1500,18 @@ function busy(F,now){if(F.won>0&&now-F.won<1500)return true;if(window.GLWave?.st
     ['update(F,now,dt,getS,sides?sides[x.i]:!!finishLatched&&!!celebration,cel);', 'update(F,now,dt,getS,sides?sides[x.i]:!!finishLatched&&!!celebration,cel);if(cel||busy(F,now))frameBusy=true;'],
     ["  dirty=true;return saved;}\n catch(e){console.error('CP15 brikker'", "  if(frameBusy)dirty=true;return saved;}\n catch(e){console.error('CP15 brikker'"],
     ['window.glCP15={api:{build,update,dispose,styleNow}', busy + 'window.glCP15={api:{build,update,dispose,styleNow,busy}'],
-    ['||v.target&&!reduced);}));};', ');}));};'],
+    ['return v&&(now-v.at<(v.target?400:200)||v.target&&!reduced);}));};', 'return v&&now-v.at<(v.target?400:200);}));};'],
     ['function tick(now){raf=0;if(!animated||!ready||document.hidden||theme===4)return;', "function tick(now){raf=0;if(!animated||!ready||document.hidden||theme===4)return;if(container.classList.contains('glAtm11')){setTimeout(()=>{if(!raf&&animated)raf=requestAnimationFrame(tick);},500);return;}"],
   ], '063');
   const b = patch('109-glAtm11.js', [
     // the interval can be set in the hidden measurement view (src/diag/power.ts): static, 15 or 30
     ['if(!changed&&(!anim||now-lastDraw<33))return;', "if(!changed&&(!anim||now-lastDraw<(window.GLPower?window.GLPower.atmMs(typeof screen35!=='undefined'&&screen35==='game'):typeof screen35!=='undefined'&&screen35==='game'?66:33)))return;"],
+    // behind a full-screen game dialog with its own sky (geometry boards), this one is not seen
+    ["const on=!dead&&st.theme!==4&&!box.hidden;", "const on=!dead&&st.theme!==4&&!box.hidden;if(on&&document.querySelector('dialog[open] > canvas.sky38')){last=now;return;}"],
     ['R.draw(w,h,t/1000,st.theme);drawn=st.theme;', 'R.draw(w,h,t/1000,st.theme);window.glAtmDraws=(window.glAtmDraws||0)+1;drawn=st.theme;'],
   ], 'atmosphere');
-  const c = patch('123-glGeo46.js', [
+  // step 36 later rewrites this whole frame function; once it has, these two edits are behind it
+  const c = read(join(root, 'public/legacy/js', '123-glGeo46.js')).includes('// step 36:') ? false : patch('123-glGeo46.js', [
     ['if(now>V.idle)V.q.premultiply', "if(now>V.idle&&V.el.closest('dialog')?.classList.contains('gl47-open'))V.q.premultiply"],
     [
       'frameCam();\n if(V.comp)V.comp.render();else V.R.render(V.scene,V.cam);\n requestAnimationFrame(tick);}',
@@ -1532,6 +1535,31 @@ function busy(F,now){if(F.won>0&&now-F.won<1500)return true;if(window.GLWave?.st
     writeFileSync(f, s);
     console.log('inner core: out of the scene');
   }
+}
+
+// 36. Power, the last round (approved 29.12.2026). Geometry boards (rosette, honeycomb, Möbius,
+//     torus) skip the whole frame when nothing changed: no plate update, no camera, no drawing; the
+//     cells the lights block are worked out once per set of lights, and the board's place on screen
+//     is read at most twice a second. Their own sky (sky38, also in the Atelier previews) draws at
+//     the play rate of the atmosphere (15 a second, or as set in the hidden measurement view), and
+//     its completion sequence at 30 as before.
+{
+  const patch = (name, edits, label) => {
+    const f = join(root, 'public/legacy/js', name);
+    let s = read(f);
+    let changed = false;
+    for (const [from, to] of edits) {
+      if (s.includes(to) && (to.includes(from) || !s.includes(from))) continue; // done (a copy of "to" elsewhere does not count while "from" is still there)
+      once(s, from, 'step 36 ' + label);
+      s = s.replace(from, () => to);
+      changed = true;
+    }
+    if (changed) writeFileSync(f, s);
+    return changed;
+  };
+  const a = patch('123-glGeo46.js', [["function tick(now){if(!V||!V.run)return;if(!V.canvas.isConnected){V.run=false;return;}\n const dt=V.last?Math.min(64,now-V.last):16;V.last=now;\n const s=V.s,b=V.b,ctx=V.ctx,A=api();if(!s||!b||!A){requestAnimationFrame(tick);return;}\n if(V.style!==styleKey())rebuild(b,ctx);\n if(V.L.spin){if(now>V.idle&&V.el.closest('dialog')?.classList.contains('gl47-open'))V.q.premultiply(new ti().setFromAxisAngle(new P(0,1,0),dt*.00006));V.root.quaternion.copy(V.q);}\n else{V.root.rotation.order='YXZ';V.root.rotation.set(V.pitch,V.yaw,0);}\n const on=new Set(s.on),xs=new Set(s.x),bad=V.bad,badLeft=1600-(now-bad.at);\n const getS=c=>{const i=c.id,o=on.has(i);const blk=!o&&ctx.blocked(b,s.on,i);return {on:o,complete:false,cross:xs.has(i)||blk,inv:i===bad.id&&badLeft>0?Math.min(1,badLeft/300):0,dim:!o&&(xs.has(i)||ctx.blocked(b,s.on,i))?1:0,hold:V.press===i};};\n if(s.done&&!V.doneSeen){V.doneSeen=true;celebrate();}if(!s.done)V.doneSeen=false;\n try{A.update(V.F,now,dt,getS,!!s.done,false);}catch(e){console.warn('geo46',e);}\n V.glow.intensity=s.done?3:0;\n const pr=Math.min(devicePixelRatio,1.5),W=Math.round(innerWidth*pr),Hh=Math.round(innerHeight*pr);if(V.canvas.width!==W||V.canvas.height!==Hh){V.R.setSize(W,Hh,false);}\n {let g=1;try{g=GLR4Brightness.gain(glR4BrightnessValue()/100,false)}catch(e){}V.R.toneMappingExposure=1.15*g;}\n frameCam();\n const r=V.el.getBoundingClientRect(),sig=[V.q.x,V.q.y,V.q.z,V.q.w,V.pitch,V.yaw,V.zk,V.pan.x,V.pan.y,innerWidth,innerHeight,r.left,r.top,r.width,r.height,s.on.join(),s.x.join(),bad.id,badLeft>0,V.press,!!s.done,V.R.toneMappingExposure,V.style].join('|');\n if(sig!==V.sig||V.cel||A.busy?.(V.F,now)){V.sig=sig;if(V.comp)V.comp.render();else V.R.render(V.scene,V.cam);}\n requestAnimationFrame(tick);}", "function tick(now){if(!V||!V.run)return;if(!V.canvas.isConnected){V.run=false;return;}\n const dt=V.last?Math.min(64,now-V.last):16;V.last=now;\n const s=V.s,b=V.b,ctx=V.ctx,A=api();if(!s||!b||!A){requestAnimationFrame(tick);return;}\n if(V.style!==styleKey())rebuild(b,ctx);\n const spin=!!V.L.spin&&now>V.idle&&!!V.el.closest('dialog')?.classList.contains('gl47-open');\n if(V.L.spin){if(spin)V.q.premultiply(new ti().setFromAxisAngle(new P(0,1,0),dt*.00006));V.root.quaternion.copy(V.q);}\n else{V.root.rotation.order='YXZ';V.root.rotation.set(V.pitch,V.yaw,0);}\n const bad=V.bad,badLeft=1600-(now-bad.at);\n if(s.done&&!V.doneSeen){V.doneSeen=true;celebrate();}if(!s.done)V.doneSeen=false;\n let g=1;try{g=GLR4Brightness.gain(glR4BrightnessValue()/100,false)}catch(e){}\n // step 36: the board's place is read at most twice a second, not in every frame\n if(!V.rect||now-V.rectAt>500){V.rect=V.el.getBoundingClientRect();V.rectAt=now;}const r=V.rect;\n const sig=[V.q.x,V.q.y,V.q.z,V.q.w,V.pitch,V.yaw,V.zk,V.pan.x,V.pan.y,innerWidth,innerHeight,r.left,r.top,r.width,r.height,s.on.join(),s.x.join(),bad.id,V.press,!!s.done,g,V.style].join('|');\n // nothing changed and nothing animates: no update, no camera, no drawing\n if(sig===V.sig&&!spin&&!V.cel&&badLeft<=0&&!A.busy?.(V.F,now)){requestAnimationFrame(tick);return;}\n V.sig=sig;\n // which cells the lights block, worked out once per set of lights\n const key=s.on.join();if(V.blkKey!==key||V.blkB!==b){V.blkKey=key;V.blkB=b;V.blk=new Map();}\n const blocked=i=>{let v=V.blk.get(i);if(v===undefined){v=!!ctx.blocked(b,s.on,i);V.blk.set(i,v);}return v;};\n const on=new Set(s.on),xs=new Set(s.x);\n const getS=c=>{const i=c.id,o=on.has(i),blk=!o&&blocked(i);return {on:o,complete:false,cross:xs.has(i)||blk,inv:i===bad.id&&badLeft>0?Math.min(1,badLeft/300):0,dim:!o&&(xs.has(i)||blk)?1:0,hold:V.press===i};};\n try{A.update(V.F,now,dt,getS,!!s.done,false);}catch(e){console.warn('geo46',e);}\n V.glow.intensity=s.done?3:0;\n const pr=Math.min(devicePixelRatio,1.5),W=Math.round(innerWidth*pr),Hh=Math.round(innerHeight*pr);if(V.canvas.width!==W||V.canvas.height!==Hh){V.R.setSize(W,Hh,false);}\n V.R.toneMappingExposure=1.15*g;\n frameCam();\n if(V.comp)V.comp.render();else V.R.render(V.scene,V.cam);\n requestAnimationFrame(tick);}"]], 'geometry');
+  const b = patch('117.js', [[" if(document.hidden||now-stamp<33)return\n", " if(document.hidden||now-stamp<(run?33:window.GLPower?window.GLPower.atmMs(true):66))return\n"]], 'sky38');
+  if (a || b) console.log('power: geometry boards rest when nothing changes, their sky at the play rate');
 }
 
 // T4.8: fingerprints of everything this script produces. scripts/legacy/check.mjs (run in CI)

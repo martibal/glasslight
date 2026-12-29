@@ -7966,7 +7966,7 @@ float glDCore=exp(-dot(gl10P,gl10P)*100.0);`);
 
  // The existing renderer already has a single wave channel for both physical and custom tile materials.
  updateSideWaves=function(now){glDUpdateWaves(now);};
- const glDLogicBusyBase=gl30LogicBusy;gl30LogicBusy=function(now){return glDLogicBusyBase(now)||glDRewardOwner===(lantern||root)&&(glDRegions.length>0||glDSides.size>0)||!!(glDHasSides()&&screen35==='game'&&lantern.faces.some(f=>{const v=f.glDTransition;return v&&(now-v.at<(v.target?400:200)||v.target&&!reduced);}));};
+ const glDLogicBusyBase=gl30LogicBusy;gl30LogicBusy=function(now){return glDLogicBusyBase(now)||glDRewardOwner===(lantern||root)&&(glDRegions.length>0||glDSides.size>0)||!!(glDHasSides()&&screen35==='game'&&lantern.faces.some(f=>{const v=f.glDTransition;return v&&now-v.at<(v.target?400:200);}));};
  const glDFrameBase=s4SyncFaceFrames;s4SyncFaceFrames=function(now){glDSyncFrames(now);return glDFrameBase(now);};
  const glD7RenderBase=s4Render;s4Render=function(now){try{return glD7RenderBase(now);}finally{for(const [m,z] of glD7Popped){m.position.z=z;m.updateMatrixWorld(true);}glD7Popped.length=0;}};
  const glDCategoryBase=gl20Category;gl20Category=function(kind,id,context){return kind==='sector56'?glDRegionAudio(id,context):glDCategoryBase(kind,id,context);};
@@ -8627,7 +8627,7 @@ glR8ClassicPreview=function(p){for(const f of p.faces)gl8DisposeFace(f);p.faces=
 const basePrevTick=gl8PreviewTick;gl8PreviewTick=function(p,now){if(gl8Preview===p&&p.faces)for(let i=0;i<p.faces.length;i++){const f=p.faces[i];if(f?.cp15){f.faceNo=i;update(f,now,16,prevState(i),false,false);}}return basePrevTick(p,now);};
 // step 34: true while any animation of a board's plates still runs; when none does, the frame
 // it gives is final and need not be drawn again
-function busy(F,now){if(F.won>0&&now-F.won<1500)return true;if(window.GLWave?.st?.W)return true;for(const r of F.solved.values())if(now-r.at<700)return true;
+function busy(F,now){if(F.won>0&&now-F.won<1500)return true;if(window.GLWave?.active?.(F,now))return true;for(const r of F.solved.values())if(now-r.at<700)return true;
  for(const t of F.tiles){if(t.lit?now-t.lAt<700:now-t.offAt<400)return true;if(now-(t.xAt??-1e9)<250||now-(t.xOff??-1e9)<250)return true;if(t.inv>.05||t.hold)return true;
   if(Math.abs(t.pd)>.01&&t.pd<.99)return true;if(Math.abs(t.blk-(t.st?.dim||0)*(F.won>0?0:1))>.01)return true;if(t.completeAt!=null&&now-t.completeAt<700)return true;
   if(t.rips?.some(r=>now-r.at<900))return true;if((t.c.winWave?.value?.[0]||0)>.001)return true;}return false;}

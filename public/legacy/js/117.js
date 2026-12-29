@@ -4244,7 +4244,7 @@ function background38(d){
  }
  function tick(now){
  frame=requestAnimationFrame(tick)
- if(document.hidden||now-stamp<33)return
+ if(document.hidden||now-stamp<(run?33:window.GLPower?window.GLPower.atmMs(true):66))return
  let age=run?(now-run.start)/1000:0
  if(run&&age>(quiet?.55:3.7))reset()
  if(!gl||!run&&!dirty&&(!motion38||theme38===4))return

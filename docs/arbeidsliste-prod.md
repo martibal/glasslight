@@ -99,13 +99,21 @@ Kontrolleres i Android-appen på S24:
 - [ ] Kalibrering i den skjulte målevisningen (langt trykk på versjonslinjen under Profil, Om og kontakt): rytme og styrke per profil, «Prøv», lagres på telefonen
 - [ ] Hele testsuiten er grønn i CI
 
-#### F8. Strøm og varme (rettet 29.12.2026, steg 34, venter på A/B-måling)
+#### F8. Strøm og varme (ferdig 29.12.2026, steg 34–36)
 
-Målevisningen har nå «Strøm og ytelse»: høyeste bildefrekvens (30/60/120), høyeste interne oppløsning (auto/1,0/1,25/1,5/2,0), atmosfære under spilling (stille/15/30), glassbølge på/av, og en måleøkt med batteri og temperatur fra Android og faktisk tegnede bilder per sekund for brett og atmosfære.
+Faste produksjonsverdier: høyst 60 bilder/s, 0 nye bilder av et stillestående brett, atmosfære høyst 15 bilder/s under spilling og 30 i menyer, ingen selvrotasjon under spilling, dagens automatiske oppløsning, glassbølge 75 % / 350 ms, alle fem vibrasjonsprofiler. Målevisningen kan fortsatt endre dem på telefonen.
 
-- [ ] A/B på S24 mot forrige test-APK: 5 min uendret brett, 15 min normal spilling, samme lysstyrke, brettfamilie og starttemperatur
-- [ ] Ny APK med oppløsning 1,5: synlig forskjell i skarphet?
-- [ ] Velg produksjonsprofil (standard nå: 60 / auto / 15)
+Verifisert automatisk i `tests/browser/power.spec.ts`, med alle WebGL-tegnekall talt per lerret (brett, atmosfære, geometrimotoren og dens himmel):
+
+- [x] Stillestående brett tegnes ikke på nytt, i alle brettfamilier, og rosett og torus
+- [x] Et trykk tegner til animasjonene er ferdige, og så hviler brettet
+- [x] En avbrutt glassbølge (nytt brett midt i bølgen) etterlater ingenting som kjører
+- [x] En fullført side holder ikke brettet aktivt etter overgangen
+- [x] Brettbytter samler ikke opp geometri, teksturer eller bildeløkker
+- [x] Ingenting tegnes når appen er skjult, og et trykk tegner igjen etterpå
+- [x] Atmosfæren bak geometribrettene hviler; deres egen himmel høyst 15 bilder/s
+
+Utenfor omfang (vedtatt): temperatur- og batterimåling som krav, temperaturstyrt kvalitet, manuelle A/B-tester, ombygging av platesystemet.
 
 ### G. Fase 8 navn (parallelt med C–F)
 
