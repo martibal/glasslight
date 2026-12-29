@@ -1,16 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { damp, heightAt, surfaceDist, waveAt } from '../src/game/glassWave';
+import { damp, heightAt, readTune, SHAPE, surfaceDist, waveAt } from '../src/game/glassWave';
 
 describe('glass wave', () => {
   it('follows the approved damping table', () => {
     expect([0, 0.25, 0.5, 0.75, 1].map(damp)).toEqual([1, 0.85, 0.6, 0.3, 0]);
   });
-  it('lasts 450 ms and reaches the far side', () => {
-    expect(waveAt(451, 5)).toBeNull();
-    expect(waveAt(450, 5)!.R).toBeCloseTo(5);
+  it('lasts 350 ms by default and reaches the far side', () => {
+    expect(SHAPE.dur).toBe(350);
+    expect(waveAt(351, 5)).toBeNull();
+    expect(waveAt(350, 5)!.R).toBeCloseTo(5);
+  });
+  it('keeps only the offered strengths and lengths', () => {
+    expect(readTune(null)).toEqual({ strength: 0.75, dur: 350 });
+    expect(readTune('{"strength":2,"dur":300}')).toEqual({ strength: 0.75, dur: 300 });
   });
   it('carries the height on the moving crest, not at the touch', () => {
-    const W = waveAt(150, 5)!;
+    const W = waveAt(120, 5)!;
     const [crest] = heightAt(W.R, W);
     const [centre] = heightAt(0, W);
     expect(crest).toBeGreaterThan(0.4);

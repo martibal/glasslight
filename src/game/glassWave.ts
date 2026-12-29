@@ -85,7 +85,30 @@ export function surfaceDist(q: Vec, n1: Vec, o: Vec, n0: Vec): number {
   return len(sub(u, o));
 }
 
-export const SHAPE = { dur: 450, front: 1.4, trough: 0.6, impact: 2, optical: 0.55, colour: 1 };
+export const SHAPE = { dur: 350, front: 1.4, trough: 0.6, impact: 2, optical: 0.55 * 0.75, colour: 0.75 };
+
+// Strength and length, set by the owner on the phone (29.12.2026: milder and shorter than the
+// approved 15 % / 450 ms, so 75 % of it for 350 ms), and adjustable in the hidden measurement view.
+// Strength scales the lift (15 % of a plate at full), the bending of the light and the colour.
+export const WAVE_DEFAULT = { strength: 0.75, dur: 350 };
+const TUNE = 'Glasslight.WaveTune';
+export function readTune(raw: string | null): { strength: number; dur: number } {
+  const t = { ...WAVE_DEFAULT };
+  try {
+    const v = JSON.parse(raw || '{}') as Partial<typeof t>;
+    if ([0.5, 0.75, 1].includes(v.strength as number)) t.strength = v.strength!;
+    if ([300, 350, 450].includes(v.dur as number)) t.dur = v.dur!;
+  } catch {
+    /* defaults */
+  }
+  return t;
+}
+function applyTune(t: { strength: number; dur: number }, st: { lift: number }): void {
+  SHAPE.dur = t.dur;
+  SHAPE.optical = 0.55 * t.strength;
+  SHAPE.colour = t.strength;
+  st.lift = 15 * t.strength;
+}
 
 export interface Wave {
   R: number;
@@ -99,7 +122,7 @@ export function waveAt(ms: number, rEnd: number): Wave | null {
   if (t > 1 || t < 0) return null;
   const R = rEnd * (1 - (1 - t) ** 1.8),
     f = R / rEnd;
-  return { R, w: SHAPE.front * Math.max(0.35, 1 - 0.6 * f), a: damp(f) * Math.min(1, R / 0.5), imp: SHAPE.impact * Math.exp(-ms / 70) };
+  return { R, w: SHAPE.front * Math.max(0.35, 1 - 0.6 * f), a: damp(f) * Math.min(1, R / 0.5), imp: SHAPE.impact * Math.exp(-ms / ((70 * SHAPE.dur) / 450)) }; // the impact shortens with the wave
 }
 /** Height (1 = full crest) and its slope along the wave, at distance d from the touch. */
 export function heightAt(d: number, W: Wave): [number, number] {
@@ -173,7 +196,7 @@ export function startGlassWave(test = false): void {
     glWc: { value: [1, 1, 1, 1] },
   };
   const st = {
-    lift: 15, // % of plate width; 0 = the game as it is today
+    lift: 15 * WAVE_DEFAULT.strength, // % of plate width at the crest; 0 = the game as it is today
     on: readOn(), // the player's own switch in Settings
     slow: 1,
     pulse: null as null | { root: Space; o: Vec; n0: Vec; at: number; col: Tile['col']; rEnd: number },
@@ -252,6 +275,20 @@ export function startGlassWave(test = false): void {
       t.me.rotation.y -= s * at(f.ex) * H;
     },
   };
+  let tune = readTune(safeRead(TUNE));
+  applyTune(tune, st);
+  Object.assign(api, {
+    tune: () => ({ ...tune }),
+    setTune(next: Partial<typeof tune>) {
+      tune = readTune(JSON.stringify({ ...tune, ...next }));
+      applyTune(tune, st);
+      try {
+        localStorage.setItem(TUNE, JSON.stringify(tune));
+      } catch {
+        /* this session only */
+      }
+    },
+  });
   w.GLWave = api;
   if (test) controls(st);
   settingsSwitch(st);
@@ -272,7 +309,7 @@ function controls(st: { lift: number; slow: number }): void {
     };
     return b;
   };
-  const steps = [15, 0, 10];
+  const steps = [st.lift, 0, 15];
   box.append(
     btn(
       () => (st.lift ? `Bølge ${st.lift} %` : 'Bølge av (i dag)'),
@@ -347,4 +384,12 @@ function settingsSwitch(st: { on: boolean; pulse: unknown }): void {
     vib.after(row);
   };
   new MutationObserver(add).observe(document.body, { childList: true, subtree: true });
+}
+
+function safeRead(k: string): string | null {
+  try {
+    return localStorage.getItem(k);
+  } catch {
+    return null;
+  }
 }

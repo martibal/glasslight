@@ -83,7 +83,7 @@ Sum F: ca. 6 timer.
 
 #### F7. Trykkrespons: glassbølge og vibrasjon (visuelt godkjent 29.12.2026, venter på sluttverifisering)
 
-Låst: 15 % deformasjon, nåværende optiske profil, fart, fargeskjær, demping og eksisterende glassmaterialer. Kode: `src/game/glassWave.ts`, steg 31 og 32 i `scripts/legacy/optimize.mjs`. Inngår i neste samlede APK, ikke i et eget bygg.
+Låst: nåværende optiske profil, fargeskjær, demping og eksisterende glassmaterialer. Styrke og varighet justert 29.12.2026 etter test på S24: 75 % av 15 % løft (med lysbøyning og farge i samme forhold) og 350 ms i stedet for 450. Begge kan stilles i målevisningen (50/75/100 %, 300/350/450 ms). Kode: `src/game/glassWave.ts`, steg 31 og 32 i `scripts/legacy/optimize.mjs`. Inngår i neste samlede APK, ikke i et eget bygg.
 
 Kontrolleres i Android-appen på S24:
 

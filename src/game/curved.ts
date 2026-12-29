@@ -1,4 +1,4 @@
-// Curved boards (spheres and cylinders) get a quiet inner surface just under the tiles, so the
+// Spheres get a quiet inner surface just under the tiles, so the
 // narrow gaps between tiles show a calm, dim glass colour instead of the board's hollow inside
 // and the far side. Spheres also get a soft light from below and one from the player's side, so
 // the colours stay apart wherever the sphere is turned; flat boards look as before.
@@ -39,7 +39,8 @@ export function radii(points: { x: number; y: number; z: number }[], sphere: boo
 }
 
 function addShell(): void {
-  if (!board || !root || !(board.orbital || board.wrap) || typeof Hn !== 'function') return;
+  // cylinders have none (29.12.2026): seen from above, the open tube stood as a dark shape inside
+  if (!board || !root || !board.orbital || typeof Hn !== 'function') return;
   const live = cells.filter((c) => c.anchor && !c.missing);
   if (!live.length) return;
   root.updateMatrixWorld(true);

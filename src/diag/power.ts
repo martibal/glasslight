@@ -343,6 +343,45 @@ export function powerView(t: T): HTMLElement | null {
     box.append(l, row);
   }
   // not a pre: the measurement report above is the view's one pre
+  const tw = (window as unknown as { GLWave?: { tune(): { strength: number; dur: number }; setTune(t: Partial<{ strength: number; dur: number }>): void } }).GLWave;
+  if (tw?.tune) {
+    const opt = (label: string, key: 'strength' | 'dur', opts: [number, string][]) => {
+      const l = document.createElement('p');
+      l.className = 'glDiag-name';
+      l.textContent = label;
+      const row = document.createElement('div');
+      row.className = 'glDiag-choice';
+      row.setAttribute('role', 'radiogroup');
+      row.setAttribute('aria-label', label);
+      const paint = () => {
+        for (const b of row.children) b.setAttribute('aria-checked', String(Number((b as HTMLElement).dataset.v) === tw.tune()[key]));
+      };
+      for (const [v, text] of opts) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('role', 'radio');
+        b.dataset.v = String(v);
+        b.textContent = text;
+        b.onclick = () => {
+          tw.setTune({ [key]: v });
+          paint();
+        };
+        row.append(b);
+      }
+      paint();
+      box.append(l, row);
+    };
+    opt(t('Bølgestyrke', 'Wave strength'), 'strength', [
+      [0.5, '50 %'],
+      [0.75, '75 %'],
+      [1, '100 %'],
+    ]);
+    opt(t('Bølgens varighet', 'Wave length'), 'dur', [
+      [300, '300 ms'],
+      [350, '350 ms'],
+      [450, '450 ms'],
+    ]);
+  }
   const live = document.createElement('div');
   live.className = 'glDiag-live';
   const start = document.createElement('button');

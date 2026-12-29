@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-// Curved boards get an inner surface under the tiles, spheres a light from below; flat boards
+// Spheres get an inner surface under the tiles and a light from below; cylinders and flat boards
 // neither.
-test('spheres and cylinders get their inner surface, spheres their light from below', async ({ page }) => {
+test('spheres get their inner surface and their light from below, cylinders and flat boards neither', async ({ page }) => {
   test.setTimeout(240_000);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -21,7 +21,7 @@ test('spheres and cylinders get their inner surface, spheres their light from be
     );
   expect(await look(7)).toEqual({ shell: true, fill: expect.any(Number) });
   expect((await look(7)).fill).toBeGreaterThan(0);
-  expect(await look(3)).toEqual({ shell: true, fill: 0 });
+  expect(await look(3)).toEqual({ shell: false, fill: 0 });
   expect(await look(0)).toEqual({ shell: false, fill: 0 });
   expect(errors).toEqual([]);
 });
