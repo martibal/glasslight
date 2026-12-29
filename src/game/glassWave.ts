@@ -174,6 +174,7 @@ export function startGlassWave(test = false): void {
   };
   const st = {
     lift: 15, // % of plate width; 0 = the game as it is today
+    on: readOn(), // the player's own switch in Settings
     slow: 1,
     pulse: null as null | { root: Space; o: Vec; n0: Vec; at: number; col: Tile['col']; rEnd: number },
     W: null as Wave | null,
@@ -199,7 +200,7 @@ export function startGlassWave(test = false): void {
       U.glWi.value = sp(F).matrixWorld.clone();
     },
     hit(F: Board, t: Tile, now: number) {
-      if (!st.lift) return;
+      if (!st.lift || !st.on) return;
       // every board on the same root takes part: the six faces of a cube are six boards
       const all = [...boards].filter((b) => (b.g.parent ? sp(b) === sp(F) : (boards.delete(b), false)));
       for (const b of all) for (const o of b.tiles) o.glF = frameOf(b, o);
@@ -251,6 +252,7 @@ export function startGlassWave(test = false): void {
   };
   w.GLWave = api;
   if (test) controls(st);
+  settingsSwitch(st);
 }
 
 // Two quiet text buttons over the game screen, for comparing in the test build only.
@@ -291,4 +293,56 @@ function controls(st: { lift: number; slow: number }): void {
   document.body.append(box);
   setInterval(show, 400);
   show();
+}
+
+// The player's switch, kept on the phone. Off: no wave at all, the game as before.
+const ON = 'Glasslight.GlassWave';
+function readOn(): boolean {
+  try {
+    return localStorage.getItem(ON) !== 'off';
+  } catch {
+    return true;
+  }
+}
+
+/** A row under the vibration switch in Settings, built like the rows around it. */
+function settingsSwitch(st: { on: boolean; pulse: unknown }): void {
+  const en = () => {
+    try {
+      return (new Function('return GL34.language')() as string) === 'en';
+    } catch {
+      return false;
+    }
+  };
+  const add = () => {
+    const box = document.getElementById('browseContent35');
+    if (!box || box.dataset.gluiRoute !== 'settings' || box.querySelector('[data-gl-wave]')) return;
+    const vib = [...box.querySelectorAll<HTMLLabelElement>('label.glDSetting')].find((l) => /^(Vibrasjon|Vibration)$/.test(l.querySelector('span')?.textContent?.trim() ?? ''));
+    if (!vib) return;
+    const row = document.createElement('label');
+    row.className = 'glDSetting';
+    row.dataset.glWave = '1';
+    const text = document.createElement('span');
+    const small = document.createElement('small');
+    text.textContent = en() ? 'Glass wave' : 'Glassbølge';
+    small.textContent = en() ? 'Light runs through the glass as a wave when you light a plate.' : 'Lyset går som en bølge gjennom glasset når du tenner en plate.';
+    text.append(small);
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.setAttribute('role', 'switch');
+    input.checked = st.on;
+    input.setAttribute('aria-label', (text.firstChild?.textContent ?? '') + ' ' + small.textContent);
+    input.onchange = () => {
+      st.on = input.checked;
+      if (!st.on) st.pulse = null;
+      try {
+        localStorage.setItem(ON, st.on ? 'on' : 'off');
+      } catch {
+        /* this session only */
+      }
+    };
+    row.append(text, input);
+    vib.after(row);
+  };
+  new MutationObserver(add).observe(document.body, { childList: true, subtree: true });
 }

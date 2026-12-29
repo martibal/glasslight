@@ -95,7 +95,8 @@ Kontrolleres i Android-appen på S24:
 - [ ] Den svarte trekanten kommer ikke igjen
 - [ ] Raske trykk gir ingen grafiske feil
 - [ ] Ytelsen er ikke merkbart lavere enn i fase 0
-- [ ] Bølge og vibrasjon kan slås av hver for seg: vibrasjon med bryteren for vibrasjon, bølgen med «Reduser bevegelse» (som også demper annen bevegelse)
+- [ ] Bølge og vibrasjon kan slås av hver for seg i Innstillinger: «Vibrasjon» og «Glassbølge» (bølgen er også av med «Reduser bevegelse»)
+- [ ] Kalibrering i den skjulte målevisningen (langt trykk på versjonslinjen under Profil, Om og kontakt): rytme og styrke per profil, «Prøv», lagres på telefonen
 - [ ] Hele testsuiten er grønn i CI
 
 ### G. Fase 8 navn (parallelt med C–F)

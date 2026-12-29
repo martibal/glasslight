@@ -299,6 +299,9 @@ function sheet(): void {
   };
   d.addEventListener('close', () => d.remove());
   d.append(top, p, status, primary, share, pre, links);
+  // vibration calibration (src/game/tactile.ts)
+  const tac = (window as unknown as { GLTactile?: { tuner?: (tr: typeof t) => HTMLElement } }).GLTactile;
+  if (tac?.tuner) d.append(tac.tuner(t));
   document.body.append(d);
   paint();
   d.showModal();
