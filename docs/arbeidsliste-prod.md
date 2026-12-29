@@ -81,6 +81,20 @@ Sum E: ca. 3 timer.
 
 Sum F: ca. 6 timer.
 
+#### F7. Trykkrespons: glassbølge og vibrasjon (visuelt godkjent 29.12.2026, venter på sluttverifisering)
+
+Låst: 15 % deformasjon, nåværende optiske profil, fart, fargeskjær, demping og eksisterende glassmaterialer. Kode: `src/game/glassWave.ts`, steg 31 og 32 i `scripts/legacy/optimize.mjs`. Inngår i neste samlede APK, ikke i et eget bygg.
+
+Kontrolleres i Android-appen på S24:
+
+- [ ] Vibrasjonen kjennes presis og god (klikk når lyset settes, samme bilde som bølgen starter)
+- [ ] Bølgen virker på alle geometrifamilier (flate, form, sylinder, kube, kule, lanterne)
+- [ ] Den svarte trekanten kommer ikke igjen
+- [ ] Raske trykk gir ingen grafiske feil
+- [ ] Ytelsen er ikke merkbart lavere enn i fase 0
+- [ ] Bølge og vibrasjon kan slås av hver for seg: vibrasjon med bryteren for vibrasjon, bølgen med «Reduser bevegelse» (som også demper annen bevegelse)
+- [ ] Hele testsuiten er grønn i CI
+
 ### G. Fase 8 navn (parallelt med C–F)
 
 | # | Oppgave | Anslag |
