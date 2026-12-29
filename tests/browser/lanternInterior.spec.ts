@@ -1,0 +1,31 @@
+import { expect, test } from '@playwright/test';
+
+test('open lantern reuses the back walls and updates light without touching exterior', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', msg => { if (msg.type() === 'error' && /shader error/i.test(msg.text())) errors.push(msg.text()); });
+  await page.goto('./');
+  await page.waitForFunction(() => !!(window as any).GLBuild);
+  const state = await page.evaluate(() => new Function(`
+    const entry=Object.entries(LANTERN_LIBRARY).find(([k,v])=>PATH26.includes(k)&&!v.solid&&v.faces.length===4);
+    if(!entry)throw Error('no lantern');
+    if(!switchBoard(entry[0]))throw Error('lantern switch failed');
+    const f=lantern.faces[0], back=f.root.children.find(q=>q.userData.a6Back);
+    const attribute=back.geometry.getAttribute('glPanelGlow');
+    if(!attribute)throw Error('missing combined interior');
+    const before=attribute.version;
+    const noLight=Array.from(attribute.array).every(x=>x===0);
+    // Use the same restore path as saved games, ensuring the selection is valid.
+    restore([f.board.solution[0]]);
+    syncLanternCoreVisuals();
+    const changed=Array.from(attribute.array).some(x=>x>0);
+    const after=attribute.version; syncLanternCoreVisuals();
+    const idle=attribute.version===after;
+    for(const face of lantern.faces)face.root.children.find(q=>q.userData.a6Back).visible=true; renderer.compile(scene,cam);
+    const faceCount=lantern.faces.every(face=>face.root.children.filter(q=>q.userData.a6Back).length===1);
+    const floor=lantern.a6.children.find(q=>q.material?.color?.getHexString()==='0c141f');
+    return {noLight,changed,idle,faceCount,floor:!!floor,version:after>before,knob:lantern.a6.userData.p5Knob.visible};
+  `)());
+  expect(state).toEqual({noLight:true,changed:true,idle:true,faceCount:true,floor:true,version:true,knob:false});
+  expect(errors).toEqual([]);
+});
