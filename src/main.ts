@@ -9,6 +9,7 @@ import { startPlayBilling } from './billing/play';
 import { startAdsWhenReady } from './ads/ads';
 import { startProtoLink } from './diag/protoLink';
 import { startHaptics } from './game/haptics';
+import { startGlassWave } from './game/glassWave';
 import { config } from './economy/engine';
 import { startSaveMirror } from './native/saveMirror';
 import { startGeoBook } from './save/geoBook';
@@ -75,6 +76,7 @@ try {
   console.error('Glasslight explore', e);
 }
 startPressTick();
+if ((import.meta as unknown as { env: Record<string, string> }).env.VITE_WAVE_TEST === '1') startGlassWave();
 for (const [name, start] of [['curved boards', startCurved], ['frame governor', startFrameGovernor], ['context loss', startContextLoss], ['daily look', startDailyLook], ['sound look', startSoundLook], ['appearance look', startAppearanceLook], ['journey resume', startJourneyResume], ['geometry access', startGeoAccess], ['diagnostics', startDiagnostics], ['play time', startPlayTime], ['day change', startDayChange], ['haptics', startHaptics], ['press drafts', startProtoLink]] as const) {
   try {
     start();

@@ -1378,6 +1378,43 @@ const HINT_MODELS32=(()=>{
   }
 }
 
+// 31. Glass wave (press response, test build only): hooks in the CP15 plates, which are the plates
+//     actually drawn on a classic board (the older cells[].mesh are hidden behind them). Every hook
+//     does nothing unless window.GLWave exists (src/game/glassWave.ts, loaded only in the test build).
+{
+  const f = join(root, 'public/legacy/js', '063.js');
+  let s = read(f);
+  let changed = false;
+  const edits = [
+    [
+      "const F={cp15:true,classic:true,lit:[],g,root,cs:original,curved,k,rows,cols,tiles:[],won:-1e9,solved:new Map(),full:false};",
+      "const F={cp15:true,classic:true,lit:[],g,root,cs:original,curved,k,rows,cols,tiles:[],won:-1e9,solved:new Map(),full:false};if(window.GLWave&&!curved)GLWave.board(F);",
+    ],
+    ["m.customProgramCacheKey=()=>'glasslight18-'+k;", "const glW=window.GLWave;m.customProgramCacheKey=()=>'glasslight18-'+k+(glW?'w':'');"],
+    ["sh.uniforms.gl18State=state;", "sh.uniforms.gl18State=state;if(glW)Object.assign(sh.uniforms,glW.U);"],
+    [
+      "  #include <opaque_fragment>`);\n };\n return state.value;\n}",
+      "  #include <opaque_fragment>`);\n  if(glW){sh.vertexShader=glW.vert(sh.vertexShader);sh.fragmentShader=glW.frag(sh.fragmentShader);}\n };\n return state.value;\n}",
+    ],
+    ["if(on&&!t.lit){t.lit=true;t.lAt=F.started?now:-1e9;}", "if(on&&!t.lit){t.lit=true;t.lAt=F.started?now:-1e9;if(F.started&&window.GLWave)GLWave.hit(F,t,now);}"],
+    [
+      "function update(F,now,dt,getS,doneIn,cel){const S=STYLES[F.k],k=F.k,TX=texs(),GE=geos(),quiet=!!reduced||s4Motion.matches;",
+      "function update(F,now,dt,getS,doneIn,cel){const S=STYLES[F.k],k=F.k,TX=texs(),GE=geos(),quiet=!!reduced||s4Motion.matches;if(window.GLWave)GLWave.frame(F,now,quiet||!!cel);",
+    ],
+    ["else if(k==='knapp'||k==='sjo')t.me.rotation.x=.038*t.pd;", "else if(k==='knapp'||k==='sjo')t.me.rotation.x=.038*t.pd;if(window.GLWave)GLWave.pose(F,t,k);"],
+  ];
+  for (const [from, to] of edits) {
+    if (s.includes(to)) continue;
+    once(s, from, 'step 31');
+    s = s.replace(from, () => to);
+    changed = true;
+  }
+  if (changed) {
+    writeFileSync(f, s);
+    console.log('glass wave: hooks in the CP15 plates (inactive without window.GLWave)');
+  }
+}
+
 // T4.8: fingerprints of everything this script produces. scripts/legacy/check.mjs (run in CI)
 // compares them, so a hand edit to a generated file, or a step that changed nothing it should
 // have, shows up as a failed check instead of a silent difference.

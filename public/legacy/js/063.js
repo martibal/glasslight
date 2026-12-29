@@ -8402,9 +8402,9 @@ function baseColor(col,k){const b=col.clone(),hsl={};
 // Studio reflections follow the eye vector. Narrow rim and internal return are evaluated in linear light.
 function optics18(m,k){
  const state={value:new Float32Array(4)};
- m.customProgramCacheKey=()=>'glasslight18-'+k;
+ const glW=window.GLWave;m.customProgramCacheKey=()=>'glasslight18-'+k+(glW?'w':'');
  m.onBeforeCompile=sh=>{
-  sh.uniforms.gl18State=state;
+  sh.uniforms.gl18State=state;if(glW)Object.assign(sh.uniforms,glW.U);
   sh.vertexShader='attribute vec2 gl18Local; varying vec2 gl18P;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n gl18P=gl18Local;');
   sh.fragmentShader='varying vec2 gl18P; uniform vec4 gl18State;\n'+sh.fragmentShader.replace('#include <opaque_fragment>',`
   {
@@ -8453,6 +8453,7 @@ function optics18(m,k){
     `:''}
   }
   #include <opaque_fragment>`);
+  if(glW){sh.vertexShader=glW.vert(sh.vertexShader);sh.fragmentShader=glW.frag(sh.fragmentShader);}
  };
  return state.value;
 }
@@ -8462,7 +8463,7 @@ function build(root,cs,k){
  const original=cs;cs=cs.filter(c=>!c.missing);
 const g=new jt();g.name='CP15 brikker';root.add(g);const GE=geos(),TX=texs();
  const rows=Math.max(...cs.map(c=>c.row))+1,cols=Math.max(...cs.map(c=>c.col))+1;
- const F={cp15:true,classic:true,lit:[],g,root,cs:original,curved,k,rows,cols,tiles:[],won:-1e9,solved:new Map(),full:false};
+ const F={cp15:true,classic:true,lit:[],g,root,cs:original,curved,k,rows,cols,tiles:[],won:-1e9,solved:new Map(),full:false};if(window.GLWave&&!curved)GLWave.board(F);
  // sockets (or the wooden lattice for washi) merged into one mesh
  const offs=cs.map(c=>c.anchor?[c.anchor.position.x,c.anchor.position.y,c.anchor.position.z+H-.04]:[c.x,c.y,H-.04]);
  if(curved){}else if(k==='washi'&&!masked){const wood=new Dt({color:0x5a3c22,roughness:.62,metalness:0,bumpMap:TX.fibre,bumpScale:.02});const xs=new Set(),ys=new Set();for(const [x,y] of offs){xs.add(Math.round((x-.5)*1000)/1000);xs.add(Math.round((x+.5)*1000)/1000);ys.add(Math.round((y-.5)*1000)/1000);ys.add(Math.round((y+.5)*1000)/1000);}
@@ -8488,11 +8489,11 @@ function fx(t,name,make){return t.fx[name]||(t.fx[name]=make());}
 function dispose(F){F.g.removeFromParent();F.g.traverse(o=>{if(o.isMesh||o.isSprite){if(o.geometry&&!Object.values(G||{}).includes(o.geometry))o.geometry.dispose();o.material?.dispose?.();}});}
 function regionDist(F,src){const d=new Map([[src,0]]),q=[src],by=new Map(F.tiles.map(t=>[t.c.row+':'+t.c.col,t]));for(let i=0;i<q.length;i++){const a=q[i];for(const [dr,dc] of [[1,0],[-1,0],[0,1],[0,-1]]){const b=by.get((a.c.row+dr)+':'+(a.c.col+dc));if(b&&b.c.region===a.c.region&&!d.has(b)){d.set(b,d.get(a)+1);q.push(b);}}}return d;}
 // ---------- per frame
-function update(F,now,dt,getS,doneIn,cel){const S=STYLES[F.k],k=F.k,TX=texs(),GE=geos(),quiet=!!reduced||s4Motion.matches;
+function update(F,now,dt,getS,doneIn,cel){const S=STYLES[F.k],k=F.k,TX=texs(),GE=geos(),quiet=!!reduced||s4Motion.matches;if(window.GLWave)GLWave.frame(F,now,quiet||!!cel);
  const clock=quiet?0:now;
  const progress=F.progress||0,low=F.full&&glP36QualityLow();
  const next=F.spare||(new Map());next.clear();
- for(const t of F.tiles){const st=getS(t.c);t.st=st;const c=t.c,on=st.on;if(on&&!t.lit){t.lit=true;t.lAt=F.started?now:-1e9;}
+ for(const t of F.tiles){const st=getS(t.c);t.st=st;const c=t.c,on=st.on;if(on&&!t.lit){t.lit=true;t.lAt=F.started?now:-1e9;if(F.started&&window.GLWave)GLWave.hit(F,t,now);}
   if(!on&&t.lit){t.lit=false;t.offAt=now;}
   if(st.complete===true||(!F.full&&on)){
     const old=F.solved.get(t.c.region);
@@ -8589,7 +8590,7 @@ function update(F,now,dt,getS,doneIn,cel){const S=STYLES[F.k],k=F.k,TX=texs(),GE
   zExtra+=.043*sweep-.017*mark;
   const SK=(window.gl50Sink??1)*kb*(F.curved?.25:1);t.me.position.set(t.x,t.y,t.z0+.08+press*(k==='sjo'?.6:1)-.046*kb*(F.curved?.35:1)-S.depth*t.pd-latch+zExtra);t.me.scale.set((1-.03*t.pd)*(1-.2*SK)*t.bsx,(1-.03*t.pd)*(1-.2*SK)*t.bsy,(1-S.squash*t.pd)*(1-.3*SK));
   if(k==='krystall'){t.me.rotation.set(-.12*t.pd,.12*t.pd,0);}
-  else if(k==='knapp'||k==='sjo')t.me.rotation.x=.038*t.pd;
+  else if(k==='knapp'||k==='sjo')t.me.rotation.x=.038*t.pd;if(window.GLWave)GLWave.pose(F,t,k);
  }}
 function hideFx(t){for(const v of Object.values(t.fx)){if(Array.isArray(v))v.forEach(q=>{const o=q.b||q.s;if(o)o.visible=false;});else if(v)v.visible=false;}}
 function active(){return (screen35==='game'||gl13ThumbMode)&&!!board;}
