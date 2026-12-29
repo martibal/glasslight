@@ -13,6 +13,9 @@ test('open lantern reuses the back walls and updates light without touching exte
     const f=lantern.faces[0], back=f.root.children.find(q=>q.userData.a6Back);
     const attribute=back.geometry.getAttribute('glPanelGlow');
     if(!attribute)throw Error('missing combined interior');
+    back.geometry.computeBoundingBox();
+    const depth=back.geometry.boundingBox.max.z-back.geometry.boundingBox.min.z;
+    const hasFacets=Array.from(back.geometry.getAttribute('normal').array).some((n,i)=>i%3!==2&&Math.abs(n)>.1);
     const before=attribute.version;
     const noLight=Array.from(attribute.array).every(x=>x===0);
     // Use the same restore path as saved games, ensuring the selection is valid.
@@ -24,8 +27,8 @@ test('open lantern reuses the back walls and updates light without touching exte
     for(const face of lantern.faces)face.root.children.find(q=>q.userData.a6Back).visible=true; renderer.compile(scene,cam);
     const faceCount=lantern.faces.every(face=>face.root.children.filter(q=>q.userData.a6Back).length===1);
     const floor=lantern.a6.children.find(q=>q.material?.color?.getHexString()==='0c141f');
-    return {noLight,changed,idle,faceCount,floor:!!floor,version:after>before,knob:lantern.a6.userData.p5Knob.visible};
+    return {depth:depth>.25,hasFacets,noLight,changed,idle,faceCount,floor:!!floor,version:after>before,knob:lantern.a6.userData.p5Knob.visible};
   `)());
-  expect(state).toEqual({noLight:true,changed:true,idle:true,faceCount:true,floor:true,version:true,knob:false});
+  expect(state).toEqual({depth:true,hasFacets:true,noLight:true,changed:true,idle:true,faceCount:true,floor:true,version:true,knob:false});
   expect(errors).toEqual([]);
 });
