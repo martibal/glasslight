@@ -376,12 +376,12 @@ export function powerView(t: T): HTMLElement | null {
     };
     opt(t('Bølgestyrke', 'Wave strength'), 'strength', [
       [0.5, '50 %'],
-      [0.75, '75 %'],
+      [0.9, '90 %'],
       [1, '100 %'],
     ]);
     opt(t('Bølgens varighet', 'Wave length'), 'dur', [
       [300, '300 ms'],
-      [350, '350 ms'],
+      [410, '410 ms'],
       [450, '450 ms'],
     ]);
   }

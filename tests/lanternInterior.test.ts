@@ -4,9 +4,19 @@ import { panelOptics, spillWeight, panelFacets, innerHalfWidth, BASE_Z, FACE_Z }
 describe('lantern inner optics', () => {
   it('tints a dark backing and emits only on a lit tile', () => {
     const dark = panelOptics([.02,.03,.04],[1,0,0],false,[]);
-    expect(dark.color[0]).toBeCloseTo(.2748);
+    expect(dark.color[0]).toBeCloseTo(.14472);
     expect(dark.glow).toEqual([0,0,0]);
-    expect(panelOptics([.02,.03,.04],[1,0,0],true,[]).glow).toEqual([.7,0,0]);
+    expect(panelOptics([.02,.03,.04],[1,0,0],true,[]).glow[0]).toBeCloseTo(.765);
+  });
+  it('lights the whole completed side behind frosted glass, without clipping', () => {
+    const tint = [1,0,0] as const;
+    const quiet = panelOptics([.02,.03,.04],tint,false,[]);
+    const done = panelOptics([.02,.03,.04],tint,false,[],true);
+    expect(done.color).toEqual(quiet.color);
+    expect(done.glow[0]).toBeCloseTo(.468);
+    expect(done.glow[1]).toBeGreaterThan(0);
+    expect(panelOptics([.02,.03,.04],tint,true,[],true).glow[0]).toBeGreaterThan(done.glow[0]!);
+    expect(Math.max(...done.glow)).toBeLessThan(.6);
   });
   it('falls off locally without affecting the full interior', () => {
     const p = {x:0,y:0,z:0};

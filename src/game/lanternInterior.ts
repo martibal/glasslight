@@ -4,19 +4,21 @@ declare const lantern: any;
 declare const Tt: any; // BufferGeometry
 declare const Bt: any; // BufferAttribute
 declare const Dt: any; // MeshStandardMaterial
-declare const ze: any; // Color
+declare const ze: any;
+declare function faceDone(f: any): boolean; // Color
 
 type RGB = readonly [number, number, number];
 type Point = { x: number; y: number; z: number };
 type Cell = { id: number; tint: { r: number; g: number; b: number }; anchor: any };
 type Panel = { cell: Cell; face: number; point: Point; index: number; near: { index: number; weight: number }[] };
 type Back = { mesh: any; panels: Panel[]; colors: any; glow: any; weights: number[]; starts: number[] };
-type Interior = { backs: Back[]; panels: Panel[]; signature: string; tints: Float64Array };
+type Interior = { backs: Back[]; panels: Panel[]; signature: string; tints: Float64Array; floorGlow: {value: any[]} };
 
-export const BACK_TINT = 0.26;
-export const OWN_LIGHT = 0.7;
-export const NEAR_LIGHT = 0.26;
-const SMOKE = '#182330';
+export const BACK_TINT = 0.20;
+export const OWN_LIGHT = 0.85;
+export const SIDE_LIGHT = 0.52;
+export const NEAR_LIGHT = 0.32;
+const SMOKE = '#171e29';
 const FLOOR = '#0c141f';
 
 export function spillWeight(a: Point, b: Point): number {
@@ -24,10 +26,12 @@ export function spillWeight(a: Point, b: Point): number {
   return d > 0.001 && d < 2.3 ? (1 - d / 2.3) ** 2 * NEAR_LIGHT : 0;
 }
 
-export function panelOptics(smoke: RGB, tint: RGB, lit: boolean, nearby: readonly { tint: RGB; weight: number }[]): { color: number[]; glow: number[] } {
-  const color = smoke.map((v, i) => v * (1 - BACK_TINT) + tint[i]! * BACK_TINT);
-  const glow = tint.map((v) => lit ? v * OWN_LIGHT : 0);
-  for (const source of nearby) for (let i = 0; i < 3; i++) glow[i] = Math.min(0.95, glow[i]! + source.tint[i]! * source.weight);
+export function panelOptics(smoke: RGB, tint: RGB, lit: boolean, nearby: readonly { tint: RGB; weight: number }[], completed = false): { color: number[]; glow: number[] } {
+  const color = smoke.map((v, i) => (v * (1 - BACK_TINT) + tint[i]! * BACK_TINT)*.67);
+  const power = completed ? SIDE_LIGHT + (lit ? .22 : 0) : lit ? OWN_LIGHT : 0;
+  // A frosted diffuser mixes source pigment with warm neutral light.
+  const glow = tint.map((v) => (v*.75+.15)*power);
+  if (!completed) for (const source of nearby) for (let i = 0; i < 3; i++) glow[i] = Math.min(0.95, glow[i]! + source.tint[i]! * source.weight);
   return { color, glow };
 }
 
@@ -72,7 +76,7 @@ export function panelFacets(x: number, y: number, radius: number, sides: number)
 }
 
 function makeBack(mesh: any, cells: Cell[], face: number, root: any, panels: Panel[], radius: number, sides: number): Back {
-  const pos: number[] = [], weights: number[] = [], starts: number[] = [];
+  const pos: number[] = [], weights: number[] = [], starts: number[] = [], localUV: number[] = [];
   const local: Panel[] = [];
   // Recessed dark substrate, only seen in the narrow seams. It is part of
   // the same mesh and sits BEHIND the three-dimensional glass.
@@ -82,11 +86,12 @@ function makeBack(mesh: any, cells: Cell[], face: number, root: any, panels: Pan
   const z=BASE_Z-.012;
   pos.push(-half,ymin,z,half,ymin,z,half,ymax,z,-half,ymin,z,half,ymax,z,-half,ymax,z);
   weights.push(0,0,0,0,0,0);
+  localUV.push(0,0,0,0,0,0,0,0,0,0,0,0);
   for (const cell of cells) {
     const x = -cell.anchor.position.x, y = cell.anchor.position.y;
     starts.push(weights.length);
     for (const facet of panelFacets(x,y,radius,sides)) for (const vertex of facet.points) {
-      pos.push(...vertex); weights.push(facet.weight);
+      pos.push(...vertex); weights.push(facet.weight); localUV.push(vertex[0]-x,vertex[1]-y);
     }
     const point = cell.anchor.position.clone().applyQuaternion(root.quaternion).add(root.position);
     const p = {cell, face, index: panels.length, point, near: []};
@@ -102,17 +107,18 @@ function makeBack(mesh: any, cells: Cell[], face: number, root: any, panels: Pan
   for(let i=0;i<6;i++)colors.setXYZ(i,seam.r,seam.g,seam.b);
   geo.setAttribute('color', colors);
   geo.setAttribute('glPanelGlow', glow);
+  geo.setAttribute('glPanelUv', new Bt(new Float32Array(localUV),2));
   geo.computeBoundingSphere();
-  const mat = new Dt({color: 0xffffff, vertexColors: true, roughness: 0.19, metalness: 0.14, side: 0, envMapIntensity: 0});
+  const mat = new Dt({color: 0xffffff, vertexColors: true, roughness: 0.62, metalness: 0.035, side: 0, envMapIntensity: 0});
   // The bevels now have real geometric normals. Existing scene lights create
   // specular highlights without adding an environment map or transmission pass.
   mat.onBeforeCompile = (shader: any) => {
-    shader.vertexShader = 'attribute vec3 glPanelGlow; varying vec3 vPanelGlow;\n' + shader.vertexShader;
-    shader.vertexShader = shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvPanelGlow=glPanelGlow;');
-    shader.fragmentShader = 'varying vec3 vPanelGlow;\n' + shader.fragmentShader;
-    shader.fragmentShader = shader.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vPanelGlow;');
+    shader.vertexShader = 'attribute vec3 glPanelGlow; attribute vec2 glPanelUv; varying vec3 vPanelGlow; varying vec2 vPanelUv;\n' + shader.vertexShader;
+    shader.vertexShader = shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvPanelGlow=glPanelGlow;vPanelUv=glPanelUv;');
+    shader.fragmentShader = 'varying vec3 vPanelGlow; varying vec2 vPanelUv;\n' + shader.fragmentShader;
+    shader.fragmentShader = shader.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\nfloat mist=exp(-dot(vPanelUv,vPanelUv)*3.8);float lip=smoothstep(.35,.48,max(abs(vPanelUv.x),abs(vPanelUv.y)));totalEmissiveRadiance += vPanelGlow*(.29+.48*mist)*(1.-.38*lip);');
   };
-  mat.customProgramCacheKey = () => 'gl-lantern-interior-v2';
+  mat.customProgramCacheKey = () => 'gl-lantern-interior-frost-v3';
   mesh.geometry.dispose(); mesh.material.dispose();
   mesh.geometry = geo; mesh.material = mat;
   mesh.name = 'glLanternInterior';
@@ -133,23 +139,34 @@ function install(l: any): Interior | undefined {
     const weight = spillWeight(p.point, q.point);
     if (weight) p.near.push({index:q.index, weight});
   }
+  const floorGlow = { value: Array.from({length:l.faces.length},()=>new ze(0)) };
   const floor = l.a6.children.find((q: any) => q.isMesh && q.material?.color?.getHexString() === '65717b');
   if (floor) {
     // Keep existing geometry and underside. No transmission or environment pass.
     const m = floor.material;
-    m.color.set(FLOOR); m.transmission = 0; m.roughness = .15; m.metalness = .08;
-    m.clearcoat = .5; m.clearcoatRoughness = .06; m.envMapIntensity = 0; m.needsUpdate = true;
+    m.color.set(FLOOR); m.transmission = 0; m.roughness = .66; m.metalness = .05;
+    m.clearcoat = .1; m.clearcoatRoughness = .4; m.envMapIntensity = 0;
+    const count = l.faces.length, radius = Number(l.radius).toFixed(4);
+    m.onBeforeCompile = (shader: any) => {
+      shader.uniforms.glFloorGlow = floorGlow;
+      shader.vertexShader = 'varying vec3 glFloorPos;\n' + shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nglFloorPos=position;');
+      shader.fragmentShader = `varying vec3 glFloorPos;uniform vec3 glFloorGlow[${count}];\n` + shader.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+      for(int i=0;i<${count};i++){float a=float(i)*6.2831853/float(${count});float d=max(0.,${radius}-dot(glFloorPos.xz,vec2(sin(a),cos(a))));totalEmissiveRadiance+=glFloorGlow[i]*exp(-d*d*.85)*.07;}`);
+    };
+    m.customProgramCacheKey = () => 'gl-interior-floor-'+count+'-'+radius;
+    m.needsUpdate = true;
   }
   // Decorative finial and collar floated over the open top. Keep the frame.
   if (l.a6.userData.p5Knob) l.a6.userData.p5Knob.visible = false;
   if (l.a6.userData.s3Collar) l.a6.userData.s3Collar.visible = false;
-  const s = {backs, panels, signature: '', tints: new Float64Array(panels.length*3).fill(NaN)}; interiors.set(l,s); return s;
+  const s = {backs, panels, floorGlow, signature: '', tints: new Float64Array(panels.length*3).fill(NaN)}; interiors.set(l,s); return s;
 }
 
 function sync(l: any): void {
   const s = install(l); if (!s) return;
   const selected: number[][] = l.faces.map((f: any) => f.response.ids());
-  const sig = selected.map(a => a.join(',')).join('|');
+  const done: boolean[] = l.faces.map((f: any) => faceDone(f));
+  const sig = selected.map((a,i) => a.join(',')+':'+Number(done[i])).join('|');
   let changed = sig !== s.signature;
   for (const p of s.panels) {
     const {r,g,b} = p.cell.tint, i = p.index*3;
@@ -162,10 +179,16 @@ function sync(l: any): void {
   const ids = selected.map(a => new Set(a));
   const smoke = rgb(new ze(SMOKE));
   const lit = (p: Panel) => ids[p.face]!.has(p.cell.id);
+  for (let i=0; i<s.backs.length; i++) {
+    const litPanels = s.backs[i]!.panels.filter(lit);
+    const c=s.floorGlow.value[i]; c.setRGB(0,0,0);
+    for (const p of litPanels) c.add(p.cell.tint);
+    if(litPanels.length) c.multiplyScalar((done[i] ? .53 : Math.min(.42,litPanels.length*.065))/litPanels.length);
+  }
   for (const back of s.backs) {
     back.panels.forEach((p, i) => {
       const nearby = p.near.filter(n => lit(s.panels[n.index]!)).map(n => ({tint: rgb(s.panels[n.index]!.cell.tint), weight:n.weight}));
-      const v = panelOptics(smoke, rgb(p.cell.tint), lit(p), nearby);
+      const v = panelOptics(smoke, rgb(p.cell.tint), lit(p), nearby, done[p.face]);
       for (let j = back.starts[i]!; j < back.starts[i+1]!; j++) {
         const w = back.weights[j]!;
         back.colors.setXYZ(j, v.color[0]!*w, v.color[1]!*w, v.color[2]!*w);
