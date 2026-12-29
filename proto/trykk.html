@@ -46,7 +46,8 @@ input[type=range]{width:100%;accent-color:var(--sand);height:32px}
 <div class="tabs" id="modes" style="margin-top:12px"><button data-m="0">Kun form</button><button data-m="1">Form og lys</button></div>
 <div class="row"><button id="slow">Sakte film: av</button><button id="grey">Grå kube: av</button><button id="clear">Slukk alle</button></div>
 <div class="tabs" id="presets" style="margin-top:12px"><button data-p="10">Subtil 10 %</button><button data-p="25">Balansert 25 %</button><button data-p="40">Kraftig 40 %</button></div>
-<div class="row"><button id="freeze">Frys: av</button><button id="side">Se fra siden</button></div>
+<div class="row"><button id="freeze">Frys: av</button><button id="side">Se fra siden</button><button id="perf">Mål ytelse</button></div>
+<p class="note" id="perfout"></p>
 <label id="scrubRow" style="display:none;grid-template-columns:7.5em minmax(0,1fr) 3.8em;gap:10px;align-items:center;min-height:44px;margin-top:6px">Tid<input type="range" id="scrub" min="0" max="600" step="5" value="60"><output id="oscrub">60 ms</output></label>
 <p id="probe" style="font-size:14px;margin-top:8px"></p>
 <div class="meas">
@@ -128,7 +129,7 @@ float glProf(float d,out float crest,out float trough,out float dh){float x=d-uW
 // the physical shape of the glass: a dimple at the touch with a ring around it, then a crest that
 // runs outward with a trough behind it; height falls with distance and time
 float glHt(float d){float x=d-uWo.w,w=max(.03,uWb.x),tx=x+1.35*w,tw=.6*w,r=uWc.w;
- return uWb.y*(exp(-x*x/(w*w))-uWd.z*exp(-tx*tx/(tw*tw)))+uWb.z*(.6*exp(-d*d/(r*r))-1.4*exp(-d*d/(r*r*.12)));}
+ return uWb.y*(exp(-x*x/(w*w))-uWd.z*exp(-tx*tx/(tw*tw)))-uWb.z*.5*exp(-d*d/(r*r));}
 // the moving surface: a crest at the front, a deeper trough just behind, and at the impact a ring
 // with a dimple in its centre; returns the slope along the wave direction
 float glOpt(float d,out float tr){float x=d-uWo.w,w=max(.03,uWb.x),tx=x+1.35*w,tw=.6*w;
@@ -169,29 +170,38 @@ const sheetGeo=new THREE.PlaneGeometry(N-.04,N-.04,90,90);
 // the picture lines up exactly, so nothing changes; it only exists while the wave runs.
 const rt=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType});
 const sheetMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,
- uniforms:Object.assign({uScene:{value:rt.texture},uRes:{value:new THREE.Vector2(4,4)},uRefr:{value:1},uSpec:{value:1}},WU),
- vertexShader:GLSL+`varying vec3 vN,vN0,vV;varying float vH;
- void main(){vec3 p=position;vec3 pc=(uInv*modelMatrix*vec4(p,1.)).xyz;const float e=.03;
+ uniforms:Object.assign({N2:{value:N/2},uScene:{value:rt.texture},uRes:{value:new THREE.Vector2(4,4)},uRefr:{value:1},uSpec:{value:1},uTint:{value:1}},WU),
+ vertexShader:GLSL+`uniform float N2;varying vec3 vN,vN0,vV;varying float vH;varying vec2 vF;
+ void main(){vec3 p=position;vF=p.xy;vec3 pc=(uInv*modelMatrix*vec4(p,1.)).xyz;const float e=.03;
   vec3 px=(uInv*modelMatrix*vec4(p+vec3(e,0.,0.),1.)).xyz,py=(uInv*modelMatrix*vec4(p+vec3(0.,e,0.),1.)).xyz;
-  float h0=glHt(length(pc-uWo.xyz));vH=h0;
-  vec3 n=normalize(vec3(-(glHt(length(px-uWo.xyz))-h0)/e*uSheet,-(glHt(length(py-uWo.xyz))-h0)/e*uSheet,1.));
+  float pin=1.-smoothstep(N2-.6,N2-.08,max(abs(p.x),abs(p.y)));float h0=glHt(length(pc-uWo.xyz))*pin;vH=h0;
+  vec3 n=normalize(vec3(-(glHt(length(px-uWo.xyz))*pin-h0)/e*uSheet,-(glHt(length(py-uWo.xyz))*pin-h0)/e*uSheet,1.));
   p.z+=max(h0*uSheet,-.1);vL=(uInv*modelMatrix*vec4(p,1.)).xyz;
   vec4 mv=modelViewMatrix*vec4(p,1.);vV=-mv.xyz;vN=normalize(normalMatrix*n);vN0=normalize(normalMatrix*vec3(0.,0.,1.));gl_Position=projectionMatrix*mv;}`,
- fragmentShader:GLSL+`uniform sampler2D uScene;uniform vec2 uRes;uniform float uRefr,uSpec;varying vec3 vN,vN0,vV;varying float vH;
+ fragmentShader:GLSL+`uniform sampler2D uScene;uniform vec2 uRes;uniform float uRefr,uSpec,uTint,N2;varying vec3 vN,vN0,vV;varying float vH;varying vec2 vF;
  void main(){float d=length(vL-uWo.xyz),x=d-uWo.w,w=max(.03,uWb.x),r=uWc.w;
   float env=uWb.y*(exp(-x*x/(w*w))+uWd.z*exp(-pow((x+1.35*w)/(.6*w),2.)))+uWb.z*exp(-d*d/(r*r));
-  float m=smoothstep(.05,.4,env*uVis);if(m<.002)discard;
+  float m=smoothstep(.05,.4,env*uVis)*(1.-smoothstep(N2-.2,N2-.02,max(abs(vF.x),abs(vF.y))));if(m<.002)discard;
   vec3 n=normalize(vN),v=normalize(vV);
-  vec2 uv=gl_FragCoord.xy/uRes-n.xy*uRefr*.022;
+  // refraction, held back near the edge of the face so it never pulls in the frame or the background
+  float edge=1.-smoothstep(N2-.55,N2-.05,max(abs(vF.x),abs(vF.y)));
+  vec2 uv=gl_FragCoord.xy/uRes-n.xy*uRefr*.012*edge;
   vec3 col=texture2D(uScene,uv).rgb;
-  // darker in the trough, brighter on the crest, as a lens would gather the light
+  // the source plate's colour carried in the wave, faint, strongest on the crest
+  col=mix(col,col*(.55+.9*uWc.rgb),.35*uTint*clamp(vH*2.,0.,1.));
+  // simulated studio, sampled with the reflected ray of the bent surface: two long softboxes above,
+  // one at the side, dark floor. Lives only in this pane; nothing else in the scene changes.
+  vec3 rv=reflect(-v,n);vec3 rw=normalize((vec4(rv,0.)*viewMatrix).xyz);
+  float sb=smoothstep(.25,.45,rw.y)*(1.-smoothstep(.75,.92,rw.y))*(.6+.4*smoothstep(-.6,.2,rw.z));
+  float sb2=smoothstep(.55,.8,rw.x)*(1.-smoothstep(.2,.55,abs(rw.y)));
+  float envR=1.6*sb+.9*sb2+.42;
+  float F=.05+.95*pow(1.-clamp(dot(n,v),0.,1.),5.);
+  // relief: slopes toward the key light gather light, slopes away fall into shade
   vec3 lk=normalize(vec3(-.45,.75,.5));float rel=dot(n,lk)-dot(normalize(vN0),lk);
-  col*=clamp(1.+2.2*rel,.35,1.9);
-  col*=1.+.18*clamp(vH,-.6,1.);
-  float fr=pow(1.-clamp(dot(n,v),0.,1.),3.);
-  vec3 l1=normalize(vec3(-.4,.7,.6)),l2=normalize(vec3(.6,.4,.7));
-  float sp=pow(max(dot(reflect(-v,n),l1),0.),90.)+.6*pow(max(dot(reflect(-v,n),l2),0.),60.);
-  col+=vec3(1.,.97,.92)*(sp*1.4+fr*.35)*uSpec*clamp(env,0.,1.);
+  col*=clamp(1.+1.4*rel,.72,1.5);
+  // reflection is shown in full only where the surface is bent, so the pane is invisible at rest
+  float bend=clamp(length(n-normalize(vN0))*6.,0.,1.);
+  col=mix(col,vec3(1.,.98,.95)*envR,clamp(F*3.,0.,.85)*bend*edge*uSpec);
   gl_FragColor=vec4(col,m);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -242,17 +252,21 @@ function sat(t){const a=[t.r,t.g,t.b],m=(a[0]+a[1]+a[2])/3,s=a.map(v=>Math.max(0
 let raf=0;function kick(){if(!raf)raf=requestAnimationFrame(()=>frame(clock()))}
 const white=new THREE.Color(1,1,1),tmp=new THREE.Color(),bv=new THREE.Matrix4();
 // one damped wave: height 1 at the start (times the deformation), wide crest over several plates
-function waveAt(ms,rEnd){const t=ms/P.dur;if(t>1.15)return null;const u=Math.min(1,t),R=rEnd*(1-Math.pow(1-u,1.8)),f=R/rEnd;
- return {R,w:P.front*Math.max(.35,1-.6*f),a:P.amp*Math.exp(-R/P.decay)/(1+.12*R)*Math.pow(Math.max(0,1-t/1.15),.7),imp:P.impact*Math.exp(-ms/120),r:.6+.4*Math.min(1,ms/160)}}
+// Damping table: share of full height left on the moving crest, by how far it has travelled.
+const DAMP=[[0,1],[.25,.85],[.5,.6],[.75,.3],[1,0]];
+function damp(f){f=Math.min(1,Math.max(0,f));for(let i=1;i<DAMP.length;i++)if(f<=DAMP[i][0]){const [f0,a0]=DAMP[i-1],[f1,a1]=DAMP[i];return a0+(a1-a0)*(f-f0)/(f1-f0)}return 0}
+function waveAt(ms,rEnd){const t=ms/P.dur;if(t>1)return null;const R=rEnd*(1-Math.pow(1-t,1.8)),f=R/rEnd;
+ return {R,f,w:P.front*Math.max(.35,1-.6*f),a:P.amp*damp(f),imp:P.impact*Math.exp(-ms/45),r:.5}}
 // the same height field on the CPU, to measure the real lift of the glass
-function htJS(d,W){const x=d-W.R,w=Math.max(.03,W.w),tx=x+1.35*w,tw=.6*w;return W.a*(Math.exp(-x*x/(w*w))-P.trough*Math.exp(-tx*tx/(tw*tw)))+W.imp*(.6*Math.exp(-d*d/(W.r*W.r))-1.4*Math.exp(-d*d/(W.r*W.r*.12)))}
+function htJS(d,W){const x=d-W.R,w=Math.max(.03,W.w),tx=x+1.35*w,tw=.6*w;return W.a*(Math.exp(-x*x/(w*w))-P.trough*Math.exp(-tx*tx/(tw*tw)))-W.imp*.5*Math.exp(-d*d/(W.r*W.r))}
 let peak=0;const pr=document.getElementById('probe');
-function probe(W,ms){let mx=0,mn=0;for(let d=0;d<=W.R+3;d+=.02){const h=htJS(d,W);mx=Math.max(mx,h);mn=Math.min(mn,h)}
- const k=P.sheet;mx*=k;mn=Math.max(mn*k,-.1/.86*100);peak=Math.max(peak,mx);
- pr.textContent=`${Math.round(ms)} ms: glasslagets kam ${mx.toFixed(1)} %, dal ${mn.toFixed(1)} % av platebredden, bølgefront ${W.R.toFixed(1)} plater ut. Høyeste kam så langt: ${peak.toFixed(1)} %.`}
-// presets: the same shape, colour, duration and damping; only the real peak height of the pane differs
+// the moving crest: highest point of the ring once it has left the impact point (front at least one plate out)
+function crestH(W){if(W.R<1)return null;let mx=0;for(let d=W.R-W.w;d<=W.R+W.w;d+=.01)mx=Math.max(mx,htJS(d,W));return mx}
+function probe(W,ms){const c=crestH(W);let mn=0;for(let d=0;d<=W.R+3;d+=.02)mn=Math.min(mn,htJS(d,W));
+ const k=P.sheet;mn=Math.max(mn*k,-.1/.86*100);if(c!==null)peak=Math.max(peak,c*k);
+ pr.textContent=`${Math.round(ms)} ms: bevegelig kam ${c===null?'ikke ute ennå':(c*k).toFixed(1)+' %'}, dal ${mn.toFixed(1)} % av platebredden, bølgefront ${W.R.toFixed(1)} plater ut. Høyeste bevegelige kam så langt: ${peak.toFixed(1)} %.`}
 const SHAPE={impact:1,amp:1,sharp:1,trough:.6,front:1.4,decay:6,depth:.3,vis:1.2,surf:0,dur:450};
-function peakShape(){let best=0;for(let ms=0;ms<=SHAPE.dur;ms+=5){const W=waveAt(ms,7.5);if(!W)break;for(let d=0;d<=W.R+3;d+=.02)best=Math.max(best,htJS(d,W))}return best}
+function peakShape(){let best=0;for(let ms=0;ms<=SHAPE.dur;ms+=2){const W=waveAt(ms,7.5);if(!W)break;const c=crestH(W);if(c!==null)best=Math.max(best,c)}return best}
 function preset(pct){Object.assign(P,SHAPE);P.sheet=Math.round(pct/peakShape()*10)/10;for(const k of Object.keys(P)){const el=document.getElementById(k);if(el){el.value=P[k];document.getElementById('o'+k).textContent=fmt[k](P[k])}}
  [...document.getElementById('presets').children].forEach(b=>b.setAttribute('aria-selected',+b.dataset.p===pct));peak=0;kick()}
 document.getElementById('presets').onclick=e=>{const b=e.target.closest('button');if(b)preset(+b.dataset.p)};
@@ -275,10 +289,20 @@ function frame(now){raf=0;let busy=!!press||!!drag;
   c.m.scale.set(k,k,1);c.m.position.z=z;
   if(meas&&meas.c===c){if(!meas.seen&&(level>=.25||(pressed&&!vi&&now-press.at>=16))){meas.seen=true;m1.textContent=Math.max(1,Math.round(now-meas.down))+' ms'}if(meas.up&&!meas.full&&c.lit&&c.lv>=1){meas.full=true;m2.textContent=Math.round(now-meas.up)+' ms'}}
  }
+ sheetMat.uniforms.uTint.value=grey?0:1;
  const live=vi&&(WU.uWb.value.y>.001||WU.uWb.value.z>.001)&&P.sheet>0;
  if(live){for(const q of sheets)q.visible=false;renderer.setRenderTarget(rt);renderer.render(scene,cam);renderer.setRenderTarget(null)}
  for(const q of sheets)q.visible=live;
  renderer.render(scene,cam);if(busy)kick()}
+document.getElementById('perf').onclick=()=>perfRun().catch(e=>{document.getElementById('perfout').textContent='Måling feilet: '+e.message});
+async function perfRun(){const out=document.getElementById('perfout');out.textContent='Måler …';
+ const run=n=>new Promise(res=>{let i=0,t0=0;const st=()=>{if(i===10)t0=performance.now();if(i===n+10){res((performance.now()-t0)/n);return}i++;frame(performance.now());renderer.getContext().finish();requestAnimationFrame(st)};requestAnimationFrame(st)});
+ const sv={pulse,frozen,scrubMs,vi};const c=cells[12];
+ pulse=null;const rest=await run(60);const ri={calls:renderer.info.render.calls,tri:renderer.info.render.triangles};
+ vi=1;frozen=true;scrubMs=150;pulse={at:0,o:cube.worldToLocal(c.m.getWorldPosition(new THREE.Vector3())),col:c.tint.clone(),rEnd:7.5};
+ renderer.info.autoReset=false;renderer.info.reset();const wave=await run(60);const wc=renderer.info.render.calls/70,wt=renderer.info.render.triangles/70;renderer.info.autoReset=true;
+ pulse=sv.pulse;frozen=sv.frozen;scrubMs=sv.scrubMs;vi=sv.vi;kick();
+ out.textContent=`I ro: ${rest.toFixed(1)} ms per bilde, ${ri.calls} tegnekall, ${Math.round(ri.tri/1000)} k trekanter. Med bølge: ${wave.toFixed(1)} ms per bilde, ${Math.round(wc)} tegnekall, ${Math.round(wt/1000)} k trekanter. Dvs. ${(wave/rest).toFixed(2)} ganger så mye tid per bilde mens bølgen går.`}
 setMode(0);setV(1);preset(25);size();
 }
 </script>
