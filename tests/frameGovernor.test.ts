@@ -19,7 +19,7 @@ function display() {
 }
 
 describe('frame governor', () => {
-  it('runs every frame while the player touches, and 30 a second when still', () => {
+  it('runs at most 60 a second while the player touches, and 30 a second when still', () => {
     const d = display();
     let busy = false;
     const g = governor(d.native, () => busy, d.clock);
@@ -32,17 +32,19 @@ describe('frame governor', () => {
     g.input(d.clock());
     d.frames(120); // one second, touching at the start
     const active = runs;
-    expect(active).toBeGreaterThan(115);
+    expect(active).toBeGreaterThanOrEqual(59);
+    expect(active).toBeLessThanOrEqual(61);
     d.frames(Math.ceil((IDLE_AFTER_MS / 1000) * 120)); // past the idle point
     runs = 0;
     d.frames(120);
     expect(runs).toBeGreaterThanOrEqual(29);
     expect(runs).toBeLessThanOrEqual(31);
-    // a celebration runs at full rate even without touching
+    // a celebration runs at the full 60 even without touching
     busy = true;
     runs = 0;
     d.frames(120);
-    expect(runs).toBeGreaterThan(115);
+    expect(runs).toBeGreaterThanOrEqual(59);
+    expect(runs).toBeLessThanOrEqual(61);
   });
 
   it('runs a cancelled callback never, and every queued one once', () => {

@@ -195,6 +195,8 @@ export function startGlassWave(test = false): void {
     frag,
     vert,
     board(F: Board) {
+      // boards that left the scene are forgotten, so their plates can be freed
+      for (const b of boards) if (!b.g.parent) boards.delete(b);
       boards.add(F);
       U.glWm.value = sp(F).matrixWorld;
       U.glWi.value = sp(F).matrixWorld.clone();

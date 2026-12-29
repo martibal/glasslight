@@ -151,7 +151,7 @@ function loop(now){raf=requestAnimationFrame(loop);const box=cv.parentElement;le
  const anim=st.animated&&!document.hidden;const dt=last?Math.min(100,now-last):0;
  const w=Math.max(2,Math.round(innerWidth*SCALE())),h=Math.max(2,Math.round(innerHeight*SCALE()));
  const changed=drawn!==st.theme||w!==dw||h!==dh;
- if(!changed&&(!anim||now-lastDraw<33))return;
+ if(!changed&&(!anim||now-lastDraw<(typeof screen35!=='undefined'&&screen35==='game'?66:33)))return;
  if(anim)t+=(now-(lastDraw||now))*(st.amount||1);last=now;lastDraw=now;
  R.draw(w,h,t/1000,st.theme);drawn=st.theme;dw=w;dh=h;}
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',boot);else boot();

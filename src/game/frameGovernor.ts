@@ -4,12 +4,16 @@
 // (up to 120 times a second on a phone at 120 Hz), even while the player sits and thinks. They
 // move slowly, so 30 frames a second looks the same. This wraps requestAnimationFrame: while the
 // player touches the screen, and for a short while after, every frame runs as before; when the
-// player is still and no celebration plays, the queued callbacks run at most 30 times a second.
+// player is still and no celebration plays, the queued callbacks run at most 30 times a second,
+// and never more than 60.
 // Nothing is skipped, only spaced out. While frames are spaced out, the game's resolution control
 // does not measure them (window.glFramePaced).
 
 export const IDLE_AFTER_MS = 2000;
 export const IDLE_INTERVAL_MS = 1000 / 30;
+// Never more than 60 frames a second, also while touching and in celebrations: on a 120 Hz screen
+// every second frame is enough for this game, and it halves the drawing work (approved 29.12.2026).
+export const MAX_INTERVAL_MS = 1000 / 60;
 
 type Native = { request: (cb: FrameRequestCallback) => number; cancel: (id: number) => void };
 
@@ -32,7 +36,7 @@ export function governor(native: Native, busy: () => boolean, clock: () => numbe
     pending = 0;
     if (!queue.size) return;
     const idle = clock() - lastInput > IDLE_AFTER_MS && !busy();
-    if (idle && t - lastRun < IDLE_INTERVAL_MS - 1) {
+    if (t - lastRun < (idle ? IDLE_INTERVAL_MS : MAX_INTERVAL_MS) - 1) {
       pending = native.request(pump);
       return;
     }

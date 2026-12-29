@@ -134,7 +134,7 @@ function tick(now){if(!V||!V.run)return;if(!V.canvas.isConnected){V.run=false;re
  const dt=V.last?Math.min(64,now-V.last):16;V.last=now;
  const s=V.s,b=V.b,ctx=V.ctx,A=api();if(!s||!b||!A){requestAnimationFrame(tick);return;}
  if(V.style!==styleKey())rebuild(b,ctx);
- if(V.L.spin){if(now>V.idle)V.q.premultiply(new ti().setFromAxisAngle(new P(0,1,0),dt*.00006));V.root.quaternion.copy(V.q);}
+ if(V.L.spin){if(now>V.idle&&V.el.closest('dialog')?.classList.contains('gl47-open'))V.q.premultiply(new ti().setFromAxisAngle(new P(0,1,0),dt*.00006));V.root.quaternion.copy(V.q);}
  else{V.root.rotation.order='YXZ';V.root.rotation.set(V.pitch,V.yaw,0);}
  const on=new Set(s.on),xs=new Set(s.x),bad=V.bad,badLeft=1600-(now-bad.at);
  const getS=c=>{const i=c.id,o=on.has(i);const blk=!o&&ctx.blocked(b,s.on,i);return {on:o,complete:false,cross:xs.has(i)||blk,inv:i===bad.id&&badLeft>0?Math.min(1,badLeft/300):0,dim:!o&&(xs.has(i)||ctx.blocked(b,s.on,i))?1:0,hold:V.press===i};};
@@ -144,7 +144,8 @@ function tick(now){if(!V||!V.run)return;if(!V.canvas.isConnected){V.run=false;re
  const pr=Math.min(devicePixelRatio,1.5),W=Math.round(innerWidth*pr),Hh=Math.round(innerHeight*pr);if(V.canvas.width!==W||V.canvas.height!==Hh){V.R.setSize(W,Hh,false);}
  {let g=1;try{g=GLR4Brightness.gain(glR4BrightnessValue()/100,false)}catch(e){}V.R.toneMappingExposure=1.15*g;}
  frameCam();
- if(V.comp)V.comp.render();else V.R.render(V.scene,V.cam);
+ const r=V.el.getBoundingClientRect(),sig=[V.q.x,V.q.y,V.q.z,V.q.w,V.pitch,V.yaw,V.zk,V.pan.x,V.pan.y,innerWidth,innerHeight,r.left,r.top,r.width,r.height,s.on.join(),s.x.join(),bad.id,badLeft>0,V.press,!!s.done,V.R.toneMappingExposure,V.style].join('|');
+ if(sig!==V.sig||V.cel||A.busy?.(V.F,now)){V.sig=sig;if(V.comp)V.comp.render();else V.R.render(V.scene,V.cam);}
  requestAnimationFrame(tick);}
 function show(el,b,s,zoom,ctx){
  if(!api()||!window.WebGL2RenderingContext)return false;
