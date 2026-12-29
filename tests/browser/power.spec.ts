@@ -30,7 +30,21 @@ const draws = async (page: Page, ms: number) => {
   await page.waitForTimeout(ms);
   return js<Record<string, number>>(page, 'return {...window.__draws}');
 };
+/** Waits until a canvas comes to rest: 1.5 s without a draw. On a CI runner, drawing in software at
+ *  a few frames a second, easings measured in frames take longer to settle than on a phone; what
+ *  matters is that the board stops, and stays stopped. */
+async function rest(page: Page, canvas: (d: Record<string, number>) => number, timeout = 45_000) {
+  const end = Date.now() + timeout;
+  let d: Record<string, number> = {};
+  while (Date.now() < end) {
+    d = await draws(page, 1500);
+    if (canvas(d) === 0) return { rested: true, d };
+  }
+  return { rested: false, d };
+}
+const main = (d: Record<string, number>) => d.glMainCanvas || 0;
 async function start(page: Page) {
+  if (process.env.PW_SLOW) await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: Number(process.env.PW_SLOW) });
   await page.addInitScript(counting);
   await page.goto('./');
   await page.waitForFunction(() => (window as any).GLBuild && (window as any).GLPressTick && (window as any).GLWave, null, { timeout: 90_000 });
@@ -59,8 +73,11 @@ test('a still board is not drawn again, in every family', async ({ page }) => {
   for (const f of families) {
     const key = await first(page, f);
     await open(page, key);
+    const r = await rest(page, main);
+    expect(r.rested, `family ${f} ${key}: ${JSON.stringify(r.d)}`).toBe(true);
+    // and it stays at rest
     const d = await draws(page, 2000);
-    expect(d.glMainCanvas || 0, `family ${f} ${key}: ${JSON.stringify(d)}`).toBe(0);
+    expect(main(d), `family ${f} ${key}, after rest: ${JSON.stringify(d)}`).toBe(0);
     // the atmosphere at most 15 a second during play (some slack for timer jitter)
     expect(d.glAtm11Canvas || 0, `family ${f}`).toBeLessThanOrEqual(34);
     await js(page, 'openHome35()');
@@ -76,15 +93,14 @@ test('a tap draws until its animations end, a wave cut short leaves nothing runn
   await open(page, a);
   await tap(page);
   expect((await draws(page, 400)).glMainCanvas || 0).toBeGreaterThan(0);
-  await page.waitForTimeout(1500);
-  expect((await draws(page, 1500)).glMainCanvas || 0).toBe(0);
+  expect((await rest(page, main)).rested).toBe(true);
 
   // a new light, and another board before its wave is over
   await tap(page);
   await js(page, 'openHome35()');
   await open(page, b);
   expect(await js(page, 'return GLWave.st.pulse')).toBeNull();
-  expect((await draws(page, 1500)).glMainCanvas || 0).toBe(0);
+  expect((await rest(page, main)).rested).toBe(true);
 });
 
 test('a completed side does not keep the board busy after its transition', async ({ page }) => {
@@ -98,8 +114,7 @@ test('a completed side does not keep the board busy after its transition', async
     'const f=lantern.faces[0];f.glDTransition={target:true,from:1,at:performance.now()-5000,level:1,cross:0,crossFrom:0,phase:-2};return gl30LogicBusy(performance.now())',
   );
   expect(busy).toBe(false);
-  await page.waitForTimeout(800);
-  expect((await draws(page, 1500)).glMainCanvas || 0).toBe(0);
+  expect((await rest(page, main)).rested).toBe(true);
 });
 
 test('switching boards gathers no graphics and no frame loops', async ({ page }) => {
@@ -130,8 +145,10 @@ test('nothing is drawn while the app is hidden, and a tap draws again after', as
   await start(page);
   await open(page, await first(page, 0));
   await js(page, "Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'))");
-  const d = await draws(page, 2000);
-  expect(Object.values(d).reduce((n, v) => n + v, 0), JSON.stringify(d)).toBe(0);
+  // a frame already under way may still finish; after that, nothing
+  const all = (d: Record<string, number>) => Object.values(d).reduce((n, v) => n + v, 0);
+  expect((await rest(page, all, 10_000)).rested).toBe(true);
+  expect(all(await draws(page, 2000))).toBe(0);
   await js(page, "Object.defineProperty(document,'hidden',{configurable:true,get:()=>false});document.dispatchEvent(new Event('visibilitychange'))");
   await page.waitForTimeout(500);
   await tap(page);
@@ -156,10 +173,11 @@ test('a still geometry board is not drawn, and the atmosphere behind it rests', 
     await ex.locator('.glEx-board').first().click();
     await expect(page.locator('#ring31[open]')).toBeVisible({ timeout: 60_000 });
     await page.waitForTimeout(8000); // past the old self-turning point (6 s)
-    const d = await draws(page, 2000);
     // the board itself, whatever its canvas is called: everything but the two skies
-    const board = Object.entries(d).filter(([k]) => k !== 'glAtm11Canvas' && k !== 'sky38').reduce((n, [, v]) => n + v, 0);
-    expect(board, `${name}: ${JSON.stringify(d)}`).toBe(0);
+    const board = (d: Record<string, number>) => Object.entries(d).filter(([k]) => k !== 'glAtm11Canvas' && k !== 'sky38').reduce((n, [, v]) => n + v, 0);
+    expect((await rest(page, board)).rested, name).toBe(true);
+    const d = await draws(page, 2000);
+    expect(board(d), `${name}: ${JSON.stringify(d)}`).toBe(0);
     expect(d.glAtm11Canvas || 0, name).toBe(0);
     expect(d.sky38 || 0, name).toBeLessThanOrEqual(34);
     await js(page, "document.getElementById('ring31')?.close();openHome35()");
