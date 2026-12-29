@@ -141,8 +141,8 @@ const base=new THREE.Mesh(new THREE.CylinderGeometry(R1+.02,R1+.02,.05,96),new T
 
 function setMode(m){mode=m;G.uMode.value=m;const p=P[m];MU.uTint.value=p.tint;MU.uOwn.value=p.own;G.uNear.value=p.near;
  for(const g of inGold)g.visible=!!p.gold;
- if(p.floor==='grey'){floorMat.color.set('#5d626b');floorMat.roughness=.85;floorMat.metalness=0;floorMat.clearcoat=0;floorMat.envMapIntensity=1;}
- else{floorMat.color.copy(FLOORC);floorMat.roughness=.12;floorMat.metalness=.1;floorMat.clearcoat=1;floorMat.clearcoatRoughness=.05;floorMat.envMapIntensity=.3;}
+ if(p.floor==='grey'){floorMat.color.set('#5d626b');floorMat.roughness=.85;floorMat.metalness=0;floorMat.clearcoat=0;floorMat.envMapIntensity=1;floorMat.specularIntensity=1;}
+ else{floorMat.color.copy(FLOORC);floorMat.roughness=.06;floorMat.metalness=0;floorMat.clearcoat=.5;floorMat.clearcoatRoughness=.04;floorMat.envMapIntensity=.25;floorMat.specularIntensity=0;}
  document.getElementById('desc').textContent=MODES[m].desc;
  [...document.getElementById('modes').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===m)));}
 MODES.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x.name;b.onclick=()=>setMode(i);document.getElementById('modes').append(b);});
