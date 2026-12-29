@@ -121,8 +121,8 @@ const GLSL=`uniform float uDisp,uSheet,uVis;uniform vec2 uMode;uniform vec4 uWo,
 //  trough (negative, just behind)   -> a narrow darker band
 //  energy (the crest, inside)       -> saturated coloured light through the thickness
 // At the impact the wave is thick and deep; it thins and weakens as it travels.
-float glProf(float d,out float crest,out float trough,out float dh){float x=d-uWo.w,w=max(.03,uWb.x);
- crest=exp(-x*x/(w*w));float tx=x+1.35*w,tw=.55*w;trough=exp(-tx*tx/(tw*tw));
+float glProf(float d,out float crest,out float trough,out float dh){float x=d-uWo.w,w=.65*max(.03,uWb.x);
+ crest=exp(-2.*x*x/(w*w));float tx=x+1.35*w,tw=.55*w;trough=exp(-tx*tx/(tw*tw));
  float r=uWc.w,im=exp(-d*d/(r*r));crest=uWb.y*crest+uWb.z*im;trough*=uWb.y;
  dh=uWb.y*(-2.*x/(w*w)*exp(-x*x/(w*w))+uWd.z*2.*tx/(tw*tw)*exp(-tx*tx/(tw*tw)))+uWb.z*(-2.*d/(r*r)*im);
  return crest-uWd.z*trough;}
@@ -170,38 +170,57 @@ const sheetGeo=new THREE.PlaneGeometry(N-.04,N-.04,90,90);
 // the picture lines up exactly, so nothing changes; it only exists while the wave runs.
 const rt=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType});
 const sheetMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,
- uniforms:Object.assign({N2:{value:N/2},uScene:{value:rt.texture},uRes:{value:new THREE.Vector2(4,4)},uRefr:{value:1},uSpec:{value:1},uTint:{value:1}},WU),
- vertexShader:GLSL+`uniform float N2;varying vec3 vN,vN0,vV;varying float vH;varying vec2 vF;
- void main(){vec3 p=position;vF=p.xy;vec3 pc=(uInv*modelMatrix*vec4(p,1.)).xyz;const float e=.03;
-  vec3 px=(uInv*modelMatrix*vec4(p+vec3(e,0.,0.),1.)).xyz,py=(uInv*modelMatrix*vec4(p+vec3(0.,e,0.),1.)).xyz;
-  float pin=1.-smoothstep(N2-.6,N2-.08,max(abs(p.x),abs(p.y)));float h0=glHt(length(pc-uWo.xyz))*pin;vH=h0;
-  vec3 n=normalize(vec3(-(glHt(length(px-uWo.xyz))*pin-h0)/e*uSheet,-(glHt(length(py-uWo.xyz))*pin-h0)/e*uSheet,1.));
-  p.z+=max(h0*uSheet,-.1);vL=(uInv*modelMatrix*vec4(p,1.)).xyz;
+ uniforms:Object.assign({N2:{value:N/2},uS:{value:S+.27},uScene:{value:rt.texture},uRes:{value:new THREE.Vector2(4,4)},uRefr:{value:1},uSpec:{value:1},uTint:{value:1}},WU),
+ vertexShader:GLSL+`uniform float N2,uS;
+// distance measured over the cube's surface: across an edge the neighbour face is unfolded flat,
+// so the ring runs on over the edge instead of jumping as a straight line through the cube would.
+vec3 glAx(vec3 q){vec3 a=abs(q);return a.x>=a.y&&a.x>=a.z?vec3(sign(q.x),0.,0.):a.y>=a.z?vec3(0.,sign(q.y),0.):vec3(0.,0.,sign(q.z));}
+float glGd(vec3 q,vec3 n1){vec3 o=uWo.xyz,n0=glAx(o);float c=dot(n0,n1);
+ if(c>.5)return length(q-o);if(c<-.5)return 99.;
+ float t=dot(q,n0);vec3 u=q-dot(q,n0)*n0-dot(q,n1)*n1+uS*n0+(2.*uS-t)*n1;return length(u-o);}
+varying vec3 vN,vN0,vV,vFn;varying float vH;varying vec2 vF;
+ void main(){vec3 p=position;vF=p.xy;mat4 toC=uInv*modelMatrix;vec3 fn=normalize((toC*vec4(0.,0.,1.,0.)).xyz);vFn=fn;
+  vec3 pc=(toC*vec4(p,1.)).xyz;const float e=.03;
+  vec3 px=(toC*vec4(p+vec3(e,0.,0.),1.)).xyz,py=(toC*vec4(p+vec3(0.,e,0.),1.)).xyz;
+  // the frame holds the glass, but only along a narrow band, so the ring reaches the edge
+  float pin=1.-smoothstep(N2-.32,N2-.05,max(abs(p.x),abs(p.y)));
+  float h0=glHt(glGd(pc,fn))*pin;vH=h0;
+  vec3 n=normalize(vec3(-(glHt(glGd(px,fn))*pin-h0)/e*uSheet,-(glHt(glGd(py,fn))*pin-h0)/e*uSheet,1.));
+  p.z+=max(h0*uSheet,-.1);vL=(toC*vec4(p,1.)).xyz;
   vec4 mv=modelViewMatrix*vec4(p,1.);vV=-mv.xyz;vN=normalize(normalMatrix*n);vN0=normalize(normalMatrix*vec3(0.,0.,1.));gl_Position=projectionMatrix*mv;}`,
- fragmentShader:GLSL+`uniform sampler2D uScene;uniform vec2 uRes;uniform float uRefr,uSpec,uTint,N2;varying vec3 vN,vN0,vV;varying float vH;varying vec2 vF;
- void main(){float d=length(vL-uWo.xyz),x=d-uWo.w,w=max(.03,uWb.x),r=uWc.w;
-  float env=uWb.y*(exp(-x*x/(w*w))+uWd.z*exp(-pow((x+1.35*w)/(.6*w),2.)))+uWb.z*exp(-d*d/(r*r));
-  float m=smoothstep(.05,.4,env*uVis)*(1.-smoothstep(N2-.2,N2-.02,max(abs(vF.x),abs(vF.y))));if(m<.002)discard;
-  vec3 n=normalize(vN),v=normalize(vV);
-  // refraction, held back near the edge of the face so it never pulls in the frame or the background
-  float edge=1.-smoothstep(N2-.55,N2-.05,max(abs(vF.x),abs(vF.y)));
-  vec2 uv=gl_FragCoord.xy/uRes-n.xy*uRefr*.012*edge;
+ fragmentShader:GLSL+`uniform float N2,uS;
+// distance measured over the cube's surface: across an edge the neighbour face is unfolded flat,
+// so the ring runs on over the edge instead of jumping as a straight line through the cube would.
+vec3 glAx(vec3 q){vec3 a=abs(q);return a.x>=a.y&&a.x>=a.z?vec3(sign(q.x),0.,0.):a.y>=a.z?vec3(0.,sign(q.y),0.):vec3(0.,0.,sign(q.z));}
+float glGd(vec3 q,vec3 n1){vec3 o=uWo.xyz,n0=glAx(o);float c=dot(n0,n1);
+ if(c>.5)return length(q-o);if(c<-.5)return 99.;
+ float t=dot(q,n0);vec3 u=q-dot(q,n0)*n0-dot(q,n1)*n1+uS*n0+(2.*uS-t)*n1;return length(u-o);}
+uniform sampler2D uScene;uniform vec2 uRes;uniform float uRefr,uSpec,uTint;varying vec3 vN,vN0,vV,vFn;varying float vH;varying vec2 vF;
+ void main(){float d=glGd(vL,normalize(vFn)),x=d-uWo.w,w=max(.03,uWb.x),amp=clamp(uWb.y,0.,1.);
+  // optics on a crest 35 % narrower than the bump itself: a thin bright line, not a wide band
+  float wc=.65*w,crest=exp(-x*x/(wc*wc));
+  float lead=exp(-pow((x-.45*wc)/(.45*wc),2.));
+  float tr=exp(-pow((x+1.35*w)/(.6*w),2.));
+  float imp=uWb.z*exp(-d*d/.2);
+  float bd=max(abs(vF.x),abs(vF.y));
+  float m=smoothstep(.03,.28,(crest+.45*tr)*amp+imp)*(1.-smoothstep(N2-.12,N2-.01,bd));if(m<.002)discard;
+  vec3 n=normalize(vN),v=normalize(vV),n0=normalize(vN0);
+  float edge=1.-smoothstep(N2-.4,N2-.04,bd);
+  // refraction: sharp and concentrated, the plates bend under the crest and nowhere else
+  vec2 uv=gl_FragCoord.xy/uRes-(n.xy-n0.xy)*uRefr*.03*edge;
   vec3 col=texture2D(uScene,uv).rgb;
-  // the source plate's colour carried in the wave, faint, strongest on the crest
-  col=mix(col,col*(.55+.9*uWc.rgb),.35*uTint*clamp(vH*2.,0.,1.));
-  // simulated studio, sampled with the reflected ray of the bent surface: two long softboxes above,
-  // one at the side, dark floor. Lives only in this pane; nothing else in the scene changes.
+  // the leading edge gathers light like a lens, the trough behind lets a little less through
+  col*=1.+.55*lead*amp-.14*tr*amp;
+  // the source plate's colour, carried by the crest and fading with it
+  col=mix(col,col*(.6+.8*uWc.rgb)+.05*uWc.rgb,.45*uTint*lead*amp);
+  // highlights from a simulated studio, only along the bent glass: they trace the curve, they do not cover it
   vec3 rv=reflect(-v,n);vec3 rw=normalize((vec4(rv,0.)*viewMatrix).xyz);
-  float sb=smoothstep(.25,.45,rw.y)*(1.-smoothstep(.75,.92,rw.y))*(.6+.4*smoothstep(-.6,.2,rw.z));
-  float sb2=smoothstep(.55,.8,rw.x)*(1.-smoothstep(.2,.55,abs(rw.y)));
-  float envR=1.6*sb+.9*sb2+.42;
-  float F=.05+.95*pow(1.-clamp(dot(n,v),0.,1.),5.);
-  // relief: slopes toward the key light gather light, slopes away fall into shade
-  vec3 lk=normalize(vec3(-.45,.75,.5));float rel=dot(n,lk)-dot(normalize(vN0),lk);
-  col*=clamp(1.+1.4*rel,.72,1.5);
-  // reflection is shown in full only where the surface is bent, so the pane is invisible at rest
-  float bend=clamp(length(n-normalize(vN0))*6.,0.,1.);
-  col=mix(col,vec3(1.,.98,.95)*envR,clamp(F*3.,0.,.85)*bend*edge*uSpec);
+  float sb=smoothstep(.3,.42,rw.y)*(1.-smoothstep(.78,.9,rw.y))*(.6+.4*smoothstep(-.6,.2,rw.z));
+  float sb2=smoothstep(.6,.78,rw.x)*(1.-smoothstep(.2,.45,abs(rw.y)));
+  float F=.04+.96*pow(1.-clamp(dot(n,v),0.,1.),5.);
+  float bend=smoothstep(.02,.12,length(n-n0));
+  vec3 hc=mix(vec3(1.,.98,.95),uWc.rgb,.25*uTint);
+  col+=hc*(1.6*sb+.9*sb2)*(F*1.6+.1)*bend*edge*uSpec*.45;
   gl_FragColor=vec4(col,m);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -289,7 +308,7 @@ function frame(now){raf=0;let busy=!!press||!!drag;
   c.m.scale.set(k,k,1);c.m.position.z=z;
   if(meas&&meas.c===c){if(!meas.seen&&(level>=.25||(pressed&&!vi&&now-press.at>=16))){meas.seen=true;m1.textContent=Math.max(1,Math.round(now-meas.down))+' ms'}if(meas.up&&!meas.full&&c.lit&&c.lv>=1){meas.full=true;m2.textContent=Math.round(now-meas.up)+' ms'}}
  }
- sheetMat.uniforms.uTint.value=grey?0:1;
+ sheetMat.uniforms.uTint.value=grey?0:mode===1?1:.45;
  const live=vi&&(WU.uWb.value.y>.001||WU.uWb.value.z>.001)&&P.sheet>0;
  if(live){for(const q of sheets)q.visible=false;renderer.setRenderTarget(rt);renderer.render(scene,cam);renderer.setRenderTarget(null)}
  for(const q of sheets)q.visible=live;
@@ -303,7 +322,7 @@ async function perfRun(){const out=document.getElementById('perfout');out.textCo
  renderer.info.autoReset=false;renderer.info.reset();const wave=await run(60);const wc=renderer.info.render.calls/70,wt=renderer.info.render.triangles/70;renderer.info.autoReset=true;
  pulse=sv.pulse;frozen=sv.frozen;scrubMs=sv.scrubMs;vi=sv.vi;kick();
  out.textContent=`I ro: ${rest.toFixed(1)} ms per bilde, ${ri.calls} tegnekall, ${Math.round(ri.tri/1000)} k trekanter. Med bølge: ${wave.toFixed(1)} ms per bilde, ${Math.round(wc)} tegnekall, ${Math.round(wt/1000)} k trekanter. Dvs. ${(wave/rest).toFixed(2)} ganger så mye tid per bilde mens bølgen går.`}
-setMode(0);setV(1);preset(25);size();
+setMode(1);setV(1);preset(25);size();
 }
 </script>
 </body>
