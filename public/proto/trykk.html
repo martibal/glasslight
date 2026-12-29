@@ -45,6 +45,7 @@ input[type=range]{width:100%;accent-color:var(--sand);height:32px}
 <div id="wrap"><div id="load">Laster glasset …</div></div>
 <div class="tabs" id="modes" style="margin-top:12px"><button data-m="0">Kun form</button><button data-m="1">Form og lys</button></div>
 <div class="row"><button id="slow">Sakte film: av</button><button id="grey">Grå kube: av</button><button id="clear">Slukk alle</button></div>
+<div class="tabs" id="presets" style="margin-top:12px"><button data-p="10">Subtil 10 %</button><button data-p="25">Balansert 25 %</button><button data-p="40">Kraftig 40 %</button></div>
 <div class="row"><button id="freeze">Frys: av</button><button id="side">Se fra siden</button></div>
 <label id="scrubRow" style="display:none;grid-template-columns:7.5em minmax(0,1fr) 3.8em;gap:10px;align-items:center;min-height:44px;margin-top:6px">Tid<input type="range" id="scrub" min="0" max="600" step="5" value="60"><output id="oscrub">60 ms</output></label>
 <p id="probe" style="font-size:14px;margin-top:8px"></p>
@@ -61,7 +62,7 @@ input[type=range]{width:100%;accent-color:var(--sand);height:32px}
   <label>Bredde ved start<input type="range" id="front" min=".2" max="3" step=".05"><output id="ofront"></output></label>
   <label>Demping<input type="range" id="decay" min=".5" max="15" step=".25"><output id="odecay"></output></label>
   <label>Dybde<input type="range" id="depth" min="0" max=".5" step=".01"><output id="odepth"></output></label>
-  <label>Glassflate<input type="range" id="sheet" min="0" max="50" step="1"><output id="osheet"></output></label>
+  <label>Glassflate<input type="range" id="sheet" min="0" max="80" step=".5"><output id="osheet"></output></label>
   <label>Synlighet<input type="range" id="vis" min="0" max="3" step=".05"><output id="ovis"></output></label>
   <label>Platene<input type="range" id="surf" min="0" max="50" step="1"><output id="osurf"></output></label>
   <label>Varighet<input type="range" id="dur" min="250" max="700" step="10"><output id="odur"></output></label>
@@ -169,14 +170,14 @@ const sheetGeo=new THREE.PlaneGeometry(N-.04,N-.04,90,90);
 const rt=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType});
 const sheetMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,
  uniforms:Object.assign({uScene:{value:rt.texture},uRes:{value:new THREE.Vector2(4,4)},uRefr:{value:1},uSpec:{value:1}},WU),
- vertexShader:GLSL+`varying vec3 vN,vV;varying float vH;
+ vertexShader:GLSL+`varying vec3 vN,vN0,vV;varying float vH;
  void main(){vec3 p=position;vec3 pc=(uInv*modelMatrix*vec4(p,1.)).xyz;const float e=.03;
   vec3 px=(uInv*modelMatrix*vec4(p+vec3(e,0.,0.),1.)).xyz,py=(uInv*modelMatrix*vec4(p+vec3(0.,e,0.),1.)).xyz;
   float h0=glHt(length(pc-uWo.xyz));vH=h0;
   vec3 n=normalize(vec3(-(glHt(length(px-uWo.xyz))-h0)/e*uSheet,-(glHt(length(py-uWo.xyz))-h0)/e*uSheet,1.));
   p.z+=max(h0*uSheet,-.1);vL=(uInv*modelMatrix*vec4(p,1.)).xyz;
-  vec4 mv=modelViewMatrix*vec4(p,1.);vV=-mv.xyz;vN=normalize(normalMatrix*n);gl_Position=projectionMatrix*mv;}`,
- fragmentShader:GLSL+`uniform sampler2D uScene;uniform vec2 uRes;uniform float uRefr,uSpec;varying vec3 vN,vV;varying float vH;
+  vec4 mv=modelViewMatrix*vec4(p,1.);vV=-mv.xyz;vN=normalize(normalMatrix*n);vN0=normalize(normalMatrix*vec3(0.,0.,1.));gl_Position=projectionMatrix*mv;}`,
+ fragmentShader:GLSL+`uniform sampler2D uScene;uniform vec2 uRes;uniform float uRefr,uSpec;varying vec3 vN,vN0,vV;varying float vH;
  void main(){float d=length(vL-uWo.xyz),x=d-uWo.w,w=max(.03,uWb.x),r=uWc.w;
   float env=uWb.y*(exp(-x*x/(w*w))+uWd.z*exp(-pow((x+1.35*w)/(.6*w),2.)))+uWb.z*exp(-d*d/(r*r));
   float m=smoothstep(.05,.4,env*uVis);if(m<.002)discard;
@@ -184,7 +185,9 @@ const sheetMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,
   vec2 uv=gl_FragCoord.xy/uRes-n.xy*uRefr*.022;
   vec3 col=texture2D(uScene,uv).rgb;
   // darker in the trough, brighter on the crest, as a lens would gather the light
-  col*=1.+.4*clamp(vH,-1.,1.);
+  vec3 lk=normalize(vec3(-.45,.75,.5));float rel=dot(n,lk)-dot(normalize(vN0),lk);
+  col*=clamp(1.+2.2*rel,.35,1.9);
+  col*=1.+.18*clamp(vH,-.6,1.);
   float fr=pow(1.-clamp(dot(n,v),0.,1.),3.);
   vec3 l1=normalize(vec3(-.4,.7,.6)),l2=normalize(vec3(.6,.4,.7));
   float sp=pow(max(dot(reflect(-v,n),l1),0.),90.)+.6*pow(max(dot(reflect(-v,n),l2),0.),60.);
@@ -194,7 +197,7 @@ const sheetMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,
   #include <colorspace_fragment>
  }`});
 FACES.forEach(([rx,ry],fi)=>{const face=new THREE.Group();face.rotation.set(rx,ry,0,'YXZ');cube.add(face);
- const sheet=new THREE.Mesh(sheetGeo,sheetMat);sheet.position.z=S+.2;sheet.renderOrder=2;sheet.visible=false;face.add(sheet);sheets.push(sheet);
+ const sheet=new THREE.Mesh(sheetGeo,sheetMat);sheet.position.z=S+.27;sheet.renderOrder=2;sheet.visible=false;face.add(sheet);sheets.push(sheet);
  for(let i=0;i<N*N;i++){const r=Math.floor(i/N),c=i%N,reg=+MAPS[fi][i],tint=new THREE.Color(HEX[reg]);
   const x=c-half+.5,y=half-.5-r;
   const well=new THREE.Mesh(wellGeo,wellMat);well.position.set(x,y,S-.06);face.add(well);
@@ -244,8 +247,15 @@ function waveAt(ms,rEnd){const t=ms/P.dur;if(t>1.15)return null;const u=Math.min
 // the same height field on the CPU, to measure the real lift of the glass
 function htJS(d,W){const x=d-W.R,w=Math.max(.03,W.w),tx=x+1.35*w,tw=.6*w;return W.a*(Math.exp(-x*x/(w*w))-P.trough*Math.exp(-tx*tx/(tw*tw)))+W.imp*(.6*Math.exp(-d*d/(W.r*W.r))-1.4*Math.exp(-d*d/(W.r*W.r*.12)))}
 let peak=0;const pr=document.getElementById('probe');
-function probe(W,ms){let mx=0,mn=0,n=0;for(const c of cells){const p=cube.worldToLocal(c.m.getWorldPosition(new THREE.Vector3()));const h=htJS(p.distanceTo(pulse.o),W);mx=Math.max(mx,h);mn=Math.min(mn,h);if(h>.5*Math.max(.01,W.a))n++}
- const k=P.surf;peak=Math.max(peak,mx*k);pr.textContent=`${Math.round(ms)} ms: kam ${(mx*k).toFixed(1)} %, dal ${(mn*k).toFixed(1)} % av platebredden, ${n} plater i kammen, bølgefront ${W.R.toFixed(1)} plater ut. Høyeste løft så langt: ${peak.toFixed(1)} %.`}
+function probe(W,ms){let mx=0,mn=0;for(let d=0;d<=W.R+3;d+=.02){const h=htJS(d,W);mx=Math.max(mx,h);mn=Math.min(mn,h)}
+ const k=P.sheet;mx*=k;mn=Math.max(mn*k,-.1/.86*100);peak=Math.max(peak,mx);
+ pr.textContent=`${Math.round(ms)} ms: glasslagets kam ${mx.toFixed(1)} %, dal ${mn.toFixed(1)} % av platebredden, bølgefront ${W.R.toFixed(1)} plater ut. Høyeste kam så langt: ${peak.toFixed(1)} %.`}
+// presets: the same shape, colour, duration and damping; only the real peak height of the pane differs
+const SHAPE={impact:1,amp:1,sharp:1,trough:.6,front:1.4,decay:6,depth:.3,vis:1.2,surf:0,dur:450};
+function peakShape(){let best=0;for(let ms=0;ms<=SHAPE.dur;ms+=5){const W=waveAt(ms,7.5);if(!W)break;for(let d=0;d<=W.R+3;d+=.02)best=Math.max(best,htJS(d,W))}return best}
+function preset(pct){Object.assign(P,SHAPE);P.sheet=Math.round(pct/peakShape()*10)/10;for(const k of Object.keys(P)){const el=document.getElementById(k);if(el){el.value=P[k];document.getElementById('o'+k).textContent=fmt[k](P[k])}}
+ [...document.getElementById('presets').children].forEach(b=>b.setAttribute('aria-selected',+b.dataset.p===pct));peak=0;kick()}
+document.getElementById('presets').onclick=e=>{const b=e.target.closest('button');if(b)preset(+b.dataset.p)};
 function frame(now){raf=0;let busy=!!press||!!drag;
  cube.updateMatrixWorld();cam.updateMatrixWorld();WU.uInv.value.copy(cube.matrixWorld).invert();WU.uCamL.value.copy(cam.position).applyMatrix4(WU.uInv.value);
  WU.uBV.value.setFromMatrix4(bv.multiplyMatrices(cam.matrixWorldInverse,cube.matrixWorld));
@@ -269,7 +279,7 @@ function frame(now){raf=0;let busy=!!press||!!drag;
  if(live){for(const q of sheets)q.visible=false;renderer.setRenderTarget(rt);renderer.render(scene,cam);renderer.setRenderTarget(null)}
  for(const q of sheets)q.visible=live;
  renderer.render(scene,cam);if(busy)kick()}
-setMode(0);setV(1);size();
+setMode(0);setV(1);preset(25);size();
 }
 </script>
 </body>
