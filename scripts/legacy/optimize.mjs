@@ -1518,6 +1518,22 @@ function busy(F,now){if(F.won>0&&now-F.won<1500)return true;if(window.GLWave?.st
   if (a || b || c) console.log('power: no redrawing of an unchanged board, one atmosphere at a time, slower sky in play');
 }
 
+// 35. No inner core (approved 29.12.2026): the glowing orb, its halo, its light and its lighthouse
+//     inside cylinders, spheres and lanterns are dropped, with the effect they had. The object stays
+//     for the code that reads it, but is taken out of the scene, so nothing of it is drawn or lit.
+{
+  const f = join(root, 'public/legacy/js', '063.js');
+  let s = read(f);
+  const from = 'const lighthouse=makeLighthouse(group,n,radius,sides,solid,columns);return {group,coreOrb,coreHalo,coreLight,fill:0,target:0,radius,lighthouse,volume101:null};}';
+  const to = 'const lighthouse=makeLighthouse(group,n,radius,sides,solid,columns);group.removeFromParent();return {group,coreOrb,coreHalo,coreLight,fill:0,target:0,radius,lighthouse,volume101:null};}';
+  if (!s.includes(to)) {
+    once(s, from, 'step 35');
+    s = s.replace(from, () => to);
+    writeFileSync(f, s);
+    console.log('inner core: out of the scene');
+  }
+}
+
 // T4.8: fingerprints of everything this script produces. scripts/legacy/check.mjs (run in CI)
 // compares them, so a hand edit to a generated file, or a step that changed nothing it should
 // have, shows up as a failed check instead of a silent difference.
