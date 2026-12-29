@@ -87,7 +87,10 @@ Låst: 15 % deformasjon, nåværende optiske profil, fart, fargeskjær, demping 
 
 Kontrolleres i Android-appen på S24:
 
-- [ ] Vibrasjonen kjennes presis og god (klikk når lyset settes, samme bilde som bølgen starter)
+- [ ] De fem vibrasjonsprofilene (`src/game/tactile.ts`) kjennes presise og forskjellige, og ikke som varsler: tenning, slokking, ugyldig, fullført side, fullført brett. Kalibreres på S24
+- [ ] Én handling gir én vibrasjon (fullført brett slår side, side slår ugyldig, ugyldig slår tenning)
+- [ ] Raske trykk gir ingen overlappende vibrasjon
+- [ ] Vibrasjonen virker med lyden av, og følger telefonens innstilling for berøringsvibrasjon
 - [ ] Bølgen virker på alle geometrifamilier (flate, form, sylinder, kube, kule, lanterne)
 - [ ] Den svarte trekanten kommer ikke igjen
 - [ ] Raske trykk gir ingen grafiske feil

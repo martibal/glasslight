@@ -1417,18 +1417,50 @@ const HINT_MODELS32=(()=>{
 
 // 32. Vibration in the app: the game's haptic() went to navigator.vibrate, which the Android app
 //     does not carry out. With the native plugin present (window.GLHaptics.native) it now plays the
-//     phone's own effects: a tick for 10 ms, a click for the light (22 ms, the same frame as the
-//     glass wave), a firm one above that, a double for patterns. The setting and guards are unchanged.
+//     phone's own effects. The setting and guards are unchanged.
 {
   const f = join(root, 'public/legacy/js', '063.js');
   let s = read(f);
   const from = "$('#haptic').checked)try{navigator.vibrate?.(ms)}catch{}}";
-  const to = "$('#haptic').checked)try{const glH=window.GLHaptics;if(glH&&glH.native)glH.play({kind:Array.isArray(ms)?'double':ms<=12?'tick':ms<=25?'click':'heavy'});else navigator.vibrate?.(ms)}catch{}}";
+  // In the app the light, invalid, side and board vibrations are Glasslight's tactile profiles
+  // (src/game/tactile.ts, raised in step 33); here only the patterns pass to them, the light's
+  // own 22 ms goes quiet (the light raises its profile itself) and short ticks stay ticks.
+  const to = "$('#haptic').checked)try{const glH=window.GLHaptics;if(glH&&glH.native){if(Array.isArray(ms))window.GLTactile?.event(ms.length>=5?'board':'invalid');else if(ms<=12)glH.play({kind:'tick'})}else navigator.vibrate?.(ms)}catch{}}";
   if (!s.includes(to)) {
     once(s, from, 'step 32');
     s = s.replace(from, () => to);
     writeFileSync(f, s);
     console.log('vibration: the phone\'s own effects in the app');
+  }
+}
+
+// 33. Tactile profiles (src/game/tactile.ts): a light set or taken away raises its profile in the
+//     same moment as its sound, and a completed side or board raises its own. All of one action
+//     are gathered there, and only the strongest plays.
+{
+  const f = join(root, 'public/legacy/js', '063.js');
+  let s = read(f);
+  let changed = false;
+  const tac = (k) => `window.GLTactile?.event('${k}',$('#haptic').checked&&!s4Restoring);`;
+  const edits = [
+    [
+      "if(!before.includes(c.id)&&after.includes(c.id))sound('on');else if(before.includes(c.id)&&!after.includes(c.id))sound('off');",
+      `if(!before.includes(c.id)&&after.includes(c.id)){sound('on');${tac('on')}}else if(before.includes(c.id)&&!after.includes(c.id)){sound('off');${tac('off')}}`,
+    ],
+    [
+      "function checkCompletion(origin){const n=selectedIds().length;if(!completedAll()){finishLatched=false;if(lantern&&!globalCube()&&n===N)sideReward(origin);return;}if(!finishLatched){if(lantern&&!globalCube()&&n===N)sideReward(origin,true);finishLatched=true;",
+      `function checkCompletion(origin){const n=selectedIds().length;if(!completedAll()){finishLatched=false;if(lantern&&!globalCube()&&n===N){sideReward(origin);${tac('side')}}return;}if(!finishLatched){if(lantern&&!globalCube()&&n===N)sideReward(origin,true);${tac('board')}finishLatched=true;`,
+    ],
+  ];
+  for (const [from, to] of edits) {
+    if (s.includes(to)) continue;
+    once(s, from, 'step 33');
+    s = s.replace(from, () => to);
+    changed = true;
+  }
+  if (changed) {
+    writeFileSync(f, s);
+    console.log('tactile profiles: light, side and board raise their own');
   }
 }
 
