@@ -24,6 +24,7 @@ import { startJourneyResume } from './menu/journeyResume';
 import { startGeoAccess } from './menu/geoAccess';
 import { startPressTick } from './game/pressTick';
 import { startCurved } from './game/curved';
+import { startLanternInterior } from './game/lanternInterior';
 import { startFrameGovernor } from './game/frameGovernor';
 import { startContextLoss } from './game/contextLoss';
 import { startDailyLook } from './menu/dailyLook';
@@ -80,7 +81,7 @@ try {
 startPressTick();
 // before the boards are built, so the plate shaders compile with the wave
 startGlassWave((import.meta as unknown as { env: Record<string, string> }).env.VITE_WAVE_TEST === '1');
-for (const [name, start] of [['curved boards', startCurved], ['frame governor', startFrameGovernor], ['context loss', startContextLoss], ['daily look', startDailyLook], ['sound look', startSoundLook], ['appearance look', startAppearanceLook], ['journey resume', startJourneyResume], ['geometry access', startGeoAccess], ['diagnostics', startDiagnostics], ['play time', startPlayTime], ['day change', startDayChange], ['haptics', startHaptics], ['tactile', startTactile], ['power', startPower], ['press drafts', startProtoLink]] as const) {
+for (const [name, start] of [['curved boards', startCurved], ['lantern interior', startLanternInterior], ['frame governor', startFrameGovernor], ['context loss', startContextLoss], ['daily look', startDailyLook], ['sound look', startSoundLook], ['appearance look', startAppearanceLook], ['journey resume', startJourneyResume], ['geometry access', startGeoAccess], ['diagnostics', startDiagnostics], ['play time', startPlayTime], ['day change', startDayChange], ['haptics', startHaptics], ['tactile', startTactile], ['power', startPower], ['press drafts', startProtoLink]] as const) {
   try {
     start();
   } catch (e) {

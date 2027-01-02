@@ -1,0 +1,6 @@
+# Local glass ripple and frosted lantern interior
+Owner-approved HTML prototypes: Local Glass Ripple V2 and Frosted Interior.
+- Default press wave: 410 ms, 13.5% nominal crest lift, optical 0.43, colour 0.96. Local attenuation reaches zero at 3.25 cells. The shader and mesh use the same distance envelope, preserving source colour and dampening crossed tiles. The previous hidden calibration is not applied to the new profile; the settings on/off remains unchanged.
+- Open lanterns: maintain the existing mitred, bevelled meshes, one per face. Frosted roughness and a soft internal coloured glow on selected plates, with local spill. The same gameplay faceDone predicate gives a diffuse glow to every panel of a completed side; removing a light reverts that state. Dark floor receives a subtle static approximation of spill.
+- No new geometric passes, transparency, environment maps, actual lights or animation loop. Visual state is derived from current game state, not saved separately.
+- Closed forms, puzzle rules, tap counting, progress, audio, haptics and economy unchanged. The preview was independently built; verify the result on S24 with the real production lighting and all lantern variants.
