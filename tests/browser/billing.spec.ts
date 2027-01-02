@@ -18,6 +18,7 @@ const fakePlay = () => {
     },
     owned: async () => ({ purchases: state.owned }),
     consume: async ({ token }: { token: string }) => void state.consumed.push(token),
+    acknowledge: async ({ token }: { token: string }) => void state.consumed.push('ack:' + token),
     addListener: async () => ({ remove: async () => {} }),
   };
 };
@@ -60,4 +61,53 @@ test('a Play purchase books lumen once, survives a reload and is consumed', asyn
   expect(replay.balance).toBe(before + 3000);
   expect(replay.consumed).toEqual(['token-1']);
   expect(errors).toEqual([]);
+});
+
+test('remove ads is kept, and a store without Play says so (T6.8)', async ({ page }) => {
+  await page.addInitScript(() => {
+    const state = { consumed: [] as string[] };
+    (window as any).__fakePlay = state;
+    (window as any).__GL_FAKE_BILLING__ = {
+      products: async () => ({ products: [{ id: 'remove_ads', title: 'Remove ads', price: 'NOK 69,00' }] }),
+      buy: async ({ id }: { id: string }) => ({ purchases: [{ orderId: 'GPA.ra', token: 'token-ra', products: [id], state: 'purchased' }] }),
+      owned: async () => ({ purchases: [] }),
+      consume: async ({ token }: { token: string }) => void state.consumed.push(token),
+      acknowledge: async ({ token }: { token: string }) => void state.consumed.push('ack:' + token),
+      addListener: async () => ({ remove: async () => {} }),
+    };
+  });
+  await page.goto('./');
+  await page.waitForFunction(() => (window as any).GLPlayBilling, null, { timeout: 90_000 });
+  await page.evaluate(() => {
+    const w = document.getElementById('glWelcomeV3') as HTMLDialogElement | null;
+    w?.close?.();
+    w?.remove();
+  });
+  await page.evaluate(() => new Function('gl27Store()')());
+  const b = page.locator('.glPlayPacks button');
+  await expect(b).toHaveText('NOK 69,00');
+  await b.click();
+  await b.click();
+  await expect.poll(() => page.evaluate(() => new Function('return gl27E().entitlements.remove_ads')())).toBe(true);
+  expect(await page.evaluate(() => (window as any).__fakePlay.consumed)).toEqual(['ack:token-ra']);
+});
+
+test('a store whose products cannot be fetched shows that it is unavailable', async ({ page }) => {
+  await page.addInitScript(() => {
+    (window as any).__GL_FAKE_BILLING__ = {
+      products: async () => {
+        throw new Error('offline');
+      },
+      buy: async () => ({ purchases: [] }),
+      owned: async () => ({ purchases: [] }),
+      consume: async () => {},
+      acknowledge: async () => {},
+      addListener: async () => ({ remove: async () => {} }),
+    };
+  });
+  await page.goto('./');
+  await page.waitForFunction(() => (window as any).GLPlayBilling, null, { timeout: 90_000 });
+  await page.waitForTimeout(300);
+  await page.evaluate(() => new Function('gl27Store()')());
+  await expect(page.locator('.glPlayPacks')).toContainText(/Butikken er ikke tilgjengelig|The store is not available/);
 });

@@ -1,0 +1,64 @@
+{
+ "note": "Browser test groups for CI, balanced by measured run time (CI runs 52185786452 and 52190852723). Each group runs on its own runner. 'rest' takes every spec file not named here, so a new test file is never left out. 'shard' splits one long file test by test.",
+ "groups": [
+  {
+   "name": "robot",
+   "files": [
+    "robot.spec.ts",
+    "ruleParity.spec.ts"
+   ],
+   "minutes": 9.3
+  },
+  {
+   "name": "daily-a",
+   "files": [
+    "dailyDate.spec.ts"
+   ],
+   "shard": "1/2",
+   "minutes": 5.4,
+   "also": [
+    "economySim.spec.ts"
+   ]
+  },
+  {
+   "name": "daily-b",
+   "files": [
+    "dailyDate.spec.ts"
+   ],
+   "shard": "2/2",
+   "minutes": 9.2
+  },
+  {
+   "name": "geometry",
+   "files": [
+    "geometry.spec.ts",
+    "stability.spec.ts"
+   ],
+   "minutes": 8.8
+  },
+  {
+   "name": "boards",
+   "files": [
+    "twoLightBoards.spec.ts",
+    "storage.spec.ts"
+   ],
+   "minutes": 9.2
+  },
+  {
+   "name": "smoke",
+   "files": [
+    "smoke.spec.ts",
+    "menuLook.spec.ts",
+    "boardRevision.spec.ts",
+    "boardIds.spec.ts",
+    "billing.spec.ts"
+   ],
+   "minutes": 8.3
+  },
+  {
+   "name": "rest",
+   "files": [],
+   "minutes": 7.9
+  }
+ ]
+}

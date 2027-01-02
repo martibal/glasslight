@@ -1,19 +1,78 @@
 name: CI
 
+# Three kinds of run (docs/ci.md):
+#   quick  - code checks, typecheck, unit tests and the build. No browser tests, no APK.
+#            Commit message with [quick].
+#   full   - everything that is mandatory: the above, the board check and every browser test.
+#            No Android package. The default for every push.
+#   apk    - full, and the test APK, published only when every check of the same run is green.
+#            Commit message with [apk], or "Run workflow" with mode apk. [aab] also builds the
+#            Play bundle (only for Play testing and release).
+#   apkfast - only the build and the test APK, with no tests before it is published. For a quick
+#            test build when the owner asks for one. Commit message with [apk-fast].
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: quick, full, apk or apkfast
+        default: full
+      aab:
+        description: also build the Play bundle (true/false)
+        default: 'false'
 
+# The commit the build is made from, shown in the app. On a pull request github.sha is a merge
+# commit that exists nowhere else, so the branch head is used.
+env:
+  GL_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  GL_VERSION_CODE: ${{ github.run_number }}
+
+# A newer push makes the running checks of the same branch irrelevant: they are cancelled.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  verify:
+  # Every job runs on standard GitHub-hosted runners (ubuntu-latest). In a public repository
+  # those are free, so splitting the browser tests over several runners costs nothing.
+
+  # Which kind of run this is, read from the commit message of the branch head (or the inputs).
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 5
+    outputs:
+      mode: ${{ steps.mode.outputs.mode }}
+      aab: ${{ steps.mode.outputs.aab }}
+      groups: ${{ steps.mode.outputs.groups }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.GL_SHA }}
+      - id: mode
+        env:
+          IN_MODE: ${{ github.event.inputs.mode }}
+          IN_AAB: ${{ github.event.inputs.aab }}
+        run: |
+          msg=$(git log -1 --format=%B)
+          mode=full
+          case "$msg" in *"[quick]"*) mode=quick;; esac
+          case "$msg" in *"[apk]"*) mode=apk;; esac
+          case "$msg" in *"[apk-fast]"*) mode=apkfast;; esac
+          [ -n "$IN_MODE" ] && mode="$IN_MODE"
+          aab=false
+          case "$msg" in *"[aab]"*) aab=true;; esac
+          [ "$IN_AAB" = "true" ] && aab=true
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "aab=$aab" >> "$GITHUB_OUTPUT"
+          echo "groups=$(node scripts/ci/test-group.mjs matrix)" >> "$GITHUB_OUTPUT"
+          echo "### Run: $mode (Play bundle: $aab)" >> "$GITHUB_STEP_SUMMARY"
+
+  checks:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,37 +80,118 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
       - name: Legacy layout
         run: npm run check:legacy
+      - name: Patch layer is idempotent
+        run: npm run check:patches
       - name: Typecheck
         run: npm run typecheck
       - name: Unit tests
         run: npm test
       - name: Build
         run: npm run build
-      - name: Browser smoke tests
-        run: npm run test:browser
       - name: Single-file build
         run: node scripts/legacy/assemble.mjs dist dist/Glasslight.html
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: playwright-report
-          path: playwright-report
-          retention-days: 7
       - uses: actions/upload-artifact@v4
         with:
           name: glasslight-single-file
           path: dist/Glasslight.html
           retention-days: 14
 
-  android:
-    needs: verify
+  # Fase 4: every board in the bank has exactly one solution, can be solved step by step with the
+  # approved techniques, is not a copy of another board, and follows the game's own rules
+  # (tools/validate/boards.py). Runs beside the other jobs on a standard runner.
+  boards:
+    needs: plan
+    if: needs.plan.outputs.mode != 'quick' && needs.plan.outputs.mode != 'apkfast'
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    permissions:
-      contents: write # publishes the test APK to the "test" pre-release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # The result of a passed check is kept under a fingerprint of everything it reads: the board
+      # data and rule engine (public/legacy), the checker, its ladder of techniques and symmetry
+      # code (tools/validate, tools/difficulty/analyze*.py), the game's geometry
+      # (tools/validate/geometry.json) and the Python version. Any change there means a new check.
+      # An APK run always checks the whole bank again.
+      # computed once, before the check writes its result into tools/validate
+      - id: fp
+        run: echo "key=boards-$(python3 --version | tr -d ' ')-${{ hashFiles('public/legacy/js/**', 'public/legacy/data/**', 'tools/validate/**', '!tools/validate/metrics.json', 'tools/difficulty/analyze*.py') }}" >> "$GITHUB_OUTPUT"
+      - id: cache
+        if: needs.plan.outputs.mode != 'apk'
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            tools/validate/metrics.json
+            docs/quality/boards.md
+          key: ${{ steps.fp.outputs.key }}
+      - name: Board quality
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: python3 tools/validate/boards.py
+      - name: Board quality (reused)
+        if: steps.cache.outputs.cache-hit == 'true'
+        run: |
+          echo "::notice::Board check reused: board data, rules and checker are unchanged since a passed check."
+          head -14 docs/quality/boards.md >> "$GITHUB_STEP_SUMMARY"
+      - if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            tools/validate/metrics.json
+            docs/quality/boards.md
+          key: ${{ steps.fp.outputs.key }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: board-metrics
+          path: |
+            tools/validate/metrics.json
+            docs/quality/boards.md
+          retention-days: 30
+
+  # The browser tests in groups balanced by run time (scripts/ci/test-groups.json), each on its own
+  # runner, one test at a time (playwright.config.ts). Runners in a public repository are free.
+  browser:
+    needs: plan
+    if: needs.plan.outputs.mode != 'quick' && needs.plan.outputs.mode != 'apkfast'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: true
+      matrix:
+        group: ${{ fromJSON(needs.plan.outputs.groups) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Playwright's own Chromium: the runner's Chrome paces frames differently and the measurement
+      # test (T0.2) sees too few frames with it. The download is kept between runs.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ hashFiles('package-lock.json') }}
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: Browser tests, ${{ matrix.group }}
+        run: node scripts/ci/test-group.mjs ${{ matrix.group }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report-${{ matrix.group }}
+          path: playwright-report
+          retention-days: 7
+
+  # Only in an APK run. Built at the same time as the tests; the publish job waits for all of them.
+  android:
+    needs: plan
+    if: needs.plan.outputs.mode == 'apk' || needs.plan.outputs.mode == 'apkfast'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     env:
       GL_VERSION_CODE: ${{ github.run_number }}
     steps:
@@ -79,27 +219,29 @@ jobs:
           else
             echo "::notice::No upload key in the repository secrets. The release bundle is built unsigned."
           fi
-      - name: Build bundle and test APK
+      - name: Build test APK (and the Play bundle when asked)
         working-directory: android
         env:
           GL_KEYSTORE_PASSWORD: ${{ secrets.GL_KEYSTORE_PASSWORD }}
           GL_KEY_ALIAS: ${{ secrets.GL_KEY_ALIAS }}
           GL_KEY_PASSWORD: ${{ secrets.GL_KEY_PASSWORD }}
-        run: ./gradlew --no-daemon bundleRelease assembleDebug
+          AAB: ${{ needs.plan.outputs.aab }}
+        run: |
+          if [ "$AAB" = "true" ]; then ./gradlew --no-daemon bundleRelease assembleDebug; else ./gradlew --no-daemon assembleDebug; fi
       - name: Check the packages
         run: |
           AAPT=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2
           "$AAPT" dump badging android/app/build/outputs/apk/debug/app-debug.apk | grep -E "^package:|targetSdkVersion|uses-permission" | tee -a "$GITHUB_STEP_SUMMARY"
           unzip -l android/app/build/outputs/apk/debug/app-debug.apk | grep -q "assets/public/index.html"
-          unzip -l android/app/build/outputs/bundle/release/app-release.aab | grep -q "base/assets/public/legacy/js/063.js"
+          if [ "${{ needs.plan.outputs.aab }}" = "true" ]; then unzip -l android/app/build/outputs/bundle/release/app-release.aab | grep -q "base/assets/public/legacy/js/063.js"; fi
           for f in $(unzip -Z1 android/app/build/outputs/apk/debug/app-debug.apk | grep '\.dex$'); do unzip -p android/app/build/outputs/apk/debug/app-debug.apk "$f"; done | grep -aq GlasslightBilling
           echo "packages contain the game and the billing plugin"
       - name: Report
         run: |
-          ls -la android/app/build/outputs/bundle/release android/app/build/outputs/apk/debug
           echo "### Android build ${GL_VERSION_CODE}" >> "$GITHUB_STEP_SUMMARY"
-          du -h android/app/build/outputs/bundle/release/*.aab android/app/build/outputs/apk/debug/*.apk >> "$GITHUB_STEP_SUMMARY"
+          du -h android/app/build/outputs/apk/debug/*.apk android/app/build/outputs/bundle/release/*.aab 2>/dev/null >> "$GITHUB_STEP_SUMMARY" || true
       - uses: actions/upload-artifact@v4
+        if: needs.plan.outputs.aab == 'true'
         with:
           name: glasslight-aab-${{ github.run_number }}
           path: android/app/build/outputs/bundle/release/*.aab
@@ -109,15 +251,35 @@ jobs:
           name: glasslight-test-apk-${{ github.run_number }}
           path: android/app/build/outputs/apk/debug/*.apk
           retention-days: 14
+
+  # In an apk run the test APK goes out only when the checks, every browser test part and the
+  # Android build passed. In an apkfast run only the Android build has to pass.
+  publish:
+    needs: [plan, checks, boards, browser, android]
+    if: >-
+      always() && needs.android.result == 'success' &&
+      (needs.plan.outputs.mode == 'apkfast' ||
+       (needs.plan.outputs.mode == 'apk' && needs.checks.result == 'success' && needs.boards.result == 'success' && needs.browser.result == 'success')) &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # publishes the test APK to the "test" pre-release
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: glasslight-test-apk-${{ github.run_number }}
+          path: apk
       # A fixed link the phone can open directly, without a zip or a GitHub sign-in:
       # https://github.com/martibal/glasslight/releases/download/test/glasslight-test.apk
       - name: Publish test APK
-        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk glasslight-test.apk
-          notes="Testversjon bygg ${{ github.run_number }} fra ${{ github.head_ref || github.ref_name }} (${GITHUB_SHA::7}). Installeres ved siden av Play-versjonen."
+          cp apk/app-debug.apk glasslight-test.apk
+          [ "${{ needs.plan.outputs.mode }}" = apkfast ] && quick=" Hurtigbygg uten tester." || quick=""
+          notes="Testversjon bygg ${{ github.run_number }} fra ${{ github.head_ref || github.ref_name }} (${GL_SHA::7}). Installeres ved siden av Play-versjonen.${quick}"
           if gh release view test >/dev/null 2>&1; then
             gh release edit test --notes "$notes"
           else

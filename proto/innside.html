@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Innsiden av lanternen, utkast</title>
+<style>
+ :root{--bg:#0b1220;--text:#eef2f8;--muted:#9aa6b8;--gold:#e6c98a}
+ html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:400 15px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+ body{display:flex;flex-direction:column;min-height:100dvh}
+ header{padding:calc(env(safe-area-inset-top,0px) + 14px) 20px 4px}
+ h1{margin:0;font:650 20px/1.25 system-ui,sans-serif;letter-spacing:.01em}
+ #desc{margin:6px 0 0;color:var(--muted);min-height:3.2em}
+ #wrap{position:relative;flex:1;min-height:52vh;touch-action:none}
+ #wrap canvas{display:block;width:100%;height:100%}
+ #hint{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:var(--muted);font-size:13px;pointer-events:none}
+ nav{padding:6px 20px calc(env(safe-area-inset-bottom,0px) + 16px)}
+ .row{display:flex;flex-wrap:wrap;gap:2px 18px;margin:4px 0}
+ .lab{color:var(--muted);font-size:13px;margin:10px 0 0}
+ button{background:none;border:0;color:var(--muted);font:500 16px system-ui,sans-serif;min-height:44px;padding:0 2px}
+ button[aria-pressed="true"]{color:var(--gold);text-decoration:underline;text-underline-offset:6px}
+ button.act{color:var(--text)}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header>
+ <h1>Innsiden av lanternen</h1>
+ <p id="desc"></p>
+</header>
+<div id="wrap"><p id="hint">Dra for å vri, knip for å zoome, trykk på en plate for å tenne den</p></div>
+<nav>
+ <p class="lab">Innside</p>
+ <div class="row" id="modes"></div>
+ <p class="lab">Brett</p>
+ <div class="row">
+  <button class="act" id="some">Tenn noen</button>
+  <button class="act" id="all">Fullført brett</button>
+  <button class="act" id="none">Slukk alle</button>
+  <button class="act" id="view">Se ned i den</button>
+ </div>
+</nav>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const MODES=[
+ {name:'I dag',desc:'Slik det er nå: innsiden har samme farge som utsiden, og bunnen er grå. Det er dette som ser uferdig ut.'},
+ {name:'Røykglass',desc:'Alternativ 1. Mørkt, blåsort glass med kontrollert glans, et svakt skjær av hver plates farge, polert mørk bunn og gullkant på innsiden.'},
+ {name:'Bakside',desc:'Alternativ 2. Innsiden er baksiden av de samme platene, i mye mørkere glass. En tent plate slipper lyset gjennom til innsiden.'},
+ {name:'Lyskammer',desc:'Alternativ 6. Røykglass der tente plater kaster et svakt farget lys på innsiden rundt seg og på bunnen. Innsiden blir mer levende jo mer av brettet som er løst.'},
+ {name:'Kombinert',desc:'Anbefalingen, 1, 2 og 6 sammen: røykfarget bakside med svak farge fra hver plate, gjennomlys fra tente plater, et diskret lysskjær rundt dem, og gullkant og polert bunn.'},
+];
+const P={
+ // per mode: inner tint from the plate colour, own glow through, neighbour glow, gold inside, floor look
+ 0:{tint:1,own:0,near:0,gold:0,floor:'grey'},
+ 1:{tint:.12,own:0,near:0,gold:1,floor:'glass'},
+ 2:{tint:.42,own:.85,near:0,gold:1,floor:'glass'},
+ 3:{tint:.12,own:.25,near:.42,gold:1,floor:'glass'},
+ 4:{tint:.26,own:.7,near:.26,gold:1,floor:'glass'},
+};
+let mode=4;
+
+const wrap=document.getElementById('wrap');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));
+renderer.toneMapping=THREE.NeutralToneMapping;renderer.toneMappingExposure=1.35;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+wrap.prepend(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#0b1220');
+const cam=new THREE.PerspectiveCamera(34,1,.1,100);
+const controls=new OrbitControls(cam,renderer.domElement);
+controls.enableDamping=true;controls.dampingFactor=.09;controls.minDistance=2.4;controls.maxDistance=12;controls.target.set(0,.2,0);controls.enablePan=false;
+
+// a dark studio for the reflections: a few soft boxes, no light sources in the scene itself
+{const st=new THREE.Scene();st.background=new THREE.Color('#0d121b');
+ const box=(w,h,i,x,y,z,ry=0,rx=0)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(1,.98,.95).multiplyScalar(i),side:THREE.DoubleSide}));m.position.set(x,y,z);m.rotation.set(rx,ry,0);st.add(m);};
+ box(6,1.4,2.2,0,6,-2,0,Math.PI/2);box(1.2,5,1.1,-6,1,1,Math.PI/2);box(1.2,5,.7,6,1.5,-2,-Math.PI/2);box(8,.6,.35,0,-1,6,Math.PI);
+ scene.environment=new THREE.PMREMGenerator(renderer).fromScene(st,.02).texture;}
+const key=new THREE.DirectionalLight('#ffffff',1.1);key.position.set(-3,5,4);scene.add(key);
+scene.add(new THREE.HemisphereLight('#c8d6ff','#1a1410',.35));
+
+// the board: 6 rings of 6 curved glass plates
+const COLS=6,ROWS=6,R1=1.28,R0=.92,ROWH=.5,GAP=.07,AGAP=.1;
+const COL=['#00a847','#1976f5','#e9a000','#b24de0','#ef2848','#00a0a1'].map(c=>new THREE.Color(c));
+const MAP=[[1,1,1,2,2,0],[4,1,1,2,0,0],[4,4,3,2,0,5],[4,3,3,2,5,5],[4,4,3,0,0,5],[4,4,4,0,0,0]];
+const INSIDE=new THREE.Color('#182330'),FLOORC=new THREE.Color('#0c141f'),GOLD=new THREE.Color('#b49a66'),COLD=new THREE.Color('#71899f');
+const MAXL=36;
+const G={uMode:{value:4},uLitP:{value:Array.from({length:MAXL},()=>new THREE.Vector3())},uLitC:{value:Array.from({length:MAXL},()=>new THREE.Vector3())},uLitN:{value:0},uNear:{value:0},uProg:{value:0}};
+const GLOW=`uniform vec3 uLitP[${MAXL}];uniform vec3 uLitC[${MAXL}];uniform int uLitN;uniform float uNear,uProg;
+vec3 glNear(vec3 p){vec3 s=vec3(0.);for(int i=0;i<${MAXL};i++){if(i>=uLitN)break;vec3 d=p-uLitP[i];s+=uLitC[i]*exp(-dot(d,d)/.28);}return s;}`;
+
+function plateGeometry(a0,a1,y0,y1){
+ // an annular sector extruded upward, with a soft bevel: the curved glass plate
+ const s=new THREE.Shape(),n=18;
+ s.moveTo(Math.cos(a0)*R0,Math.sin(a0)*R0);
+ for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;s.lineTo(Math.cos(a)*R1,Math.sin(a)*R1);}
+ for(let i=n;i>=0;i--){const a=a0+(a1-a0)*i/n;s.lineTo(Math.cos(a)*R0,Math.sin(a)*R0);}
+ const g=new THREE.ExtrudeGeometry(s,{depth:(y1-y0)-.09,bevelEnabled:true,bevelThickness:.045,bevelSize:.04,bevelSegments:5,curveSegments:18,steps:1});
+ g.rotateX(-Math.PI/2);g.translate(0,y0+.045,0);g.computeVertexNormals();return g;}
+
+const plates=[],y0=-ROWS*ROWH/2;
+for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+ const span=Math.PI*2/COLS,a0=c*span+AGAP/2,a1=(c+1)*span-AGAP/2;
+ const g=plateGeometry(a0,a1,y0+r*ROWH+GAP/2,y0+(r+1)*ROWH-GAP/2);
+ const col=COL[MAP[ROWS-1-r][c]];
+ const m=new THREE.MeshPhysicalMaterial({color:col,roughness:.18,clearcoat:1,clearcoatRoughness:.08,envMapIntensity:.9});
+ const U={uCol:{value:col.clone()},uLit:{value:0}};
+ m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,G,U);
+  sh.vertexShader='varying vec3 vWP,vWN;\n'+sh.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n vWP=(modelMatrix*vec4(transformed,1.)).xyz;vWN=normalize(mat3(modelMatrix)*objectNormal);');
+  sh.fragmentShader=`varying vec3 vWP,vWN;uniform vec3 uCol;uniform float uLit;uniform int uMode;
+uniform float uTint,uOwn;\n`+GLOW+'\n'+sh.fragmentShader
+   .replace('#include <color_fragment>',`#include <color_fragment>
+ // the face that looks into the lantern: its normal points to the axis
+ vec2 rd=normalize(vWP.xz),nx=vWN.xz;float nl=length(nx);float gIn=nl<.3?0.:smoothstep(.35,.75,-dot(nx/nl,rd));
+ if(uMode!=0)diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(${INSIDE.r.toFixed(4)},${INSIDE.g.toFixed(4)},${INSIDE.b.toFixed(4)}),uCol,uTint),gIn);`)
+   .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+ // lit: the outer glass glows as in the game; inside, the light shows through as set by the mode
+ totalEmissiveRadiance+=uCol*uLit*(1.-gIn)*.85;
+ totalEmissiveRadiance+=uCol*uLit*gIn*(uMode==0?.85:uOwn);
+ if(uMode>=3){totalEmissiveRadiance+=glNear(vWP)*uNear*gIn;totalEmissiveRadiance+=vec3(${COLD.r.toFixed(4)},${COLD.g.toFixed(4)},${COLD.b.toFixed(4)})*.05*uProg*gIn;}`);
+  sh.uniforms.uTint=MU.uTint;sh.uniforms.uOwn=MU.uOwn;};
+ const me=new THREE.Mesh(g,m);me.userData={r,c,U,col,center:new THREE.Vector3(Math.cos((a0+a1)/2)*R0,y0+(r+.5)*ROWH,Math.sin((a0+a1)/2)*R0)};
+ scene.add(me);plates.push(me);}
+var MU={uTint:{value:.26},uOwn:{value:.7}};
+
+// gold frame: outside rings top and bottom (as in the game), inside rings in the new looks
+const ring=(rad,y,t)=>{const m=new THREE.Mesh(new THREE.TorusGeometry(rad,t,10,96),new THREE.MeshPhysicalMaterial({color:'#d2a84a',metalness:1,roughness:.3,envMapIntensity:1.2}));m.rotation.x=Math.PI/2;m.position.y=y;scene.add(m);return m;};
+const top=ROWS*ROWH/2,bot=-top;
+ring(R1+.03,top+.015,.022);ring(R1+.03,bot-.015,.022);
+const inGold=[ring(R0-.02,top+.005,.016),ring(R0-.02,bot+.01,.016)];
+for(const g of inGold)g.material=new THREE.MeshPhysicalMaterial({color:GOLD,metalness:1,roughness:.38,envMapIntensity:1});
+
+// the floor: today a plain grey disc, in the new looks dark polished glass that catches the glow
+const floorMat=new THREE.MeshPhysicalMaterial({color:'#5d626b',roughness:.85,metalness:0});
+floorMat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,G);sh.vertexShader='varying vec3 vWP;\n'+sh.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n vWP=(modelMatrix*vec4(transformed,1.)).xyz;');
+ sh.fragmentShader='varying vec3 vWP;uniform int uMode;\n'+GLOW+'\n'+sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n if(uMode>=3)totalEmissiveRadiance+=glNear(vWP)*uNear*.7;');};
+const floor=new THREE.Mesh(new THREE.CircleGeometry(R0+.01,96),floorMat);floor.rotation.x=-Math.PI/2;floor.position.y=bot+.004;scene.add(floor);
+// the outside base under the board
+const base=new THREE.Mesh(new THREE.CylinderGeometry(R1+.02,R1+.02,.05,96),new THREE.MeshPhysicalMaterial({color:'#141a24',roughness:.4}));base.position.y=bot-.03;scene.add(base);
+
+function setMode(m){mode=m;G.uMode.value=m;const p=P[m];MU.uTint.value=p.tint;MU.uOwn.value=p.own;G.uNear.value=p.near;
+ for(const g of inGold)g.visible=!!p.gold;
+ if(p.floor==='grey'){floorMat.color.set('#5d626b');floorMat.roughness=.85;floorMat.metalness=0;floorMat.clearcoat=0;floorMat.envMapIntensity=1;floorMat.specularIntensity=1;}
+ else{floorMat.color.copy(FLOORC);floorMat.roughness=.06;floorMat.metalness=0;floorMat.clearcoat=.5;floorMat.clearcoatRoughness=.04;floorMat.envMapIntensity=.25;floorMat.specularIntensity=0;}
+ document.getElementById('desc').textContent=MODES[m].desc;
+ [...document.getElementById('modes').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===m)));}
+MODES.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x.name;b.onclick=()=>setMode(i);document.getElementById('modes').append(b);});
+
+function syncLights(){const lit=plates.filter(p=>p.userData.U.uLit.value>0);G.uLitN.value=Math.min(MAXL,lit.length);
+ lit.slice(0,MAXL).forEach((p,i)=>{G.uLitP.value[i].copy(p.userData.center);const c=p.userData.col;G.uLitC.value[i].set(c.r,c.g,c.b);});
+ G.uProg.value=lit.length/plates.length;}
+const light=(p,on)=>{p.userData.U.uLit.value=on?1:0;};
+document.getElementById('some').onclick=()=>{plates.forEach(p=>light(p,false));const pick=[[0,1],[1,4],[2,0],[3,5],[4,2],[5,3]];for(const [r,c] of pick)light(plates[r*COLS+c],true);syncLights();};
+document.getElementById('all').onclick=()=>{plates.forEach(p=>light(p,true));syncLights();};
+document.getElementById('none').onclick=()=>{plates.forEach(p=>light(p,false));syncLights();};
+document.getElementById('view').onclick=()=>{cam.position.set(.7,5.6,2.4);controls.target.set(0,-.4,0);};
+
+// tap a plate to light it; a drag turns the lantern
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let down=null;
+renderer.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,t:performance.now()};});
+renderer.domElement.addEventListener('pointerup',e=>{if(!down)return;const d=Math.hypot(e.clientX-down.x,e.clientY-down.y),t=performance.now()-down.t;down=null;if(d>8||t>400)return;
+ const r=renderer.domElement.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
+ const hit=ray.intersectObjects(plates,false)[0];if(hit){const p=hit.object;light(p,!(p.userData.U.uLit.value>0));syncLights();}});
+
+function size(){const w=wrap.clientWidth,h=wrap.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+addEventListener('resize',size);
+cam.position.set(2.2,4.4,6.6);
+setMode(4);document.getElementById('some').click();size();
+renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,cam);});
+</script>
+</body>
+</html>

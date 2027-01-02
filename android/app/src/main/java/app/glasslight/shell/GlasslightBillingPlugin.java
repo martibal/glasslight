@@ -18,6 +18,11 @@ import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import android.util.AtomicFile;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -29,7 +34,7 @@ import org.json.JSONException;
  *
  * The game grants a purchase first and consumes it afterwards, so nothing is lost if the app
  * dies in between: on the next start `owned()` returns the purchase again, the game sees it has
- * already booked it, and consumes it. Grant and consume are keyed by the Play order id.
+ * already booked it, and consumes it. Grant and consume are keyed by the full purchase token.
  */
 @CapacitorPlugin(name = "GlasslightBilling")
 public class GlasslightBillingPlugin extends Plugin implements PurchasesUpdatedListener {
@@ -174,10 +179,12 @@ public class GlasslightBillingPlugin extends Plugin implements PurchasesUpdatedL
 
     @Override
     public void onPurchasesUpdated(BillingResult result, List<Purchase> purchases) {
+        // The answer to a buy() call goes to that call only, so the game handles it once (T6.3).
+        boolean answered = pendingBuy != null;
         finishBuy(result, purchases);
         // A purchase that completes later (pending payment) or outside a buy() call is
-        // announced to the game, which books and consumes it.
-        if (result.getResponseCode() == BillingClient.BillingResponseCode.OK && purchases != null) {
+        // announced to the game, which books and finishes it.
+        if (!answered && result.getResponseCode() == BillingClient.BillingResponseCode.OK && purchases != null) {
             JSArray list = new JSArray();
             for (Purchase p : purchases) list.put(toJs(p));
             JSObject ev = new JSObject();
@@ -246,5 +253,47 @@ public class GlasslightBillingPlugin extends Plugin implements PurchasesUpdatedL
             if (result.getResponseCode() == BillingClient.BillingResponseCode.OK) call.resolve();
             else reject(call, result);
         }));
+    }
+
+    /**
+     * The purchase journal (T6.1): app storage, written with AtomicFile, which writes a new file,
+     * syncs it to disk (fsync) and only then replaces the old one. A write cut off by a crash or
+     * power loss leaves the previous journal intact. Resolves only when the data is on disk.
+     */
+    private AtomicFile journalFile() {
+        File dir = new File(getContext().getFilesDir(), "billing");
+        if (!dir.exists()) dir.mkdirs();
+        return new AtomicFile(new File(dir, "journal.json"));
+    }
+
+    @PluginMethod
+    public void readJournal(PluginCall call) {
+        JSObject ret = new JSObject();
+        try {
+            ret.put("data", new String(journalFile().readFully(), StandardCharsets.UTF_8));
+        } catch (IOException e) {
+            ret.put("data", "[]"); // no journal yet
+        }
+        call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void writeJournal(PluginCall call) {
+        String data = call.getString("data");
+        if (data == null) {
+            call.reject("data missing");
+            return;
+        }
+        AtomicFile f = journalFile();
+        FileOutputStream out = null;
+        try {
+            out = f.startWrite();
+            out.write(data.getBytes(StandardCharsets.UTF_8));
+            f.finishWrite(out); // flushes and fsyncs before the rename
+            call.resolve();
+        } catch (IOException e) {
+            if (out != null) f.failWrite(out);
+            call.reject("journal not written", "io");
+        }
     }
 }

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Trykkrespons, utkast</title>
+<meta name="claude:search" content="Interaktivt utkast av trykkrespons i et rolig logikkspill med glassplater: en roterbar 3D-kube kledd med fargede glassplater. Når man tenner en plate, går en lysbølge i platens farge gjennom glasset og rundt kubens kanter, som en dråpe i vann. Glidebrytere justerer nedslag, skarphet, bredde, demping, dybde og varighet.">
+<style>
+:root{color-scheme:dark;--bg:#0a0f1f;--ink:#f1ead8;--dim:#a3abbd;--sand:#e9c27a;--line:#232c44}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#1b2340 0%,var(--bg) 62%);background-color:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;min-height:100vh;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{max-width:520px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:26px;line-height:1.1;margin:2px 0 4px;font-weight:700;text-align:center}
+.sub{text-align:center;color:var(--dim);margin:0 0 6px;font-size:15px}
+p{margin:0 0 10px;color:var(--dim)}
+</style>
+</head>
+<body>
+<main>
+<style>
+.tabs{display:flex;border-bottom:1px solid var(--line);margin:10px 0 8px}
+.tabs button{flex:1;background:none;border:0;color:var(--dim);font:600 15px system-ui,sans-serif;padding:12px 2px 10px;min-height:44px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--sand)}
+#desc{min-height:66px;font-size:15px}
+#wrap{position:relative;width:100%;aspect-ratio:1;touch-action:none;margin-top:4px}
+#wrap canvas{width:100%!important;height:100%!important;display:block;touch-action:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim)}
+.row{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.row button{background:#161e35;color:var(--ink);border:1px solid var(--line);border-radius:10px;font:600 15px system-ui,sans-serif;padding:10px 14px;min-height:44px}
+.meas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.meas div{border-top:1px solid var(--line);padding-top:8px}
+.meas b{display:block;font-size:24px;font-weight:700}
+.meas span{font-size:13px;color:var(--dim)}
+.tune{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
+.tune label{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.8em;gap:10px;align-items:center;font-size:15px;min-height:44px}
+.tune output{text-align:end;color:var(--dim);font-size:14px}
+input[type=range]{width:100%;accent-color:var(--sand);height:32px}
+#last{font-size:13px;margin-top:10px}
+</style>
+<h1>Lanterne</h1>
+<p class="sub">Kube med 5×5 glassplater på hver side. Dra for å rotere, trykk for å tenne.</p>
+<div class="tabs" role="tablist" id="tabs"><button role="tab" data-i="0">I dag</button><button role="tab" data-i="1">Luminal Pulse</button></div>
+<p id="desc"></p>
+<div id="wrap"><div id="load">Laster glasset …</div></div>
+<div class="tabs" id="modes" style="margin-top:12px"><button data-m="0">Kun form</button><button data-m="1">Form og lys</button></div>
+<div class="row"><button id="slow">Sakte film: av</button><button id="grey">Grå kube: av</button><button id="clear">Slukk alle</button></div>
+<div class="tabs" id="presets" style="margin-top:12px"><button data-p="10">Subtil 10 %</button><button data-p="25">Balansert 25 %</button><button data-p="40">Kraftig 40 %</button></div>
+<div class="row"><button id="freeze">Frys: av</button><button id="side">Se fra siden</button><button id="perf">Mål ytelse</button></div>
+<p class="note" id="perfout"></p>
+<label id="scrubRow" style="display:none;grid-template-columns:7.5em minmax(0,1fr) 3.8em;gap:10px;align-items:center;min-height:44px;margin-top:6px">Tid<input type="range" id="scrub" min="0" max="600" step="5" value="60"><output id="oscrub">60 ms</output></label>
+<p id="probe" style="font-size:14px;margin-top:8px"></p>
+<div class="meas">
+  <div><b id="m1">–</b><span>fra berøring til glasset reagerer</span></div>
+  <div><b id="m2">–</b><span>fra slipp til fullt lys</span></div>
+</div>
+<div class="tune" id="tune">
+  <p>Juster bølgen. Send meg verdiene som de står.</p>
+  <label>Nedslag<input type="range" id="impact" min="0" max="4" step=".05"><output id="oimpact"></output></label>
+  <label>Styrke<input type="range" id="amp" min="0" max="3" step=".05"><output id="oamp"></output></label>
+  <label>Optisk kam<input type="range" id="sharp" min="0" max="3" step=".05"><output id="osharp"></output></label>
+  <label>Bølgedal<input type="range" id="trough" min="0" max="1" step=".02"><output id="otrough"></output></label>
+  <label>Bredde ved start<input type="range" id="front" min=".2" max="3" step=".05"><output id="ofront"></output></label>
+  <label>Demping<input type="range" id="decay" min=".5" max="15" step=".25"><output id="odecay"></output></label>
+  <label>Dybde<input type="range" id="depth" min="0" max=".5" step=".01"><output id="odepth"></output></label>
+  <label>Glassflate<input type="range" id="sheet" min="0" max="80" step=".5"><output id="osheet"></output></label>
+  <label>Synlighet<input type="range" id="vis" min="0" max="3" step=".05"><output id="ovis"></output></label>
+  <label>Platene<input type="range" id="surf" min="0" max="50" step="1"><output id="osurf"></output></label>
+  <label>Varighet<input type="range" id="dur" min="250" max="700" step="10"><output id="odur"></output></label>
+</div>
+<p id="last"></p>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/RoundedBoxGeometry.js';
+{
+// Glass as in the game: physical material, clearcoat, low roughness, emissive in the plate's own
+// colour, the game's key lights and neutral tone mapping. Transmission is off, as in the game's
+// standard graphics setting on phones.
+const HEX=[0x00a847,0x1976f5,0xe9a000,0xb24de0,0xef2848,0x00a0a1];
+const N=5;
+const MAPS=['0011200112333124442444444','1122311223004230044400444','2233422334115341155511555','3344033440220402200022000','4400144001331013311133111','5511051100221022200522555'];
+const V=[
+ {name:'I dag',desc:'Slik spillet virker nå. Lyset tennes først når fingeren slipper og bruker 120 ms på å nå full styrke. Ingen bølge.'},
+ {name:'Luminal Pulse',desc:'Når en plate tennes, oppstår et sammenhengende lag av flytende glass over platene, bare der bølgen er. Det løfter seg som én flate: en fordypning der fingeren treffer, med en ring rundt, og så en kam som løper utover med en dal bak seg, rundt kubens kanter. Bak bølgen forsvinner laget igjen, og brettet ser ut som før. Platene står stille. Laget bryter lyset fra platene under seg, så de ses forvrengt gjennom bølgen, og glansen på overflaten følger formen.'}
+];
+const P={impact:1,amp:1,sharp:1,trough:.6,front:1.4,decay:6,depth:.3,sheet:30,vis:1.2,surf:0,dur:450};
+const fmt={sheet:v=>v+' %',vis:v=>Math.round(v*100)+' %',trough:v=>Math.round(v*100)+' %',impact:v=>Math.round(v*100)+' %',amp:v=>Math.round(v*100)+' %',sharp:v=>Math.round(v*100)+' %',front:v=>v.toFixed(2),decay:v=>v.toFixed(1),depth:v=>v.toFixed(2),surf:v=>v+' %',dur:v=>v+' ms'};
+let vi=1;
+const PH=(()=>{try{return window.parent!==window&&window.parent.GLHaptics}catch(e){return null}})();
+const NAT=!!(PH&&PH.native),canVib=typeof navigator.vibrate==='function',FALL={tick:8,click:18};
+let last='ingen ennå';
+function hap(k){if(!k)return;if(NAT)PH.play({kind:k,usage:'touch'}).then(r=>last=r&&r.ok?'sendt til telefonen':'ingen vibrator').catch(()=>{});else if(canVib){try{last=navigator.vibrate(FALL[k])?'sendt via nettleseren':'avvist av nettleseren'}catch(e){}}else last='denne visningen har ikke vibrasjon'}
+setInterval(()=>{document.getElementById('last').textContent=(NAT?'Telefonens vibrasjon er koblet til. ':'Telefonens egen vibrasjon er ikke tilgjengelig her. ')+'Siste svar: '+last+'.'},300);
+
+const wrap=document.getElementById('wrap');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(2.5,devicePixelRatio||1));
+renderer.toneMapping=THREE.NeutralToneMapping;renderer.toneMappingExposure=1.3;renderer.outputColorSpace=THREE.SRGBColorSpace;
+wrap.append(renderer.domElement);document.getElementById('load').remove();
+const scene=new THREE.Scene();
+// a dark studio with a few softboxes to reflect, so the moving surface shows in the reflections
+scene.environment=(()=>{const st=new THREE.Scene();st.background=new THREE.Color(0x05070c);
+ const box=(w,h,c,i,x,y,z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);st.add(m)};
+ box(14,2.2,0xffffff,3.2,0,9,4);box(2,10,0xe8f0ff,2.4,-9,1,5);box(2,10,0xfff1dc,2.0,9,2,4);box(10,1.4,0xffe2b8,1.6,0,-7,6);box(4,4,0xbfd6ff,1.2,0,3,-10);
+ return new THREE.PMREMGenerator(renderer).fromScene(st,0).texture})();
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,0,17);
+const L=(c,i,x,y,z)=>{const l=new THREE.DirectionalLight(c,i);l.position.set(x,y,z);scene.add(l)};
+L(0xfff7eb,1.9,-3,5,5);L(0xb7ddff,1,4,2,-4);L(0xfff5e8,1.4,-4,5,6);L(0xe4efff,1.1,5,3,1);L(0xd7e6ff,1.0,0,3,-6);L(0xffebce,.8,-5,1,-2);
+scene.add(new THREE.HemisphereLight(0xb9d2e6,0x1a2030,.35));
+const ledTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),gr=g.createRadialGradient(64,64,4,64,64,72);gr.addColorStop(0,'#fff');gr.addColorStop(.5,'#9a9a9a');gr.addColorStop(1,'#4a4a4a');g.fillStyle=gr;g.fillRect(0,0,128,128);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t})();
+const cube=new THREE.Group();scene.add(cube);cube.rotation.set(.5,-.65,0);
+const half=N/2,S=half+.14;
+// the wave, shared by every surface, in cube space so it follows the cube when it turns
+const WU={uSheet:{value:.2},uVis:{value:1},uDisp:{value:.03},uMode:{value:new THREE.Vector2(1,1)},uWo:{value:new THREE.Vector4()},uWb:{value:new THREE.Vector4()},uWc:{value:new THREE.Vector4()},uWd:{value:new THREE.Vector4()},uInv:{value:new THREE.Matrix4()},uCamL:{value:new THREE.Vector3()},uBV:{value:new THREE.Matrix3()}};
+// uWo: origin xyz, radius. uWb: width, strength, impact, sharp front. uWc: colour, impact radius. uWd: depth, surface wave, trough, edge light.
+const GLSL=`uniform float uDisp,uSheet,uVis;uniform vec2 uMode;uniform vec4 uWo,uWb,uWc,uWd;uniform mat4 uInv;uniform vec3 uCamL;uniform mat3 uBV;varying vec3 vL;
+// One damped radial wave with three synchronised parts on the same front:
+//  crest  (positive, at the front)  -> concentrated optics on the surface
+//  trough (negative, just behind)   -> a narrow darker band
+//  energy (the crest, inside)       -> saturated coloured light through the thickness
+// At the impact the wave is thick and deep; it thins and weakens as it travels.
+float glProf(float d,out float crest,out float trough,out float dh){float x=d-uWo.w,w=.65*max(.03,uWb.x);
+ crest=exp(-2.*x*x/(w*w));float tx=x+1.35*w,tw=.55*w;trough=exp(-tx*tx/(tw*tw));
+ float r=uWc.w,im=exp(-d*d/(r*r));crest=uWb.y*crest+uWb.z*im;trough*=uWb.y;
+ dh=uWb.y*(-2.*x/(w*w)*exp(-x*x/(w*w))+uWd.z*2.*tx/(tw*tw)*exp(-tx*tx/(tw*tw)))+uWb.z*(-2.*d/(r*r)*im);
+ return crest-uWd.z*trough;}
+// the physical shape of the glass: a dimple at the touch with a ring around it, then a crest that
+// runs outward with a trough behind it; height falls with distance and time
+float glHt(float d){float x=d-uWo.w,w=max(.03,uWb.x),tx=x+1.35*w,tw=.6*w,r=uWc.w;
+ return uWb.y*(exp(-x*x/(w*w))-uWd.z*exp(-tx*tx/(tw*tw)))-uWb.z*.5*exp(-d*d/(r*r));}
+// the moving surface: a crest at the front, a deeper trough just behind, and at the impact a ring
+// with a dimple in its centre; returns the slope along the wave direction
+float glOpt(float d,out float tr){float x=d-uWo.w,w=max(.03,uWb.x),tx=x+1.35*w,tw=.6*w;
+ float cr=exp(-x*x/(w*w)),t=exp(-tx*tx/(tw*tw));tr=uWb.y*t;
+ float r=uWc.w,a=exp(-d*d/(r*r)),b=exp(-d*d/(r*r*.09));
+ return uWb.y*(-2.*x/(w*w)*cr+uWd.z*2.*tx/(tw*tw)*t)+uWb.z*(-2.*d/(r*r)*a+1.6*2.*d/(r*r*.09)*b);}
+`;
+function waveShader(sh,kind){Object.assign(sh.uniforms,WU);
+ if(kind==='glass'){
+  // the glass itself moves: the top of each plate is displaced by the wave height, and its normal
+  // follows the slope, so light, reflections and shading come from the deformed shape
+  sh.vertexShader=GLSL+sh.vertexShader.replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\n float glM=smoothstep(-.02,.09,position.z);vec3 glPc=(uInv*modelMatrix*vec4(position,1.)).xyz;const float glE=.025;\n vec3 glPx=(uInv*modelMatrix*vec4(position+vec3(glE,0.,0.),1.)).xyz,glPy=(uInv*modelMatrix*vec4(position+vec3(0.,glE,0.),1.)).xyz;\n float glH0=glHt(length(glPc-uWo.xyz));float glDisp=glH0*uDisp*glM;\n objectNormal=normalize(objectNormal+vec3(-(glHt(length(glPx-uWo.xyz))-glH0)/glE,-(glHt(length(glPy-uWo.xyz))-glH0)/glE,0.)*uDisp*glM);').replace('#include <begin_vertex>','#include <begin_vertex>\n transformed.z+=glDisp;').replace('#include <project_vertex>','#include <project_vertex>\n vL=(uInv*modelMatrix*vec4(transformed,1.0)).xyz;');
+ }else sh.vertexShader='uniform mat4 uInv;varying vec3 vL;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n vL=(uInv*modelMatrix*vec4(transformed,1.0)).xyz;');
+ let f=GLSL+(kind==='glass'?'uniform float uK;uniform vec3 uTint;\n':'')+sh.fragmentShader;
+ if(kind==='glass'){
+  // OPTICS: the slope of the moving surface tilts the normals strongly near the impact, so the
+  // studio reflections and highlights ride on the crest; the trough behind it turns darker
+  f=f.replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n float glDist=length(vL-uWo.xyz),glTr;float glS=glOpt(glDist,glTr);vec3 glDirL=normalize(vL-uWo.xyz+vec3(1e-4));vec3 glDir=normalize(uBV*glDirL);vec3 glTn=glDir-normal*dot(glDir,normal);vec3 glN0=normal;');
+  // refraction of what is inside the plate: its inner light is seen displaced along the slope
+  f=f.replace('#include <emissivemap_fragment>','#ifdef USE_EMISSIVEMAP\n vec3 glP1=dFdx(vL),glP2=dFdy(vL);vec2 glU1=dFdx(vEmissiveMapUv),glU2=dFdy(vEmissiveMapUv);float g11=dot(glP1,glP1),g12=dot(glP1,glP2),g22=dot(glP2,glP2),gdt=g11*g22-g12*g12;vec2 glAB=gdt>1e-14?vec2(g22*dot(glDirL,glP1)-g12*dot(glDirL,glP2),g11*dot(glDirL,glP2)-g12*dot(glDirL,glP1))/gdt:vec2(0.);vec2 glDuv=glAB.x*glU1+glAB.y*glU2;\n vec4 emissiveColor=texture2D(emissiveMap,vEmissiveMapUv-glDuv*glS*uDisp*.35);totalEmissiveRadiance*=emissiveColor.rgb;\n #endif');
+  f=f.replace('#include <opaque_fragment>','vec3 glVv=normalize(vViewPosition);float glF=pow(1.0-clamp(abs(dot(glN0,glVv)),0.0,1.0),1.3);\n vec3 glR=reflect(-glVv,normal),glR0=reflect(-glVv,glN0);float glGl=clamp(length(glR-glR0)*5.,0.,1.);\n outgoingLight*=1.-.35*clamp(glTr*uWd.z,0.,1.);\n vec3 glV=normalize(vL-uCamL);float glIn=0.;for(int i=0;i<4;i++){float c,t,dd;glProf(length(vL+glV*uWd.x*(float(i)+.5)/4.-uWo.xyz),c,t,dd);glIn+=c;}glIn*=.25;\n outgoingLight+=uWc.rgb*glIn*(.35+.8*uWd.w*glF)*uK*uMode.y;\n#include <opaque_fragment>');
+ }else{
+  f=f.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n float glC,glT,glD;glProf(length(vL-uWo.xyz),glC,glT,glD);totalEmissiveRadiance+=glC*uWc.rgb*uMode.y*'+(kind==='metal'?'.45':'.1')+';');
+ }
+ sh.fragmentShader=f}
+const core=new THREE.Mesh(new RoundedBoxGeometry(N+.12,N+.12,N+.12,4,.12),new THREE.MeshStandardMaterial({color:0x8ea4c2,roughness:.55,metalness:.15}));core.material.onBeforeCompile=sh=>waveShader(sh,'grout');cube.add(core);
+const metal=new THREE.MeshStandardMaterial({color:0xe3a841,metalness:.85,roughness:.3});metal.onBeforeCompile=sh=>waveShader(sh,'metal');
+for(const [x,y,z,ax] of [[0,1,1,'x'],[0,-1,1,'x'],[0,1,-1,'x'],[0,-1,-1,'x'],[1,0,1,'y'],[-1,0,1,'y'],[1,0,-1,'y'],[-1,0,-1,'y'],[1,1,0,'z'],[-1,1,0,'z'],[1,-1,0,'z'],[-1,-1,0,'z']]){const g=new RoundedBoxGeometry(ax==='x'?N+.4:.2,ax==='y'?N+.4:.2,ax==='z'?N+.4:.2,2,.06);const m=new THREE.Mesh(g,metal);m.position.set(x*(half+.08),y*(half+.08),z*(half+.08));cube.add(m)}
+const wellMat=new THREE.MeshStandardMaterial({color:0x0d0f14,roughness:.85}),wellGeo=new RoundedBoxGeometry(.96,.96,.1,3,.1),tileGeo=new RoundedBoxGeometry(.86,.86,.2,10,.09);
+const FACES=[[0,0],[0,Math.PI/2],[0,Math.PI],[0,-Math.PI/2],[-Math.PI/2,0],[Math.PI/2,0]];
+const cells=[],sheets=[];
+// THE LIVING GLASS: a continuous pane over each side, invisible at rest. Where the wave passes it
+// rises as one surface (same height field as everything else), with clear glass reflections; the
+// plates stay where they are, so nothing opens up and the game looks the same before and after.
+const sheetGeo=new THREE.PlaneGeometry(N-.04,N-.04,90,90);
+// The pane refracts what lies under it: the plates are first drawn into a texture, and the pane
+// shows that picture displaced by its own slope, plus the highlights of its moving surface. At rest
+// the picture lines up exactly, so nothing changes; it only exists while the wave runs.
+const rt=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType});
+const sheetMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,
+ uniforms:Object.assign({N2:{value:N/2},uS:{value:S+.27},uScene:{value:rt.texture},uRes:{value:new THREE.Vector2(4,4)},uRefr:{value:1},uSpec:{value:1},uTint:{value:1}},WU),
+ vertexShader:GLSL+`uniform float N2,uS;
+// distance measured over the cube's surface: across an edge the neighbour face is unfolded flat,
+// so the ring runs on over the edge instead of jumping as a straight line through the cube would.
+vec3 glAx(vec3 q){vec3 a=abs(q);return a.x>=a.y&&a.x>=a.z?vec3(sign(q.x),0.,0.):a.y>=a.z?vec3(0.,sign(q.y),0.):vec3(0.,0.,sign(q.z));}
+float glGd(vec3 q,vec3 n1){vec3 o=uWo.xyz,n0=glAx(o);float c=dot(n0,n1);
+ if(c>.5)return length(q-o);if(c<-.5)return 99.;
+ float t=dot(q,n0);vec3 u=q-dot(q,n0)*n0-dot(q,n1)*n1+uS*n0+(2.*uS-t)*n1;return length(u-o);}
+varying vec3 vN,vN0,vV,vFn;varying float vH;varying vec2 vF;
+ void main(){vec3 p=position;vF=p.xy;mat4 toC=uInv*modelMatrix;vec3 fn=normalize((toC*vec4(0.,0.,1.,0.)).xyz);vFn=fn;
+  vec3 pc=(toC*vec4(p,1.)).xyz;const float e=.03;
+  vec3 px=(toC*vec4(p+vec3(e,0.,0.),1.)).xyz,py=(toC*vec4(p+vec3(0.,e,0.),1.)).xyz;
+  // the frame holds the glass, but only along a narrow band, so the ring reaches the edge
+  float pin=1.-smoothstep(N2-.32,N2-.05,max(abs(p.x),abs(p.y)));
+  float h0=glHt(glGd(pc,fn))*pin;vH=h0;
+  vec3 n=normalize(vec3(-(glHt(glGd(px,fn))*pin-h0)/e*uSheet,-(glHt(glGd(py,fn))*pin-h0)/e*uSheet,1.));
+  p.z+=max(h0*uSheet,-.1);vL=(toC*vec4(p,1.)).xyz;
+  vec4 mv=modelViewMatrix*vec4(p,1.);vV=-mv.xyz;vN=normalize(normalMatrix*n);vN0=normalize(normalMatrix*vec3(0.,0.,1.));gl_Position=projectionMatrix*mv;}`,
+ fragmentShader:GLSL+`uniform float N2,uS;
+// distance measured over the cube's surface: across an edge the neighbour face is unfolded flat,
+// so the ring runs on over the edge instead of jumping as a straight line through the cube would.
+vec3 glAx(vec3 q){vec3 a=abs(q);return a.x>=a.y&&a.x>=a.z?vec3(sign(q.x),0.,0.):a.y>=a.z?vec3(0.,sign(q.y),0.):vec3(0.,0.,sign(q.z));}
+float glGd(vec3 q,vec3 n1){vec3 o=uWo.xyz,n0=glAx(o);float c=dot(n0,n1);
+ if(c>.5)return length(q-o);if(c<-.5)return 99.;
+ float t=dot(q,n0);vec3 u=q-dot(q,n0)*n0-dot(q,n1)*n1+uS*n0+(2.*uS-t)*n1;return length(u-o);}
+uniform sampler2D uScene;uniform vec2 uRes;uniform float uRefr,uSpec,uTint;varying vec3 vN,vN0,vV,vFn;varying float vH;varying vec2 vF;
+ void main(){float d=glGd(vL,normalize(vFn)),x=d-uWo.w,w=max(.03,uWb.x),amp=clamp(uWb.y,0.,1.);
+  // optics on a crest 35 % narrower than the bump itself: a thin bright line, not a wide band
+  float wc=.65*w,crest=exp(-x*x/(wc*wc));
+  float lead=exp(-pow((x-.45*wc)/(.45*wc),2.));
+  float tr=exp(-pow((x+1.35*w)/(.6*w),2.));
+  float imp=uWb.z*exp(-d*d/.2);
+  float bd=max(abs(vF.x),abs(vF.y));
+  float m=smoothstep(.03,.28,(crest+.45*tr)*amp+imp)*(1.-smoothstep(N2-.12,N2-.01,bd));if(m<.002)discard;
+  vec3 n=normalize(vN),v=normalize(vV),n0=normalize(vN0);
+  float edge=1.-smoothstep(N2-.4,N2-.04,bd);
+  // refraction: sharp and concentrated, the plates bend under the crest and nowhere else
+  vec2 uv=gl_FragCoord.xy/uRes-(n.xy-n0.xy)*uRefr*.03*edge;
+  vec3 col=texture2D(uScene,uv).rgb;
+  // the leading edge gathers light like a lens, the trough behind lets a little less through
+  col*=1.+.55*lead*amp-.14*tr*amp;
+  // the source plate's colour, carried by the crest and fading with it
+  col=mix(col,col*(.6+.8*uWc.rgb)+.05*uWc.rgb,.45*uTint*lead*amp);
+  // highlights from a simulated studio, only along the bent glass: they trace the curve, they do not cover it
+  vec3 rv=reflect(-v,n);vec3 rw=normalize((vec4(rv,0.)*viewMatrix).xyz);
+  float sb=smoothstep(.3,.42,rw.y)*(1.-smoothstep(.78,.9,rw.y))*(.6+.4*smoothstep(-.6,.2,rw.z));
+  float sb2=smoothstep(.6,.78,rw.x)*(1.-smoothstep(.2,.45,abs(rw.y)));
+  float F=.04+.96*pow(1.-clamp(dot(n,v),0.,1.),5.);
+  float bend=smoothstep(.02,.12,length(n-n0));
+  vec3 hc=mix(vec3(1.,.98,.95),uWc.rgb,.25*uTint);
+  col+=hc*(1.6*sb+.9*sb2)*(F*1.6+.1)*bend*edge*uSpec*.45;
+  gl_FragColor=vec4(col,m);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+ }`});
+FACES.forEach(([rx,ry],fi)=>{const face=new THREE.Group();face.rotation.set(rx,ry,0,'YXZ');cube.add(face);
+ const sheet=new THREE.Mesh(sheetGeo,sheetMat);sheet.position.z=S+.27;sheet.renderOrder=2;sheet.visible=false;face.add(sheet);sheets.push(sheet);
+ for(let i=0;i<N*N;i++){const r=Math.floor(i/N),c=i%N,reg=+MAPS[fi][i],tint=new THREE.Color(HEX[reg]);
+  const x=c-half+.5,y=half-.5-r;
+  const well=new THREE.Mesh(wellGeo,wellMat);well.position.set(x,y,S-.06);face.add(well);
+  const u={uK:{value:1},uTint:{value:tint}};
+  const mat=new THREE.MeshPhysicalMaterial({color:tint,emissive:tint,emissiveIntensity:.28,emissiveMap:ledTex,roughness:.15,metalness:0,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:.7});
+  mat.onBeforeCompile=sh=>{sh.uniforms.uK=u.uK;sh.uniforms.uTint=u.uTint;waveShader(sh,'glass')};
+  const m=new THREE.Mesh(tileGeo,mat);m.position.set(x,y,S+.05);face.add(m);
+  cells.push({fi,r,c,tint,m,mat,u,lit:false,lv:0,pre:0,preT:0,upAt:-1e9,from:0});}});
+let pulse=null;
+// a virtual clock, so slow motion slows the wave and the light alike
+let slow=false,vt=0,lastReal=performance.now();const clock=()=>{const r=performance.now();vt+=(r-lastReal)*(slow?.25:1);lastReal=r;return vt};
+let mode=2;
+function size(){const w=wrap.clientWidth;renderer.setSize(w,w,false);const pr=renderer.getPixelRatio();rt.setSize(Math.round(w*pr),Math.round(w*pr));sheetMat.uniforms.uRes.value.set(Math.round(w*pr),Math.round(w*pr));kick()}
+new ResizeObserver(size).observe(wrap);
+const tabs=document.getElementById('tabs'),m1=document.getElementById('m1'),m2=document.getElementById('m2');
+for(const k of Object.keys(P)){const el=document.getElementById(k);el.value=P[k];document.getElementById('o'+k).textContent=fmt[k](P[k]);el.oninput=()=>{P[k]=+el.value;document.getElementById('o'+k).textContent=fmt[k](P[k])}}
+function setV(i){vi=i;[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));document.getElementById('desc').textContent=V[i].desc;document.getElementById('tune').style.display=i?'block':'none';pulse=null;kick()}
+tabs.onclick=e=>{const b=e.target.closest('button');if(b)setV(+b.dataset.i)};
+const mb=document.getElementById('modes');const setMode=m=>{mode=m;[...mb.children].forEach((b,j)=>b.setAttribute('aria-selected',j===m));WU.uMode.value.set(1,m===1?1:0);kick()};mb.onclick=e=>{const b=e.target.closest('button');if(b)setMode(+b.dataset.m)};
+let frozen=false,scrubMs=60,grey=false;
+const fz=document.getElementById('freeze'),sr=document.getElementById('scrubRow'),sc=document.getElementById('scrub');
+fz.onclick=()=>{frozen=!frozen;fz.textContent='Frys: '+(frozen?'på':'av');sr.style.display=frozen?'grid':'none';if(frozen&&!pulse){const c=cells.find(q=>q.fi===0&&q.r===2&&q.c===2);pulse={o:cube.worldToLocal(c.m.getWorldPosition(new THREE.Vector3())),at:0,col:sat(c.tint),rEnd:8}}kick()};
+sc.oninput=()=>{scrubMs=+sc.value;document.getElementById('oscrub').textContent=scrubMs+' ms';kick()};
+document.getElementById('side').onclick=()=>{cube.rotation.set(-1.18,.18,0);kick()};
+const gb=document.getElementById('grey');gb.onclick=()=>{grey=!grey;gb.textContent='Grå kube: '+(grey?'på':'av');if(grey)setMode(0);kick()};
+const sl=document.getElementById('slow');sl.onclick=()=>{clock();slow=!slow;sl.textContent='Sakte film: '+(slow?'25 %':'av');kick()};
+document.getElementById('clear').onclick=()=>{for(const c of cells)c.lit=false;kick()};
+// input: tap lights on release, drag rotates the cube
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),el=renderer.domElement;
+function hit(e){const r=el.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,cam);const h=ray.intersectObjects(cells.map(c=>c.m))[0];if(!h)return null;const c=cells.find(c=>c.m===h.object);return {c,pt:cube.worldToLocal(h.point.clone())}}
+let press=null,drag=null,meas=null;
+el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);const now=clock(),h=hit(e);drag={x:e.clientX,y:e.clientY,rx:cube.rotation.x,ry:cube.rotation.y,moved:false};
+ if(h){press={...h,at:now};meas={down:now,c:h.c,seen:false,up:0,full:false};if(vi){hap('tick');if(!h.c.lit)h.c.preT=1}}kick()});
+el.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)>8){drag.moved=true;if(press){press.c.preT=0;press=null}}if(drag.moved){cube.rotation.y=drag.ry+dx*.01;cube.rotation.x=Math.max(-1.3,Math.min(1.3,drag.rx+dy*.01));kick()}});
+el.addEventListener('pointerup',()=>{const now=clock(),p=press;drag=null;press=null;if(!p){kick();return}const c=p.c;c.preT=0;
+ if(c.lit){c.lit=false;if(vi)hap('tick');kick();return}
+ c.lit=true;c.upAt=now;c.from=c.pre;meas.up=now;
+ if(vi){peak=0;const far=Math.max(...cells.map(x=>cube.worldToLocal(x.m.getWorldPosition(new THREE.Vector3())).distanceTo(p.pt)));pulse={o:p.pt,at:now,col:sat(c.tint),rEnd:far+.6};hap('click')}
+ kick()});
+el.addEventListener('pointercancel',()=>{drag=null;if(press){press.c.preT=0;press=null}kick()});
+function sat(t){const a=[t.r,t.g,t.b],m=(a[0]+a[1]+a[2])/3,s=a.map(v=>Math.max(0,m+(v-m)*1.25)),k=Math.max(.12,...s);return new THREE.Color(s[0]/k,s[1]/k,s[2]/k)}
+let raf=0;function kick(){if(!raf)raf=requestAnimationFrame(()=>frame(clock()))}
+const white=new THREE.Color(1,1,1),tmp=new THREE.Color(),bv=new THREE.Matrix4();
+// one damped wave: height 1 at the start (times the deformation), wide crest over several plates
+// Damping table: share of full height left on the moving crest, by how far it has travelled.
+const DAMP=[[0,1],[.25,.85],[.5,.6],[.75,.3],[1,0]];
+function damp(f){f=Math.min(1,Math.max(0,f));for(let i=1;i<DAMP.length;i++)if(f<=DAMP[i][0]){const [f0,a0]=DAMP[i-1],[f1,a1]=DAMP[i];return a0+(a1-a0)*(f-f0)/(f1-f0)}return 0}
+function waveAt(ms,rEnd){const t=ms/P.dur;if(t>1)return null;const R=rEnd*(1-Math.pow(1-t,1.8)),f=R/rEnd;
+ return {R,f,w:P.front*Math.max(.35,1-.6*f),a:P.amp*damp(f),imp:P.impact*Math.exp(-ms/45),r:.5}}
+// the same height field on the CPU, to measure the real lift of the glass
+function htJS(d,W){const x=d-W.R,w=Math.max(.03,W.w),tx=x+1.35*w,tw=.6*w;return W.a*(Math.exp(-x*x/(w*w))-P.trough*Math.exp(-tx*tx/(tw*tw)))-W.imp*.5*Math.exp(-d*d/(W.r*W.r))}
+let peak=0;const pr=document.getElementById('probe');
+// the moving crest: highest point of the ring once it has left the impact point (front at least one plate out)
+function crestH(W){if(W.R<1)return null;let mx=0;for(let d=W.R-W.w;d<=W.R+W.w;d+=.01)mx=Math.max(mx,htJS(d,W));return mx}
+function probe(W,ms){const c=crestH(W);let mn=0;for(let d=0;d<=W.R+3;d+=.02)mn=Math.min(mn,htJS(d,W));
+ const k=P.sheet;mn=Math.max(mn*k,-.1/.86*100);if(c!==null)peak=Math.max(peak,c*k);
+ pr.textContent=`${Math.round(ms)} ms: bevegelig kam ${c===null?'ikke ute ennå':(c*k).toFixed(1)+' %'}, dal ${mn.toFixed(1)} % av platebredden, bølgefront ${W.R.toFixed(1)} plater ut. Høyeste bevegelige kam så langt: ${peak.toFixed(1)} %.`}
+const SHAPE={impact:1,amp:1,sharp:1,trough:.6,front:1.4,decay:6,depth:.3,vis:1.2,surf:0,dur:450};
+function peakShape(){let best=0;for(let ms=0;ms<=SHAPE.dur;ms+=2){const W=waveAt(ms,7.5);if(!W)break;const c=crestH(W);if(c!==null)best=Math.max(best,c)}return best}
+function preset(pct){Object.assign(P,SHAPE);P.sheet=Math.round(pct/peakShape()*10)/10;for(const k of Object.keys(P)){const el=document.getElementById(k);if(el){el.value=P[k];document.getElementById('o'+k).textContent=fmt[k](P[k])}}
+ [...document.getElementById('presets').children].forEach(b=>b.setAttribute('aria-selected',+b.dataset.p===pct));peak=0;kick()}
+document.getElementById('presets').onclick=e=>{const b=e.target.closest('button');if(b)preset(+b.dataset.p)};
+function frame(now){raf=0;let busy=!!press||!!drag;
+ cube.updateMatrixWorld();cam.updateMatrixWorld();WU.uInv.value.copy(cube.matrixWorld).invert();WU.uCamL.value.copy(cam.position).applyMatrix4(WU.uInv.value);
+ WU.uBV.value.setFromMatrix4(bv.multiplyMatrices(cam.matrixWorldInverse,cube.matrixWorld));
+ WU.uWb.value.set(0,0,0,0);
+ if(vi&&pulse){const ms=frozen?scrubMs:now-pulse.at;const W=waveAt(ms,pulse.rEnd);if(!W){if(!frozen)pulse=null}else{busy=!frozen;
+  WU.uWo.value.set(pulse.o.x,pulse.o.y,pulse.o.z,W.R);WU.uWb.value.set(W.w,W.a,W.imp,P.sharp);
+  WU.uWc.value.set(pulse.col.r,pulse.col.g,pulse.col.b,W.r);WU.uWd.value.set(P.depth,1,P.trough,1.3);WU.uDisp.value=P.surf/100*.86;WU.uSheet.value=P.sheet/100*.86;WU.uVis.value=P.vis;probe(W,ms)}}
+ else if(vi&&press&&!press.c.lit){const ms=now-press.at;WU.uWo.value.set(press.pt.x,press.pt.y,press.pt.z,0);WU.uWb.value.set(.3,0,.5*Math.min(1,ms/25),0);const s=sat(press.c.tint);WU.uWc.value.set(s.r,s.g,s.b,.4);WU.uWd.value.set(P.depth,0,0,1.3)}
+ for(const c of cells){
+  if(c.lit){const u=now-c.upAt;c.lv=vi?c.from+(1-c.from)*Math.min(1,u/45):Math.min(1,u/120);if(c.lv<1)busy=true}else if(c.lv>0){c.lv=Math.max(0,c.lv-.08);busy=true}
+  const tgt=c.lit?0:c.preT*.55;if(Math.abs(tgt-c.pre)>.004){c.pre+=(tgt-c.pre)*(tgt>c.pre?.9:.3);busy=true}else c.pre=tgt;
+  const level=Math.max(c.lv,c.pre);
+  const fl=c.lit?(vi?.9*Math.max(0,1-Math.abs(now-c.upAt-35)/90):.25*Math.max(0,1-Math.abs(now-c.upAt-120)/120)):0;if(fl>0)busy=true;
+  if(grey){c.mat.color.setRGB(.42,.44,.47);c.mat.emissiveIntensity=0}else{c.mat.color.copy(tmp.copy(c.tint).lerp(white,.38*level));c.mat.emissive.copy(c.tint).lerp(white,.25*level+.2*fl);c.mat.emissiveIntensity=.28+2.2*level+1.6*fl}
+  const pressed=press&&press.c===c;let k=1+.05*level,z=S+.05;if(pressed){k-=vi?.05:.07*Math.min(1,(now-press.at)/50);z-=vi?.05:.03}
+  if(c.lit&&now-c.upAt<260){busy=true;const u=now-c.upAt;k*=vi?(u<=50?.95+.09*u/50:1.04-.04*Math.min(1,(u-50)/200)):(u<=60?1-.06*u/60:u<=150?.94+.10*(u-60)/90:1+.04*Math.max(0,1-(u-150)/90))}
+  c.m.scale.set(k,k,1);c.m.position.z=z;
+  if(meas&&meas.c===c){if(!meas.seen&&(level>=.25||(pressed&&!vi&&now-press.at>=16))){meas.seen=true;m1.textContent=Math.max(1,Math.round(now-meas.down))+' ms'}if(meas.up&&!meas.full&&c.lit&&c.lv>=1){meas.full=true;m2.textContent=Math.round(now-meas.up)+' ms'}}
+ }
+ sheetMat.uniforms.uTint.value=grey?0:mode===1?1:.45;
+ const live=vi&&(WU.uWb.value.y>.001||WU.uWb.value.z>.001)&&P.sheet>0;
+ if(live){for(const q of sheets)q.visible=false;renderer.setRenderTarget(rt);renderer.render(scene,cam);renderer.setRenderTarget(null)}
+ for(const q of sheets)q.visible=live;
+ renderer.render(scene,cam);if(busy)kick()}
+document.getElementById('perf').onclick=()=>perfRun().catch(e=>{document.getElementById('perfout').textContent='Måling feilet: '+e.message});
+async function perfRun(){const out=document.getElementById('perfout');out.textContent='Måler …';
+ const run=n=>new Promise(res=>{let i=0,t0=0;const st=()=>{if(i===10)t0=performance.now();if(i===n+10){res((performance.now()-t0)/n);return}i++;frame(performance.now());renderer.getContext().finish();requestAnimationFrame(st)};requestAnimationFrame(st)});
+ const sv={pulse,frozen,scrubMs,vi};const c=cells[12];
+ pulse=null;const rest=await run(60);const ri={calls:renderer.info.render.calls,tri:renderer.info.render.triangles};
+ vi=1;frozen=true;scrubMs=150;pulse={at:0,o:cube.worldToLocal(c.m.getWorldPosition(new THREE.Vector3())),col:c.tint.clone(),rEnd:7.5};
+ renderer.info.autoReset=false;renderer.info.reset();const wave=await run(60);const wc=renderer.info.render.calls/70,wt=renderer.info.render.triangles/70;renderer.info.autoReset=true;
+ pulse=sv.pulse;frozen=sv.frozen;scrubMs=sv.scrubMs;vi=sv.vi;kick();
+ out.textContent=`I ro: ${rest.toFixed(1)} ms per bilde, ${ri.calls} tegnekall, ${Math.round(ri.tri/1000)} k trekanter. Med bølge: ${wave.toFixed(1)} ms per bilde, ${Math.round(wc)} tegnekall, ${Math.round(wt/1000)} k trekanter. Dvs. ${(wave/rest).toFixed(2)} ganger så mye tid per bilde mens bølgen går.`}
+setMode(1);setV(1);preset(25);size();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+{
+ "note": "Brett som bryter en regel i fase 4 og venter på eiers beslutning. De står i docs/quality/boards.md og stopper ikke bygget. Alle andre brudd stopper bygget.",
+ "boards": {}
+}

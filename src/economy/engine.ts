@@ -26,9 +26,14 @@ export interface EconomyConfig {
   streakCap: number;
   access: number;
   minAccess: number;
+  /** Lumen a bundle costs at least above what its boards pay at gold: covers the chapter bonuses
+   *  (10 for completing, 15 for all stars) with a margin, so buying never pays for itself. */
+  accessMargin: number;
   archive: number;
   minArchive: number;
   freeze: number;
+  /** Lumen to continue in Mesterprøve after the last life. */
+  masterContinue: number;
   reveal: number;
   twoLights: number;
   archivePacks: Record<PackKind, { days: number; min: number; factor: number }>;
@@ -54,6 +59,59 @@ export function rewardsFor(seconds: number, c: EconomyConfig = config): [number,
   const r = roundHalfEven;
   const gold = Math.max(c.minBoard, r((c.rate * seconds) / 60));
   return [0, Math.max(c.minBoard, r(gold * c.ratios[1])), Math.max(c.minBoard, r(gold * c.ratios[2])), gold];
+}
+
+/** Rewards [none, bronze, silver, gold] for a board whose gold reward is known (the geometry
+ *  boards carry it): the same shares and rounding as rewardsFor. */
+export function rewardsFromGold(gold: number, c: EconomyConfig = config): [number, number, number, number] {
+  const r = roundHalfEven;
+  return [0, Math.max(c.minBoard, r(gold * c.ratios[1])), Math.max(c.minBoard, r(gold * c.ratios[2])), Math.max(c.minBoard, gold)];
+}
+
+/** Medal press limits for a board with n lights: gold at most n + floor(n/10) presses, silver at
+ *  most n + max(2, ceil(n/4)). The one formula for every family (kravspesifikasjon T3.7). */
+export function pressLimits(n: number): { n: number; gold: number; silver: number } {
+  return { n, gold: n + Math.floor(n / 10), silver: n + Math.max(2, Math.ceil(n * 0.25)) };
+}
+
+/** The medal for a solve: 3 gold, 2 silver, 1 bronze. */
+export function medalFor(n: number, presses: number): 1 | 2 | 3 {
+  const l = pressLimits(n);
+  return presses <= l.gold ? 3 : presses <= l.silver ? 2 : 1;
+}
+
+/** Where a ledger entry's lumen comes from (kravspesifikasjon T3.10): bought with real money,
+ *  earned by playing, or spent in the game. Every booking kind the game uses is listed, so a new
+ *  kind cannot slip in without a decision (tests/economy.test.ts). */
+export const ORIGIN: Readonly<Record<string, 'purchased' | 'earned' | 'spent'>> = Object.freeze({
+  play_purchase: 'purchased',
+  test_purchase: 'purchased',
+  board: 'earned',
+  geometry36: 'earned',
+  streak: 'earned',
+  milestone: 'earned',
+  reward_ad: 'earned',
+  reveal_credit: 'earned',
+  archive: 'spent',
+  archive2: 'spent',
+  archive_pack: 'spent',
+  archive2_pack: 'spent',
+  bundle21: 'spent',
+  single21: 'spent',
+  chapter: 'spent',
+  cosmetic: 'spent',
+  freeze: 'spent',
+  master_continue: 'spent',
+  pack: 'spent',
+  reveal: 'spent',
+  geo_chapter: 'spent',
+  geo_two: 'spent',
+  // a lumen refund for a bought chapter that left the campaign (fase 5B): it gives back a spend
+  geo_refund: 'spent',
+});
+
+export function origin(kind: string): 'purchased' | 'earned' | 'spent' | undefined {
+  return ORIGIN[kind];
 }
 
 export function multiplier(mode: Mode, c: EconomyConfig = config): number {
@@ -83,7 +141,8 @@ export function singleAccessPrice(gold: number, c: EconomyConfig = config): numb
 /** Price to open a set of locked boards at once (a chapter, or what is left of it). */
 export function bundleAccessPrice(golds: readonly number[], c: EconomyConfig = config): number {
   if (!golds.length) return 0;
-  return Math.max(25, round5(c.access * golds.reduce((s, g) => s + g, 0)));
+  const gold = golds.reduce((s, g) => s + g, 0);
+  return Math.max(25, round5(Math.max(c.access * gold, gold + c.accessMargin)));
 }
 
 /** Price to replay one missed daily board from the archive. */

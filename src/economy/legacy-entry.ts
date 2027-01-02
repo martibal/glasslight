@@ -7,6 +7,10 @@ import {
   archivePackTotal,
   bundleAccessPrice,
   config,
+  medalFor,
+  origin,
+  pressLimits,
+  rewardsFromGold,
   payout,
   singleAccessPrice,
   streakBonus,
@@ -22,6 +26,10 @@ const engine = Object.freeze({
   archiveDayPrice: (gold: number) => archiveDayPrice(gold),
   archivePackTotal: (dayPrices: readonly number[], kind: string) => archivePackTotal(dayPrices, kind as PackKind),
   streakBonus: (days: number) => streakBonus(days),
+  rewardsFromGold: (gold: number) => rewardsFromGold(gold),
+  pressLimits: (n: number) => pressLimits(n),
+  medalFor: (n: number, presses: number) => medalFor(n, presses),
+  origin: (kind: string) => origin(kind),
 });
 
 (window as unknown as { GLEconomy: unknown }).GLEconomy = Object.freeze({ ...config, engine });

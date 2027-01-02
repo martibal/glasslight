@@ -4,6 +4,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { hashLegacy } from './hashes.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const LIMIT = 45 * 1024 * 1024; // GitHub warns at 50 MB and refuses at 100 MB
@@ -36,6 +37,16 @@ for (const [, url] of html.matchAll(/(?:src|href)="\/(legacy\/[^"]+)"/g)) {
 }
 for (const [, name] of [...html.matchAll(/media\/([\w.]+)/g)]) {
   if (!existsSync(join(root, 'public/media', name))) problems.push('missing asset: media/' + name);
+}
+// T4.8: generated files must be exactly what scripts/legacy/optimize.mjs produced.
+{
+  const want = JSON.parse(readFileSync(join(root, 'scripts/legacy/generated-hashes.json'), 'utf8'));
+  const have = hashLegacy(root);
+  for (const f of Object.keys(want)) {
+    if (!(f in have)) problems.push('generated file missing: public/legacy/' + f);
+    else if (have[f] !== want[f]) problems.push('public/legacy/' + f + ' differs from what npm run import produces; change scripts/legacy/optimize.mjs instead');
+  }
+  for (const f of Object.keys(have)) if (!(f in want)) problems.push('public/legacy/' + f + ' is not produced by npm run import');
 }
 if (problems.length) {
   console.error(problems.join('\n'));

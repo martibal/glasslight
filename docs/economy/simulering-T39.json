@@ -1,0 +1,8400 @@
+{
+ "runs": [
+  {
+   "name": "Nybegynner (bronse 100 %)",
+   "mix": [
+    100,
+    0,
+    0
+   ],
+   "revealEvery": 0,
+   "chapters": [
+    {
+     "family": 0,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 96,
+     "balance": 96,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 106,
+     "balance": 202,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 81,
+     "balance": 283,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 86,
+     "balance": 369,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 86,
+     "balance": 455,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 101,
+     "balance": 556,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 118,
+     "balance": 674,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 48,
+     "balance": 722,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 65,
+     "balance": 787,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 78,
+     "balance": 865,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 74,
+     "balance": 939,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 78,
+     "balance": 1017,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 88,
+     "balance": 1105,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 99,
+     "balance": 1204,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 102,
+     "balance": 1306,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 117,
+     "balance": 1423,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 158,
+     "balance": 1581,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 166,
+     "balance": 1747,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 250,
+     "balance": 1997,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 260,
+     "balance": 2257,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 258,
+     "balance": 2515,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 254,
+     "balance": 2769,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 268,
+     "balance": 3037,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 308,
+     "balance": 3345,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 265,
+     "balance": 3610,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 10,
+     "boards": 10,
+     "earned": 262,
+     "balance": 3872,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 11,
+     "boards": 10,
+     "earned": 258,
+     "balance": 4130,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 12,
+     "boards": 10,
+     "earned": 266,
+     "balance": 4396,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 13,
+     "boards": 10,
+     "earned": 284,
+     "balance": 4680,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 14,
+     "boards": 10,
+     "earned": 293,
+     "balance": 4973,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 15,
+     "boards": 10,
+     "earned": 277,
+     "balance": 5250,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 16,
+     "boards": 10,
+     "earned": 309,
+     "balance": 5559,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 17,
+     "boards": 10,
+     "earned": 313,
+     "balance": 5872,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 18,
+     "boards": 10,
+     "earned": 305,
+     "balance": 6177,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 19,
+     "boards": 10,
+     "earned": 291,
+     "balance": 6468,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 20,
+     "boards": 5,
+     "earned": 151,
+     "balance": 6619,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 78,
+     "balance": 6697,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 85,
+     "balance": 6782,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 92,
+     "balance": 6874,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 107,
+     "balance": 6981,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 114,
+     "balance": 7095,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 137,
+     "balance": 7232,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 138,
+     "balance": 7370,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 146,
+     "balance": 7516,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 134,
+     "balance": 7650,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 138,
+     "balance": 7788,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 210,
+     "balance": 7998,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 226,
+     "balance": 8224,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 215,
+     "balance": 8439,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 224,
+     "balance": 8663,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 233,
+     "balance": 8896,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 228,
+     "balance": 9124,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 241,
+     "balance": 9365,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 10,
+     "boards": 10,
+     "earned": 237,
+     "balance": 9602,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 11,
+     "boards": 10,
+     "earned": 239,
+     "balance": 9841,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 12,
+     "boards": 10,
+     "earned": 251,
+     "balance": 10092,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 13,
+     "boards": 10,
+     "earned": 249,
+     "balance": 10341,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 14,
+     "boards": 10,
+     "earned": 243,
+     "balance": 10584,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 15,
+     "boards": 10,
+     "earned": 235,
+     "balance": 10819,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 16,
+     "boards": 10,
+     "earned": 228,
+     "balance": 11047,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 17,
+     "boards": 10,
+     "earned": 237,
+     "balance": 11284,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 18,
+     "boards": 10,
+     "earned": 232,
+     "balance": 11516,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 304,
+     "balance": 11820,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 303,
+     "balance": 12123,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 502,
+     "balance": 12625,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 511,
+     "balance": 13136,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 514,
+     "balance": 13650,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 523,
+     "balance": 14173,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 518,
+     "balance": 14691,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 512,
+     "balance": 15203,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 513,
+     "balance": 15716,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 10,
+     "boards": 10,
+     "earned": 493,
+     "balance": 16209,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 11,
+     "boards": 10,
+     "earned": 505,
+     "balance": 16714,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 12,
+     "boards": 10,
+     "earned": 500,
+     "balance": 17214,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 13,
+     "boards": 10,
+     "earned": 532,
+     "balance": 17746,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 14,
+     "boards": 10,
+     "earned": 512,
+     "balance": 18258,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 15,
+     "boards": 10,
+     "earned": 498,
+     "balance": 18756,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 16,
+     "boards": 10,
+     "earned": 505,
+     "balance": 19261,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 666,
+     "balance": 19927,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 679,
+     "balance": 20606,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 695,
+     "balance": 21301,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 707,
+     "balance": 22008,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 714,
+     "balance": 22722,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 674,
+     "balance": 23396,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 715,
+     "balance": 24111,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 702,
+     "balance": 24813,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 728,
+     "balance": 25541,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 10,
+     "boards": 10,
+     "earned": 733,
+     "balance": 26274,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 11,
+     "boards": 10,
+     "earned": 741,
+     "balance": 27015,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 12,
+     "boards": 10,
+     "earned": 698,
+     "balance": 27713,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 13,
+     "boards": 10,
+     "earned": 731,
+     "balance": 28444,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 14,
+     "boards": 10,
+     "earned": 724,
+     "balance": 29168,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 15,
+     "boards": 10,
+     "earned": 734,
+     "balance": 29902,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 16,
+     "boards": 10,
+     "earned": 748,
+     "balance": 30650,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 17,
+     "boards": 10,
+     "earned": 734,
+     "balance": 31384,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 18,
+     "boards": 10,
+     "earned": 811,
+     "balance": 32195,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 19,
+     "boards": 10,
+     "earned": 901,
+     "balance": 33096,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 95,
+     "balance": 33191,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 131,
+     "balance": 33322,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 117,
+     "balance": 33439,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 125,
+     "balance": 33564,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 134,
+     "balance": 33698,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 143,
+     "balance": 33841,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 164,
+     "balance": 34005,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 178,
+     "balance": 34183,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 194,
+     "balance": 34377,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 10,
+     "boards": 10,
+     "earned": 197,
+     "balance": 34574,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 11,
+     "boards": 10,
+     "earned": 192,
+     "balance": 34766,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 12,
+     "boards": 10,
+     "earned": 204,
+     "balance": 34970,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 13,
+     "boards": 5,
+     "earned": 108,
+     "balance": 35078,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 158,
+     "balance": 35236,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 190,
+     "balance": 35426,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 205,
+     "balance": 35631,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 205,
+     "balance": 35836,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 226,
+     "balance": 36062,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 238,
+     "balance": 36300,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 236,
+     "balance": 36536,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 172,
+     "balance": 36708,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 216,
+     "balance": 36924,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 211,
+     "balance": 37135,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 224,
+     "balance": 37359,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 246,
+     "balance": 37605,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 243,
+     "balance": 37848,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 249,
+     "balance": 38097,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 192,
+     "balance": 38289,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 226,
+     "balance": 38515,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 228,
+     "balance": 38743,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 229,
+     "balance": 38972,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 251,
+     "balance": 39223,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 251,
+     "balance": 39474,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 264,
+     "balance": 39738,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 286,
+     "balance": 40024,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 550,
+     "balance": 40574,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 605,
+     "balance": 41179,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 613,
+     "balance": 41792,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 611,
+     "balance": 42403,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 628,
+     "balance": 43031,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 641,
+     "balance": 43672,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 238,
+     "balance": 43910,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 266,
+     "balance": 44176,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 273,
+     "balance": 44449,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 280,
+     "balance": 44729,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 290,
+     "balance": 45019,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 305,
+     "balance": 45324,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 310,
+     "balance": 45634,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 315,
+     "balance": 45949,
+     "locked": false,
+     "bought": 0
+    }
+   ],
+   "geo": [
+    {
+     "family": 0,
+     "mode": 1,
+     "earned": 1153
+    },
+    {
+     "family": 0,
+     "mode": 2,
+     "earned": 2491
+    },
+    {
+     "family": 1,
+     "mode": 1,
+     "earned": 1016
+    },
+    {
+     "family": 1,
+     "mode": 2,
+     "earned": 1834
+    },
+    {
+     "family": 2,
+     "mode": 1,
+     "earned": 1126
+    },
+    {
+     "family": 2,
+     "mode": 2,
+     "earned": 2452
+    },
+    {
+     "family": 3,
+     "mode": 1,
+     "earned": 1308
+    },
+    {
+     "family": 3,
+     "mode": 2,
+     "earned": 2759
+    }
+   ],
+   "totals": {
+    "boards": 1450,
+    "earned": 45949,
+    "bonus": 1550,
+    "geo": 14139,
+    "spentReveal": 0,
+    "reveals": 0,
+    "lowest": 0,
+    "final": 60088,
+    "locks": 0,
+    "forced": 0,
+    "maxGap": 10
+   },
+   "replayPays": 0,
+   "daily": {
+    "perDay": 49,
+    "streakDay30": 30
+   },
+   "archive": {
+    "avgNet": -7,
+    "avgPrice": 22,
+    "avgPay": 15
+   }
+  },
+  {
+   "name": "Middels erfaren (30/50/20)",
+   "mix": [
+    30,
+    50,
+    20
+   ],
+   "revealEvery": 0,
+   "chapters": [
+    {
+     "family": 0,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 113,
+     "balance": 113,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 121,
+     "balance": 234,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 101,
+     "balance": 335,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 107,
+     "balance": 442,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 107,
+     "balance": 549,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 124,
+     "balance": 673,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 148,
+     "balance": 821,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 66,
+     "balance": 887,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 79,
+     "balance": 966,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 97,
+     "balance": 1063,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 91,
+     "balance": 1154,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 98,
+     "balance": 1252,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 109,
+     "balance": 1361,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 122,
+     "balance": 1483,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 128,
+     "balance": 1611,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 145,
+     "balance": 1756,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 207,
+     "balance": 1963,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 207,
+     "balance": 2170,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 307,
+     "balance": 2477,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 321,
+     "balance": 2798,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 323,
+     "balance": 3121,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 314,
+     "balance": 3435,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 335,
+     "balance": 3770,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 379,
+     "balance": 4149,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 330,
+     "balance": 4479,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 10,
+     "boards": 10,
+     "earned": 327,
+     "balance": 4806,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 11,
+     "boards": 10,
+     "earned": 323,
+     "balance": 5129,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 12,
+     "boards": 10,
+     "earned": 330,
+     "balance": 5459,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 13,
+     "boards": 10,
+     "earned": 352,
+     "balance": 5811,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 14,
+     "boards": 10,
+     "earned": 367,
+     "balance": 6178,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 15,
+     "boards": 10,
+     "earned": 343,
+     "balance": 6521,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 16,
+     "boards": 10,
+     "earned": 386,
+     "balance": 6907,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 17,
+     "boards": 10,
+     "earned": 389,
+     "balance": 7296,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 18,
+     "boards": 10,
+     "earned": 381,
+     "balance": 7677,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 19,
+     "boards": 10,
+     "earned": 361,
+     "balance": 8038,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 20,
+     "boards": 5,
+     "earned": 188,
+     "balance": 8226,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 107,
+     "balance": 8333,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 104,
+     "balance": 8437,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 115,
+     "balance": 8552,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 134,
+     "balance": 8686,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 140,
+     "balance": 8826,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 170,
+     "balance": 8996,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 173,
+     "balance": 9169,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 181,
+     "balance": 9350,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 176,
+     "balance": 9526,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 173,
+     "balance": 9699,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 259,
+     "balance": 9958,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 281,
+     "balance": 10239,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 267,
+     "balance": 10506,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 279,
+     "balance": 10785,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 291,
+     "balance": 11076,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 284,
+     "balance": 11360,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 300,
+     "balance": 11660,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 10,
+     "boards": 10,
+     "earned": 295,
+     "balance": 11955,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 11,
+     "boards": 10,
+     "earned": 298,
+     "balance": 12253,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 12,
+     "boards": 10,
+     "earned": 314,
+     "balance": 12567,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 13,
+     "boards": 10,
+     "earned": 316,
+     "balance": 12883,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 14,
+     "boards": 10,
+     "earned": 307,
+     "balance": 13190,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 15,
+     "boards": 10,
+     "earned": 296,
+     "balance": 13486,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 16,
+     "boards": 10,
+     "earned": 287,
+     "balance": 13773,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 17,
+     "boards": 10,
+     "earned": 296,
+     "balance": 14069,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 18,
+     "boards": 10,
+     "earned": 290,
+     "balance": 14359,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 393,
+     "balance": 14752,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 377,
+     "balance": 15129,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 628,
+     "balance": 15757,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 639,
+     "balance": 16396,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 643,
+     "balance": 17039,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 659,
+     "balance": 17698,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 648,
+     "balance": 18346,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 644,
+     "balance": 18990,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 644,
+     "balance": 19634,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 10,
+     "boards": 10,
+     "earned": 619,
+     "balance": 20253,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 11,
+     "boards": 10,
+     "earned": 630,
+     "balance": 20883,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 12,
+     "boards": 10,
+     "earned": 623,
+     "balance": 21506,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 13,
+     "boards": 10,
+     "earned": 661,
+     "balance": 22167,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 14,
+     "boards": 10,
+     "earned": 639,
+     "balance": 22806,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 15,
+     "boards": 10,
+     "earned": 620,
+     "balance": 23426,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 16,
+     "boards": 10,
+     "earned": 630,
+     "balance": 24056,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 845,
+     "balance": 24901,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 856,
+     "balance": 25757,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 876,
+     "balance": 26633,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 889,
+     "balance": 27522,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 896,
+     "balance": 28418,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 844,
+     "balance": 29262,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 899,
+     "balance": 30161,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 884,
+     "balance": 31045,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 915,
+     "balance": 31960,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 10,
+     "boards": 10,
+     "earned": 923,
+     "balance": 32883,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 11,
+     "boards": 10,
+     "earned": 933,
+     "balance": 33816,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 12,
+     "boards": 10,
+     "earned": 877,
+     "balance": 34693,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 13,
+     "boards": 10,
+     "earned": 919,
+     "balance": 35612,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 14,
+     "boards": 10,
+     "earned": 912,
+     "balance": 36524,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 15,
+     "boards": 10,
+     "earned": 924,
+     "balance": 37448,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 16,
+     "boards": 10,
+     "earned": 941,
+     "balance": 38389,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 17,
+     "boards": 10,
+     "earned": 915,
+     "balance": 39304,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 18,
+     "boards": 10,
+     "earned": 1023,
+     "balance": 40327,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 19,
+     "boards": 10,
+     "earned": 1133,
+     "balance": 41460,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 124,
+     "balance": 41584,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 163,
+     "balance": 41747,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 146,
+     "balance": 41893,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 153,
+     "balance": 42046,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 167,
+     "balance": 42213,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 178,
+     "balance": 42391,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 203,
+     "balance": 42594,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 220,
+     "balance": 42814,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 240,
+     "balance": 43054,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 10,
+     "boards": 10,
+     "earned": 245,
+     "balance": 43299,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 11,
+     "boards": 10,
+     "earned": 238,
+     "balance": 43537,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 12,
+     "boards": 10,
+     "earned": 255,
+     "balance": 43792,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 13,
+     "boards": 5,
+     "earned": 130,
+     "balance": 43922,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 208,
+     "balance": 44130,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 236,
+     "balance": 44366,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 254,
+     "balance": 44620,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 255,
+     "balance": 44875,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 283,
+     "balance": 45158,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 297,
+     "balance": 45455,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 297,
+     "balance": 45752,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 223,
+     "balance": 45975,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 267,
+     "balance": 46242,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 262,
+     "balance": 46504,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 278,
+     "balance": 46782,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 306,
+     "balance": 47088,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 304,
+     "balance": 47392,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 311,
+     "balance": 47703,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 247,
+     "balance": 47950,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 283,
+     "balance": 48233,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 284,
+     "balance": 48517,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 288,
+     "balance": 48805,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 313,
+     "balance": 49118,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 315,
+     "balance": 49433,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 329,
+     "balance": 49762,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 358,
+     "balance": 50120,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 702,
+     "balance": 50822,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 761,
+     "balance": 51583,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 772,
+     "balance": 52355,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 768,
+     "balance": 53123,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 790,
+     "balance": 53913,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 807,
+     "balance": 54720,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 308,
+     "balance": 55028,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 331,
+     "balance": 55359,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 343,
+     "balance": 55702,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 349,
+     "balance": 56051,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 359,
+     "balance": 56410,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 376,
+     "balance": 56786,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 388,
+     "balance": 57174,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 398,
+     "balance": 57572,
+     "locked": false,
+     "bought": 0
+    }
+   ],
+   "geo": [
+    {
+     "family": 0,
+     "mode": 1,
+     "earned": 1454
+    },
+    {
+     "family": 0,
+     "mode": 2,
+     "earned": 3137
+    },
+    {
+     "family": 1,
+     "mode": 1,
+     "earned": 1285
+    },
+    {
+     "family": 1,
+     "mode": 2,
+     "earned": 2309
+    },
+    {
+     "family": 2,
+     "mode": 1,
+     "earned": 1421
+    },
+    {
+     "family": 2,
+     "mode": 2,
+     "earned": 3087
+    },
+    {
+     "family": 3,
+     "mode": 1,
+     "earned": 1652
+    },
+    {
+     "family": 3,
+     "mode": 2,
+     "earned": 3474
+    }
+   ],
+   "totals": {
+    "boards": 1450,
+    "earned": 57572,
+    "bonus": 1680,
+    "geo": 17819,
+    "spentReveal": 0,
+    "reveals": 0,
+    "lowest": 0,
+    "final": 75391,
+    "locks": 0,
+    "forced": 0,
+    "maxGap": 10
+   },
+   "replayPays": 0,
+   "daily": {
+    "perDay": 55,
+    "streakDay30": 30
+   },
+   "archive": {
+    "avgNet": -2,
+    "avgPrice": 22,
+    "avgPay": 19
+   }
+  },
+  {
+   "name": "Erfaren (10/30/60)",
+   "mix": [
+    10,
+    30,
+    60
+   ],
+   "revealEvery": 0,
+   "chapters": [
+    {
+     "family": 0,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 117,
+     "balance": 117,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 129,
+     "balance": 246,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 113,
+     "balance": 359,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 119,
+     "balance": 478,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 119,
+     "balance": 597,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 141,
+     "balance": 738,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 165,
+     "balance": 903,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 73,
+     "balance": 976,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 87,
+     "balance": 1063,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 109,
+     "balance": 1172,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 102,
+     "balance": 1274,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 109,
+     "balance": 1383,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 122,
+     "balance": 1505,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 135,
+     "balance": 1640,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 141,
+     "balance": 1781,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 162,
+     "balance": 1943,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 230,
+     "balance": 2173,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 229,
+     "balance": 2402,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 343,
+     "balance": 2745,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 361,
+     "balance": 3106,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 361,
+     "balance": 3467,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 355,
+     "balance": 3822,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 375,
+     "balance": 4197,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 422,
+     "balance": 4619,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 370,
+     "balance": 4989,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 10,
+     "boards": 10,
+     "earned": 365,
+     "balance": 5354,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 11,
+     "boards": 10,
+     "earned": 361,
+     "balance": 5715,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 12,
+     "boards": 10,
+     "earned": 370,
+     "balance": 6085,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 13,
+     "boards": 10,
+     "earned": 395,
+     "balance": 6480,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 14,
+     "boards": 10,
+     "earned": 409,
+     "balance": 6889,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 15,
+     "boards": 10,
+     "earned": 384,
+     "balance": 7273,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 16,
+     "boards": 10,
+     "earned": 434,
+     "balance": 7707,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 17,
+     "boards": 10,
+     "earned": 439,
+     "balance": 8146,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 18,
+     "boards": 10,
+     "earned": 425,
+     "balance": 8571,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 19,
+     "boards": 10,
+     "earned": 407,
+     "balance": 8978,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 20,
+     "boards": 5,
+     "earned": 213,
+     "balance": 9191,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 118,
+     "balance": 9309,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 116,
+     "balance": 9425,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 130,
+     "balance": 9555,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 149,
+     "balance": 9704,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 156,
+     "balance": 9860,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 189,
+     "balance": 10049,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 192,
+     "balance": 10241,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 202,
+     "balance": 10443,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 194,
+     "balance": 10637,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 193,
+     "balance": 10830,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 291,
+     "balance": 11121,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 317,
+     "balance": 11438,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 300,
+     "balance": 11738,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 313,
+     "balance": 12051,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 326,
+     "balance": 12377,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 320,
+     "balance": 12697,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 335,
+     "balance": 13032,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 10,
+     "boards": 10,
+     "earned": 330,
+     "balance": 13362,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 11,
+     "boards": 10,
+     "earned": 333,
+     "balance": 13695,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 12,
+     "boards": 10,
+     "earned": 350,
+     "balance": 14045,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 13,
+     "boards": 10,
+     "earned": 351,
+     "balance": 14396,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 14,
+     "boards": 10,
+     "earned": 342,
+     "balance": 14738,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 15,
+     "boards": 10,
+     "earned": 331,
+     "balance": 15069,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 16,
+     "boards": 10,
+     "earned": 319,
+     "balance": 15388,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 17,
+     "boards": 10,
+     "earned": 330,
+     "balance": 15718,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 18,
+     "boards": 10,
+     "earned": 325,
+     "balance": 16043,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 437,
+     "balance": 16480,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 425,
+     "balance": 16905,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 703,
+     "balance": 17608,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 713,
+     "balance": 18321,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 718,
+     "balance": 19039,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 737,
+     "balance": 19776,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 724,
+     "balance": 20500,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 716,
+     "balance": 21216,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 721,
+     "balance": 21937,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 10,
+     "boards": 10,
+     "earned": 690,
+     "balance": 22627,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 11,
+     "boards": 10,
+     "earned": 701,
+     "balance": 23328,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 12,
+     "boards": 10,
+     "earned": 693,
+     "balance": 24021,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 13,
+     "boards": 10,
+     "earned": 741,
+     "balance": 24762,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 14,
+     "boards": 10,
+     "earned": 713,
+     "balance": 25475,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 15,
+     "boards": 10,
+     "earned": 691,
+     "balance": 26166,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 16,
+     "boards": 10,
+     "earned": 701,
+     "balance": 26867,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 945,
+     "balance": 27812,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 960,
+     "balance": 28772,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 982,
+     "balance": 29754,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 995,
+     "balance": 30749,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 1004,
+     "balance": 31753,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 945,
+     "balance": 32698,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 1009,
+     "balance": 33707,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 991,
+     "balance": 34698,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 1026,
+     "balance": 35724,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 10,
+     "boards": 10,
+     "earned": 1033,
+     "balance": 36757,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 11,
+     "boards": 10,
+     "earned": 1044,
+     "balance": 37801,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 12,
+     "boards": 10,
+     "earned": 979,
+     "balance": 38780,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 13,
+     "boards": 10,
+     "earned": 1029,
+     "balance": 39809,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 14,
+     "boards": 10,
+     "earned": 1022,
+     "balance": 40831,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 15,
+     "boards": 10,
+     "earned": 1036,
+     "balance": 41867,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 16,
+     "boards": 10,
+     "earned": 1054,
+     "balance": 42921,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 17,
+     "boards": 10,
+     "earned": 1025,
+     "balance": 43946,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 18,
+     "boards": 10,
+     "earned": 1144,
+     "balance": 45090,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 19,
+     "boards": 10,
+     "earned": 1267,
+     "balance": 46357,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 135,
+     "balance": 46492,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 180,
+     "balance": 46672,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 164,
+     "balance": 46836,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 172,
+     "balance": 47008,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 187,
+     "balance": 47195,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 197,
+     "balance": 47392,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 225,
+     "balance": 47617,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 243,
+     "balance": 47860,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 267,
+     "balance": 48127,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 10,
+     "boards": 10,
+     "earned": 272,
+     "balance": 48399,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 11,
+     "boards": 10,
+     "earned": 265,
+     "balance": 48664,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 12,
+     "boards": 10,
+     "earned": 283,
+     "balance": 48947,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 13,
+     "boards": 5,
+     "earned": 143,
+     "balance": 49090,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 229,
+     "balance": 49319,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 262,
+     "balance": 49581,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 283,
+     "balance": 49864,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 284,
+     "balance": 50148,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 317,
+     "balance": 50465,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 332,
+     "balance": 50797,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 331,
+     "balance": 51128,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 248,
+     "balance": 51376,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 299,
+     "balance": 51675,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 290,
+     "balance": 51965,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 310,
+     "balance": 52275,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 341,
+     "balance": 52616,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 342,
+     "balance": 52958,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 348,
+     "balance": 53306,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 275,
+     "balance": 53581,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 316,
+     "balance": 53897,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 318,
+     "balance": 54215,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 322,
+     "balance": 54537,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 350,
+     "balance": 54887,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 350,
+     "balance": 55237,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 366,
+     "balance": 55603,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 401,
+     "balance": 56004,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 783,
+     "balance": 56787,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 855,
+     "balance": 57642,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 866,
+     "balance": 58508,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 861,
+     "balance": 59369,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 887,
+     "balance": 60256,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 905,
+     "balance": 61161,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 341,
+     "balance": 61502,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 371,
+     "balance": 61873,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 382,
+     "balance": 62255,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 390,
+     "balance": 62645,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 403,
+     "balance": 63048,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 423,
+     "balance": 63471,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 433,
+     "balance": 63904,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 445,
+     "balance": 64349,
+     "locked": false,
+     "bought": 0
+    }
+   ],
+   "geo": [
+    {
+     "family": 0,
+     "mode": 1,
+     "earned": 1632
+    },
+    {
+     "family": 0,
+     "mode": 2,
+     "earned": 3521
+    },
+    {
+     "family": 1,
+     "mode": 1,
+     "earned": 1444
+    },
+    {
+     "family": 1,
+     "mode": 2,
+     "earned": 2592
+    },
+    {
+     "family": 2,
+     "mode": 1,
+     "earned": 1595
+    },
+    {
+     "family": 2,
+     "mode": 2,
+     "earned": 3463
+    },
+    {
+     "family": 3,
+     "mode": 1,
+     "earned": 1853
+    },
+    {
+     "family": 3,
+     "mode": 2,
+     "earned": 3900
+    }
+   ],
+   "totals": {
+    "boards": 1450,
+    "earned": 64349,
+    "bonus": 1680,
+    "geo": 20000,
+    "spentReveal": 0,
+    "reveals": 0,
+    "lowest": 0,
+    "final": 84349,
+    "locks": 0,
+    "forced": 0,
+    "maxGap": 10
+   },
+   "replayPays": 0,
+   "daily": {
+    "perDay": 59,
+    "streakDay30": 30
+   },
+   "archive": {
+    "avgNet": 0,
+    "avgPrice": 22,
+    "avgPay": 21
+   }
+  },
+  {
+   "name": "Ekspert (gull 100 %)",
+   "mix": [
+    0,
+    0,
+    100
+   ],
+   "revealEvery": 0,
+   "chapters": [
+    {
+     "family": 0,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 137,
+     "balance": 137,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 151,
+     "balance": 288,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 137,
+     "balance": 425,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 145,
+     "balance": 570,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 143,
+     "balance": 713,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 167,
+     "balance": 880,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 194,
+     "balance": 1074,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 89,
+     "balance": 1163,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 108,
+     "balance": 1271,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 131,
+     "balance": 1402,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 124,
+     "balance": 1526,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 133,
+     "balance": 1659,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 147,
+     "balance": 1806,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 163,
+     "balance": 1969,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 168,
+     "balance": 2137,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 191,
+     "balance": 2328,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 265,
+     "balance": 2593,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 262,
+     "balance": 2855,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 391,
+     "balance": 3246,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 408,
+     "balance": 3654,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 407,
+     "balance": 4061,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 401,
+     "balance": 4462,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 421,
+     "balance": 4883,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 483,
+     "balance": 5366,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 418,
+     "balance": 5784,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 10,
+     "boards": 10,
+     "earned": 412,
+     "balance": 6196,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 11,
+     "boards": 10,
+     "earned": 406,
+     "balance": 6602,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 12,
+     "boards": 10,
+     "earned": 416,
+     "balance": 7018,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 13,
+     "boards": 10,
+     "earned": 444,
+     "balance": 7462,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 14,
+     "boards": 10,
+     "earned": 458,
+     "balance": 7920,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 15,
+     "boards": 10,
+     "earned": 432,
+     "balance": 8352,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 16,
+     "boards": 10,
+     "earned": 483,
+     "balance": 8835,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 17,
+     "boards": 10,
+     "earned": 488,
+     "balance": 9323,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 18,
+     "boards": 10,
+     "earned": 476,
+     "balance": 9799,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 19,
+     "boards": 10,
+     "earned": 455,
+     "balance": 10254,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 20,
+     "boards": 5,
+     "earned": 241,
+     "balance": 10495,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 141,
+     "balance": 10636,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 142,
+     "balance": 10778,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 155,
+     "balance": 10933,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 178,
+     "balance": 11111,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 186,
+     "balance": 11297,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 220,
+     "balance": 11517,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 224,
+     "balance": 11741,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 234,
+     "balance": 11975,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 225,
+     "balance": 12200,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 222,
+     "balance": 12422,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 331,
+     "balance": 12753,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 357,
+     "balance": 13110,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 340,
+     "balance": 13450,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 354,
+     "balance": 13804,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 368,
+     "balance": 14172,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 361,
+     "balance": 14533,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 380,
+     "balance": 14913,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 10,
+     "boards": 10,
+     "earned": 371,
+     "balance": 15284,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 11,
+     "boards": 10,
+     "earned": 377,
+     "balance": 15661,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 12,
+     "boards": 10,
+     "earned": 396,
+     "balance": 16057,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 13,
+     "boards": 10,
+     "earned": 394,
+     "balance": 16451,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 14,
+     "boards": 10,
+     "earned": 383,
+     "balance": 16834,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 15,
+     "boards": 10,
+     "earned": 372,
+     "balance": 17206,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 16,
+     "boards": 10,
+     "earned": 360,
+     "balance": 17566,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 17,
+     "boards": 10,
+     "earned": 373,
+     "balance": 17939,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 18,
+     "boards": 10,
+     "earned": 366,
+     "balance": 18305,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 487,
+     "balance": 18792,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 476,
+     "balance": 19268,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 780,
+     "balance": 20048,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 797,
+     "balance": 20845,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 802,
+     "balance": 21647,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 814,
+     "balance": 22461,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 809,
+     "balance": 23270,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 796,
+     "balance": 24066,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 803,
+     "balance": 24869,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 10,
+     "boards": 10,
+     "earned": 770,
+     "balance": 25639,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 11,
+     "boards": 10,
+     "earned": 785,
+     "balance": 26424,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 12,
+     "boards": 10,
+     "earned": 779,
+     "balance": 27203,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 13,
+     "boards": 10,
+     "earned": 828,
+     "balance": 28031,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 14,
+     "boards": 10,
+     "earned": 798,
+     "balance": 28829,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 15,
+     "boards": 10,
+     "earned": 777,
+     "balance": 29606,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 16,
+     "boards": 10,
+     "earned": 786,
+     "balance": 30392,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 1043,
+     "balance": 31435,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 1056,
+     "balance": 32491,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 1079,
+     "balance": 33570,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 1095,
+     "balance": 34665,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 1106,
+     "balance": 35771,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 1047,
+     "balance": 36818,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 1107,
+     "balance": 37925,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 1089,
+     "balance": 39014,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 1128,
+     "balance": 40142,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 10,
+     "boards": 10,
+     "earned": 1136,
+     "balance": 41278,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 11,
+     "boards": 10,
+     "earned": 1149,
+     "balance": 42427,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 12,
+     "boards": 10,
+     "earned": 1082,
+     "balance": 43509,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 13,
+     "boards": 10,
+     "earned": 1133,
+     "balance": 44642,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 14,
+     "boards": 10,
+     "earned": 1123,
+     "balance": 45765,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 15,
+     "boards": 10,
+     "earned": 1141,
+     "balance": 46906,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 16,
+     "boards": 10,
+     "earned": 1162,
+     "balance": 48068,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 17,
+     "boards": 10,
+     "earned": 1140,
+     "balance": 49208,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 18,
+     "boards": 10,
+     "earned": 1256,
+     "balance": 50464,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 19,
+     "boards": 10,
+     "earned": 1396,
+     "balance": 51860,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 164,
+     "balance": 52024,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 209,
+     "balance": 52233,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 192,
+     "balance": 52425,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 202,
+     "balance": 52627,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 217,
+     "balance": 52844,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 229,
+     "balance": 53073,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 259,
+     "balance": 53332,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 280,
+     "balance": 53612,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 303,
+     "balance": 53915,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 10,
+     "boards": 10,
+     "earned": 307,
+     "balance": 54222,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 11,
+     "boards": 10,
+     "earned": 300,
+     "balance": 54522,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 12,
+     "boards": 10,
+     "earned": 319,
+     "balance": 54841,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 13,
+     "boards": 5,
+     "earned": 173,
+     "balance": 55014,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 262,
+     "balance": 55276,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 299,
+     "balance": 55575,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 321,
+     "balance": 55896,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 323,
+     "balance": 56219,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 360,
+     "balance": 56579,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 376,
+     "balance": 56955,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 374,
+     "balance": 57329,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 282,
+     "balance": 57611,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 338,
+     "balance": 57949,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 328,
+     "balance": 58277,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 351,
+     "balance": 58628,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 387,
+     "balance": 59015,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 385,
+     "balance": 59400,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 393,
+     "balance": 59793,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 312,
+     "balance": 60105,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 358,
+     "balance": 60463,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 359,
+     "balance": 60822,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 365,
+     "balance": 61187,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 395,
+     "balance": 61582,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 395,
+     "balance": 61977,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 414,
+     "balance": 62391,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 450,
+     "balance": 62841,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 865,
+     "balance": 63706,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 943,
+     "balance": 64649,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 955,
+     "balance": 65604,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 953,
+     "balance": 66557,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 977,
+     "balance": 67534,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 998,
+     "balance": 68532,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 387,
+     "balance": 68919,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 418,
+     "balance": 69337,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 428,
+     "balance": 69765,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 439,
+     "balance": 70204,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 452,
+     "balance": 70656,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 474,
+     "balance": 71130,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 486,
+     "balance": 71616,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 498,
+     "balance": 72114,
+     "locked": false,
+     "bought": 0
+    }
+   ],
+   "geo": [
+    {
+     "family": 0,
+     "mode": 1,
+     "earned": 1775
+    },
+    {
+     "family": 0,
+     "mode": 2,
+     "earned": 3832
+    },
+    {
+     "family": 1,
+     "mode": 1,
+     "earned": 1570
+    },
+    {
+     "family": 1,
+     "mode": 2,
+     "earned": 2820
+    },
+    {
+     "family": 2,
+     "mode": 1,
+     "earned": 1735
+    },
+    {
+     "family": 2,
+     "mode": 2,
+     "earned": 3767
+    },
+    {
+     "family": 3,
+     "mode": 1,
+     "earned": 2012
+    },
+    {
+     "family": 3,
+     "mode": 2,
+     "earned": 4240
+    }
+   ],
+   "totals": {
+    "boards": 1450,
+    "earned": 72114,
+    "bonus": 3870,
+    "geo": 21751,
+    "spentReveal": 0,
+    "reveals": 0,
+    "lowest": 0,
+    "final": 93865,
+    "locks": 0,
+    "forced": 0,
+    "maxGap": 10
+   },
+   "replayPays": 0,
+   "daily": {
+    "perDay": 61,
+    "streakDay30": 30
+   },
+   "archive": {
+    "avgNet": 2,
+    "avgPrice": 22,
+    "avgPay": 23
+   }
+  },
+  {
+   "name": "Referanse sølv (sølv 100 %)",
+   "mix": [
+    0,
+    100,
+    0
+   ],
+   "revealEvery": 0,
+   "chapters": [
+    {
+     "family": 0,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 105,
+     "balance": 105,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 124,
+     "balance": 229,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 105,
+     "balance": 334,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 111,
+     "balance": 445,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 109,
+     "balance": 554,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 130,
+     "balance": 684,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 154,
+     "balance": 838,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 57,
+     "balance": 895,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 83,
+     "balance": 978,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 100,
+     "balance": 1078,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 95,
+     "balance": 1173,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 101,
+     "balance": 1274,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 112,
+     "balance": 1386,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 127,
+     "balance": 1513,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 131,
+     "balance": 1644,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 150,
+     "balance": 1794,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 205,
+     "balance": 1999,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 213,
+     "balance": 2212,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 320,
+     "balance": 2532,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 333,
+     "balance": 2865,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 334,
+     "balance": 3199,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 328,
+     "balance": 3527,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 346,
+     "balance": 3873,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 399,
+     "balance": 4272,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 345,
+     "balance": 4617,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 10,
+     "boards": 10,
+     "earned": 339,
+     "balance": 4956,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 11,
+     "boards": 10,
+     "earned": 334,
+     "balance": 5290,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 12,
+     "boards": 10,
+     "earned": 341,
+     "balance": 5631,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 13,
+     "boards": 10,
+     "earned": 365,
+     "balance": 5996,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 14,
+     "boards": 10,
+     "earned": 379,
+     "balance": 6375,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 15,
+     "boards": 10,
+     "earned": 356,
+     "balance": 6731,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 16,
+     "boards": 10,
+     "earned": 400,
+     "balance": 7131,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 17,
+     "boards": 10,
+     "earned": 404,
+     "balance": 7535,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 18,
+     "boards": 10,
+     "earned": 395,
+     "balance": 7930,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 19,
+     "boards": 10,
+     "earned": 375,
+     "balance": 8305,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 20,
+     "boards": 5,
+     "earned": 194,
+     "balance": 8499,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 99,
+     "balance": 8598,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 108,
+     "balance": 8706,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 120,
+     "balance": 8826,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 140,
+     "balance": 8966,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 147,
+     "balance": 9113,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 175,
+     "balance": 9288,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 180,
+     "balance": 9468,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 188,
+     "balance": 9656,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 171,
+     "balance": 9827,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 178,
+     "balance": 10005,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 270,
+     "balance": 10275,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 292,
+     "balance": 10567,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 278,
+     "balance": 10845,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 290,
+     "balance": 11135,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 303,
+     "balance": 11438,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 297,
+     "balance": 11735,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 312,
+     "balance": 12047,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 10,
+     "boards": 10,
+     "earned": 304,
+     "balance": 12351,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 11,
+     "boards": 10,
+     "earned": 310,
+     "balance": 12661,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 12,
+     "boards": 10,
+     "earned": 326,
+     "balance": 12987,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 13,
+     "boards": 10,
+     "earned": 325,
+     "balance": 13312,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 14,
+     "boards": 10,
+     "earned": 314,
+     "balance": 13626,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 15,
+     "boards": 10,
+     "earned": 305,
+     "balance": 13931,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 16,
+     "boards": 10,
+     "earned": 297,
+     "balance": 14228,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 17,
+     "boards": 10,
+     "earned": 305,
+     "balance": 14533,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 18,
+     "boards": 10,
+     "earned": 300,
+     "balance": 14833,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 394,
+     "balance": 15227,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 393,
+     "balance": 15620,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 651,
+     "balance": 16271,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 665,
+     "balance": 16936,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 671,
+     "balance": 17607,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 681,
+     "balance": 18288,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 677,
+     "balance": 18965,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 666,
+     "balance": 19631,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 673,
+     "balance": 20304,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 10,
+     "boards": 10,
+     "earned": 644,
+     "balance": 20948,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 11,
+     "boards": 10,
+     "earned": 656,
+     "balance": 21604,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 12,
+     "boards": 10,
+     "earned": 650,
+     "balance": 22254,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 13,
+     "boards": 10,
+     "earned": 692,
+     "balance": 22946,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 14,
+     "boards": 10,
+     "earned": 667,
+     "balance": 23613,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 15,
+     "boards": 10,
+     "earned": 649,
+     "balance": 24262,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 16,
+     "boards": 10,
+     "earned": 656,
+     "balance": 24918,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 866,
+     "balance": 25784,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 887,
+     "balance": 26671,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 907,
+     "balance": 27578,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 921,
+     "balance": 28499,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 930,
+     "balance": 29429,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 879,
+     "balance": 30308,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 931,
+     "balance": 31239,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 917,
+     "balance": 32156,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 949,
+     "balance": 33105,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 10,
+     "boards": 10,
+     "earned": 955,
+     "balance": 34060,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 11,
+     "boards": 10,
+     "earned": 965,
+     "balance": 35025,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 12,
+     "boards": 10,
+     "earned": 909,
+     "balance": 35934,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 13,
+     "boards": 10,
+     "earned": 953,
+     "balance": 36887,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 14,
+     "boards": 10,
+     "earned": 944,
+     "balance": 37831,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 15,
+     "boards": 10,
+     "earned": 958,
+     "balance": 38789,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 16,
+     "boards": 10,
+     "earned": 977,
+     "balance": 39766,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 17,
+     "boards": 10,
+     "earned": 957,
+     "balance": 40723,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 18,
+     "boards": 10,
+     "earned": 1055,
+     "balance": 41778,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 19,
+     "boards": 10,
+     "earned": 1176,
+     "balance": 42954,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 120,
+     "balance": 43074,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 167,
+     "balance": 43241,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 152,
+     "balance": 43393,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 160,
+     "balance": 43553,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 174,
+     "balance": 43727,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 184,
+     "balance": 43911,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 210,
+     "balance": 44121,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 229,
+     "balance": 44350,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 248,
+     "balance": 44598,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 10,
+     "boards": 10,
+     "earned": 252,
+     "balance": 44850,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 11,
+     "boards": 10,
+     "earned": 245,
+     "balance": 45095,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 12,
+     "boards": 10,
+     "earned": 262,
+     "balance": 45357,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 13,
+     "boards": 5,
+     "earned": 136,
+     "balance": 45493,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 205,
+     "balance": 45698,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 245,
+     "balance": 45943,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 264,
+     "balance": 46207,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 266,
+     "balance": 46473,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 295,
+     "balance": 46768,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 307,
+     "balance": 47075,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 308,
+     "balance": 47383,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 219,
+     "balance": 47602,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 276,
+     "balance": 47878,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 271,
+     "balance": 48149,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 287,
+     "balance": 48436,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 317,
+     "balance": 48753,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 316,
+     "balance": 49069,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 321,
+     "balance": 49390,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 245,
+     "balance": 49635,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 291,
+     "balance": 49926,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 292,
+     "balance": 50218,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 299,
+     "balance": 50517,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 323,
+     "balance": 50840,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 325,
+     "balance": 51165,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 340,
+     "balance": 51505,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 373,
+     "balance": 51878,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 717,
+     "balance": 52595,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 789,
+     "balance": 53384,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 800,
+     "balance": 54184,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 798,
+     "balance": 54982,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 820,
+     "balance": 55802,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 837,
+     "balance": 56639,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 310,
+     "balance": 56949,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 343,
+     "balance": 57292,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 353,
+     "balance": 57645,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 362,
+     "balance": 58007,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 373,
+     "balance": 58380,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 391,
+     "balance": 58771,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 402,
+     "balance": 59173,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 412,
+     "balance": 59585,
+     "locked": false,
+     "bought": 0
+    }
+   ],
+   "geo": [
+    {
+     "family": 0,
+     "mode": 1,
+     "earned": 1514
+    },
+    {
+     "family": 0,
+     "mode": 2,
+     "earned": 3256
+    },
+    {
+     "family": 1,
+     "mode": 1,
+     "earned": 1336
+    },
+    {
+     "family": 1,
+     "mode": 2,
+     "earned": 2396
+    },
+    {
+     "family": 2,
+     "mode": 1,
+     "earned": 1479
+    },
+    {
+     "family": 2,
+     "mode": 2,
+     "earned": 3202
+    },
+    {
+     "family": 3,
+     "mode": 1,
+     "earned": 1718
+    },
+    {
+     "family": 3,
+     "mode": 2,
+     "earned": 3604
+    }
+   ],
+   "totals": {
+    "boards": 1450,
+    "earned": 59585,
+    "bonus": 1550,
+    "geo": 18505,
+    "spentReveal": 0,
+    "reveals": 0,
+    "lowest": 0,
+    "final": 78090,
+    "locks": 0,
+    "forced": 0,
+    "maxGap": 10
+   },
+   "replayPays": 0,
+   "daily": {
+    "perDay": 56,
+    "streakDay30": 30
+   },
+   "archive": {
+    "avgNet": -2,
+    "avgPrice": 22,
+    "avgPay": 20
+   }
+  },
+  {
+   "name": "Stresstest: middels, Avslør på hvert femte brett",
+   "mix": [
+    30,
+    50,
+    20
+   ],
+   "revealEvery": 5,
+   "chapters": [
+    {
+     "family": 0,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 93,
+     "balance": 93,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 80,
+     "balance": 173,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 60,
+     "balance": 233,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 66,
+     "balance": 299,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 65,
+     "balance": 364,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 83,
+     "balance": 447,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 0,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 106,
+     "balance": 553,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 26,
+     "balance": 579,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 38,
+     "balance": 617,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 56,
+     "balance": 673,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 50,
+     "balance": 723,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 56,
+     "balance": 779,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 67,
+     "balance": 846,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 80,
+     "balance": 926,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 86,
+     "balance": 1012,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 1,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 102,
+     "balance": 1114,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 164,
+     "balance": 1278,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 163,
+     "balance": 1441,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 263,
+     "balance": 1704,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 276,
+     "balance": 1980,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 277,
+     "balance": 2257,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 270,
+     "balance": 2527,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 291,
+     "balance": 2818,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 335,
+     "balance": 3153,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 286,
+     "balance": 3439,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 10,
+     "boards": 10,
+     "earned": 283,
+     "balance": 3722,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 11,
+     "boards": 10,
+     "earned": 279,
+     "balance": 4001,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 12,
+     "boards": 10,
+     "earned": 286,
+     "balance": 4287,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 13,
+     "boards": 10,
+     "earned": 308,
+     "balance": 4595,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 14,
+     "boards": 10,
+     "earned": 323,
+     "balance": 4918,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 15,
+     "boards": 10,
+     "earned": 299,
+     "balance": 5217,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 16,
+     "boards": 10,
+     "earned": 342,
+     "balance": 5559,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 17,
+     "boards": 10,
+     "earned": 345,
+     "balance": 5904,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 18,
+     "boards": 10,
+     "earned": 337,
+     "balance": 6241,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 19,
+     "boards": 10,
+     "earned": 315,
+     "balance": 6556,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 2,
+     "chapter": 20,
+     "boards": 5,
+     "earned": 162,
+     "balance": 6718,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 65,
+     "balance": 6783,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 62,
+     "balance": 6845,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 73,
+     "balance": 6918,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 92,
+     "balance": 7010,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 98,
+     "balance": 7108,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 128,
+     "balance": 7236,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 130,
+     "balance": 7366,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 3,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 138,
+     "balance": 7504,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 134,
+     "balance": 7638,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 130,
+     "balance": 7768,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 215,
+     "balance": 7983,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 235,
+     "balance": 8218,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 223,
+     "balance": 8441,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 234,
+     "balance": 8675,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 246,
+     "balance": 8921,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 239,
+     "balance": 9160,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 254,
+     "balance": 9414,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 10,
+     "boards": 10,
+     "earned": 250,
+     "balance": 9664,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 11,
+     "boards": 10,
+     "earned": 253,
+     "balance": 9917,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 12,
+     "boards": 10,
+     "earned": 267,
+     "balance": 10184,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 13,
+     "boards": 10,
+     "earned": 269,
+     "balance": 10453,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 14,
+     "boards": 10,
+     "earned": 260,
+     "balance": 10713,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 15,
+     "boards": 10,
+     "earned": 249,
+     "balance": 10962,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 16,
+     "boards": 10,
+     "earned": 240,
+     "balance": 11202,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 17,
+     "boards": 10,
+     "earned": 250,
+     "balance": 11452,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 4,
+     "chapter": 18,
+     "boards": 10,
+     "earned": 244,
+     "balance": 11696,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 345,
+     "balance": 12041,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 330,
+     "balance": 12371,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 576,
+     "balance": 12947,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 588,
+     "balance": 13535,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 592,
+     "balance": 14127,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 607,
+     "balance": 14734,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 597,
+     "balance": 15331,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 590,
+     "balance": 15921,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 593,
+     "balance": 16514,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 10,
+     "boards": 10,
+     "earned": 567,
+     "balance": 17081,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 11,
+     "boards": 10,
+     "earned": 579,
+     "balance": 17660,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 12,
+     "boards": 10,
+     "earned": 571,
+     "balance": 18231,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 13,
+     "boards": 10,
+     "earned": 609,
+     "balance": 18840,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 14,
+     "boards": 10,
+     "earned": 588,
+     "balance": 19428,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 15,
+     "boards": 10,
+     "earned": 569,
+     "balance": 19997,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 5,
+     "chapter": 16,
+     "boards": 10,
+     "earned": 579,
+     "balance": 20576,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 790,
+     "balance": 21366,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 800,
+     "balance": 22166,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 820,
+     "balance": 22986,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 833,
+     "balance": 23819,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 840,
+     "balance": 24659,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 788,
+     "balance": 25447,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 843,
+     "balance": 26290,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 828,
+     "balance": 27118,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 858,
+     "balance": 27976,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 10,
+     "boards": 10,
+     "earned": 865,
+     "balance": 28841,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 11,
+     "boards": 10,
+     "earned": 875,
+     "balance": 29716,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 12,
+     "boards": 10,
+     "earned": 819,
+     "balance": 30535,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 13,
+     "boards": 10,
+     "earned": 862,
+     "balance": 31397,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 14,
+     "boards": 10,
+     "earned": 855,
+     "balance": 32252,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 15,
+     "boards": 10,
+     "earned": 867,
+     "balance": 33119,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 16,
+     "boards": 10,
+     "earned": 884,
+     "balance": 34003,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 17,
+     "boards": 10,
+     "earned": 858,
+     "balance": 34861,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 18,
+     "boards": 10,
+     "earned": 961,
+     "balance": 35822,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 6,
+     "chapter": 19,
+     "boards": 10,
+     "earned": 1072,
+     "balance": 36894,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 83,
+     "balance": 36977,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 120,
+     "balance": 37097,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 103,
+     "balance": 37200,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 111,
+     "balance": 37311,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 122,
+     "balance": 37433,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 135,
+     "balance": 37568,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 159,
+     "balance": 37727,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 176,
+     "balance": 37903,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 9,
+     "boards": 10,
+     "earned": 196,
+     "balance": 38099,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 10,
+     "boards": 10,
+     "earned": 201,
+     "balance": 38300,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 11,
+     "boards": 10,
+     "earned": 194,
+     "balance": 38494,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 12,
+     "boards": 10,
+     "earned": 211,
+     "balance": 38705,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 7,
+     "chapter": 13,
+     "boards": 5,
+     "earned": 110,
+     "balance": 38815,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 165,
+     "balance": 38980,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 193,
+     "balance": 39173,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 211,
+     "balance": 39384,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 211,
+     "balance": 39595,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 239,
+     "balance": 39834,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 252,
+     "balance": 40086,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 8,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 252,
+     "balance": 40338,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 179,
+     "balance": 40517,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 222,
+     "balance": 40739,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 217,
+     "balance": 40956,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 233,
+     "balance": 41189,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 261,
+     "balance": 41450,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 259,
+     "balance": 41709,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 9,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 265,
+     "balance": 41974,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 203,
+     "balance": 42177,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 238,
+     "balance": 42415,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 238,
+     "balance": 42653,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 243,
+     "balance": 42896,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 268,
+     "balance": 43164,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 270,
+     "balance": 43434,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 283,
+     "balance": 43717,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 11,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 312,
+     "balance": 44029,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 650,
+     "balance": 44679,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 707,
+     "balance": 45386,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 718,
+     "balance": 46104,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 715,
+     "balance": 46819,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 736,
+     "balance": 47555,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 14,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 752,
+     "balance": 48307,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 1,
+     "boards": 10,
+     "earned": 263,
+     "balance": 48570,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 2,
+     "boards": 10,
+     "earned": 285,
+     "balance": 48855,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 3,
+     "boards": 10,
+     "earned": 297,
+     "balance": 49152,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 4,
+     "boards": 10,
+     "earned": 303,
+     "balance": 49455,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 5,
+     "boards": 10,
+     "earned": 313,
+     "balance": 49768,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 6,
+     "boards": 10,
+     "earned": 330,
+     "balance": 50098,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 7,
+     "boards": 10,
+     "earned": 341,
+     "balance": 50439,
+     "locked": false,
+     "bought": 0
+    },
+    {
+     "family": 15,
+     "chapter": 8,
+     "boards": 10,
+     "earned": 351,
+     "balance": 50790,
+     "locked": false,
+     "bought": 0
+    }
+   ],
+   "geo": [
+    {
+     "family": 0,
+     "mode": 1,
+     "earned": 1454
+    },
+    {
+     "family": 0,
+     "mode": 2,
+     "earned": 3137
+    },
+    {
+     "family": 1,
+     "mode": 1,
+     "earned": 1285
+    },
+    {
+     "family": 1,
+     "mode": 2,
+     "earned": 2309
+    },
+    {
+     "family": 2,
+     "mode": 1,
+     "earned": 1421
+    },
+    {
+     "family": 2,
+     "mode": 2,
+     "earned": 3087
+    },
+    {
+     "family": 3,
+     "mode": 1,
+     "earned": 1652
+    },
+    {
+     "family": 3,
+     "mode": 2,
+     "earned": 3474
+    }
+   ],
+   "totals": {
+    "boards": 1450,
+    "earned": 56570,
+    "bonus": 1680,
+    "geo": 17819,
+    "spentReveal": 5780,
+    "reveals": 289,
+    "lowest": 0,
+    "final": 68609,
+    "locks": 0,
+    "forced": 0,
+    "maxGap": 10
+   },
+   "replayPays": 0,
+   "daily": {
+    "perDay": 55,
+    "streakDay30": 30
+   },
+   "archive": {
+    "avgNet": -2,
+    "avgPrice": 22,
+    "avgPay": 19
+   }
+  }
+ ],
+ "shop": {
+  "total": 37500,
+  "items": 56,
+  "groups": {
+   "sea": {
+    "n": 1,
+    "total": 1000,
+    "price": 1000
+   },
+   "washi": {
+    "n": 1,
+    "total": 1000,
+    "price": 1000
+   },
+   "enamel": {
+    "n": 1,
+    "total": 1000,
+    "price": 1000
+   },
+   "gem": {
+    "n": 1,
+    "total": 1000,
+    "price": 1000
+   },
+   "P": {
+    "n": 5,
+    "total": 3750,
+    "price": 750
+   },
+   "J": {
+    "n": 9,
+    "total": 9000,
+    "price": 1000
+   },
+   "F": {
+    "n": 5,
+    "total": 1250,
+    "price": 250
+   },
+   "BG": {
+    "n": 12,
+    "total": 9000,
+    "price": 750
+   },
+   "MU": {
+    "n": 10,
+    "total": 5000,
+    "price": 500
+   },
+   "V": {
+    "n": 11,
+    "total": 5500,
+    "price": 500
+   }
+  }
+ }
+}

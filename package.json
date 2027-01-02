@@ -3,7 +3,7 @@
   "version": "0.51.0",
   "private": true,
   "type": "module",
-  "description": "Glasslight, a calm 3D logic puzzle of glass lanterns.",
+  "description": "LumiLit, a calm 3D logic puzzle of glass lanterns.",
   "engines": {
     "node": ">=24"
   },
@@ -23,7 +23,9 @@
     "check:legacy": "node scripts/legacy/check.mjs",
     "android": "npm run build && cap sync android",
     "android:open": "cap open android",
-    "verify": "npm run check:legacy && npm run typecheck && npm test && npm run build && npm run test:browser"
+    "verify": "npm run check:legacy && npm run typecheck && npm test && npm run build && npm run test:browser",
+    "check:patches": "node scripts/legacy/idempotence.mjs",
+    "test:local": "vite build && playwright test"
   },
   "devDependencies": {
     "@capacitor/assets": "^4.0.0",
@@ -36,6 +38,7 @@
     "vitest": "4.1.12"
   },
   "dependencies": {
+    "@capacitor-community/admob": "9.1.2",
     "@capacitor/android": "9.2.0",
     "@capacitor/app": "9.0.2",
     "@capacitor/core": "9.2.0",

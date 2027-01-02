@@ -147,13 +147,13 @@ function boot(){const box=document.getElementById('ambient36');if(!box||typeof s
  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();dead=true;box.classList.remove('glAtm11');});
  raf=requestAnimationFrame(loop);}
 function loop(now){raf=requestAnimationFrame(loop);const box=cv.parentElement;let st;try{st=sky36.state();}catch(e){return;}
- const on=!dead&&st.theme!==4&&!box.hidden;box.classList.toggle('glAtm11',on);if(!on){last=now;return;}
+ const on=!dead&&st.theme!==4&&!box.hidden;if(on&&document.querySelector('dialog[open] > canvas.sky38')){last=now;return;}box.classList.toggle('glAtm11',on);if(!on){last=now;return;}
  const anim=st.animated&&!document.hidden;const dt=last?Math.min(100,now-last):0;
  const w=Math.max(2,Math.round(innerWidth*SCALE())),h=Math.max(2,Math.round(innerHeight*SCALE()));
  const changed=drawn!==st.theme||w!==dw||h!==dh;
- if(!changed&&(!anim||now-lastDraw<33))return;
+ if(!changed&&(!anim||now-lastDraw<(window.GLPower?window.GLPower.atmMs(typeof screen35!=='undefined'&&screen35==='game'):typeof screen35!=='undefined'&&screen35==='game'?66:33)))return;
  if(anim)t+=(now-(lastDraw||now))*(st.amount||1);last=now;lastDraw=now;
- R.draw(w,h,t/1000,st.theme);drawn=st.theme;dw=w;dh=h;}
+ R.draw(w,h,t/1000,st.theme);window.glAtmDraws=(window.glAtmDraws||0)+1;drawn=st.theme;dw=w;dh=h;}
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',boot);else boot();
 // ---- forhåndsvisning i Atelier
 window.glAtm11Preview=function(pv){const c=document.createElement('canvas');c.className='glAtm11Prev';let r=null;try{r=mk(c);}catch(e){r=null;}if(!r)return null;pv.append(c);

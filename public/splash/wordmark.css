@@ -1,0 +1,34 @@
+/* The LumiLit wordmark (approved 2.1.2027): Jost light, moonlight white, the two i-dots are glass
+   tiles. The word starts as dark glass; the dot over the i in "Lumi" lights and its light spreads
+   through "Lumi", then the same from the dot in "Lit". wordmark.js builds it and drives the light. */
+@font-face{font-family:GLLogo;font-weight:300;font-display:block;src:url(/media/brand/jost-300.woff2) format('woff2')}
+.llMark{position:relative;display:inline-block;line-height:1;white-space:nowrap;font-family:GLLogo,sans-serif;font-weight:300;letter-spacing:.13em;text-transform:none;
+  --c0:#FFFFFF;--c1:#EAF1F8;--c2:#BFCEDD;--glowA:#dfeaff88;--glowB:#cfe0ff;--vis:.25}
+.llMark .llWord{display:inline-flex;align-items:baseline}
+.llMark .llPart{position:relative;display:inline-block;padding:.1em .04em .16em;--r:-2.2em;--sp:0}
+/* the unlit glass letters */
+.llMark .llDk{display:inline-block;color:transparent;background:linear-gradient(180deg,rgba(150,170,195,calc(.10 + var(--vis) * .32)) 0%,rgba(40,55,72,calc(.35 + var(--vis) * .35)) 100%);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-stroke:max(.6px,.008em) rgba(185,205,225,calc(.08 + var(--vis) * .28));filter:drop-shadow(0 .04em .05em rgba(0,0,0,.55))}
+/* the light: brightest at the dot, fading with distance, revealed outwards from the dot */
+.llMark .llLt,.llMark .llBl{position:absolute;inset:0;padding:inherit;pointer-events:none;color:transparent;
+  background:radial-gradient(circle at var(--lx) var(--ly),var(--c0) 0,var(--c1) 1.1em,var(--c2) 3.4em);-webkit-background-clip:text;background-clip:text;
+  -webkit-mask-image:radial-gradient(circle at var(--lx) var(--ly),#000 var(--r),transparent calc(var(--r) + 2.4em));mask-image:radial-gradient(circle at var(--lx) var(--ly),#000 var(--r),transparent calc(var(--r) + 2.4em))}
+.llMark .llLt{filter:drop-shadow(0 0 .03em var(--glowA))}
+.llMark .llBl{filter:blur(.09em);opacity:calc(var(--sp) * .55);mix-blend-mode:plus-lighter}
+.llMark .llSpill{position:absolute;left:var(--lx);top:var(--ly);width:3.6em;height:2.2em;transform:translate(-50%,-40%);pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,var(--glowB),transparent);opacity:calc(var(--sp) * .2);mix-blend-mode:plus-lighter}
+.llMark .llShadow{position:absolute;left:0;right:0;bottom:-.12em;height:.32em;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent);opacity:calc(var(--sp) * .35);filter:blur(.06em)}
+/* the glass dots: dark glass, with a lit layer that fades in */
+.llMark .llI{position:relative;display:inline-block}
+.llMark .llI::after,.llMark .llI::before{content:'';position:absolute;left:var(--dl,0);top:var(--dt,0);width:var(--ds,0);height:var(--ds,0);border-radius:calc(var(--ds,0) * .24)}
+.llMark .llI::after{background:linear-gradient(150deg,rgba(130,150,172,calc(.35 + var(--vis) * .4)) 0%,rgba(40,55,72,.9) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,calc(.06 + var(--vis) * .12))}
+.llMark .llI::before{z-index:1;opacity:0;background:radial-gradient(circle at 45% 40%,#fffaf0 0%,#ffe0a8 45%,#eaa85a 100%);
+  box-shadow:0 0 calc(var(--ds) * .7) #ffd08f,0 0 calc(var(--ds) * 2.2) #ffa24a99,0 0 calc(var(--ds) * 5) #ff8a3038;transition:opacity var(--dotT,1.07s) cubic-bezier(.42,0,.58,1)}
+.llMark .llI.on::before{opacity:1}
+.llMark.llStill .llI::before{transition:none}
+/* start screen: above the lantern, over the aurora */
+#glIntroSplash .llSplash{position:absolute;left:0;right:0;top:13%;z-index:5;margin:0;text-align:center;pointer-events:none;font-size:calc(clamp(46px,14vw,64px) * 1.3);opacity:0;transform:translateY(8px);transition:opacity 1s ease-out,transform 1s cubic-bezier(.2,.7,.3,1)}
+#glIntroSplash .llSplash.in{opacity:1;transform:none}
+/* welcome: replaces the old Fraunces title */
+#glWelcomeV3 h1.wvLogo.llHost{font:300 calc(clamp(46px,14vw,64px) * 1.3)/1 GLLogo,sans-serif!important;letter-spacing:.13em!important;color:inherit!important;text-shadow:none!important;margin:2px 0 0!important}
+#glWelcomeV3 .wvKicker{font:500 13px GLMenuInter,system-ui,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase}
+@media (max-height:700px){#glIntroSplash .llSplash{top:8%;font-size:calc(clamp(46px,14vw,64px) * 1.1)}}

@@ -1,0 +1,4 @@
+/* locked boards in the geometry board list: dimmed, as in Explore */
+#ring31 article button.geoLocked {
+  opacity: 0.34;
+}

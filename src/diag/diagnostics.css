@@ -1,0 +1,153 @@
+/* Measurement view (src/diag/diagnostics.ts): plain text on the game's dark ground, the shared
+ * button rules from src/style/ui.css, no cards. */
+html body dialog#glDiag {
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + 24px) var(--gl-margin) calc(env(safe-area-inset-bottom, 0px) + 24px);
+  box-sizing: border-box;
+  border: 0;
+  background: #0b1220;
+  color: var(--gl-text);
+  font: 400 15px/1.5 var(--glui-body, Inter, system-ui, sans-serif);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+html body dialog#glDiag:not([open]) {
+  display: none;
+}
+html body dialog#glDiag::backdrop {
+  background: #0b1220;
+}
+/* the title stands to the right of the shared back and home buttons, as on every full screen */
+html body dialog#glDiag .glDiag-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin-top: -12px;
+}
+html body dialog#glDiag .glDiag-icon {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--gl-text);
+  font-size: 24px;
+}
+html body dialog#glDiag h2 {
+  margin: 0;
+  line-height: 44px;
+  font: 700 24px var(--glui-title, Nunito, system-ui, sans-serif);
+}
+html body dialog#glDiag p {
+  margin: 0;
+  color: var(--gl-muted);
+}
+html body dialog#glDiag .glDiag-status {
+  color: var(--gl-gold);
+}
+html body dialog#glDiag pre {
+  margin: 8px 0 0;
+  white-space: pre-wrap;
+  font: 400 13px/1.55 ui-monospace, 'Roboto Mono', monospace;
+  color: var(--gl-text);
+}
+html body dialog#glDiag .glDiag-links {
+  display: flex;
+  justify-content: space-between;
+}
+html body dialog#glDiag .gl-link {
+  min-height: 44px;
+}
+
+/* vibration calibration: plain rows, one per profile */
+html body dialog#glDiag .glDiag-tactile {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 8px;
+}
+html body dialog#glDiag .glDiag-tactile h3 {
+  margin: 0;
+  font: 700 20px var(--glui-title, Nunito, system-ui, sans-serif);
+}
+html body dialog#glDiag .glDiag-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  align-items: end;
+}
+html body dialog#glDiag .glDiag-row .glDiag-name {
+  grid-column: 1 / -1;
+  color: var(--gl-text);
+}
+html body dialog#glDiag .glDiag-row label:first-of-type {
+  grid-column: 1 / -1;
+}
+html body dialog#glDiag .glDiag-row label {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--gl-muted);
+}
+html body dialog#glDiag .glDiag-row input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--gl-text);
+  font: 400 15px ui-monospace, 'Roboto Mono', monospace;
+}
+html body dialog#glDiag .glDiag-row small {
+  grid-column: 1 / -1;
+  color: var(--gl-gold);
+}
+
+/* power: plain choices, the chosen one in gold */
+html body dialog#glDiag .glDiag-power {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+html body dialog#glDiag .glDiag-power h3 {
+  margin: 0;
+  font: 700 20px var(--glui-title, Nunito, system-ui, sans-serif);
+}
+html body dialog#glDiag .glDiag-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+html body dialog#glDiag .glDiag-choice button {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--gl-muted);
+  font: 500 16px var(--glui-body, Inter, system-ui, sans-serif);
+}
+html body dialog#glDiag .glDiag-choice button[aria-checked='true'] {
+  color: var(--gl-gold);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+html body dialog#glDiag .glDiag-power small {
+  color: var(--gl-muted);
+}
+html body dialog#glDiag .glDiag-live {
+  white-space: pre-wrap;
+  font: 400 13px/1.55 ui-monospace, 'Roboto Mono', monospace;
+  color: var(--gl-text);
+}

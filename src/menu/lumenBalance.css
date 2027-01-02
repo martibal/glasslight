@@ -1,0 +1,44 @@
+/* The balance: the drop and the number in the top row, no box. Above the explore screen
+   (2147480000), below the game's sheets (2147483000). */
+#glLumen {
+  all: unset;
+  position: fixed;
+  z-index: 2147481000;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 6px;
+  font: 600 15px/1 Nunito, var(--gl-font-body, system-ui), sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  color: #f4dba6;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.45);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+#glLumen[hidden] {
+  display: none;
+}
+#glLumen svg {
+  width: 17px;
+  height: 17px;
+  filter: drop-shadow(0 0 6px rgb(244 205 131 / 0.35));
+}
+#glLumen:focus-visible {
+  outline: 1px solid #f4dba680;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+/* the browse screens' own balance gives way to this one */
+#gl12Wallet {
+  visibility: hidden !important;
+}
+
+/* Appearance and Sound had their own balance below the top row: the shared one is enough.
+   Appearance keeps the slot's width so its title stays centred. */
+#adBalance {
+  visibility: hidden;
+}
+.gsp-balance {
+  display: none;
+}

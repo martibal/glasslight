@@ -1,0 +1,227 @@
+[
+ {
+  "name": "Hver dag, 5 brett",
+  "perDay": 5,
+  "playEvery": 1,
+  "mix": [
+   10,
+   30,
+   60
+  ],
+  "stop": null,
+  "primaryEnd": 70,
+  "rows": [
+   {
+    "boards": 3,
+    "days": 1,
+    "balance": 81,
+    "items": 0,
+    "e3": 87,
+    "items3": 0
+   },
+   {
+    "boards": 10,
+    "days": 2,
+    "balance": 198,
+    "items": 0,
+    "e3": 187,
+    "items3": 0
+   },
+   {
+    "boards": 25,
+    "days": 5,
+    "balance": 549,
+    "items": 2,
+    "e3": 435,
+    "items3": 1
+   },
+   {
+    "boards": 50,
+    "days": 10,
+    "balance": 1099,
+    "items": 4,
+    "e3": 855,
+    "items3": 3
+   },
+   {
+    "boards": 100,
+    "days": 20,
+    "balance": 2314,
+    "items": 7,
+    "e3": 1695,
+    "items3": 5
+   },
+   {
+    "boards": 200,
+    "days": 40,
+    "balance": 5539,
+    "items": 13,
+    "e3": 3375,
+    "items3": 9
+   },
+   {
+    "boards": 500,
+    "days": 100,
+    "balance": 20817,
+    "items": 38,
+    "e3": 8415,
+    "items3": 19
+   }
+  ],
+  "firstItem": 11,
+  "firstItem3": 13,
+  "cheapest": 250,
+  "shop": 56,
+  "shopTotal": 37500
+ },
+ {
+  "name": "Hver dag, 10 brett",
+  "perDay": 10,
+  "playEvery": 1,
+  "mix": [
+   10,
+   30,
+   60
+  ],
+  "stop": null,
+  "primaryEnd": 70,
+  "rows": [
+   {
+    "boards": 3,
+    "days": 1,
+    "balance": 81,
+    "items": 0,
+    "e3": 87,
+    "items3": 0
+   },
+   {
+    "boards": 10,
+    "days": 1,
+    "balance": 162,
+    "items": 0,
+    "e3": 145,
+    "items3": 0
+   },
+   {
+    "boards": 25,
+    "days": 3,
+    "balance": 493,
+    "items": 1,
+    "e3": 353,
+    "items3": 1
+   },
+   {
+    "boards": 50,
+    "days": 5,
+    "balance": 857,
+    "items": 3,
+    "e3": 649,
+    "items3": 2
+   },
+   {
+    "boards": 100,
+    "days": 10,
+    "balance": 1663,
+    "items": 5,
+    "e3": 1276,
+    "items3": 5
+   },
+   {
+    "boards": 200,
+    "days": 20,
+    "balance": 4240,
+    "items": 10,
+    "e3": 2537,
+    "items3": 7
+   },
+   {
+    "boards": 500,
+    "days": 50,
+    "balance": 15239,
+    "items": 30,
+    "e3": 6320,
+    "items3": 15
+   }
+  ],
+  "firstItem": 15,
+  "firstItem3": 18,
+  "cheapest": 250,
+  "shop": 56,
+  "shopTotal": 37500
+ },
+ {
+  "name": "Annenhver dag, 4 brett",
+  "perDay": 4,
+  "playEvery": 2,
+  "mix": [
+   20,
+   40,
+   40
+  ],
+  "stop": null,
+  "primaryEnd": 70,
+  "rows": [
+   {
+    "boards": 3,
+    "days": 1,
+    "balance": 81,
+    "items": 0,
+    "e3": 84,
+    "items3": 0
+   },
+   {
+    "boards": 10,
+    "days": 5,
+    "balance": 287,
+    "items": 1,
+    "e3": 215,
+    "items3": 0
+   },
+   {
+    "boards": 25,
+    "days": 13,
+    "balance": 654,
+    "items": 2,
+    "e3": 490,
+    "items3": 1
+   },
+   {
+    "boards": 50,
+    "days": 25,
+    "balance": 1216,
+    "items": 4,
+    "e3": 920,
+    "items3": 3
+   },
+   {
+    "boards": 100,
+    "days": 49,
+    "balance": 2250,
+    "items": 7,
+    "e3": 1780,
+    "items3": 6
+   },
+   {
+    "boards": 200,
+    "days": 99,
+    "balance": 6111,
+    "items": 14,
+    "e3": 3540,
+    "items3": 9
+   },
+   {
+    "boards": 500,
+    "days": 249,
+    "balance": 20778,
+    "items": 38,
+    "e3": 8830,
+    "items3": 20
+   }
+  ],
+  "firstItem": 9,
+  "firstItem3": 13,
+  "cheapest": 250,
+  "shop": 56,
+  "shopTotal": 37500
+ }
+]

@@ -8,6 +8,24 @@ import { SplashScreen } from '@capacitor/splash-screen';
 import { installNativeFiles } from './files';
 
 declare function write35(): boolean;
+declare function gl12BackAction(): void;
+declare const screen35: string;
+
+const legacyBack = (): boolean => {
+  try {
+    gl12BackAction();
+    return true;
+  } catch {
+    return false;
+  }
+};
+const screen = (): string => {
+  try {
+    return screen35;
+  } catch {
+    return '';
+  }
+};
 
 const visible = (el: Element | null): el is HTMLElement => {
   if (!(el instanceof HTMLElement) || !el.isConnected) return false;
@@ -15,7 +33,8 @@ const visible = (el: Element | null): el is HTMLElement => {
   return r.width > 4 && r.height > 4 && getComputedStyle(el).visibility !== 'hidden';
 };
 
-/** What Android's back gesture does: the same as the on-screen back button, if there is one. */
+/** What Android's back gesture does: the same as the on-screen back button, if there is one.
+ *  This is the only listener for it, so one press is one step back. */
 export function goBack(): boolean {
   // A sheet on top of everything closes before the screen underneath goes back.
   const sheet = document.querySelector<HTMLDialogElement>('dialog#glLumenIntro[open]');
@@ -23,6 +42,14 @@ export function goBack(): boolean {
     sheet.querySelector<HTMLButtonElement>('.glLiOk')?.click();
     return true;
   }
+  // the welcome, a message box or the game's More sheet: the game's own back closes them
+  const p4 = document.getElementById('p4more');
+  if (
+    document.querySelector('#glWelcomeV3[open]') ||
+    document.querySelector('#gl19Dialog:not([hidden])') ||
+    (p4 && !p4.hidden)
+  )
+    return legacyBack();
   const nav = document.getElementById('gl50Nav');
   const back = nav && !nav.hidden ? nav.querySelector('button[data-k="back"]') : null;
   if (visible(back) && !(back as HTMLButtonElement).disabled) {
@@ -35,6 +62,7 @@ export function goBack(): boolean {
     top.close();
     return true;
   }
+  if (screen() === 'browse' || screen() === 'game') return legacyBack();
   return false;
 }
 

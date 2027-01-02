@@ -1,9 +1,23 @@
-// Play Billing in the Android app: the store shows the lumen packs with Play's own prices,
-// a purchase runs through Google Play, and the lumen is booked in the save.
+// Play Billing in the Android app: the store shows the lumen packs and "remove ads" with Play's
+// own prices, a purchase runs through Google Play, and the result is booked in the save.
 // In a browser this module does nothing, and the game behaves as before.
 
+import { App } from '@capacitor/app';
 import { Capacitor, registerPlugin, type PluginListenerHandle } from '@capacitor/core';
-import { consumable, lumenFor, SELLABLE, settle, type Ledger, type PlayPurchase } from './purchases';
+import {
+  ENTITLEMENTS,
+  isEntitlement,
+  lumenFor,
+  processor,
+  purchaseKey,
+  recover,
+  SELLABLE,
+  type Journal,
+  type JournalEntry,
+  type Ledger,
+  type PlayPurchase,
+  type State,
+} from './purchases';
 
 interface Product {
   id: string;
@@ -16,14 +30,17 @@ interface BillingPlugin {
   buy(o: { id: string }): Promise<{ purchases: PlayPurchase[] }>;
   owned(): Promise<{ purchases: PlayPurchase[] }>;
   consume(o: { token: string }): Promise<void>;
+  acknowledge(o: { token: string }): Promise<void>;
+  readJournal(): Promise<{ data: string }>;
+  writeJournal(o: { data: string }): Promise<void>;
   addListener(event: 'purchases', fn: (e: { purchases: PlayPurchase[] }) => void): Promise<PluginListenerHandle>;
 }
 
 // Legacy globals (top-level bindings of the classic scripts).
 declare const G13: { book(e: unknown, id: string, amount: number, kind: string, detail: string): boolean };
 declare const GLP36Purchase: { run(e: unknown, mutate: () => boolean, commit: () => boolean): string };
-declare const GL34: { language: string; t(key: string, o?: object): string };
-declare function gl27E(): { tx: { id: string }[]; balance: number };
+declare const GL34: { language: string };
+declare function gl27E(): { tx: { id: string }[]; balance: number; entitlements: Record<string, boolean> };
 declare function write35(): boolean;
 declare function gl27Card(c: HTMLElement, title: string, text: string): HTMLElement;
 declare function gl27Button(text: string, fn: () => void, disabled?: boolean, primary?: boolean): HTMLButtonElement;
@@ -48,35 +65,75 @@ const ledger: Ledger = {
   has: (id) => gl27E().tx.some((t) => t.id === id),
   grant: (id, lumen, sku) => {
     const e = gl27E();
-    return GLP36Purchase.run(e, () => G13.book(e, id, lumen, 'play_purchase', sku), write35) === 'committed';
+    return (
+      GLP36Purchase.run(
+        e,
+        () => {
+          if (!G13.book(e, id, lumen, 'play_purchase', sku)) return false;
+          if (isEntitlement(sku)) e.entitlements[sku] = true;
+          return true;
+        },
+        write35,
+      ) === 'committed'
+    );
   },
 };
 
-let products: Product[] = [];
-let busy = false;
-
-async function handle(list: PlayPurchase[]): Promise<number> {
-  let granted = 0;
-  for (const p of list) {
-    const outcome = settle(ledger, p);
-    if (outcome === 'granted') granted += lumenFor(p.products[0]!) ?? 0;
-    if (consumable(outcome)) {
-      try {
-        await Billing.consume({ token: p.token });
-      } catch {
-        // Consumed on the next start instead. The purchase is booked, so nothing is lost.
-      }
-    }
+// The journal: a file in the app's own storage on the phone, written and synced to disk by the
+// native plugin (AtomicFile), in localStorage in a browser test.
+const JOURNAL_KEY = 'Glasslight.PlayJournal';
+const parse = (raw: string | null): JournalEntry[] => {
+  try {
+    const v = JSON.parse(raw ?? '[]') as unknown;
+    return Array.isArray(v) ? (v as JournalEntry[]).filter((j) => j && typeof j.key === 'string') : [];
+  } catch {
+    return [];
   }
-  if (granted) {
+};
+let entries: JournalEntry[] | null = null;
+const native = Capacitor.isNativePlatform() && !fake;
+const journal: Journal = {
+  async list() {
+    if (entries) return entries;
+    if (!native) return (entries = parse(localStorage.getItem(JOURNAL_KEY)));
+    return (entries = parse((await Billing.readJournal()).data));
+  },
+  async add(entry) {
+    const list = [...(await journal.list()), entry];
+    const raw = JSON.stringify(list);
     try {
-      gl12Wallet();
+      if (!native) localStorage.setItem(JOURNAL_KEY, raw);
+      else await Billing.writeJournal({ data: raw });
+      entries = list;
+      return true;
     } catch {
-      /* the wallet is not on screen */
+      return false;
     }
+  },
+};
+
+const states = new Map<string, State>();
+const handle = processor(ledger, journal, Billing, (k, s) => states.set(k, s));
+
+function walletChanged(): void {
+  try {
+    gl12Wallet();
+  } catch {
+    /* the wallet is not on screen */
   }
-  return granted;
 }
+
+/** Every purchase Play holds is checked again: at start and when the app comes back (T6.5). */
+async function reconcile(): Promise<number> {
+  const { purchases } = await Billing.owned();
+  const n = await handle(purchases);
+  if (n) walletChanged();
+  return n;
+}
+
+let products: Product[] = [];
+let storeState: 'loading' | 'ready' | 'unavailable' = 'loading';
+let busy = false;
 
 async function buy(sku: string, button: HTMLButtonElement, label: string): Promise<void> {
   if (busy) return;
@@ -85,24 +142,34 @@ async function buy(sku: string, button: HTMLButtonElement, label: string): Promi
   try {
     const { purchases } = await Billing.buy({ id: sku });
     const granted = await handle(purchases);
+    if (granted) walletChanged();
     if (!granted && purchases.some((p) => p.state === 'pending')) {
       void gl19Dialog({
         title: T('Betalingen venter', 'Payment pending'),
-        text: T('Lumen kommer så snart Google Play har godkjent betalingen.', 'Your lumen arrive as soon as Google Play confirms the payment.'),
+        text: T('Kjøpet kommer så snart Google Play har godkjent betalingen.', 'Your purchase arrives as soon as Google Play confirms the payment.'),
         info: true,
       });
     }
+    if (isEntitlement(sku) && gl27E().entitlements[sku]) {
+      void gl19Dialog({ title: T('Reklamen er fjernet', 'Ads removed'), text: T('Takk for kjøpet. Frivillig reklame mot lumen er fortsatt tilgjengelig.', 'Thank you. Optional ads for lumen are still available.'), info: true });
+    }
   } catch (err) {
     const code = (err as { message?: string })?.message;
-    if (code !== 'cancelled') {
+    if (code === 'already_owned') {
+      await reconcile().catch(() => 0);
+    } else if (code !== 'cancelled') {
+      const known = code === 'offline' || code === 'unavailable' || code === 'item_unavailable' || code === 'busy';
       void gl19Dialog({
-        title: T('Kjøpet ble ikke fullført', 'The purchase did not go through'),
-        text:
-          code === 'offline'
-            ? T('Google Play er ikke tilgjengelig akkurat nå. Prøv igjen om litt.', 'Google Play is not reachable right now. Try again in a moment.')
-            : T('Ingenting er trukket. Prøv igjen senere.', 'Nothing was charged. Try again later.'),
+        title: known ? T('Kjøpet ble ikke fullført', 'The purchase did not go through') : T('Kontrollerer kjøpet', 'Checking the purchase'),
+        text: known
+          ? T('Google Play er ikke tilgjengelig akkurat nå. Ingenting er trukket. Prøv igjen om litt.', 'Google Play is not reachable right now. Nothing was charged. Try again in a moment.')
+          : T(
+              'Vi vet ikke ennå om kjøpet gikk gjennom. Hvis Google Play har trukket betalingen, kommer kjøpet automatisk når appen får kontakt med Play.',
+              'We do not know yet whether the purchase went through. If Google Play has taken the payment, the purchase arrives by itself once the app reaches Play.',
+            ),
         info: true,
       });
+      if (!known) void reconcile().catch(() => 0);
     }
   } finally {
     busy = false;
@@ -113,12 +180,24 @@ async function buy(sku: string, button: HTMLButtonElement, label: string): Promi
   }
 }
 
-/** Adds the lumen packs to the store screen, right below the wallet. */
+/** Adds the Play products to the store screen, right below the wallet. */
 function addToStore(): void {
   const c = document.getElementById('browseContent35');
-  if (!c || !products.length || c.querySelector('.glPlayPacks')) return;
+  if (!c || c.querySelector('.glPlayPacks')) return;
   const box = document.createElement('div');
   box.className = 'glPlayPacks';
+  if (storeState !== 'ready' || !products.length) {
+    // T6.8: the player sees that the store is not there, instead of nothing
+    gl27Card(
+      box,
+      storeState === 'loading' ? T('Henter butikken', 'Loading the store') : T('Butikken er ikke tilgjengelig', 'The store is not available'),
+      storeState === 'loading'
+        ? T('Prisene hentes fra Google Play.', 'Prices are fetched from Google Play.')
+        : T('Google Play svarer ikke akkurat nå. Spillet fungerer som vanlig, og du kan prøve igjen senere.', 'Google Play is not answering right now. The game works as usual, and you can try again later.'),
+    );
+    c.prepend(box);
+    return;
+  }
   for (const sku of SELLABLE) {
     const p = products.find((x) => x.id === sku);
     if (!p) continue;
@@ -129,6 +208,20 @@ function addToStore(): void {
     const b = gl27Button(p.price, () => gl27Two(b, 'play:' + sku, () => void buy(sku, b, p.price)));
     card.append(b);
   }
+  for (const sku of ENTITLEMENTS) {
+    const p = products.find((x) => x.id === sku);
+    if (!p) continue;
+    const owned = !!gl27E().entitlements[sku] || !!gl27E().entitlements.all_in_one;
+    const card = gl27Card(
+      box,
+      T('Fjern reklame', 'Remove ads'),
+      owned ? T('Kjøpt. Ingen reklame mellom brett.', 'Purchased. No ads between boards.') : T('Fjerner all reklame mellom brett for alltid. Frivillig reklame mot lumen er fortsatt tilgjengelig.', 'Removes all ads between boards for good. Optional ads for lumen stay available.'),
+    );
+    if (!owned) {
+      const b = gl27Button(p.price, () => gl27Two(b, 'play:' + sku, () => void buy(sku, b, p.price)));
+      card.append(b);
+    }
+  }
   c.prepend(box);
 }
 
@@ -136,13 +229,7 @@ export async function startPlayBilling(): Promise<void> {
   if (!Capacitor.isNativePlatform() && !fake) return;
   const w = window as unknown as { gl27Store?: (...a: unknown[]) => unknown; GLPlayBilling?: object };
   // Purchases completed outside a buy() call (pending payments, purchases made while offline).
-  await Billing.addListener('purchases', (e) => void handle(e.purchases));
-  try {
-    await handle((await Billing.owned()).purchases);
-    products = (await Billing.products({ ids: [...SELLABLE] })).products;
-  } catch {
-    products = []; // no Play on this device: the store simply shows no packs
-  }
+  await Billing.addListener('purchases', (e) => void handle(e.purchases).then((n) => n && walletChanged()));
   const original = w.gl27Store;
   if (typeof original === 'function') {
     w.gl27Store = function (this: unknown, ...a: unknown[]) {
@@ -151,5 +238,37 @@ export async function startPlayBilling(): Promise<void> {
       return r;
     };
   }
-  w.GLPlayBilling = { products: () => products, refresh: () => Billing.owned().then((r) => handle(r.purchases)) };
+  w.GLPlayBilling = {
+    products: () => products,
+    refresh: () => reconcile(),
+    state: (token: string) => states.get('play:' + token),
+    journal: () => journal.list(),
+  };
+  // the save may have lost a purchase the journal still holds
+  const back = await recover(ledger, journal).catch(() => []);
+  if (back.some((j) => j.lumen > 0)) walletChanged();
+  try {
+    await reconcile();
+  } catch {
+    /* no Play right now: checked again when the app comes back */
+  }
+  try {
+    products = (await Billing.products({ ids: [...SELLABLE, ...ENTITLEMENTS] })).products;
+    storeState = 'ready';
+  } catch {
+    products = [];
+    storeState = 'unavailable';
+  }
+  if (native) {
+    await App.addListener('resume', () => {
+      void reconcile().catch(() => 0);
+      if (storeState !== 'ready')
+        void Billing.products({ ids: [...SELLABLE, ...ENTITLEMENTS] })
+          .then((r) => {
+            products = r.products;
+            storeState = 'ready';
+          })
+          .catch(() => undefined);
+    });
+  }
 }

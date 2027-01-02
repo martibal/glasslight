@@ -1,0 +1,110 @@
+/* The home screen in the locked LumiLit design (approved 2.1.2027). See homeLook.ts.
+   One family for words (Inter: 500 for names and actions, 400 for the rest), the wordmark for the
+   brand, gold only for actions, rewards, the lumen drop and the active tab. No boxes, no glow. */
+#home35 .a4-screen.llHome{--llInk:#F1EBDF;--llMut:rgba(230,236,245,.74);--llHair:rgba(226,234,246,.08);--llSand:#E2CDA2;--llChamp:rgba(217,196,152,.72)}
+#home35 .a4-screen.llHome > #a1Dust{display:none!important}
+/* contrast on every sky: a soft shade at the top and a deeper one under the text */
+#home35 .a4-screen.llHome > .a4-veil{background:linear-gradient(180deg,rgba(5,7,14,.42) 0%,rgba(5,7,14,.18) 24%,rgba(5,7,14,.12) 42%,rgba(5,7,14,.38) 66%,rgba(5,7,14,.62) 100%)!important;opacity:1!important}
+#home35 .a4-screen.llHome[data-light="true"] > .a4-veil,#home35 .a4-screen.llHome[data-ll-light="1"] > .a4-veil{background:linear-gradient(180deg,rgba(5,7,14,.55) 0%,rgba(5,7,14,.32) 24%,rgba(5,7,14,.26) 42%,rgba(5,7,14,.58) 64%,rgba(5,7,14,.8) 100%)!important}
+
+/* header */
+#home35 .a4-screen.llHome .a4-top{display:flex!important;align-items:center;justify-content:space-between;height:auto!important;padding:calc(var(--safe-top,env(safe-area-inset-top,0px)) + clamp(16px,4.5vh,40px)) 24px 0!important}
+#home35 .a4-screen.llHome .a4-top .a4-logo{order:0;display:block;font-size:clamp(34px,calc(min(14.5vw,64px,8.2vh) * .855),52px)!important;line-height:1;letter-spacing:0;margin:0!important;padding:0!important;background:none!important;-webkit-text-fill-color:initial;text-shadow:none!important}
+#home35 .a4-screen.llHome .a4-top .llMark{letter-spacing:.072em}
+#home35 .a4-screen.llHome .a4-top .llMark .llBl{opacity:calc(var(--sp) * .12)}
+#home35 .a4-screen.llHome .a4-top .llMark .llSpill{opacity:calc(var(--sp) * .04)}
+#home35 .a4-screen.llHome .a4-top .llMark .llLt{filter:drop-shadow(0 .02em .06em rgba(0,0,0,.35))}
+#home35 .a4-screen.llHome .a4-top .llMark .llI::before{box-shadow:0 0 calc(var(--ds) * .5) #ffd08f,0 0 calc(var(--ds) * 1.4) #ffa24a66}
+#home35 .a4-screen.llHome .a4-top .a4-wallet{order:1;display:flex!important;align-items:center;gap:7px;min-height:44px;padding:0 0 0 12px!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;font:500 15px GLMenuInter,Inter,system-ui,sans-serif!important;font-variant-numeric:tabular-nums;color:var(--llInk)!important}
+#home35 .a4-screen.llHome .a4-top .a4-wallet svg{width:17px;height:17px;color:var(--llSand);fill:none}
+#home35 .a4-screen.llHome .a4-top > .a4-profile{display:none!important}
+
+/* main column */
+#home35 .a4-screen.llHome .a4-main{display:flex!important;flex-direction:column;flex:1;min-height:0;padding:0 24px calc(var(--nav-height,72px) + var(--safe-bottom,env(safe-area-inset-bottom,0px)) + 14px)!important;overflow:hidden!important}
+#home35 .a4-screen.llHome .llContinue{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#home35 .a4-screen.llHome .llContinue #hero35{flex:1 1 0;min-height:140px;max-height:min(360px,76vw);width:100%;margin:clamp(8px,4vh,40px) 0 0!important;padding:0!important;transition:filter .25s}
+#home35 .a4-screen.llHome .llContinue:active #hero35{filter:brightness(1.08)}
+#home35 .a4-screen.llHome .a4-hero-meta{flex:none;text-align:left!important;margin:clamp(10px,2.4vh,22px) 0 0!important;padding:0!important}
+#home35 .a4-screen.llHome .a4-hero-meta h1{margin:0!important;font:500 20px/1.2 GLMenuInter,Inter,system-ui,sans-serif!important;letter-spacing:-.01em!important;color:var(--llInk)!important;text-shadow:none!important}
+#home35 .a4-screen.llHome .a4-hero-meta p{margin:4px 0 0!important;font:400 15px/1.35 GLMenuInter,Inter,system-ui,sans-serif!important;letter-spacing:0!important;color:var(--llMut)!important;text-transform:none!important}
+#home35 .a4-screen.llHome .a4-journey{flex:none;display:block!important;margin:14px 0 0!important;padding:0!important;background:none!important;border:0!important}
+#home35 .a4-screen.llHome .a4-journey > span,#home35 .a4-screen.llHome .a4-journey > strong{display:none!important}
+#home35 .a4-screen.llHome .a4-progress{height:2px!important;margin:0!important;border-radius:1px!important;background:rgba(226,234,246,.12)!important;box-shadow:none!important;overflow:hidden}
+#home35 .a4-screen.llHome .a4-progress i{background:var(--llChamp)!important;box-shadow:none!important;border-radius:0!important}
+#home35 .a4-screen.llHome #continue35{flex:none;display:flex!important;align-items:center;justify-content:space-between;width:100%;min-height:48px;margin:6px 0 0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;font:500 16.5px GLMenuInter,Inter,system-ui,sans-serif!important;letter-spacing:0!important;color:var(--llSand)!important;text-align:left}
+#home35 .a4-screen.llHome #continue35 > svg:not(.llArrow svg){display:none!important}
+#home35 .a4-screen.llHome #continue35 .llArrow{display:flex}
+#home35 .a4-screen.llHome #continue35 .llArrow svg{width:17px;height:17px;transition:transform .2s}
+#home35 .a4-screen.llHome .llContinue:active #continue35 .llArrow svg{transform:translateX(4px)}
+
+/* Dagens brett: one row */
+#home35 .a4-screen.llHome .a4-daily{flex:none;position:relative;display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"title streak" "detail reward";gap:6px 12px;align-items:baseline;margin:clamp(12px,2.6vh,24px) 0 0!important;padding:clamp(14px,2.2vh,20px) 0 12px!important;background:none!important;border:0!important;border-top:1px solid var(--llHair)!important;border-radius:0!important;box-shadow:none!important;cursor:pointer;-webkit-tap-highlight-color:transparent;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#home35 .a4-screen.llHome .a4-daily::before{content:'';position:absolute;inset:4px -12px 0;border-radius:10px;background:rgba(255,255,255,.045);opacity:0;transition:opacity .18s;pointer-events:none}
+#home35 .a4-screen.llHome .a4-daily:active::before{opacity:1}
+#home35 .a4-screen.llHome .a4-daily .a4-dailyart,#home35 .a4-screen.llHome .a4-daily .a4-daytag,#home35 .a4-screen.llHome .a4-daily svg{display:none!important}
+#home35 .a4-screen.llHome .a4-daily .a4-dailytext,#home35 .a4-screen.llHome .a4-daily .a4-daily-bottom{display:contents!important}
+#home35 .a4-screen.llHome .a4-daily h2{grid-area:title;margin:0!important;font:500 17px/1.25 GLMenuInter,Inter,system-ui,sans-serif!important;letter-spacing:0!important;color:var(--llInk)!important}
+#home35 .a4-screen.llHome .a4-daily .a4-streak{grid-area:streak;justify-self:end;display:block!important;margin:0!important;padding:0!important;background:none!important;border:0!important;font:400 13.5px GLMenuInter,Inter,system-ui,sans-serif!important;color:var(--llMut)!important}
+#home35 .a4-screen.llHome .a4-daily .a4-details{grid-area:detail;display:block!important;margin:0!important;font:400 13.5px GLMenuInter,Inter,system-ui,sans-serif!important;color:var(--llMut)!important}
+#home35 .a4-screen.llHome .a4-daily .a4-reward{grid-area:reward;justify-self:end;display:block!important;margin:0!important;font:500 14.5px GLMenuInter,Inter,system-ui,sans-serif!important;color:var(--llSand)!important}
+#home35 .a4-screen.llHome .a4-daily #a4DailyPlay{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden;clip:rect(0 0 0 0);border:0!important}
+
+/* navigation: the icons stay, gold marks the active tab, nothing floats above it */
+#home35 .a4-screen.llHome .a4-nav{justify-content:space-around!important;background:linear-gradient(rgba(6,8,15,0),rgba(6,8,15,.86) 40%)!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#home35 .a4-screen.llHome .a4-nav button{flex:1;min-width:0;color:rgba(226,232,242,.55)!important;background:none!important;box-shadow:none!important;font:500 11px GLMenuInter,Inter,system-ui,sans-serif!important;letter-spacing:.02em!important;transition:color .3s,transform .1s}
+#home35 .a4-screen.llHome .a4-nav button:active{transform:scale(.92)}
+#home35 .a4-screen.llHome .a4-nav button::before,#home35 .a4-screen.llHome .a4-nav button::after{display:none!important}
+#home35 .a4-screen.llHome .a4-nav button.a4-active{color:var(--llSand)!important}
+#home35 .a4-screen.llHome .a4-nav button svg{stroke-width:1.4}
+#home35 .a4-screen.llHome .a4-nav .llNavProfile{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:static!important;width:auto!important;height:auto!important;border:0!important;border-radius:0!important;padding:inherit}
+@media (prefers-reduced-motion: reduce){#home35 .a4-screen.llHome *{transition-duration:.01s!important}}
+/* the legacy rules reach into these; the design wins */
+#home35 .a4-screen.llHome .a4-top .a4-logo .llMark{font-size:1em!important}
+#home35 .a4-screen.llHome .a4-top .a4-logo .llMark *{font-size:inherit!important;font-family:inherit!important;font-weight:inherit!important;line-height:inherit!important;text-transform:none!important}
+#home35 .a4-screen.llHome .a4-hero-meta,#home35 .a4-screen.llHome .a4-hero-meta *{text-align:left!important}
+#home35 .a4-screen.llHome .a4-journey *{padding:0!important;border:0!important}
+#home35 .a4-screen.llHome .a4-progress{width:100%!important}
+#home35 .a4-screen.llHome .a4-nav{display:grid!important;grid-template-columns:repeat(5,1fr)!important}
+#home35 .a4-screen.llHome .a4-hero-meta{width:100%!important;max-width:none!important;align-self:stretch!important;margin-left:0!important;margin-right:0!important}
+#home35 .a4-screen.llHome .a4-journey,#home35 .a4-screen.llHome .a4-progress{background-image:none!important;box-shadow:none!important;outline:0!important}
+#home35 .a4-screen.llHome .a4-journey{background:none!important}
+#home35 .a4-screen.llHome .a4-journey::before,#home35 .a4-screen.llHome .a4-journey::after,#home35 .a4-screen.llHome .a4-progress::before,#home35 .a4-screen.llHome .a4-progress::after{display:none!important}
+#home35 .a4-screen.llHome .a4-main{padding-bottom:calc(var(--nav-height,72px) + var(--safe-bottom,env(safe-area-inset-bottom,0px)) + 2px)!important}
+body:has(#home35:not([hidden]) .llHome) #glLumen{font:500 15px GLMenuInter,Inter,system-ui,sans-serif}
+#home35 .a4-screen.llHome .a4-hero-meta{align-items:flex-start!important;justify-content:flex-start!important}
+#home35 .a4-screen.llHome .a4-nav .llNavProfile{color:rgba(226,232,242,.55)!important}
+#home35 .a4-screen.llHome .a4-nav .llNavProfile:active{color:var(--llSand)!important}
+#home35 .a4-screen.llHome .a4-logo .llMark span{color:inherit!important;-webkit-text-fill-color:currentColor;background-color:transparent;text-shadow:none!important}
+#home35 .a4-screen.llHome .a4-logo .llMark .llDk,#home35 .a4-screen.llHome .a4-logo .llMark .llLt,#home35 .a4-screen.llHome .a4-logo .llMark .llBl{color:transparent!important;-webkit-text-fill-color:transparent!important}
+#home35 .a4-screen.llHome .a4-logo .llMark .llI > span,#home35 .a4-screen.llHome .a4-logo .llMark .llDk .llI{background:none!important}
+#home35 .a4-screen.llHome .a4-logo .llMark b{display:inline-block!important;width:0!important;height:0!important;vertical-align:baseline!important;margin:0!important;padding:0!important;border:0!important}
+#home35 .a4-screen.llHome .a4-nav #a4Profile.llNavProfile{color:rgba(226,232,242,.55)!important;background:none!important}
+#home35 .a4-screen.llHome .a4-main{padding-bottom:8px!important}
+/* spare height on tall screens: most of it above the board, a little under the action */
+#home35 .a4-screen.llHome .llContinue{justify-content:flex-start!important}
+#home35 .a4-screen.llHome .llContinue::before{content:'';flex:1 1 0;min-height:0}
+#home35 .a4-screen.llHome .llContinue::after{content:'';flex:.18 1 0;min-height:0}
+#home35 .a4-screen.llHome .llContinue #hero35{margin-top:0!important;flex-grow:6}
+
+/* rows other parts of the game add under Dagens brett (092-glCP25Menu.js): Dagens to lys, and the
+   note that two lights opened for a family. Same row as Dagens brett, no card, no button. */
+#home35 .a4-screen.llHome .glCP25HomeExtra{flex:none;position:relative;display:grid!important;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline;width:100%;margin:0!important;padding:12px 0!important;background:none!important;border:0!important;border-top:1px solid var(--llHair)!important;border-radius:0!important;box-shadow:none!important;min-height:0!important;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#home35 .a4-screen.llHome .glCP25HomeExtra::before{content:'';position:absolute;inset:2px -12px 0;border-radius:10px;background:rgba(255,255,255,.045);opacity:0;transition:opacity .18s;pointer-events:none}
+#home35 .a4-screen.llHome .glCP25HomeExtra:active::before{opacity:1}
+#home35 .a4-screen.llHome .glCP25HomeExtra svg{display:none!important}
+#home35 .a4-screen.llHome .glCP25HomeExtra strong{grid-column:1;margin:0!important;font:500 16px/1.25 GLMenuInter,Inter,system-ui,sans-serif!important;letter-spacing:0!important;color:var(--llInk)!important}
+#home35 .a4-screen.llHome .glCP25HomeExtra small{grid-column:1;display:block;margin:0!important;font:400 13.5px GLMenuInter,Inter,system-ui,sans-serif!important;color:var(--llMut)!important}
+/* Dagens to lys: name, then the size left and the reward right */
+#home35 .a4-screen.llHome .glCP25DailyTwo small:nth-of-type(2){grid-column:2;grid-row:2;justify-self:end;font-weight:500!important;font-size:14.5px!important;color:var(--llSand)!important}
+#home35 .a4-screen.llHome .glCP25DailyTwo > button{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden;clip:rect(0 0 0 0);border:0!important}
+/* the note: the name of the family in gold, an arrow right */
+#home35 .a4-screen.llHome .glCP25HomeExtra:not(.glCP25DailyTwo) strong{color:var(--llSand)!important;font-size:15px!important}
+#home35 .a4-screen.llHome .glCP25HomeExtra:not(.glCP25DailyTwo)::after{content:'';grid-column:2;grid-row:1 / span 2;align-self:center;width:17px;height:17px;background:var(--llSand);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
+/* the board keeps a real size when rows are added */
+#home35 .a4-screen.llHome .llContinue #hero35{min-height:clamp(140px,26vh,300px)!important}
+#home35 .a4-screen.llHome .a4-daily{padding-bottom:10px!important}
+
+/* every tab the same: icon over label, the same height, whatever each came with */
+#home35 .a4-screen.llHome .a4-nav > button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;height:auto!important;min-height:56px!important;width:auto!important;margin:0!important;padding:10px 2px 0!important;border:0!important;border-radius:0!important;position:relative!important;inset:auto!important;transform:none}
+#home35 .a4-screen.llHome .a4-nav > button svg{width:24px!important;height:24px!important;margin:0!important}
+#home35 .a4-screen.llHome .a4-nav > button span{margin:0!important;line-height:1.2!important}
