@@ -26,6 +26,12 @@ function anchor(): { top: number; height: number; right: number } | null {
     const r = clock.getBoundingClientRect();
     return { top: r.top, height: r.height, right: window.innerWidth - r.left + 6 };
   }
+  // the home screen in the LumiLit design (homeLook.ts): level with the wordmark, at the right margin
+  const logo = document.querySelector('#home35 .a4-screen.llHome .a4-logo');
+  if (visible(logo)) {
+    const r = logo.getBoundingClientRect();
+    return { top: r.top, height: r.height, right: 24 };
+  }
   // the browse screens' profile button, or the home screen's
   const profile = [document.getElementById('glCP25Profile'), document.getElementById('a4Profile')].find(visible) ?? null;
   if (profile) {

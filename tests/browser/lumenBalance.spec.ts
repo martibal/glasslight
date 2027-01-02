@@ -25,10 +25,11 @@ test('the lumen balance is in the top row of every menu', async ({ page }) => {
   // the ledger changes, the number follows
   await run("const e=gl27E();G13.book(e,'test:lumen',45,'test','balance');");
   await expect(lumen).toHaveText('45');
-  // beside the home screen's profile button, in its row
-  const [l, p] = await Promise.all([lumen.boundingBox(), page.locator('#a4Profile').boundingBox()]);
+  // on the home screen (homeLook.ts): level with the wordmark, at the right margin
+  const [l, p] = await Promise.all([lumen.boundingBox(), page.locator('#home35 .a4-logo').boundingBox()]);
   expect(Math.abs(l!.y + l!.height / 2 - (p!.y + p!.height / 2))).toBeLessThan(2);
-  expect(l!.x + l!.width).toBeLessThanOrEqual(p!.x);
+  expect(Math.abs(412 - (l!.x + l!.width) - 24)).toBeLessThan(2);
+  expect(l!.x).toBeGreaterThan(p!.x + p!.width);
   await run('chapters35()');
   await expect(page.locator('#glExplore')).toBeVisible();
   await expect(lumen).toBeVisible();

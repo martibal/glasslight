@@ -76,6 +76,8 @@
   var fontReady = function () {
     return document.fonts && document.fonts.load ? document.fonts.load('300 60px GLLogo').catch(function () {}) : Promise.resolve();
   };
+  // for other screens (src/menu/homeLook.ts): build a wordmark into a host and light it
+  window.GLWordmark = { build: build, light: function (m, delay) { fontReady().then(function () { light(m, delay || 0); }); }, place: place };
   window.addEventListener('resize', function () {
     var ms = document.querySelectorAll('.llMark');
     for (var i = 0; i < ms.length; i++) place(ms[i]);

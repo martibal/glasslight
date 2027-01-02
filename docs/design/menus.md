@@ -54,6 +54,20 @@ Regler:
 - Nordlyset dempes. I skissen er metningen satt til 55 prosent og lysstyrken til 62 prosent av dagens. I spillet gjøres det med de samme to verdiene på nordlyslaget, så modellene ikke endres.
 - Oversikten er uendret ellers: tre kolonner, modell, navn og antall brett. Skissen viser bare de åtte første familiene.
 
+### Hjem (låst 2. januar 2027)
+
+Hjemskjermen er referansen for resten av LumiLit: Utforsk, kapittelvalg, Atelier, Profil og Innstillinger skal få samme typografi, fargehierarki, luft, skillelinjer og sparsomme gull. Ikke mer dekorasjon og ikke flere effekter. Kode: `src/menu/homeLook.ts` og `homeLook.css`, brettet i `069-gl-E-module.js` (optimize-steg 38).
+
+- Alt på én skjerm, uten å bla. To formål: Fortsett reisen (langsiktig fremgang) og Dagens brett (daglig tilbakekomst). Mesterprøve og brettpakker ligger under Utforsk.
+- Øverst: ordmerket LumiLit til venstre (Jost 300, bokstavavstand 0,072 em, de to gylne prikkene tennes), lumen med dråpen til høyre. Ingen dato.
+- Brettet spilleren skal videre til, tegnet av spillets egen rendermotor i atmosfæren spilleren har valgt. Det dreier seg sakte og lite én gang når skjermen kommer frem, faller til ro, og tegnes ikke igjen før noe endres.
+- Under brettet: familien (Inter 500, 20 px), kapittel og brett (Inter 400, 15 px), en tynn fremgangslinje i dempet champagne, og «Fortsett reisen» i gull med pilen helt til høyre. Brettet, tekstene og linjen er én trykkflate.
+- Dagens brett er én rad over hele bredden: navnet og rekken, så størrelsen og belønningen i gull. Hele raden er trykkflaten, med en svak lys flate ved trykk.
+- Bunnmenyen: Hjem, Utforsk, Daglig, Atelier og Profil. Ikonene blir, valgt fane er gull, ingen lysprikk eller strek.
+- Gull bare for handlinger, belønninger, lumendråpen og valgt fane. Vanlig setningsform, ingen store bokstaver, ingen midtpunkt.
+- Kontrast: en myk skygge over og under teksten på alle atmosfærer, dypere på de lyse.
+- Proporsjonene følger skjermhøyden: brettet krymper på lave skjermer, og ledig høyde går mest over brettet.
+
 ## 4. Original-paletten, dempet
 
 | Plass | I dag | Ny | Navn |

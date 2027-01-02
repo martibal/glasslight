@@ -33,6 +33,7 @@ import { startUnify } from './style/unify';
 import { startDiagnostics } from './diag/diagnostics';
 import { startPlayTime } from './diag/playtime';
 import { startDayChange } from './daily/dayChange';
+import { startHomeLook } from './menu/homeLook';
 
 declare global {
   interface Window {
@@ -80,7 +81,7 @@ try {
 startPressTick();
 // before the boards are built, so the plate shaders compile with the wave
 startGlassWave((import.meta as unknown as { env: Record<string, string> }).env.VITE_WAVE_TEST === '1');
-for (const [name, start] of [['curved boards', startCurved], ['frame governor', startFrameGovernor], ['context loss', startContextLoss], ['daily look', startDailyLook], ['sound look', startSoundLook], ['appearance look', startAppearanceLook], ['journey resume', startJourneyResume], ['geometry access', startGeoAccess], ['diagnostics', startDiagnostics], ['play time', startPlayTime], ['day change', startDayChange], ['haptics', startHaptics], ['tactile', startTactile], ['power', startPower], ['press drafts', startProtoLink]] as const) {
+for (const [name, start] of [['curved boards', startCurved], ['frame governor', startFrameGovernor], ['context loss', startContextLoss], ['daily look', startDailyLook], ['sound look', startSoundLook], ['appearance look', startAppearanceLook], ['home look', startHomeLook], ['journey resume', startJourneyResume], ['geometry access', startGeoAccess], ['diagnostics', startDiagnostics], ['play time', startPlayTime], ['day change', startDayChange], ['haptics', startHaptics], ['tactile', startTactile], ['power', startPower], ['press drafts', startProtoLink]] as const) {
   try {
     start();
   } catch (e) {
