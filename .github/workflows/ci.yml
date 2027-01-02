@@ -8,6 +8,8 @@ name: CI
 #   apk    - full, and the test APK, published only when every check of the same run is green.
 #            Commit message with [apk], or "Run workflow" with mode apk. [aab] also builds the
 #            Play bundle (only for Play testing and release).
+#   apkfast - only the build and the test APK, with no tests before it is published. For a quick
+#            test build when the owner asks for one. Commit message with [apk-fast].
 on:
   push:
     branches: [main]
@@ -15,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: quick, full or apk
+        description: quick, full, apk or apkfast
         default: full
       aab:
         description: also build the Play bundle (true/false)
@@ -57,6 +59,7 @@ jobs:
           mode=full
           case "$msg" in *"[quick]"*) mode=quick;; esac
           case "$msg" in *"[apk]"*) mode=apk;; esac
+          case "$msg" in *"[apk-fast]"*) mode=apkfast;; esac
           [ -n "$IN_MODE" ] && mode="$IN_MODE"
           aab=false
           case "$msg" in *"[aab]"*) aab=true;; esac
@@ -100,7 +103,7 @@ jobs:
   # (tools/validate/boards.py). Runs beside the other jobs on a standard runner.
   boards:
     needs: plan
-    if: needs.plan.outputs.mode != 'quick'
+    if: needs.plan.outputs.mode != 'quick' && needs.plan.outputs.mode != 'apkfast'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -152,7 +155,7 @@ jobs:
   # runner, one test at a time (playwright.config.ts). Runners in a public repository are free.
   browser:
     needs: plan
-    if: needs.plan.outputs.mode != 'quick'
+    if: needs.plan.outputs.mode != 'quick' && needs.plan.outputs.mode != 'apkfast'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
@@ -186,7 +189,7 @@ jobs:
   # Only in an APK run. Built at the same time as the tests; the publish job waits for all of them.
   android:
     needs: plan
-    if: needs.plan.outputs.mode == 'apk'
+    if: needs.plan.outputs.mode == 'apk' || needs.plan.outputs.mode == 'apkfast'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -249,10 +252,15 @@ jobs:
           path: android/app/build/outputs/apk/debug/*.apk
           retention-days: 14
 
-  # The test APK goes out only when the checks, every browser test part and the Android build passed.
+  # In an apk run the test APK goes out only when the checks, every browser test part and the
+  # Android build passed. In an apkfast run only the Android build has to pass.
   publish:
     needs: [plan, checks, boards, browser, android]
-    if: needs.plan.outputs.mode == 'apk' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    if: >-
+      always() && needs.android.result == 'success' &&
+      (needs.plan.outputs.mode == 'apkfast' ||
+       (needs.plan.outputs.mode == 'apk' && needs.checks.result == 'success' && needs.boards.result == 'success' && needs.browser.result == 'success')) &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -270,7 +278,8 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           cp apk/app-debug.apk glasslight-test.apk
-          notes="Testversjon bygg ${{ github.run_number }} fra ${{ github.head_ref || github.ref_name }} (${GL_SHA::7}). Installeres ved siden av Play-versjonen."
+          [ "${{ needs.plan.outputs.mode }}" = apkfast ] && quick=" Hurtigbygg uten tester." || quick=""
+          notes="Testversjon bygg ${{ github.run_number }} fra ${{ github.head_ref || github.ref_name }} (${GL_SHA::7}). Installeres ved siden av Play-versjonen.${quick}"
           if gh release view test >/dev/null 2>&1; then
             gh release edit test --notes "$notes"
           else

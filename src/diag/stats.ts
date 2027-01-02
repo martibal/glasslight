@@ -73,7 +73,7 @@ const ms = (n: number | null) => (n === null ? '–' : n + ' ms');
 
 /** Plain text a tester can paste anywhere. */
 export function reportText(head: Record<string, string | number | null>, startMs: number | null, rows: SegmentSummary[], en: boolean): string {
-  const lines: string[] = [en ? 'Glasslight measurement' : 'Glasslight måling'];
+  const lines: string[] = [en ? 'LumiLit measurement' : 'LumiLit måling'];
   for (const [k, v] of Object.entries(head)) lines.push(k + ': ' + (v ?? '–'));
   lines.push((en ? 'Start to menu' : 'Start til meny') + ': ' + ms(startMs));
   for (const r of rows) {

@@ -1562,6 +1562,40 @@ function busy(F,now){if(F.won>0&&now-F.won<1500)return true;if(window.GLWave?.ac
   if (a || b) console.log('power: geometry boards rest when nothing changes, their sky at the play rate');
 }
 
+// 37. The name LumiLit (approved 2.1.2027). Every name the player can see: the welcome title (its
+//     wordmark is built by public/splash/wordmark.js), the board image text, the About card, the
+//     file names of the backup and the shared daily image, a backup error and the original Atelier
+//     styles. Storage keys, plugin names and developer downloads keep the old name.
+{
+  const rename = (name, edits, all) => {
+    const f = join(root, 'public/legacy/js', name);
+    let s = read(f);
+    let changed = false;
+    for (const [from, to] of edits) {
+      if (!s.includes(from)) { if (!s.includes(to)) throw new Error('step 37 ' + name + ': neither text found: ' + from); continue; }
+      if (!all) once(s, from, 'step 37 ' + name);
+      s = s.split(from).join(to);
+      changed = true;
+    }
+    if (changed) writeFileSync(f, s);
+    return changed;
+  };
+  const a = rename('102-glWelcomeV3Module.js', [
+    ["el('h1','wvLogo','Glasslight')", "el('h1','wvLogo','LumiLit')"],
+    ["im.alt=tr('Glasslight-brett','Glasslight puzzle')", "im.alt=tr('LumiLit-brett','LumiLit puzzle')"],
+  ]);
+  const b = rename('076-glP33Module.js', [["glP33Section(c,'Glasslight',t('description'))", "glP33Section(c,'LumiLit',t('description'))"]]);
+  const c = rename('069-gl-E-module.js', [['`Glasslight-${r.day}.png`', '`LumiLit-${r.day}.png`']]);
+  const d = rename('063.js', [
+    ["a.download='Glasslight_progress.json'", "a.download='LumiLit_progress.json'"],
+    ["throw Error('Not a compatible Glasslight backup')", "throw Error('Not a compatible LumiLit backup')"],
+  ]);
+  // the Atelier names appear in the catalogue and in its translation table, so every copy changes
+  const e = rename('063.js', ['palette', 'motion', 'sector', 'face'].map((w) => ['Glasslight ' + w, 'LumiLit ' + w])
+    .concat(['palett', 'bevegelse', 'region', 'side'].map((w) => ['Glasslight-' + w, 'LumiLit-' + w])), true);
+  if (a || b || c || d || e) console.log('name: LumiLit wherever the player sees it');
+}
+
 // T4.8: fingerprints of everything this script produces. scripts/legacy/check.mjs (run in CI)
 // compares them, so a hand edit to a generated file, or a step that changed nothing it should
 // have, shows up as a failed check instead of a silent difference.

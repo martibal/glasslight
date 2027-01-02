@@ -3,7 +3,7 @@
   "version": "0.51.0",
   "private": true,
   "type": "module",
-  "description": "Glasslight, a calm 3D logic puzzle of glass lanterns.",
+  "description": "LumiLit, a calm 3D logic puzzle of glass lanterns.",
   "engines": {
     "node": ">=24"
   },

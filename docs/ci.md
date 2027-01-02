@@ -9,6 +9,7 @@ Alle jobber kjører på standard GitHub-runnere i et offentlig repo, gratis (R1)
 | quick | `[quick]` i commit-meldingen | Kodekontroll, typesjekk, enhetstester, bygg | Nei |
 | full | Standard ved hver push | quick, brettkontrollen og alle nettlesertester | Nei |
 | apk | `[apk]` i commit-meldingen, eller «Run workflow» med mode apk | full, og test-APK fra samme commit | Ja, bare når alle kontroller i samme kjøring er grønne |
+| apkfast | `[apk-fast]` i commit-meldingen, eller «Run workflow» med mode apkfast | bare bygg og test-APK, ingen tester | Ja, når Android-bygget lykkes. Bare når eieren ber om et hurtigbygg |
 
 `[aab]` bygger i tillegg Play-pakken (bare for Play-testing og utgivelse). En ny push avbryter kjøringen som pågår på samme gren.
 

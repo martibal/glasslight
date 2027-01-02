@@ -286,7 +286,7 @@ function sheet(): void {
     const done = () => {
       share.textContent = t('Kopiert', 'Copied');
     };
-    if (nav.share) void nav.share({ title: 'Glasslight', text }).catch(() => navigator.clipboard?.writeText(text).then(done, () => undefined));
+    if (nav.share) void nav.share({ title: 'LumiLit', text }).catch(() => navigator.clipboard?.writeText(text).then(done, () => undefined));
     else void navigator.clipboard?.writeText(text).then(done, () => undefined);
   };
   clear.onclick = () => {
