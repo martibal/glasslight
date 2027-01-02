@@ -85,3 +85,26 @@ body:has(#home35:not([hidden]) .llHome) #glLumen{font:500 15px GLMenuInter,Inter
 #home35 .a4-screen.llHome .llContinue::before{content:'';flex:1 1 0;min-height:0}
 #home35 .a4-screen.llHome .llContinue::after{content:'';flex:.18 1 0;min-height:0}
 #home35 .a4-screen.llHome .llContinue #hero35{margin-top:0!important;flex-grow:6}
+
+/* rows other parts of the game add under Dagens brett (092-glCP25Menu.js): Dagens to lys, and the
+   note that two lights opened for a family. Same row as Dagens brett, no card, no button. */
+#home35 .a4-screen.llHome .glCP25HomeExtra{flex:none;position:relative;display:grid!important;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline;width:100%;margin:0!important;padding:12px 0!important;background:none!important;border:0!important;border-top:1px solid var(--llHair)!important;border-radius:0!important;box-shadow:none!important;min-height:0!important;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#home35 .a4-screen.llHome .glCP25HomeExtra::before{content:'';position:absolute;inset:2px -12px 0;border-radius:10px;background:rgba(255,255,255,.045);opacity:0;transition:opacity .18s;pointer-events:none}
+#home35 .a4-screen.llHome .glCP25HomeExtra:active::before{opacity:1}
+#home35 .a4-screen.llHome .glCP25HomeExtra svg{display:none!important}
+#home35 .a4-screen.llHome .glCP25HomeExtra strong{grid-column:1;margin:0!important;font:500 16px/1.25 GLMenuInter,Inter,system-ui,sans-serif!important;letter-spacing:0!important;color:var(--llInk)!important}
+#home35 .a4-screen.llHome .glCP25HomeExtra small{grid-column:1;display:block;margin:0!important;font:400 13.5px GLMenuInter,Inter,system-ui,sans-serif!important;color:var(--llMut)!important}
+/* Dagens to lys: name, then the size left and the reward right */
+#home35 .a4-screen.llHome .glCP25DailyTwo small:nth-of-type(2){grid-column:2;grid-row:2;justify-self:end;font-weight:500!important;font-size:14.5px!important;color:var(--llSand)!important}
+#home35 .a4-screen.llHome .glCP25DailyTwo > button{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden;clip:rect(0 0 0 0);border:0!important}
+/* the note: the name of the family in gold, an arrow right */
+#home35 .a4-screen.llHome .glCP25HomeExtra:not(.glCP25DailyTwo) strong{color:var(--llSand)!important;font-size:15px!important}
+#home35 .a4-screen.llHome .glCP25HomeExtra:not(.glCP25DailyTwo)::after{content:'';grid-column:2;grid-row:1 / span 2;align-self:center;width:17px;height:17px;background:var(--llSand);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
+/* the board keeps a real size when rows are added */
+#home35 .a4-screen.llHome .llContinue #hero35{min-height:clamp(140px,26vh,300px)!important}
+#home35 .a4-screen.llHome .a4-daily{padding-bottom:10px!important}
+
+/* every tab the same: icon over label, the same height, whatever each came with */
+#home35 .a4-screen.llHome .a4-nav > button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;height:auto!important;min-height:56px!important;width:auto!important;margin:0!important;padding:10px 2px 0!important;border:0!important;border-radius:0!important;position:relative!important;inset:auto!important;transform:none}
+#home35 .a4-screen.llHome .a4-nav > button svg{width:24px!important;height:24px!important;margin:0!important}
+#home35 .a4-screen.llHome .a4-nav > button span{margin:0!important;line-height:1.2!important}

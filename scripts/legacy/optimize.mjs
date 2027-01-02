@@ -1599,13 +1599,13 @@ function busy(F,now){if(F.won>0&&now-F.won<1500)return true;if(window.GLWave?.ac
 // 38. The home board at rest (approved 2.1.2027). The board on the home screen used to sway (flat
 //     families) or turn (the rest) for as long as the screen was open, drawing every frame. Now it
 //     turns slowly and a little once when it appears, settles, and the renderer stops. It draws
-//     again only when asked: a new size, the screen coming back, and once more a few seconds in,
+//     again only when asked: a new size of the window or of the board's area, the screen coming back, and once more a few seconds in,
 //     for textures that load late. With reduced motion it appears at rest.
 {
   const f = join(root, 'public/legacy/js', '069-gl-E-module.js');
   let s = read(f);
   const settle = '// step 38: one slow, small turn that settles; zero at rest\nfunction glHomeSettle(t){return t>0&&t<3.2?-.34*Math.exp(-1.5*t)*Math.cos(2.1*t)*Math.min(1,t*2.5):0;}\n' +
-    "function glHomeBusy(h,now){return (h.elapsed||0)+(now-(h.resumeAt??now))<3400;}\naddEventListener('resize',()=>{if(hero)resumeHero();});\nfunction resumeHero(){";
+    "function glHomeBusy(h,now){return (h.elapsed||0)+(now-(h.resumeAt??now))<3400;}\naddEventListener('resize',()=>{if(hero)resumeHero();});try{new ResizeObserver(()=>{if(hero)resumeHero();}).observe(host);}catch(e){}\nfunction resumeHero(){";
   const edits = [
     ['h.angle=.55+(h.family<2?.15*Math.sin(t*.22):t*2*Math.PI/72);}', 'h.angle=.55+glHomeSettle(t);}'],
     [':.55+(h.family<2?.15*Math.sin(t*.22):t*2*Math.PI/72)),el=', ':.55+glHomeSettle(t)),el='],

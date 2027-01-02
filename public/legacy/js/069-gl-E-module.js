@@ -152,7 +152,7 @@ function heroFrame(now,force=false){const h=hero;if(!h||screen35!=='home'||docum
 // step 38: one slow, small turn that settles; zero at rest
 function glHomeSettle(t){return t>0&&t<3.2?-.34*Math.exp(-1.5*t)*Math.cos(2.1*t)*Math.min(1,t*2.5):0;}
 function glHomeBusy(h,now){return (h.elapsed||0)+(now-(h.resumeAt??now))<3400;}
-addEventListener('resize',()=>{if(hero)resumeHero();});
+addEventListener('resize',()=>{if(hero)resumeHero();});try{new ResizeObserver(()=>{if(hero)resumeHero();}).observe(host);}catch(e){}
 function resumeHero(){const h=hero;if(!h||heroRaf||screen35!=='home'||document.hidden||$('#home35').hidden)return;const tick=now=>{heroRaf=0;if(hero!==h||screen35!=='home'||document.hidden||$('#home35').hidden)return;try{heroFrame(now);}catch(e){console.warn('Glasslight hero fallback',e);h.cv.hidden=true;h.fallback.hidden=false;return;}if(glHomeBusy(h,now))heroRaf=requestAnimationFrame(tick);else if(!h.lateDraw){h.lateDraw=setTimeout(()=>{if(hero===h)resumeHero();},2600);}};heroRaf=requestAnimationFrame(tick);}
 function dailyKey(k,day){return JSON.stringify([k,day,'B',glR4Gfx.effective(),glR8State().selected,visualState67()]);}
 const oldThumbnail=a4Thumbnail;a4Thumbnail=function(k,day){const key=dailyKey(k,day);dailyRequest={k,day,key};const im=$('#a4DailyImage');if(dailyImages.has(key)){im.src=dailyImages.get(key);im.dataset.board=k;}else{im.src=GLP3_FAMILY_IMAGES[G13.B.get(k)?.family??0];delete im.dataset.board;}im.dataset.colorProfile='B';};

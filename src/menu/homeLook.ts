@@ -133,6 +133,13 @@ function build(screen: HTMLElement): void {
   }
   keepText($('#a4Level'), sentenceCase);
 
+  // rows other modules add and rebuild under Dagens brett: the whole row plays
+  main?.addEventListener('click', (e) => {
+    const row = (e.target as Element).closest('.glCP25DailyTwo');
+    const b = row?.querySelector<HTMLElement>(':scope > button');
+    if (b && !b.contains(e.target as Node)) b.click();
+  });
+
   // a deeper shade under the text on bright skies
   const shade = (): void => {
     let theme = -1;
